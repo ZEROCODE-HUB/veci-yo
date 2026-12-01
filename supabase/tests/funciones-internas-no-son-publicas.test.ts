@@ -43,6 +43,10 @@ const CONDOMINIO = "11111111-1111-1111-1111-111111111111";
 const INTERNAS: { nombre: string; argumentos: Record<string, unknown> }[] = [
   { nombre: "viviendas_de_en", argumentos: { p_usuario_id: NADIE, p_condominio_id: CONDOMINIO } },
   { nombre: "consumo_verificaciones_de", argumentos: { p_unidad_id: NADIE } },
+  {
+    nombre: "cupo_de_reporte",
+    argumentos: { p_visita_id: NADIE, p_tipo: "tra", p_invitados: [NADIE], p_simulado: true },
+  },
   { nombre: "anotar_verificacion", argumentos: { p_invitado_id: NADIE } },
   /*
     La del 13/10/2026: escribe el resultado sobre una verificacion que ya

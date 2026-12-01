@@ -197,4 +197,39 @@ describe("con las nacionalidades puestas", () => {
       .update({ fecha_nacimiento: "1990-02-20" })
       .eq("id", peruano);
   });
+
+  it("sin cupo de SIRE no se reporta, y con cupo entrada y salida son una (01/12/2026)", async () => {
+    const { data: antes } = await servicio
+      .from("suscripcion_renta_corta")
+      .select("sire_base")
+      .eq("unidad_id", U102)
+      .single();
+    const usados = async () => {
+      const { data, error } = await servicio.rpc("cupo_de_reporte", {
+        p_visita_id: visitaId,
+        p_tipo: "sire",
+        p_invitados: [peruano],
+        p_simulado: true,
+      });
+      expect(error).toBeNull();
+      return data![0].usados;
+    };
+    await servicio.from("reporte_legal").delete().eq("invitado_id", peruano);
+    const base = await usados();
+    await entrarComo(ANFITRIONA);
+    try {
+      await servicio.from("suscripcion_renta_corta").update({ sire_base: base }).eq("unidad_id", U102);
+      const sin = await reportar();
+      expect(sin.estado).toBe(409);
+      expect(sin.cuerpo.error).toMatch(/No te quedan verificaciones de SIRE/);
+    } finally {
+      await servicio
+        .from("suscripcion_renta_corta")
+        .update({ sire_base: antes!.sire_base })
+        .eq("unidad_id", U102);
+    }
+    expect((await reportar("entrada")).estado).toBe(200);
+    expect((await reportar("salida")).estado).toBe(200);
+    expect(await usados()).toBe(base + 1);
+  });
 });

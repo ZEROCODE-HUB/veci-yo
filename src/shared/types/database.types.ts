@@ -4643,10 +4643,12 @@ export type Database = {
           recordatorio_dias: number[]
           rnt: string | null
           rnt_vence_en: string | null
+          sire_base: number
           tiene_antirruido: boolean
           tiene_no_fumar: boolean
           tiene_sensor: boolean
           tra_armado: boolean
+          tra_base: number
           tra_error: string | null
           tra_reportado_en: string | null
           tra_token_secret: string | null
@@ -4691,10 +4693,12 @@ export type Database = {
           recordatorio_dias?: number[]
           rnt?: string | null
           rnt_vence_en?: string | null
+          sire_base?: number
           tiene_antirruido?: boolean
           tiene_no_fumar?: boolean
           tiene_sensor?: boolean
           tra_armado?: boolean
+          tra_base?: number
           tra_error?: string | null
           tra_reportado_en?: string | null
           tra_token_secret?: string | null
@@ -4739,10 +4743,12 @@ export type Database = {
           recordatorio_dias?: number[]
           rnt?: string | null
           rnt_vence_en?: string | null
+          sire_base?: number
           tiene_antirruido?: boolean
           tiene_no_fumar?: boolean
           tiene_sensor?: boolean
           tra_armado?: boolean
+          tra_base?: number
           tra_error?: string | null
           tra_reportado_en?: string | null
           tra_token_secret?: string | null
@@ -6485,6 +6491,19 @@ export type Database = {
         Returns: boolean
       }
       cuenta_por_correo: { Args: { p_correo: string }; Returns: string }
+      cupo_de_reporte: {
+        Args: {
+          p_invitados: string[]
+          p_simulado: boolean
+          p_tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          p_visita_id: string
+        }
+        Returns: {
+          incluidos: number
+          por_usar: number
+          usados: number
+        }[]
+      }
       dar_acceso_a_la_app: {
         Args: { p_correo: string; p_membresia_id: string }
         Returns: {

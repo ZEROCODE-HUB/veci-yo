@@ -153,6 +153,7 @@ Es la pestaña Parametrización del GSheet, con lo que hay hoy. Si se añade un 
 - **De la plataforma, fuera del alcance de un edificio:**
   - parámetros por edificio (`parametro_condominio`) y el catálogo de monedas: siguen en Supabase;
   - verificaciones incluidas (20 al mes);
+  - TRA y SIRE incluidos en la renta corta (`tra_incluidas` y `sire_incluidas`, 20 huéspedes al mes cada uno, 01/12/2026): los trae la suscripción nueva (`tra_base`, `sire_base`) y los sujetan `reportar-tra` y `reportar-sire`;
   - cada cuánto se lee el iCal (60 min);
   - horas de las tareas automáticas (en hora universal).
 - **Fijos en código:**
