@@ -25,16 +25,25 @@ export async function sinCupo(
   });
   if (error) throw new Error(`No se pudo leer el cupo de ${nombre}: ${error.message}`);
 
-  const cupo = (data as Array<{ incluidos: number; usados: number; por_usar: number }> | null)?.[0];
+  const cupo = (data as Array<{
+    incluidos: number;
+    usados: number;
+    por_usar: number;
+    extras: number;
+    extras_usados: number;
+  }> | null)?.[0];
   if (!cupo) return "Esta vivienda no tiene suscripción de renta corta.";
-  if (cupo.por_usar === 0 || cupo.usados + cupo.por_usar <= cupo.incluidos) return null;
 
-  const quedan = Math.max(0, cupo.incluidos - cupo.usados);
+  // Primero el cupo del mes; agotado, los extra comprados, que no vencen.
+  const quedan =
+    Math.max(0, cupo.incluidos - cupo.usados) + Math.max(0, cupo.extras - cupo.extras_usados);
+  if (cupo.por_usar <= quedan) return null;
+
   if (quedan === 0) {
-    return `No te quedan verificaciones de ${nombre} este mes: tu suscripción incluye ${cupo.incluidos}. Se renuevan el día 1.`;
+    return `No te quedan verificaciones de ${nombre} este mes. Se renuevan el día 1, o puedes comprar más en Visitas › Huéspedes.`;
   }
   return (
-    `${quedan === 1 ? "Te queda 1 verificación" : `Te quedan ${quedan} verificaciones`} de ${nombre} este mes ` +
-    `y hacen falta ${cupo.por_usar}. Se renuevan el día 1.`
+    `${quedan === 1 ? "Te queda 1 verificación" : `Te quedan ${quedan} verificaciones`} de ${nombre} ` +
+    `y hacen falta ${cupo.por_usar}. Puedes comprar más en Visitas › Huéspedes.`
   );
 }

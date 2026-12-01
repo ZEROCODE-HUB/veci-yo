@@ -24,7 +24,7 @@ interface VerificacionesConsumoProps {
   comprando?: boolean;
 }
 
-function Barra({
+export function BarraDeVerificaciones({
   label,
   disponibles,
   total,
@@ -102,14 +102,14 @@ export function VerificacionesConsumo({
         </Text>
       )}
       {incluidas !== undefined && baseDisponibles !== null && (
-        <Barra
+        <BarraDeVerificaciones
           label="Verificaciones disponibles · Paquete base"
           disponibles={baseDisponibles}
           total={incluidas}
         />
       )}
       {adicional > 0 && (
-        <Barra
+        <BarraDeVerificaciones
           label={`Verificaciones disponibles · Paquete adicional${vencimiento ? ` (vence ${vencimiento})` : ""}`}
           disponibles={adicional}
           total={Math.max(adicional, 1)}

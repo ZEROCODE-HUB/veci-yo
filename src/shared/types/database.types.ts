@@ -3061,6 +3061,56 @@ export type Database = {
           },
         ]
       }
+      paquete_reportes: {
+        Row: {
+          cantidad: number
+          comprado_en: string
+          comprado_por: string | null
+          created_at: string
+          id: string
+          moneda: string | null
+          monto: number | null
+          referencia: string | null
+          tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          unidad_id: string
+          updated_at: string
+        }
+        Insert: {
+          cantidad: number
+          comprado_en?: string
+          comprado_por?: string | null
+          created_at?: string
+          id?: string
+          moneda?: string | null
+          monto?: number | null
+          referencia?: string | null
+          tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          unidad_id: string
+          updated_at?: string
+        }
+        Update: {
+          cantidad?: number
+          comprado_en?: string
+          comprado_por?: string | null
+          created_at?: string
+          id?: string
+          moneda?: string | null
+          monto?: number | null
+          referencia?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_reporte_legal"]
+          unidad_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paquete_reportes_unidad_id_fkey"
+            columns: ["unidad_id"]
+            isOneToOne: false
+            referencedRelation: "unidad"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       paquete_verificaciones: {
         Row: {
           cantidad: number
@@ -4242,6 +4292,7 @@ export type Database = {
       reporte_legal: {
         Row: {
           created_at: string
+          de_extra: boolean
           enviado: Json | null
           enviado_en: string | null
           enviado_por: string | null
@@ -4257,6 +4308,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          de_extra?: boolean
           enviado?: Json | null
           enviado_en?: string | null
           enviado_por?: string | null
@@ -4272,6 +4324,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          de_extra?: boolean
           enviado?: Json | null
           enviado_en?: string | null
           enviado_por?: string | null
@@ -6279,6 +6332,14 @@ export type Database = {
           unidad_id: string
         }[]
       }
+      comprar_paquete_de_reportes: {
+        Args: {
+          p_referencia?: string
+          p_tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          p_unidad_id: string
+        }
+        Returns: string
+      }
       comprar_paquete_verificaciones: {
         Args: { p_cantidad: number; p_referencia?: string; p_unidad_id: string }
         Returns: string
@@ -6490,6 +6551,19 @@ export type Database = {
         Args: { p_condominio_id: string }
         Returns: boolean
       }
+      cuenta_de_reportes: {
+        Args: {
+          p_simulado: boolean
+          p_tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          p_unidad_id: string
+        }
+        Returns: {
+          extras: number
+          extras_usados: number
+          incluidos: number
+          usados: number
+        }[]
+      }
       cuenta_por_correo: { Args: { p_correo: string }; Returns: string }
       cupo_de_reporte: {
         Args: {
@@ -6499,6 +6573,8 @@ export type Database = {
           p_visita_id: string
         }
         Returns: {
+          extras: number
+          extras_usados: number
           incluidos: number
           por_usar: number
           usados: number
@@ -7587,6 +7663,19 @@ export type Database = {
           es_menor: boolean
           id: string
           nombre: string
+        }[]
+      }
+      mis_cupos_de_reporte: {
+        Args: { p_unidad_id: string }
+        Returns: {
+          extras: number
+          extras_usados: number
+          incluidos: number
+          moneda: string
+          paquete: number
+          precio: number
+          tipo: Database["public"]["Enums"]["tipo_reporte_legal"]
+          usados: number
         }[]
       }
       mis_datos_para_precheckin: {
@@ -9007,7 +9096,11 @@ export type Database = {
         | "pagos"
         | "servicios"
       cierre_sos: "cancelada" | "atendida" | "sin_respuesta"
-      clave_plan: "renta_corta" | "paquete_verificaciones"
+      clave_plan:
+        | "renta_corta"
+        | "paquete_verificaciones"
+        | "paquete_tra"
+        | "paquete_sire"
       como_se_cuenta_voto: "igual" | "indice"
       decision_revision: "aprobada" | "rechazada"
       destinatario_reclamo: "administrador" | "propietario" | "aplicacion"
@@ -9425,7 +9518,12 @@ export const Constants = {
         "servicios",
       ],
       cierre_sos: ["cancelada", "atendida", "sin_respuesta"],
-      clave_plan: ["renta_corta", "paquete_verificaciones"],
+      clave_plan: [
+        "renta_corta",
+        "paquete_verificaciones",
+        "paquete_tra",
+        "paquete_sire",
+      ],
       como_se_cuenta_voto: ["igual", "indice"],
       decision_revision: ["aprobada", "rechazada"],
       destinatario_reclamo: ["administrador", "propietario", "aplicacion"],
