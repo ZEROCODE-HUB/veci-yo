@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { BottomSheet, BottomSheetOption } from "@/shared/components";
 import type { ResidenteDeUnidad } from "../../services/residentes.repo";
@@ -64,27 +65,27 @@ export function MenuDeResidente({
   return (
     <BottomSheet visible={!!residente} onClose={onClose}>
       {ofrecerAcceso && onDarAcceso ? (
-        <BottomSheetOption label="Darle acceso a la app" variant="primary" onPress={y(onDarAcceso)} />
+        <BottomSheetOption label={tx("Darle acceso a la app")} variant="primary" onPress={y(onDarAcceso)} />
       ) : null}
       {/*
         Solo quien gestiona la vivienda. A un residente cualquiera se le
         ofrecían las dos, y «Eliminar» le respondía «eliminado» sin eliminar a
         nadie: la base no le deja.
       */}
-      <BottomSheetOption label="Ver" onPress={y(onVer)} />
+      <BottomSheetOption label={tx("Ver")} onPress={y(onVer)} />
       {ofrecerPrivilegios && onPrivilegios ? (
-        <BottomSheetOption label="Editar privilegios" onPress={y(onPrivilegios)} />
+        <BottomSheetOption label={tx("Editar privilegios")} onPress={y(onPrivilegios)} />
       ) : null}
       {ofrecerRentaCorta && onRentaCorta ? (
         <BottomSheetOption
-          label={residente?.puedeRentaCorta ? "Quitarle la renta corta" : "Darle la renta corta"}
+          label={residente?.puedeRentaCorta ? tx("Quitarle la renta corta") : tx("Darle la renta corta")}
           onPress={y(onRentaCorta)}
         />
       ) : null}
       {puedeGestionar && (
-        <BottomSheetOption label="Dar de baja" variant="danger" onPress={y(onDarDeBaja)} />
+        <BottomSheetOption label={tx("Dar de baja")} variant="danger" onPress={y(onDarDeBaja)} />
       )}
-      <BottomSheetOption label="Denunciar / Reportar" variant="primary" onPress={y(onDenunciar)} />
+      <BottomSheetOption label={tx("Denunciar / Reportar")} variant="primary" onPress={y(onDenunciar)} />
     </BottomSheet>
   );
 }

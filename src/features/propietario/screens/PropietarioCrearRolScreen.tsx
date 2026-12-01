@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -33,15 +34,14 @@ export function PropietarioCrearRolScreen() {
     return (
       <View className="flex-1 bg-gray-50 p-4">
         <Text className="text-sm text-gray-500">
-          Para agregar a alguien a la vivienda usa «Invitar a alguien a la
-          vivienda», en Configuración.
+          {tx("Para agregar a alguien a la vivienda usa «Invitar a alguien a la vivienda», en Configuración.")}
         </Text>
       </View>
     );
   }
 
   // El largo del nombre y del teléfono vienen de la base.
-  if (!form.listo) return <Cargando texto="el formulario" />;
+  if (!form.listo) return <Cargando texto={tx("el formulario")} />;
 
   return (
     <ScrollView
@@ -59,14 +59,14 @@ export function PropietarioCrearRolScreen() {
       <Modal
         visible={form.showSuccess}
         onClose={cerrarExito}
-        title="Cambios guardados"
+        title={tx("Cambios guardados")}
       >
         <View className="text-center py-2">
           <Text
             className="text-base text-gray-900 text-center"
             style={{ lineHeight: 22 }}
           >
-            Los cambios de {editData?.nombre ?? "esta persona"} quedaron guardados.
+            {tx`Los cambios de ${editData?.nombre ?? tx("esta persona")} quedaron guardados.`}
           </Text>
         </View>
       </Modal>

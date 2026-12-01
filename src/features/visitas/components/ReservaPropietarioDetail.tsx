@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { HistorialDeLaEstancia } from "./HistorialDeLaEstancia";
 import { ClaveDePuertaDeLaReserva } from "./ClaveDePuertaDeLaReserva";
 import { DistintivoDePlataforma } from "./PlataformaDeLaReserva";
@@ -28,12 +29,12 @@ import { useMarcaDeAgua } from "../hooks/useMarcaDeAgua";
 import { useDatosDelMensaje } from "../hooks/useDatosDelMensaje";
 
 const PASOS = [
-  { key: "preregistroEnviado", label: "Link de preregistro enviado" },
-  { key: "documentacionCompleta", label: "Documentación completada" },
-  { key: "terminosAceptados", label: "Términos y Condiciones aceptados" },
-  { key: "verificacionPasada", label: "Verificación superada" },
-  { key: "trasideEntrada", label: "Ingreso al edificio (TRA/SIRE entrada)" },
-  { key: "trasideSalida", label: "Salida del edificio (TRA/SIRE salida)" },
+  { key: "preregistroEnviado", label: tx("Link de preregistro enviado") },
+  { key: "documentacionCompleta", label: tx("Documentación completada") },
+  { key: "terminosAceptados", label: tx("Términos y Condiciones aceptados") },
+  { key: "verificacionPasada", label: tx("Verificación superada") },
+  { key: "trasideEntrada", label: tx("Ingreso al edificio (TRA/SIRE entrada)") },
+  { key: "trasideSalida", label: tx("Salida del edificio (TRA/SIRE salida)") },
 ] as const;
 
 /**
@@ -53,10 +54,10 @@ const PASOS = [
  * debajo del timeline, con su propio detalle.
  */
 const PASOS_MENOR = [
-  { key: "preregistroEnviado", label: "Link de preregistro enviado" },
-  { key: "documentacionCompleta", label: "Documentación completada" },
-  { key: "trasideEntrada", label: "Ingreso al edificio (TRA/SIRE entrada)" },
-  { key: "trasideSalida", label: "Salida del edificio (TRA/SIRE salida)" },
+  { key: "preregistroEnviado", label: tx("Link de preregistro enviado") },
+  { key: "documentacionCompleta", label: tx("Documentación completada") },
+  { key: "trasideEntrada", label: tx("Ingreso al edificio (TRA/SIRE entrada)") },
+  { key: "trasideSalida", label: tx("Salida del edificio (TRA/SIRE salida)") },
 ] as const;
 
 interface Props {
@@ -237,7 +238,7 @@ export function ReservaPropietarioDetail({
         {item.tieneVehiculo ? (
           <View className="rounded-xl bg-gray-100 px-3.5 py-3">
             <Text className="text-xs font-semibold text-gray-500 mb-1">
-              Vehículos
+              {tx("Vehículos")}
             </Text>
             <Text className="text-sm font-medium text-gray-900">
               {placasConResponsable(item.vehiculos)}
@@ -254,7 +255,7 @@ export function ReservaPropietarioDetail({
           onClose={() => setTraDe(null)}
           onReportado={(r) => {
             addToast(
-              r.enviado ? "Reportado a la TRA" : `TRA simulada: ${r.motivo ?? "no se envió"}`,
+              r.enviado ? tx("Reportado a la TRA") : tx`TRA simulada: ${r.motivo ?? "no se envió"}`,
               r.enviado ? "success" : "info",
             );
             void cliente.invalidateQueries({ queryKey: ["visitas"] });
@@ -265,25 +266,25 @@ export function ReservaPropietarioDetail({
       <Modal
         visible={!!documentosInvitado}
         onClose={() => setDocumentosInvitado(null)}
-        title={`Documentación de ${documentosInvitado?.nombre || ""}`}
+        title={tx`Documentación de ${documentosInvitado?.nombre || ""}`}
       >
         {documentosInvitado && (
           <View className="gap-4">
             <View className="rounded-xl bg-gray-100 px-3.5 py-3">
               <Text className="text-xs font-semibold text-gray-500 mb-1">
-                Tipo de documento
+                {tx("Tipo de documento")}
               </Text>
               <Text className="text-sm font-medium text-gray-900">
                 {documentosInvitado.tipoDocumento
                   ? TIPO_DOCUMENTO[documentosInvitado.tipoDocumento]
-                  : "No especificado"}
+                  : tx("No especificado")}
               </Text>
             </View>
 
             {(documentosInvitado.documentos?.length || 0) > 0 && (
               <View>
                 <Text className="text-xs font-semibold text-gray-500 mb-2">
-                  Imágenes del documento
+                  {tx("Imágenes del documento")}
                 </Text>
                 {/*
                   La imagen, no un icono. El titulo decia «Imagenes del
@@ -306,7 +307,7 @@ export function ReservaPropietarioDetail({
             {(documentosInvitado.autorizacionRutas?.length || 0) > 0 ? (
               <View>
                 <Text className="text-xs font-semibold text-gray-500 mb-2">
-                  Autorización de quien responde por el menor
+                  {tx("Autorización de quien responde por el menor")}
                 </Text>
                 <AutorizacionDelMenor
                   rutas={documentosInvitado.autorizacionRutas ?? []}
@@ -317,19 +318,19 @@ export function ReservaPropietarioDetail({
 
             <View className="rounded-xl bg-gray-100 px-3.5 py-3">
               <Text className="text-xs font-semibold text-gray-500 mb-2">
-                Datos extraídos automáticamente
+                {tx("Datos extraídos automáticamente")}
               </Text>
               <View className="gap-2">
                 <DatoDocumento
-                  label="Nombre completo"
+                  label={tx("Nombre completo")}
                   value={documentosInvitado.nombre}
                 />
                 <DatoDocumento
-                  label="Número de documento"
+                  label={tx("Número de documento")}
                   value={documentosInvitado.documentoNumero || "N/A"}
                 />
                 <DatoDocumento
-                  label="Fecha de nacimiento"
+                  label={tx("Fecha de nacimiento")}
                   value={documentosInvitado.fechaNacimiento || "N/A"}
                 />
               </View>
@@ -337,16 +338,15 @@ export function ReservaPropietarioDetail({
 
             {documentosInvitado.llego ? (
               <Text className="text-xs text-gray-500">
-                Ya registró su ingreso, así que estos datos no se pueden
-                corregir: son los que la portería comparó en la puerta.
+                {tx("Ya registró su ingreso, así que estos datos no se pueden corregir: son los que la portería comparó en la puerta.")}
               </Text>
             ) : correccion ? (
               <View className="gap-3">
                 <Input
-                  label="Nombre completo *"
+                  label={tx("Nombre completo *")}
                   soloLetras
                   value={correccion.nombre}
-                  error={correccion.nombre.trim() ? undefined : "Escribe el nombre completo"}
+                  error={correccion.nombre.trim() ? undefined : tx("Escribe el nombre completo")}
                   onChangeText={(valor) =>
                     setCorreccion((previo) =>
                       previo ? { ...previo, nombre: valor } : previo,
@@ -354,7 +354,7 @@ export function ReservaPropietarioDetail({
                   }
                 />
                 <Input
-                  label="Número de documento (opcional)"
+                  label={tx("Número de documento (opcional)")}
                   value={correccion.documento}
                   onChangeText={(valor) =>
                     setCorreccion((previo) =>
@@ -377,14 +377,14 @@ export function ReservaPropietarioDetail({
                     setDocumentosInvitado(null);
                   }}
                 >
-                  Guardar corrección
+                  {tx("Guardar corrección")}
                 </Button>
                 <Button
                   variant="ghost"
                   fullWidth
                   onPress={() => setCorreccion(null)}
                 >
-                  Cancelar
+                  {tx("Cancelar")}
                 </Button>
               </View>
             ) : (
@@ -398,7 +398,7 @@ export function ReservaPropietarioDetail({
                   })
                 }
               >
-                Corregir estos datos
+                {tx("Corregir estos datos")}
               </Button>
             )}
 
@@ -408,7 +408,7 @@ export function ReservaPropietarioDetail({
                 fullWidth
                 onPress={() => setDocumentosInvitado(null)}
               >
-                Cerrar
+                {tx("Cerrar")}
               </Button>
             )}
           </View>
@@ -469,7 +469,7 @@ function InvitadoReservaCard({
         </Text>
         {invitado.esMenor && (
           <View className="rounded-full bg-amber-100 px-2 py-0.5">
-            <Text className="text-2xs font-bold text-amber-800">👶 Menor</Text>
+            <Text className="text-2xs font-bold text-amber-800">{tx("👶 Menor")}</Text>
           </View>
         )}
       </View>
@@ -558,17 +558,17 @@ function InvitadoReservaCard({
                   {paso.label}
                   {paso.key === "terminosAceptados" &&
                   invitado.terminosAprobadoPor === "anfitrion"
-                    ? " (aprobado por anfitrión)"
+                    ? ` ${tx("(aprobado por anfitrión)")}`
                     : ""}
 
                   {paso.key === "terminosAceptados" && invitado.reglasAceptadas
-                    ? " · reglas del edificio aceptadas"
+                    ? ` ${tx("· reglas del edificio aceptadas")}`
                     : ""}
                 </Text>
               </View>
               {tieneDocumentos && (
                 <SmallAction
-                  label="Ver documentación"
+                  label={tx("Ver documentación")}
                   color={theme.colors.primary}
                   onPress={onShowDocumentos}
                 />
@@ -581,7 +581,7 @@ function InvitadoReservaCard({
               invitado.declaracionDeIncapacidad ? (
                 <View className="w-full rounded-xl bg-gray-100 px-3 py-2">
                   <Text className="text-2xs font-semibold text-gray-500">
-                    DECLARACIÓN DEL TITULAR
+                    {tx("DECLARACIÓN DEL TITULAR")}
                   </Text>
                   <Text className="text-xs text-gray-900">
                     {invitado.declaracionDeIncapacidad}
@@ -596,7 +596,7 @@ function InvitadoReservaCard({
               */}
               {paso.key === "terminosAceptados" && !aprobado && (
                 <SmallAction
-                  label="Aprobar por excepción"
+                  label={tx("Aprobar por excepción")}
                   labelPendiente="Aprobando…"
                   color={theme.colors.primary}
                   onPress={onAcceptTerms}
@@ -650,7 +650,7 @@ function InvitadoReservaCard({
                     className="text-2xs font-bold"
                     style={{ color: theme.colors.secondary }}
                   >
-                    SIMULADO
+                    {tx("SIMULADO")}
                   </Text>
                 </View>
               ) : null}
@@ -660,12 +660,12 @@ function InvitadoReservaCard({
         <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
           <Badge status={invitado.traSireReported ? "Aceptado" : "Pendiente"}>
             {invitado.traSireReported
-              ? "TRA/SIRE reportado"
-              : "TRA/SIRE pendiente"}
+              ? tx("TRA/SIRE reportado")
+              : tx("TRA/SIRE pendiente")}
           </Badge>
           {!invitado.traSireReported && invitado.llego && (
             <SmallAction
-              label="Ya hice TRA/SIRE"
+              label={tx("Ya hice TRA/SIRE")}
               color={theme.colors.textSecondary}
               onPress={() => onReportTraSire("entrada")}
             />
@@ -677,15 +677,15 @@ function InvitadoReservaCard({
           {invitado.traEstado ? (
             <Badge status={invitado.traEstado === "enviado" ? "Aceptado" : invitado.traEstado === "fallido" ? "Rechazado" : "Pendiente"}>
               {invitado.traEstado === "enviado"
-                ? "TRA ✓ enviada"
+                ? tx("TRA ✓ enviada")
                 : invitado.traEstado === "fallido"
-                  ? "TRA falló"
-                  : "TRA simulada"}
+                  ? tx("TRA falló")
+                  : tx("TRA simulada")}
             </Badge>
           ) : null}
           {invitado.llego && invitado.traEstado !== "enviado" ? (
             <SmallAction
-              label="Reportar TRA"
+              label={tx("Reportar TRA")}
               color={theme.colors.primary}
               onPress={onReportarTra}
             />
@@ -805,7 +805,7 @@ function ImagenesDelDocumento({
   if (fallo) {
     return (
       <Text className="text-xs text-gray-500">
-        No se pudieron cargar las imágenes.
+        {tx("No se pudieron cargar las imágenes.")}
       </Text>
     );
   }
@@ -817,7 +817,7 @@ function ImagenesDelDocumento({
           <Pressable
             key={`${url}-${index}`}
             accessibilityRole="button"
-            accessibilityLabel={`Ver en grande la imagen ${index + 1} del documento`}
+            accessibilityLabel={tx`Ver en grande la imagen ${index + 1} del documento`}
             onPress={() => setAbierta(index)}
             style={{ width: "48%", borderRadius: 8, overflow: "hidden" }}
           >
@@ -835,14 +835,14 @@ function ImagenesDelDocumento({
                 backgroundColor: theme.colors.borderLight,
               }}
               resizeMode="contain"
-              accessibilityLabel={`Imagen ${index + 1} del documento`}
+              accessibilityLabel={tx`Imagen ${index + 1} del documento`}
             />
             <MarcaDeAgua texto={marcaDeAgua} />
           </Pressable>
         ))}
       </View>
       <Text className="text-xs text-gray-500 mt-1">
-        Toca una para verla en grande.
+        {tx("Toca una para verla en grande.")}
       </Text>
 
       <VisorDeDocumento

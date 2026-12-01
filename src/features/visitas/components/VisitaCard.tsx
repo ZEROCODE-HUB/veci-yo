@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable, Image } from "react-native";
@@ -42,12 +43,12 @@ function textoFechaChip(item: VisitaItem): string {
     const conHora = personas.find((p) => p.horaIngreso);
     // El día sale de la entrada registrada, no de la fecha prevista.
     const dia = conHora?.fechaIngreso || item.fechaDesde;
-    if (conHora && dia) return `Ingresó el ${dia} a las ${conHora.horaIngreso}`;
+    if (conHora && dia) return tx`Ingresó el ${dia} a las ${conHora.horaIngreso}`;
     /*
       Nadie tiene hora de entrada: no vino, o no quedó anotado. Decía «Visitó
       el…», que afirma una visita que no consta.
     */
-    return item.fechaDesde ? `Prevista para el ${item.fechaDesde}` : "";
+    return item.fechaDesde ? tx`Prevista para el ${item.fechaDesde}` : "";
   }
   return `${item.fechaDesde || ""}${item.fechaHasta ? ` a ${item.fechaHasta}` : ""}`;
 }
@@ -108,9 +109,9 @@ function textoDiasParaCheckin(
   const d = diasRestantes(fechaDesde);
   const dOut = fechaHasta ? diasRestantes(fechaHasta) : Infinity;
   if (d > 0)
-    return d === 1 ? "Check-in mañana" : `Faltan ${d} días para check-in`;
-  if (d === 0) return "Hoy es check-in";
-  if (dOut >= 0) return `Check-in fue hace ${Math.abs(d)} días`;
+    return d === 1 ? tx("Check-in mañana") : tx`Faltan ${d} días para check-in`;
+  if (d === 0) return tx("Hoy es check-in");
+  if (dOut >= 0) return tx`Check-in fue hace ${Math.abs(d)} días`;
   return null;
 }
 
@@ -197,7 +198,7 @@ export function VisitaCard({
                 numberOfLines={1}
               >
                 {esHT
-                  ? `Reserva de ${item.nombre}`
+                  ? tx`Reserva de ${item.nombre}`
                   : item.esEvento
                     ? item.nombreEvento || item.nombre
                     : item.nombre}
@@ -210,14 +211,13 @@ export function VisitaCard({
               {/* DNI for temporal */}
               {item.tipo === "temporal" && item.ci && !ocultarDocumento ? (
                 <Text className="text-xs text-gray-500 mt-0.5">
-                  DNI: {item.ci}
+                  {tx`DNI: ${item.ci}`}
                 </Text>
               ) : null}
               {/* Permanente info */}
               {item.tipo === "permanente" && (
                 <Text className="text-xs text-gray-400 mt-0.5">
-                  Registro permanente · {textoDeDias(item.diasTrabajo)} ·
-                  Vigencia: {item.fechaDesde}
+                  {tx("Registro permanente ·")}{" "}{textoDeDias(item.diasTrabajo)}{" "}{tx("· Vigencia:")}{" "}{item.fechaDesde}
                   {item.fechaHasta ? ` a ${item.fechaHasta}` : ""}
                 </Text>
               )}
@@ -225,7 +225,7 @@ export function VisitaCard({
               {Boolean((item.tipo === "temporal" || item.tipo === "permanente") &&
                 item.profesion) && (
                   <Text className="text-xs text-gray-500 mt-0.5">
-                    Profesión: {item.profesion}
+                    {tx("Profesión:")}{" "}{item.profesion}
                     {item.profesionOtro ? ` (${item.profesionOtro})` : ""}
                   </Text>
                 )}
@@ -233,12 +233,12 @@ export function VisitaCard({
           </View>
           {showParkingAction && (
             <Pressable
-              accessibilityLabel="Asignar estacionamiento"
+              accessibilityLabel={tx("Asignar estacionamiento")}
               onPress={onParkingPress} className="p-1.5">
               <Text style={{ fontSize: 16 }}>🅿️</Text>
             </Pressable>
           )}
-          <BotonDeOpciones etiqueta="Opciones de esta visita" onPress={onMenuPress} />
+          <BotonDeOpciones etiqueta={tx("Opciones de esta visita")} onPress={onMenuPress} />
         </View>
 
         {esHT && showHuespedDetails ? (
@@ -281,8 +281,8 @@ export function VisitaCard({
                 >
                   🔔{" "}
                   {item.aviso === "notificar_y_anunciar"
-                    ? "Notificar y anunciar con llamada"
-                    : "Solo notificar en app"}
+                    ? tx("Notificar y anunciar con llamada")
+                    : tx("Solo notificar en app")}
                 </Text>
               </View>
             )}
@@ -301,7 +301,7 @@ export function VisitaCard({
                         .map((v) => v.placa)
                         .filter(Boolean)
                         .join(", ")
-                    : "Con vehículo"}
+                    : tx("Con vehículo")}
                 </Text>
               </View>
             )}
@@ -386,20 +386,19 @@ export function VisitaCard({
                   <Text className="text-xs text-gray-500">
                     {esPasada(item.fechaHasta || item.fechaDesde)
                       ? "Ingresó"
-                      : "Ingreso"}{" "}
+                      : tx("Ingreso")}{" "}
                     {inv.nombre && (item.invitados?.length || 0) > 1
                       ? `${inv.nombre}: `
                       : ""}
-                    el {inv.fechaIngreso || item.fechaDesde} a las{" "}
+                    {tx("el")}{" "}{inv.fechaIngreso || item.fechaDesde}{" "}{tx("a las")}{" "}
                     {inv.horaIngreso}
                   </Text>
                 ) : null}
                 {inv.horaSalida ? (
                   <View className="rounded-full bg-amber-100 px-1.5 py-0.5">
                     <Text className="text-xs font-semibold text-amber-800">
-                      · Salida el{" "}
-                      {inv.fechaSalida || item.fechaHasta || item.fechaDesde} a
-                      las {inv.horaSalida}
+                      {tx("· Salida el")}{" "}
+                      {inv.fechaSalida || item.fechaHasta || item.fechaDesde}{" "}{tx("a las")}{" "}{inv.horaSalida}
                     </Text>
                   </View>
                 ) : null}
@@ -480,7 +479,7 @@ function TimelineDotRow({ item }: { item: VisitaItem }) {
       ))}
       {item.invitados.length > 3 && (
         <Text className="text-xs text-gray-400">
-          +{item.invitados.length - 3} más
+          {tx`+${item.invitados.length - 3} más`}
         </Text>
       )}
     </View>

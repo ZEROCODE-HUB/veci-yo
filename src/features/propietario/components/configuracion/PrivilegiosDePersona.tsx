@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button, Modal, Toggle } from "@/shared/components";
@@ -28,24 +29,24 @@ export function PrivilegiosDePersona({ persona, guardando, onClose, onGuardar }:
   }, [persona]);
 
   return (
-    <Modal visible={Boolean(persona)} onClose={onClose} title="Editar privilegios">
+    <Modal visible={Boolean(persona)} onClose={onClose} title={tx("Editar privilegios")}>
       <View className="gap-4">
         <Text className="text-sm text-gray-600">
-          Qué puede hacer {persona?.nombre ?? "esta persona"} en la vivienda. Lo demás lo decide su rol.
+          {tx`Qué puede hacer ${persona?.nombre ?? tx("esta persona")} en la vivienda. Lo demás lo decide su rol.`}
         </Text>
         <View className="flex-row items-center justify-between gap-3">
           <View className="flex-1 gap-0.5">
-            <Text className="text-sm text-gray-900">Registrar visitas</Text>
-            <Text className="text-xs leading-4 text-gray-500">Anunciar a amigos o profesionales que vienen.</Text>
+            <Text className="text-sm text-gray-900">{tx("Registrar visitas")}</Text>
+            <Text className="text-xs leading-4 text-gray-500">{tx("Anunciar a amigos o profesionales que vienen.")}</Text>
           </View>
-          <Toggle value={registraVisitas} onChange={setRegistraVisitas} accessibilityLabel="Registrar visitas" />
+          <Toggle value={registraVisitas} onChange={setRegistraVisitas} accessibilityLabel={tx("Registrar visitas")} />
         </View>
         <View className="flex-row items-center justify-between gap-3">
           <View className="flex-1 gap-0.5">
-            <Text className="text-sm text-gray-900">Reservar zonas comunes</Text>
-            <Text className="text-xs leading-4 text-gray-500">La piscina, la parrilla, el salón.</Text>
+            <Text className="text-sm text-gray-900">{tx("Reservar zonas comunes")}</Text>
+            <Text className="text-xs leading-4 text-gray-500">{tx("La piscina, la parrilla, el salón.")}</Text>
           </View>
-          <Toggle value={reservaZonas} onChange={setReservaZonas} accessibilityLabel="Reservar zonas comunes" />
+          <Toggle value={reservaZonas} onChange={setReservaZonas} accessibilityLabel={tx("Reservar zonas comunes")} />
         </View>
         <Button
           variant="primary"
@@ -53,7 +54,7 @@ export function PrivilegiosDePersona({ persona, guardando, onClose, onGuardar }:
           disabled={guardando}
           onPress={() => onGuardar({ registraVisitas, reservaZonas })}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
       </View>
     </Modal>

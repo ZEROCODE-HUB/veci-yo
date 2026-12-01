@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -17,16 +18,16 @@ const OPCIONES: {
   detalle: string;
   icono: React.ComponentProps<typeof Ionicons>["name"];
 }[] = [
-  { ruta: "PlataformaPrecios", titulo: "Planes y precios", detalle: "Lo que cuesta la renta corta y las verificaciones", icono: "cash-outline" },
-  { ruta: "PlataformaPaises", titulo: "Países", detalle: "Moneda, zona horaria y documentos que se piden", icono: "earth-outline" },
-  { ruta: "PlataformaMonedas", titulo: "Monedas", detalle: "Cuáles se ofrecen a los edificios", icono: "logo-usd" },
-  { ruta: "PlataformaListas", titulo: "Listas", detalle: "Motivos, cargos, plataformas, siglas de la TRA…", icono: "list-outline" },
-  { ruta: "PlataformaPermisos", titulo: "Permisos por rol", detalle: "Qué puede hacer cada rol, en general o por edificio", icono: "key-outline" },
-  { ruta: "PlataformaDescuentos", titulo: "Descuentos", detalle: "Códigos para la suscripción", icono: "pricetag-outline" },
-  { ruta: "PlataformaTextosLegales", titulo: "Textos legales", detalle: "Términos, privacidad y tratamiento de datos", icono: "document-text-outline" },
-  { ruta: "PlataformaEquipo", titulo: "Equipo", detalle: "Quién opera Veciyo", icono: "people-outline" },
-  { ruta: "PlataformaBitacora", titulo: "Bitácora", detalle: "Todo lo que se ha hecho desde el panel", icono: "time-outline" },
-  { ruta: "PlataformaErrores", titulo: "Errores de la app", detalle: "Lo que falla en los celulares", icono: "bug-outline" },
+  { ruta: "PlataformaPrecios", titulo: tx("Planes y precios"), detalle: tx("Lo que cuesta la renta corta y las verificaciones"), icono: "cash-outline" },
+  { ruta: "PlataformaPaises", titulo: tx("Países"), detalle: tx("Moneda, zona horaria y documentos que se piden"), icono: "earth-outline" },
+  { ruta: "PlataformaMonedas", titulo: tx("Monedas"), detalle: tx("Cuáles se ofrecen a los edificios"), icono: "logo-usd" },
+  { ruta: "PlataformaListas", titulo: tx("Listas"), detalle: tx("Motivos, cargos, plataformas, siglas de la TRA…"), icono: "list-outline" },
+  { ruta: "PlataformaPermisos", titulo: tx("Permisos por rol"), detalle: tx("Qué puede hacer cada rol, en general o por edificio"), icono: "key-outline" },
+  { ruta: "PlataformaDescuentos", titulo: tx("Descuentos"), detalle: tx("Códigos para la suscripción"), icono: "pricetag-outline" },
+  { ruta: "PlataformaTextosLegales", titulo: tx("Textos legales"), detalle: tx("Términos, privacidad y tratamiento de datos"), icono: "document-text-outline" },
+  { ruta: "PlataformaEquipo", titulo: tx("Equipo"), detalle: tx("Quién opera Veciyo"), icono: "people-outline" },
+  { ruta: "PlataformaBitacora", titulo: tx("Bitácora"), detalle: tx("Todo lo que se ha hecho desde el panel"), icono: "time-outline" },
+  { ruta: "PlataformaErrores", titulo: tx("Errores de la app"), detalle: tx("Lo que falla en los celulares"), icono: "bug-outline" },
 ];
 
 export function PlataformaMasScreen() {
@@ -37,8 +38,8 @@ export function PlataformaMasScreen() {
   const detalleDe = (o: (typeof OPCIONES)[number]) =>
     o.ruta === "PlataformaErrores" && !errores.cargando && !errores.error
       ? vecesConError === 0
-        ? `Ninguno en ${DIAS_DE_ERRORES} días`
-        : `${plural(vecesConError, "error", "errores")} en ${DIAS_DE_ERRORES} días`
+        ? tx`Ninguno en ${DIAS_DE_ERRORES} días`
+        : tx`${plural(vecesConError, "error", "errores")} en ${DIAS_DE_ERRORES} días`
       : o.detalle;
 
   return (

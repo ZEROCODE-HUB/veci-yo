@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useUIStore } from "@/stores/ui-store";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
@@ -139,7 +140,7 @@ export function AdministradorSeguridadScreen() {
       .then((resultado) => {
         setView("list");
         if (resultado.correoEnviado) {
-          addToast("Invitación enviada por correo", "success");
+          addToast(tx("Invitación enviada por correo"), "success");
           return;
         }
         setInvitado(form.nombre);
@@ -250,12 +251,12 @@ export function AdministradorSeguridadScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader
-        title="Seguridad del condominio"
+        title={tx("Seguridad del condominio")}
         action={
           <Pressable
             onPress={openCreate}
             accessibilityRole="button"
-            accessibilityLabel="Añadir guardia"
+            accessibilityLabel={tx("Añadir guardia")}
             className="items-center justify-center"
             style={{
               width: 36,
@@ -282,7 +283,7 @@ export function AdministradorSeguridadScreen() {
             setFilterDay("");
           }}
         />
-        <SegunLaCarga estado={estado} texto="los guardias" forma="tarjetas" enLinea>
+        <SegunLaCarga estado={estado} texto={tx("los guardias")} forma="tarjetas" enLinea>
           <GuardiasList
             guardias={filteredGuardias}
             invitaciones={invitaciones}

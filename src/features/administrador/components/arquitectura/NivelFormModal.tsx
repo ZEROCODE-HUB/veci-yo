@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Input, Modal, Select } from "@/shared/components";
@@ -42,24 +43,24 @@ export function NivelFormModal({
   const repetida = nomenclaturasUsadas.includes(nomenclatura);
 
   return (
-    <Modal visible={visible} onClose={onClose} title={editando ? "Editar nivel" : "Nuevo nivel"}>
+    <Modal visible={visible} onClose={onClose} title={editando ? tx("Editar nivel") : tx("Nuevo nivel")}>
       <View className="gap-3">
         <Select
-          label="Torre *"
+          label={tx("Torre *")}
           value={torreId}
-          placeholder="Elegir la torre…"
-          textoSinOpciones="Primero crea una torre."
+          placeholder={tx("Elegir la torre…")}
+          textoSinOpciones={tx("Primero crea una torre.")}
           options={torres.map((t) => ({ value: t.uuid ?? "", label: t.nombre }))}
           onChange={(valor) => setTorreId(String(valor))}
         />
-        <Input label="Nombre *" value={nombre} onChangeText={setNombre} placeholder="Ej: Sótano 1" />
+        <Input label={tx("Nombre *")} value={nombre} onChangeText={setNombre} placeholder={tx("Ej: Sótano 1")} />
         <Input
-          label="Nomenclatura *"
-          explicacion="Un código corto del nivel, como AS1. Va al principio del código de cada estacionamiento del nivel: AS1-01, AS1-V01."
+          label={tx("Nomenclatura *")}
+          explicacion={tx("Un código corto del nivel, como AS1. Va al principio del código de cada estacionamiento del nivel: AS1-01, AS1-V01.")}
           value={nomenclatura}
           onChangeText={(v) => setNomenclatura(limpiarNomenclatura(v))}
-          placeholder="Ej: AS1"
-          error={repetida ? "Ya hay un nivel con esa nomenclatura" : undefined}
+          placeholder={tx("Ej: AS1")}
+          error={repetida ? tx("Ya hay un nivel con esa nomenclatura") : undefined}
         />
         <Button
           fullWidth
@@ -73,7 +74,7 @@ export function NivelFormModal({
             });
           }}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
       </View>
     </Modal>

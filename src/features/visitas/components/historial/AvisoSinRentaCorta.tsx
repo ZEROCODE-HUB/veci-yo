@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -24,11 +25,10 @@ export function AvisoSinRentaCorta({
       <Text style={{ fontSize: 20 }}>🔒</Text>
       <View className="flex-1">
         <Text className="text-sm font-bold text-gray-500">
-          Huésped Temporal — Requiere suscripción
+          {tx("Huésped Temporal — Requiere suscripción")}
         </Text>
         <Text className="text-xs text-gray-400">
-          Puedes activarlo desde Configuración {">"} Huéspedes Temporales
-          {conTarjeta ? " o tocando el card Huésped Temporal" : ""}.
+          {tx`Puedes activarlo desde Configuración > Huéspedes Temporales${conTarjeta ? ` ${tx("o tocando el card Huésped Temporal")}` : ""}.`}
         </Text>
       </View>
     </View>

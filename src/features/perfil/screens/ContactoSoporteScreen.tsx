@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { ScrollView, Text } from "react-native";
 import {
@@ -23,14 +24,14 @@ export function ContactoSoporteScreen() {
       contentContainerStyle={{ padding: 16, gap: 16 }}
     >
       {/* Si falla, no es «la administración todavía no cargó» (13/11/2026). */}
-      <SegunLaCarga estado={carga} texto="los contactos" forma="tarjetas" cuantos={2} enLinea>
+      <SegunLaCarga estado={carga} texto={tx("los contactos")} forma="tarjetas" cuantos={2} enLinea>
         {contacto && hayContacto ? (
           <ContactoSoporteCard contacto={contacto} />
         ) : null}
         <ContactosDelEdificio contactos={contactos} />
         {!hayContacto && contactos.length === 0 ? (
           <Text className="text-center text-gray-400 py-8">
-            La administración todavía no cargó sus datos de contacto.
+            {tx("La administración todavía no cargó sus datos de contacto.")}
           </Text>
         ) : null}
       </SegunLaCarga>

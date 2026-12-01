@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { AppState, Platform, Pressable, Text, View } from "react-native";
@@ -78,7 +79,7 @@ export function AvisoDeVersionNueva() {
       style={{ backgroundColor: theme.colors.secondaryDark, paddingTop: insetsArriba + 10 }}
     >
       <Text className="flex-1 text-sm font-semibold text-white">
-        Hay una versión nueva de Veciyo.
+        {tx("Hay una versión nueva de Veciyo.")}
       </Text>
       <Pressable
         onPress={() => (lista ? void reiniciarConActualizacion() : globalThis.location?.reload())}
@@ -86,7 +87,7 @@ export function AvisoDeVersionNueva() {
         className="rounded-lg bg-white px-3 py-1.5"
       >
         <Text className="text-sm font-bold" style={{ color: theme.colors.secondaryDark }}>
-          {lista ? "Reiniciar" : "Recargar"}
+          {lista ? tx("Reiniciar") : tx("Recargar")}
         </Text>
       </Pressable>
     </View>

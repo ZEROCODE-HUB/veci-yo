@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { EstadoPorteria } from "./EstadoPorteria";
 import { DistintivoDePlataforma } from "./PlataformaDeLaReserva";
 import { theme } from "@/config";
@@ -78,7 +79,7 @@ export function ReservaHuespedCard({
                 className="text-base font-bold text-gray-900"
                 numberOfLines={2}
               >
-                Reserva de {nombreCompletoDeLaVisita(item)}
+                {tx`Reserva de ${nombreCompletoDeLaVisita(item)}`}
               </Text>
               <Text className="text-sm text-gray-500" numberOfLines={1}>
                 {showDepartment && item.torre && item.depto
@@ -89,13 +90,13 @@ export function ReservaHuespedCard({
           </View>
           {showParkingAction && (
             <Pressable
-              accessibilityLabel="Asignar estacionamiento"
+              accessibilityLabel={tx("Asignar estacionamiento")}
               onPress={onParkingPress} className="p-1.5">
               <Text style={{ fontSize: 16 }}>🅿️</Text>
             </Pressable>
           )}
           {showMenu && (
-            <BotonDeOpciones etiqueta="Opciones de esta reserva" onPress={onMenuPress} />
+            <BotonDeOpciones etiqueta={tx("Opciones de esta reserva")} onPress={onMenuPress} />
           )}
         </View>
 

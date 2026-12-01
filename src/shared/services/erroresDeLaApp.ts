@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Platform } from "react-native";
 import { supabase } from "./supabase";
 import { ACTUALIZACION, VERSION } from "../version/version.generado";
@@ -34,7 +35,7 @@ export function anotarEnLaBase(
         donde: donde.slice(0, 200),
         mensaje: (mensaje || "(sin mensaje)").slice(0, 2000),
         detalle: detalle?.slice(0, 8000) ?? null,
-        version: `${VERSION} · actualización ${ACTUALIZACION}`,
+        version: tx`${VERSION} · actualización ${ACTUALIZACION}`,
         plataforma: Platform.OS,
       });
     } catch {

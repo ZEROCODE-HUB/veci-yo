@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Las tres respuestas a «¿permites que tus huéspedes registren visitas?».
  *
@@ -29,17 +30,17 @@ export const VISITAS_DE_HUESPED: readonly OpcionDeVisitas[] = [
   {
     valor: "permitir-todos",
     enLaBase: "permitir_todos",
-    etiqueta: "Permitir automáticamente a todos",
+    etiqueta: tx("Permitir automáticamente a todos"),
   },
   {
     valor: "prohibir-todos",
     enLaBase: "prohibir_todos",
-    etiqueta: "Prohibir automáticamente a todos",
+    etiqueta: tx("Prohibir automáticamente a todos"),
   },
   {
     valor: "aprobar-cada-uno",
     enLaBase: "aprobar_cada_uno",
-    etiqueta: "Aprobar huésped por huésped",
+    etiqueta: tx("Aprobar huésped por huésped"),
   },
 ];
 

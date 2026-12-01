@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores";
 import { mensajeDeError } from "@/shared/utils/error.util";
@@ -16,10 +17,10 @@ export function useCuposDeReporte(unidadId: string) {
   const compra = useMutation({
     mutationFn: (tipo: "tra" | "sire") => comprarPaqueteDeReportes(unidadId, tipo),
     onSuccess: () => {
-      addToast("Paquete comprado");
+      addToast(tx("Paquete comprado"));
       return cliente.invalidateQueries({ queryKey: clave });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo comprar el paquete"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo comprar el paquete")), "error"),
   });
   return {
     cupos: consulta.data ?? [],

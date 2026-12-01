@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { motivoDeLaFuncion } from "@/shared/services/errorDeFuncion";
 import { webDeVeciyo } from "@/shared/services/ajustesDeLaApp";
@@ -94,27 +95,27 @@ export interface LineaDeBitacora {
  * clave: es más útil leer `algo_raro` que «Acción desconocida».
  */
 export const ACCIONES: Record<string, string> = {
-  condominio_creado: "Dio de alta un edificio",
-  primer_administrador_invitado: "Invitó a la primera administración",
-  reclamo_app_respondido: "Contestó una PQRS de la aplicación",
-  rol_plataforma_dado: "Dio un rol de plataforma",
-  rol_plataforma_quitado: "Quitó un rol de plataforma",
-  parametro_cambiado: "Cambió un ajuste de la app",
-  precio_cambiado: "Cambió un precio",
-  pais_cambiado: "Cambió los datos de un país",
-  documento_de_pais_cambiado: "Cambió un documento de un país",
-  permiso_de_rol_cambiado: "Cambió un permiso por rol",
-  documento_legal_publicado: "Publicó un texto legal",
-  cuenta_bloquear: "Bloqueó una cuenta",
-  cuenta_desbloquear: "Desbloqueó una cuenta",
-  cuenta_enviar_contrasena: "Envió el correo de contraseña",
-  cuenta_confirmar_correo: "Confirmó el correo de una cuenta",
-  cuenta_suspender: "Suspendió una cuenta",
-  cuenta_reactivar: "Reactivó una cuenta",
+  condominio_creado: tx("Dio de alta un edificio"),
+  primer_administrador_invitado: tx("Invitó a la primera administración"),
+  reclamo_app_respondido: tx("Contestó una PQRS de la aplicación"),
+  rol_plataforma_dado: tx("Dio un rol de plataforma"),
+  rol_plataforma_quitado: tx("Quitó un rol de plataforma"),
+  parametro_cambiado: tx("Cambió un ajuste de la app"),
+  precio_cambiado: tx("Cambió un precio"),
+  pais_cambiado: tx("Cambió los datos de un país"),
+  documento_de_pais_cambiado: tx("Cambió un documento de un país"),
+  permiso_de_rol_cambiado: tx("Cambió un permiso por rol"),
+  documento_legal_publicado: tx("Publicó un texto legal"),
+  cuenta_bloquear: tx("Bloqueó una cuenta"),
+  cuenta_desbloquear: tx("Desbloqueó una cuenta"),
+  cuenta_enviar_contrasena: tx("Envió el correo de contraseña"),
+  cuenta_confirmar_correo: tx("Confirmó el correo de una cuenta"),
+  cuenta_suspender: tx("Suspendió una cuenta"),
+  cuenta_reactivar: tx("Reactivó una cuenta"),
 };
 
 export const ROLES_PLATAFORMA: Record<RolPlataforma, string> = {
-  dueno: "Dueño de la plataforma",
+  dueno: tx("Dueño de la plataforma"),
   soporte: "Soporte",
 };
 
@@ -244,7 +245,7 @@ async function vincularAdministracion(datos: {
     body: datos,
   });
   if (error) {
-    throw new Error((await motivoDeLaFuncion(error)) ?? "No se pudo invitar a la administración");
+    throw new Error((await motivoDeLaFuncion(error)) ?? tx("No se pudo invitar a la administración"));
   }
   const respuesta = data as {
     enlace?: string | null;
@@ -254,7 +255,7 @@ async function vincularAdministracion(datos: {
     enlace: respuesta?.enlace ?? null,
     correo: {
       enviado: Boolean(respuesta?.correo?.enviado),
-      motivo: respuesta?.correo?.enviado ? null : (respuesta?.correo?.motivo ?? "No se pudo enviar el correo"),
+      motivo: respuesta?.correo?.enviado ? null : (respuesta?.correo?.motivo ?? tx("No se pudo enviar el correo")),
     },
   };
 }
@@ -312,7 +313,7 @@ export async function crearEdificio(datos: EdificioNuevo) {
     return {
       condominioId,
       administracion: null,
-      fallo: mensajeDeError(e, "No se pudo invitar a la administración"),
+      fallo: mensajeDeError(e, tx("No se pudo invitar a la administración")),
     };
   }
 }
@@ -699,10 +700,10 @@ export async function obtenerMonedas(): Promise<{ codigo: string; nombre: string
 // --- Textos legales de la app ------------------------------------------------
 
 export const TEXTOS_LEGALES_DE_LA_APP: Record<string, string> = {
-  terminos_app: "Términos y condiciones de la app",
-  privacidad: "Política de privacidad",
-  tratamiento_datos: "Tratamiento de datos personales",
-  consulta_antecedentes: "Autorización de consulta de antecedentes",
+  terminos_app: tx("Términos y condiciones de la app"),
+  privacidad: tx("Política de privacidad"),
+  tratamiento_datos: tx("Tratamiento de datos personales"),
+  consulta_antecedentes: tx("Autorización de consulta de antecedentes"),
 };
 
 export interface TextoLegal {
@@ -814,7 +815,7 @@ export async function actuarSobreCuenta(
     body: { usuarioId, accion, motivo, volverA: `${await webDeVeciyo()}/nueva-contrasena` },
   });
   if (error) {
-    throw new Error((await motivoDeLaFuncion(error)) ?? "No se pudo completar la acción");
+    throw new Error((await motivoDeLaFuncion(error)) ?? tx("No se pudo completar la acción"));
   }
   return { correo: (data as { correo?: { enviado: boolean; motivo?: string } } | null)?.correo ?? null };
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input, Select } from "@/shared/components";
@@ -64,8 +65,8 @@ export function RecursosDeLaVivienda({
   return (
     <View className="gap-4">
       <Bloque
-        titulo={`Estacionamientos (${suyos.length})`}
-        explicacion="Los estacionamientos de este departamento. Lo que eliges se asigna al momento."
+        titulo={tx`Estacionamientos (${suyos.length})`}
+        explicacion={tx("Los estacionamientos de este departamento. Lo que eliges se asigna al momento.")}
         estado="asignado"
         asignados={suyos.map((p) => ({
           clave: p.uuid,
@@ -88,8 +89,8 @@ export function RecursosDeLaVivienda({
         nombre="estacionamiento"
       />
       <Bloque
-        titulo={`Depósitos (${susDepositos.length})`}
-        explicacion="Los depósitos de este departamento. Lo que eliges se asigna al momento."
+        titulo={tx`Depósitos (${susDepositos.length})`}
+        explicacion={tx("Los depósitos de este departamento. Lo que eliges se asigna al momento.")}
         estado="asignado"
         asignados={susDepositos.map((d) => ({
           clave: d.uuid ?? String(d.id),
@@ -167,7 +168,7 @@ export function Bloque({
         <Text className="text-xs text-gray-500">{explicacion}</Text>
       </View>
       {asignados.length === 0 ? (
-        <Text className="text-xs text-gray-500">{`Todavía no tiene ${nombre}.`}</Text>
+        <Text className="text-xs text-gray-500">{tx`Todavía no tiene ${nombre}.`}</Text>
       ) : (
         asignados.map((a) => (
           <ElegidoDeLaVivienda
@@ -182,29 +183,29 @@ export function Bloque({
         ))
       )}
       {ocupado === "asignar" ? (
-        <Text className="text-xs font-semibold text-gray-600">{`Asignando el ${nombre}…`}</Text>
+        <Text className="text-xs font-semibold text-gray-600">{tx`Asignando el ${nombre}…`}</Text>
       ) : null}
       {libres.length > 0 ? (
         <Select
-          label={asignados.length ? `Agregar otro ${nombre} (opcional)` : `Elegir un ${nombre} libre (opcional)`}
+          label={asignados.length ? tx`Agregar otro ${nombre} (opcional)` : tx`Elegir un ${nombre} libre (opcional)`}
           value=""
-          placeholder="Elegir de los libres de la torre…"
+          placeholder={tx("Elegir de los libres de la torre…")}
           options={libres.map((l) => ({ value: l.clave, label: l.texto }))}
           onChange={(valor) => {
             if (valor && ocupado === null) void hacer("asignar", () => onAsignar(String(valor)));
           }}
         />
       ) : (
-        <Text className="text-xs text-gray-500">{asignados.length ? `No quedan más ${nombre}s libres en la torre.` : `No hay ningún ${nombre} libre en la torre.`}</Text>
+        <Text className="text-xs text-gray-500">{asignados.length ? tx`No quedan más ${nombre}s libres en la torre.` : tx`No hay ningún ${nombre} libre en la torre.`}</Text>
       )}
       {creando ? (
         <View className="gap-2">
           {niveles ? (
             <Select
-              label="Nivel *"
+              label={tx("Nivel *")}
               value={nivelId}
-              placeholder="Elegir el nivel…"
-              textoSinOpciones="Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos."
+              placeholder={tx("Elegir el nivel…")}
+              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
               options={niveles}
               onChange={(valor) => {
                 const id = String(valor);
@@ -219,12 +220,12 @@ export function Bloque({
               }}
             />
           ) : null}
-          <Input label="Código *" value={codigo} onChangeText={setCodigo} placeholder={niveles ? "Ej: S1-05" : "Ej: D-05"} />
+          <Input label={tx("Código *")} value={codigo} onChangeText={setCodigo} placeholder={niveles ? tx("Ej: S1-05") : tx("Ej: D-05")} />
           <Input
-            label={niveles ? "Detalle de ubicación (opcional)" : "Ubicación (opcional)"}
+            label={niveles ? tx("Detalle de ubicación (opcional)") : tx("Ubicación (opcional)")}
             value={ubicacion}
             onChangeText={setUbicacion}
-            placeholder={niveles ? "Ej: Junto al ascensor" : "Ej: Sótano 1"}
+            placeholder={niveles ? tx("Ej: Junto al ascensor") : tx("Ej: Sótano 1")}
           />
           <View className="flex-row gap-2">
             <Button
@@ -241,16 +242,16 @@ export function Bloque({
                 })
               }
             >
-              {estado === "asignado" ? "Crear y asignar" : "Agregar a la lista"}
+              {estado === "asignado" ? tx("Crear y asignar") : tx("Agregar a la lista")}
             </Button>
             <Button size="sm" variant="ghost" onPress={() => setCreando(false)}>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
         </View>
       ) : (
         <Button size="sm" variant="secondary" onPress={() => setCreando(true)}>
-          {`+ Crear un ${nombre} nuevo`}
+          {tx`+ Crear un ${nombre} nuevo`}
         </Button>
       )}
     </View>
@@ -298,8 +299,8 @@ export function RecursosDelBorrador({
   return (
     <View className="gap-4">
       <Bloque
-        titulo={`Estacionamientos (${borrador.estacionamientos.length + borrador.estacionamientosNuevos.length})`}
-        explicacion="Los estacionamientos de este departamento. Se asignan al guardar el departamento."
+        titulo={tx`Estacionamientos (${borrador.estacionamientos.length + borrador.estacionamientosNuevos.length})`}
+        explicacion={tx("Los estacionamientos de este departamento. Se asignan al guardar el departamento.")}
         estado="al-guardar"
         asignados={[
           ...libres
@@ -342,8 +343,8 @@ export function RecursosDelBorrador({
         nombre="estacionamiento"
       />
       <Bloque
-        titulo={`Depósitos (${borrador.depositos.length + borrador.depositosNuevos.length})`}
-        explicacion="Los depósitos de este departamento. Se asignan al guardar el departamento."
+        titulo={tx`Depósitos (${borrador.depositos.length + borrador.depositosNuevos.length})`}
+        explicacion={tx("Los depósitos de este departamento. Se asignan al guardar el departamento.")}
         estado="al-guardar"
         asignados={[
           ...depositosLibres

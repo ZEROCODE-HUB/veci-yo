@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -17,10 +18,10 @@ interface Props {
 /** La confirmación de un envío registrado, o de una incidencia informada. */
 export function EnvioRegistrado({ visible, onClose, informado, registradas, resumen }: Props) {
   return (
-    <Modal visible={visible} onClose={onClose} title="Correspondencia">
+    <Modal visible={visible} onClose={onClose} title={tx("Correspondencia")}>
       <View className="gap-4 text-center">
         <Text className="text-lg font-semibold text-center">
-          {informado ? "Incidencia reportada" : "¡Correspondencia cargada con éxito!"}
+          {informado ? tx("Incidencia reportada") : tx("¡Correspondencia cargada con éxito!")}
         </Text>
         {/*
           En modo informe la tarjeta del alta sale vacia --no hay empresa ni
@@ -36,12 +37,12 @@ export function EnvioRegistrado({ visible, onClose, informado, registradas, resu
             {informado
               ? [informado.empresa, informado.unidad].filter(Boolean).join(": ")
               : registradas.length === 1
-                ? `Departamento ${registradas[0]}`
+                ? tx`Departamento ${registradas[0]}`
                 : `${registradas.length} departamentos: ${registradas.join(", ")}`}
           </Text>
           {Boolean(resumen.empresa) && <Text className="text-sm text-gray-500">{resumen.empresa}</Text>}
           {Boolean(resumen.nombre) && <Text className="text-base font-bold">{resumen.nombre}</Text>}
-          {Boolean(resumen.ci) && <Text className="text-sm text-gray-500">CI: {resumen.ci}</Text>}
+          {Boolean(resumen.ci) && <Text className="text-sm text-gray-500">{tx`CI: ${resumen.ci}`}</Text>}
           <View className="flex-row justify-between mt-1.5">
             <Badge status="En Portería" />
             <Text className="text-sm text-gray-500">{resumen.fecha}</Text>

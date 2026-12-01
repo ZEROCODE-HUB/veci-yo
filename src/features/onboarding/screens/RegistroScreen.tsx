@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -18,7 +19,7 @@ export function RegistroScreen() {
           className="flex-row items-center gap-1.5 self-start py-1.5"
         >
           <Ionicons name="chevron-back" size={20} color={theme.colors.text} />
-          <Text className="text-sm font-medium text-gray-900">Volver</Text>
+          <Text className="text-sm font-medium text-gray-900">{tx("Volver")}</Text>
         </Pressable>
         <RegistroHero />
         <RegistroFormulario

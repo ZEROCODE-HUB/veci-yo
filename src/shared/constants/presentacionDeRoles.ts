@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { Ionicons } from "@expo/vector-icons";
 import type { RolActivo } from "@/shared/types";
 
@@ -10,43 +11,43 @@ export const PRESENTACION_DE_ROL: Record<
   { titulo: string; descripcion: string; icono: keyof typeof Ionicons.glyphMap }
 > = {
   administrador: {
-    titulo: "Administrador",
-    descripcion: "Gestionar torres, unidades, zonas comunes y seguridad",
+    titulo: tx("Administrador"),
+    descripcion: tx("Gestionar torres, unidades, zonas comunes y seguridad"),
     icono: "business-outline",
   },
   guardia: {
     titulo: "Seguridad",
-    descripcion: "Registrar visitas, correspondencia e ingresos",
+    descripcion: tx("Registrar visitas, correspondencia e ingresos"),
     icono: "shield-checkmark-outline",
   },
   propietario: {
     titulo: "Propietario",
-    descripcion: "Administrar tu vivienda y las personas que la habitan",
+    descripcion: tx("Administrar tu vivienda y las personas que la habitan"),
     icono: "home-outline",
   },
   "propietario-no-residente": {
-    titulo: "Propietario no residente",
-    descripcion: "Administrar tu vivienda sin vivir en ella",
+    titulo: tx("Propietario no residente"),
+    descripcion: tx("Administrar tu vivienda sin vivir en ella"),
     icono: "home-outline",
   },
   "propietario-sin-propiedades": {
     titulo: "Propietario",
-    descripcion: "Todavía no tienes ninguna vivienda asignada",
+    descripcion: tx("Todavía no tienes ninguna vivienda asignada"),
     icono: "home-outline",
   },
   "inquilino-lider": {
     titulo: "Residente",
-    descripcion: "Gestionar el día a día de tu vivienda",
+    descripcion: tx("Gestionar el día a día de tu vivienda"),
     icono: "key-outline",
   },
   "huesped-temporal": {
     titulo: "Huésped temporal",
-    descripcion: "Ver tu alojamiento durante tu estadía",
+    descripcion: tx("Ver tu alojamiento durante tu estadía"),
     icono: "bag-outline",
   },
   trabajador: {
-    titulo: "Profesional permanente",
-    descripcion: "Anuncios, citófono y visitas de la vivienda, según lo que te permitan",
+    titulo: tx("Profesional permanente"),
+    descripcion: tx("Anuncios, citófono y visitas de la vivienda, según lo que te permitan"),
     icono: "call-outline",
   },
   /*
@@ -55,8 +56,8 @@ export const PRESENTACION_DE_ROL: Record<
     que se sume a otro, que es justo el error de la regla 8.
   */
   plataforma: {
-    titulo: "Plataforma Veciyo",
-    descripcion: "Dar de alta edificios y atender el soporte de la aplicación",
+    titulo: tx("Plataforma Veciyo"),
+    descripcion: tx("Dar de alta edificios y atender el soporte de la aplicación"),
     icono: "globe-outline",
   },
 };

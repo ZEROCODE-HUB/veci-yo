@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useMemo, useState } from "react";
 import { Controller, useForm, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -114,19 +115,19 @@ function FechaEspecialRow({
         value={value.tipo}
         options={TIPOS_FECHA_ESPECIAL}
         onChange={(selected) => onChange({ ...value, tipo: String(selected) })}
-        placeholder="Tipo de excepción"
+        placeholder={tx("Tipo de excepción")}
       />
       <Input
         value={value.motivo}
         onChangeText={(motivo) => onChange({ ...value, motivo })}
-        placeholder="Motivo (ej: Mantenimiento anual)"
+        placeholder={tx("Motivo (ej: Mantenimiento anual)")}
         showEditIcon={false}
       />
       {tipo?.value === "horario_especial" && (
         <View className="flex-row gap-2">
           <View className="flex-1">
             <CampoHora
-              label="Apertura *"
+              label={tx("Apertura *")}
               enLinea
               paso={30}
               value={value.horaApertura || ""}
@@ -135,7 +136,7 @@ function FechaEspecialRow({
           </View>
           <View className="flex-1">
             <CampoHora
-              label="Cierre *"
+              label={tx("Cierre *")}
               enLinea
               paso={30}
               value={value.horaCierre || ""}
@@ -257,7 +258,7 @@ export function GestionZonaForm({
     <>
       <ScrollView className="flex-1" contentContainerClassName="gap-3.5 p-4">
         {/* Lo primero (18/11/2026, pedido del cliente): si está activa o no. */}
-        <AdminSectionCard title="Estado">
+        <AdminSectionCard title={tx("Estado")}>
           <Controller
             control={control}
             name="activa"
@@ -271,20 +272,20 @@ export function GestionZonaForm({
           />
           <Text className="text-xs text-gray-400">
             {watch("activa")
-              ? "La zona estará disponible para reservas de los residentes."
-              : "Al estar inactiva, no aparecerá para reservas de los residentes."}
+              ? tx("La zona estará disponible para reservas de los residentes.")
+              : tx("Al estar inactiva, no aparecerá para reservas de los residentes.")}
           </Text>
         </AdminSectionCard>
-        <AdminSectionCard title="Información General">
+        <AdminSectionCard title={tx("Información General")}>
           <Controller
             control={control}
             name="nombre"
             render={({ field, fieldState }) => (
               <Input
-                label="Nombre de la zona *"
+                label={tx("Nombre de la zona *")}
                 value={field.value}
                 onChangeText={field.onChange}
-                placeholder="Ej: BBQ Principal"
+                placeholder={tx("Ej: BBQ Principal")}
                 error={fieldState.error?.message}
               />
             )}
@@ -294,12 +295,12 @@ export function GestionZonaForm({
             name="tipo"
             render={({ field, fieldState }) => (
               <Select
-                label="Tipo de zona *"
-                explicacion="Sirve para agruparla y elegir su icono: recreación (piscina, parrilla), servicios (lavandería) o eventos (salón)."
+                label={tx("Tipo de zona *")}
+                explicacion={tx("Sirve para agruparla y elegir su icono: recreación (piscina, parrilla), servicios (lavandería) o eventos (salón).")}
                 value={field.value}
                 options={TIPOS_ZONA}
                 onChange={field.onChange}
-                placeholder="Selecciona un tipo"
+                placeholder={tx("Selecciona un tipo")}
                 error={fieldState.error?.message}
               />
             )}
@@ -309,10 +310,10 @@ export function GestionZonaForm({
             name="descripcion"
             render={({ field, fieldState }) => (
               <Input
-                label="Descripción (opcional)"
+                label={tx("Descripción (opcional)")}
                 value={field.value}
                 onChangeText={field.onChange}
-                placeholder="Dónde está, su tamaño y qué incluye. Ej: terraza del piso 12, 4 parrillas, mesas para 10 personas y baño."
+                placeholder={tx("Dónde está, su tamaño y qué incluye. Ej: terraza del piso 12, 4 parrillas, mesas para 10 personas y baño.")}
                 multiline
                 rows={3}
               error={fieldState.error?.message}
@@ -341,11 +342,11 @@ export function GestionZonaForm({
             name="imagen"
             render={({ field }) => (
               <ImageUploadCard
-                label="Imagen / Banner (opcional)"
+                label={tx("Imagen / Banner (opcional)")}
                 value={field.value}
                 onChange={field.onChange}
                 defaultSource={!isNew ? defaultSource : undefined}
-                placeholder="Subir imagen personalizada"
+                placeholder={tx("Subir imagen personalizada")}
                 /*
                   Los requisitos **por delante**, no al fallar. Los pidió el
                   cliente el 02/10/2026, y la tarjeta solo mencionaba el tope
@@ -369,20 +370,20 @@ export function GestionZonaForm({
           zonas iguales hay (tres parrillas), y cada una con su nombre. Quien
           reserva elige siempre cuál: ya no hay interruptor.
         */}
-        <AdminSectionCard title="Cuántas hay y cuántos caben">
+        <AdminSectionCard title={tx("Cuántas hay y cuántos caben")}>
           <NumberField
             control={control}
             name="cuposSimultaneos"
-            label="¿Cuántas de estas zonas hay? *"
-            explicacion="Si tienes varias iguales, por ejemplo 3 parrillas, pon 3. Cada una se reserva por separado y puedes darle su propio nombre."
+            label={tx("¿Cuántas de estas zonas hay? *")}
+            explicacion={tx("Si tienes varias iguales, por ejemplo 3 parrillas, pon 3. Cada una se reserva por separado y puedes darle su propio nombre.")}
             placeholder="1"
           />
           <Text className="text-xs leading-4 text-gray-500">
-            Por ejemplo, 3 parrillas iguales. Cada una se reserva por separado.
+            {tx("Por ejemplo, 3 parrillas iguales. Cada una se reserva por separado.")}
           </Text>
           {cuantas > 1 ? (
             <View className="gap-2">
-              <Text className="text-sm font-medium text-gray-500">Nombre de cada una (opcional)</Text>
+              <Text className="text-sm font-medium text-gray-500">{tx("Nombre de cada una (opcional)")}</Text>
               {Array.from({ length: cuantas }, (_, i) => (
                 <Input
                   key={i}
@@ -403,26 +404,25 @@ export function GestionZonaForm({
               <NumberField
                 control={control}
                 name="personasPorReserva"
-                label="Personas por reserva (opcional)"
-                explicacion="Cuántas personas puede traer cada reserva, contando a quien reserva. En 0, sin límite."
+                label={tx("Personas por reserva (opcional)")}
+                explicacion={tx("Cuántas personas puede traer cada reserva, contando a quien reserva. En 0, sin límite.")}
               />
             </View>
             <View className="flex-1">
               <NumberField
                 control={control}
                 name="capacidadMaxima"
-                label="Capacidad total a la vez (opcional)"
-                explicacion="Cuántas personas caben en todo el espacio al mismo tiempo, sumando todas las reservas de esa hora. En 0, sin límite."
+                label={tx("Capacidad total a la vez (opcional)")}
+                explicacion={tx("Cuántas personas caben en todo el espacio al mismo tiempo, sumando todas las reservas de esa hora. En 0, sin límite.")}
               />
             </View>
           </View>
           <Text className="text-xs leading-4 text-gray-500">
-            «Personas por reserva» cuenta a quien reserva y sus invitados. La capacidad total es la del espacio
-            entero, sumando todas las reservas de esa hora. En 0, sin límite.
+            {tx("«Personas por reserva» cuenta a quien reserva y sus invitados. La capacidad total es la del espacio entero, sumando todas las reservas de esa hora. En 0, sin límite.")}
           </Text>
         </AdminSectionCard>
 
-        <AdminSectionCard title="Configuración de horarios">
+        <AdminSectionCard title={tx("Configuración de horarios")}>
           <View className="flex-row gap-2.5">
             <View className="flex-1">
               <Controller
@@ -430,7 +430,7 @@ export function GestionZonaForm({
                 name="horarioApertura"
                 render={({ field, fieldState }) => (
                   <CampoHora
-                    label="Hora de apertura *"
+                    label={tx("Hora de apertura *")}
                     error={fieldState.error?.message}
                     paso={30}
                     value={field.value}
@@ -445,7 +445,7 @@ export function GestionZonaForm({
                 name="horarioCierre"
                 render={({ field, fieldState }) => (
                   <CampoHora
-                    label="Hora de cierre *"
+                    label={tx("Hora de cierre *")}
                     error={fieldState.error?.message}
                     paso={30}
                     value={field.value}
@@ -460,8 +460,8 @@ export function GestionZonaForm({
               <NumberField
                 control={control}
                 name="duracionMinimaMin"
-                label="Duración mínima (min) *"
-                explicacion="Lo menos que puede durar una reserva, en minutos."
+                label={tx("Duración mínima (min) *")}
+                explicacion={tx("Lo menos que puede durar una reserva, en minutos.")}
                 placeholder="1"
               />
             </View>
@@ -469,8 +469,8 @@ export function GestionZonaForm({
               <NumberField
                 control={control}
                 name="duracionMaximaMin"
-                label="Duración máxima (min) *"
-                explicacion="Lo más que puede durar una reserva, en minutos. Con «Por bloques», es el largo de cada bloque."
+                label={tx("Duración máxima (min) *")}
+                explicacion={tx("Lo más que puede durar una reserva, en minutos. Con «Por bloques», es el largo de cada bloque.")}
                 placeholder="1"
               />
             </View>
@@ -478,10 +478,10 @@ export function GestionZonaForm({
           <NumberField
             control={control}
             name="tiempoMinimoEntreReservas"
-            label="Tiempo mínimo entre reservas (min) (opcional)"
-            explicacion="Minutos libres entre una reserva y la siguiente, para limpiar o preparar la zona. En 0, pueden ir seguidas."
+            label={tx("Tiempo mínimo entre reservas (min) (opcional)")}
+            explicacion={tx("Minutos libres entre una reserva y la siguiente, para limpiar o preparar la zona. En 0, pueden ir seguidas.")}
           />
-          <EtiquetaDelCampo label="Días habilitados *" explicacion="Los días de la semana en que se puede reservar. Para cerrar un día puntual, usa «Fechas especiales»." />
+          <EtiquetaDelCampo label={tx("Días habilitados *")} explicacion={tx("Los días de la semana en que se puede reservar. Para cerrar un día puntual, usa «Fechas especiales».")} />
           <View className="flex-row flex-wrap gap-1.5">
             {DIAS_ZONA.map((day) => {
               const active = days.includes(day);
@@ -508,12 +508,12 @@ export function GestionZonaForm({
         </AdminSectionCard>
 
         {/* Cuántas reservas y con cuánto tiempo (18/11/2026, pedido del cliente). */}
-        <AdminSectionCard title="Límites para reservar">
+        <AdminSectionCard title={tx("Límites para reservar")}>
           <NumberField
             control={control}
             name="reservasActivasMaximas"
-            label="Reservas por delante que puede tener cada uno (opcional)"
-            explicacion="Cuántas reservas futuras puede tener a la vez cada vivienda (o cada persona, si eliges «Por persona»). Cuando llega al tope, puede editar la que tiene pero no hacer otra. En 0, sin límite."
+            label={tx("Reservas por delante que puede tener cada uno (opcional)")}
+            explicacion={tx("Cuántas reservas futuras puede tener a la vez cada vivienda (o cada persona, si eliges «Por persona»). Cuando llega al tope, puede editar la que tiene pero no hacer otra. En 0, sin límite.")}
             placeholder="1"
           />
           <Controller
@@ -522,8 +522,8 @@ export function GestionZonaForm({
             render={({ field }) => (
               <Tabs
                 tabs={[
-                  { value: "vivienda", label: "Por vivienda" },
-                  { value: "persona", label: "Por persona" },
+                  { value: "vivienda", label: tx("Por vivienda") },
+                  { value: "persona", label: tx("Por persona") },
                 ]}
                 active={field.value}
                 allowDeselect={false}
@@ -533,23 +533,23 @@ export function GestionZonaForm({
           />
           <Text className="text-xs leading-4 text-gray-500">
             {watch("reservasActivasMaximas") > 0
-              ? `Con ${watch("reservasActivasMaximas")} reserva(s) por delante ${watch("limiteReservasPor") === "persona" ? "cada persona" : "cada vivienda"} ya no puede hacer otra: puede editar la que tiene. En 0, sin límite.`
-              : "Sin límite de reservas por delante."}
+              ? tx`Con ${watch("reservasActivasMaximas")} reserva(s) por delante ${watch("limiteReservasPor") === "persona" ? tx("cada persona") : tx("cada vivienda")} ya no puede hacer otra: puede editar la que tiene. En 0, sin límite.`
+              : tx("Sin límite de reservas por delante.")}
           </Text>
           <NumberField
             control={control}
             name="anticipacionMinimaHoras"
-            label="Anticipación mínima (horas) (opcional)"
-            explicacion="Con cuántas horas de anticipación hay que reservar. Por ejemplo, 12: hoy a las 8:00 ya no se puede reservar para hoy a las 15:00. En 0, se puede reservar al momento."
+            label={tx("Anticipación mínima (horas) (opcional)")}
+            explicacion={tx("Con cuántas horas de anticipación hay que reservar. Por ejemplo, 12: hoy a las 8:00 ya no se puede reservar para hoy a las 15:00. En 0, se puede reservar al momento.")}
           />
           <Text className="text-xs leading-4 text-gray-500">
             {watch("anticipacionMinimaHoras") > 0
-              ? `Hay que reservar con al menos ${watch("anticipacionMinimaHoras")} horas de anticipación.`
-              : "Se puede reservar al momento."}
+              ? tx`Hay que reservar con al menos ${watch("anticipacionMinimaHoras")} horas de anticipación.`
+              : tx("Se puede reservar al momento.")}
           </Text>
         </AdminSectionCard>
 
-        <AdminSectionCard title="Configuración de reserva">
+        <AdminSectionCard title={tx("Configuración de reserva")}>
           <Controller
             control={control}
             name="usaSlots"
@@ -558,7 +558,7 @@ export function GestionZonaForm({
                 value={field.value}
                 onChange={field.onChange}
                 label={
-                  field.value ? "Por bloques (horarios fijos)" : "Horario libre"
+                  field.value ? tx("Por bloques (horarios fijos)") : tx("Horario libre")
                 }
               />
             )}
@@ -578,8 +578,8 @@ export function GestionZonaForm({
           */}
           <Text className="text-xs leading-4 text-gray-500">
             {usaSlots
-              ? `Los residentes eligen una franja fija, calculada con el horario de apertura y cierre y la duración máxima.`
-              : "Los residentes reservan un rango de horas dentro del horario de apertura y cierre."}
+              ? tx("Los residentes eligen una franja fija, calculada con el horario de apertura y cierre y la duración máxima.")
+              : tx("Los residentes reservan un rango de horas dentro del horario de apertura y cierre.")}
           </Text>
           {/*
             Aqui habia un segundo campo, "Duración máxima de reserva
@@ -594,11 +594,11 @@ export function GestionZonaForm({
             name="reglamento"
             render={({ field, fieldState }) => (
               <Input
-                label="Reglamento de la zona (opcional)"
-                explicacion="Las reglas de uso. Quien reserva tiene que aceptarlas antes de confirmar."
+                label={tx("Reglamento de la zona (opcional)")}
+                explicacion={tx("Las reglas de uso. Quien reserva tiene que aceptarlas antes de confirmar.")}
                 value={field.value || ""}
                 onChangeText={field.onChange}
-                placeholder="Reglamento que verán los residentes"
+                placeholder={tx("Reglamento que verán los residentes")}
                 multiline
                 rows={8}
                 error={fieldState.error?.message}
@@ -608,10 +608,9 @@ export function GestionZonaForm({
           {documentoDelReglamento}
         </AdminSectionCard>
 
-        <AdminSectionCard title="Fechas especiales">
+        <AdminSectionCard title={tx("Fechas especiales")}>
           <Text className="text-xs leading-4 text-gray-500">
-            Administra excepciones como mantenimiento, eventos privados o
-            feriados.
+            {tx("Administra excepciones como mantenimiento, eventos privados o feriados.")}
           </Text>
           {fechasEspeciales.map((fecha, index) => (
             <FechaEspecialRow
@@ -629,25 +628,25 @@ export function GestionZonaForm({
             />
           ))}
           <Button variant="ghost" fullWidth onPress={addFechaEspecial}>
-            + Agregar fecha especial
+            {tx("+ Agregar fecha especial")}
           </Button>
         </AdminSectionCard>
 
-        <AdminSectionCard title="Configuración económica">
+        <AdminSectionCard title={tx("Configuración económica")}>
           <View className="flex-row gap-2.5">
             <View className="flex-1">
               <NumberField
                 control={control}
                 name="montoGarantia"
-                label="Monto de garantía (opcional)"
-                explicacion="Un depósito que se devuelve después si la zona queda en buen estado. En 0, sin garantía."
+                label={tx("Monto de garantía (opcional)")}
+                explicacion={tx("Un depósito que se devuelve después si la zona queda en buen estado. En 0, sin garantía.")}
               />
             </View>
             <View className="flex-1">
               <NumberField
                 control={control}
                 name="costoLimpieza"
-                label="Costo de limpieza (opcional)"
+                label={tx("Costo de limpieza (opcional)")}
               />
             </View>
           </View>
@@ -656,8 +655,8 @@ export function GestionZonaForm({
               <NumberField
                 control={control}
                 name="costoReserva"
-                label="Costo de reserva (opcional)"
-                explicacion="Lo que se paga por usar la zona. Con un costo, quien reserva adjunta el comprobante de pago."
+                label={tx("Costo de reserva (opcional)")}
+                explicacion={tx("Lo que se paga por usar la zona. Con un costo, quien reserva adjunta el comprobante de pago.")}
               />
             </View>
             <View className="flex-1">
@@ -666,7 +665,7 @@ export function GestionZonaForm({
                 name="moneda"
                 render={({ field }) => (
                   <Select
-                    label="Moneda *"
+                    label={tx("Moneda *")}
                     value={field.value}
                     options={monedasDeLaZona}
                     onChange={field.onChange}
@@ -682,8 +681,8 @@ export function GestionZonaForm({
                 horas enteras. Se guarda en minutos (`plazo_adjunto_minutos`).
               */}
               <EtiquetaDelCampo
-                label="Plazo para adjuntar el comprobante (opcional)"
-                explicacion="Desde que se hace la reserva. Si en ese tiempo no adjunta el comprobante de pago, la reserva se cancela sola y se le avisa. Con 0 horas y 0 minutos, no hay plazo."
+                label={tx("Plazo para adjuntar el comprobante (opcional)")}
+                explicacion={tx("Desde que se hace la reserva. Si en ese tiempo no adjunta el comprobante de pago, la reserva se cancela sola y se le avisa. Con 0 horas y 0 minutos, no hay plazo.")}
               />
               <Controller
                 control={control}
@@ -697,7 +696,7 @@ export function GestionZonaForm({
                       <View className="flex-row gap-2.5">
                         <View className="flex-1">
                           <Select
-                            label="Horas"
+                            label={tx("Horas")}
                             value={String(horas)}
                             options={OPCIONES_DE_HORAS}
                             onChange={(v) => field.onChange(Number(v) * 60 + minutos)}
@@ -705,7 +704,7 @@ export function GestionZonaForm({
                         </View>
                         <View className="flex-1">
                           <Select
-                            label="Minutos"
+                            label={tx("Minutos")}
                             value={String(minutos)}
                             options={OPCIONES_DE_MINUTOS}
                             onChange={(v) => field.onChange(horas * 60 + Number(v))}
@@ -721,14 +720,14 @@ export function GestionZonaForm({
               />
               <Text className="text-xs leading-4 text-gray-500">
                 {watch("plazoAdjuntoMinutos") > 0
-                  ? `Quien reserva tiene ${textoDelPlazo(watch("plazoAdjuntoMinutos"))} para adjuntar el comprobante; si no, la reserva se cancela sola y se le avisa.`
-                  : "Sin plazo para adjuntar el comprobante."}
+                  ? tx`Quien reserva tiene ${textoDelPlazo(watch("plazoAdjuntoMinutos"))} para adjuntar el comprobante; si no, la reserva se cancela sola y se le avisa.`
+                  : tx("Sin plazo para adjuntar el comprobante.")}
               </Text>
             </>
           ) : null}
         </AdminSectionCard>
 
-        <AdminSectionCard title="Aprobación del administrador">
+        <AdminSectionCard title={tx("Aprobación del administrador")}>
           <Controller
             control={control}
             name="requiereAprobacion"
@@ -738,20 +737,20 @@ export function GestionZonaForm({
                 value={hayCosto ? true : field.value}
                 onChange={field.onChange}
                 disabled={hayCosto}
-                labelRight="Las reservas requieren aprobación del administrador"
+                labelRight={tx("Las reservas requieren aprobación del administrador")}
                 labelRightClassName="flex-1"
               />
             )}
           />
           {hayCosto ? (
             <Text className="text-xs leading-4 text-gray-500">
-              Esta zona tiene costo, así que la administración siempre aprueba cada reserva (para revisar el pago).
+              {tx("Esta zona tiene costo, así que la administración siempre aprueba cada reserva (para revisar el pago).")}
             </Text>
           ) : null}
           <Text className="text-xs leading-4 text-gray-400">
             {watch("requiereAprobacion")
-              ? "Las reservas quedarán en estado Pendiente y deberán ser aprobadas por el administrador. El usuario podrá subir comprobante de pago."
-              : "Las reservas se confirmarán automáticamente."}
+              ? tx("Las reservas quedarán en estado Pendiente y deberán ser aprobadas por el administrador. El usuario podrá subir comprobante de pago.")
+              : tx("Las reservas se confirmarán automáticamente.")}
           </Text>
 
           {/*
@@ -769,10 +768,10 @@ export function GestionZonaForm({
               name="condicionesAprobacion"
               render={({ field, fieldState }) => (
                 <Input
-                  label="Condiciones para aprobarla (opcional)"
+                  label={tx("Condiciones para aprobarla (opcional)")}
                   value={field.value || ""}
                   onChangeText={field.onChange}
-                  placeholder="Ej: avisar con una semana, pagar la garantía antes y dejar un responsable de contacto"
+                  placeholder={tx("Ej: avisar con una semana, pagar la garantía antes y dejar un responsable de contacto")}
                   multiline
                   rows={3}
                 error={fieldState.error?.message}
@@ -781,7 +780,7 @@ export function GestionZonaForm({
             />
           )}
         </AdminSectionCard>
-        <AdminSectionCard title="Permitido por tipo de estancia">
+        <AdminSectionCard title={tx("Permitido por tipo de estancia")}>
           <Controller
             control={control}
             name="permiteCorta"
@@ -789,7 +788,7 @@ export function GestionZonaForm({
               <Toggle
                 value={field.value}
                 onChange={field.onChange}
-                labelRight="Permitido para estancias cortas"
+                labelRight={tx("Permitido para estancias cortas")}
               />
             )}
           />
@@ -800,14 +799,12 @@ export function GestionZonaForm({
               <Toggle
                 value={field.value}
                 onChange={field.onChange}
-                labelRight="Permitido para estancias largas"
+                labelRight={tx("Permitido para estancias largas")}
               />
             )}
           />
           <Text className="text-xs leading-4 text-gray-400">
-            Quién vive en el edificio cuenta como estancia larga. Un huésped es de estancia corta o larga según
-            las noches que el edificio define en Permisos › Renta corta; si el edificio no las distingue, todo
-            huésped cuenta como corta. Pueden estar activas las dos.
+            {tx("Quién vive en el edificio cuenta como estancia larga. Un huésped es de estancia corta o larga según las noches que el edificio define en Permisos › Renta corta; si el edificio no las distingue, todo huésped cuenta como corta. Pueden estar activas las dos.")}
           </Text>
         </AdminSectionCard>
 
@@ -825,7 +822,7 @@ export function GestionZonaForm({
           loading={isSubmitting}
           onPress={() => void handleSubmit(submit)()}
         >
-          {isNew ? "Crear Zona Común" : "Guardar Cambios"}
+          {isNew ? tx("Crear Zona Común") : tx("Guardar Cambios")}
         </Button>
         <View className="h-4" />
       </ScrollView>
@@ -840,11 +837,11 @@ export function GestionZonaForm({
           </View>
           <Text className="text-center text-base font-semibold text-gray-900">
             {isNew
-              ? "Zona común creada con éxito"
-              : "Zona común actualizada con éxito"}
+              ? tx("Zona común creada con éxito")
+              : tx("Zona común actualizada con éxito")}
           </Text>
           <Button fullWidth onPress={onSuccess}>
-            Ir a Gestión de Zonas
+            {tx("Ir a Gestión de Zonas")}
           </Button>
         </View>
       </Modal>

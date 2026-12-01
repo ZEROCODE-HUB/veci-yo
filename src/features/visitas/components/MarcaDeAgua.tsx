@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, View } from "react-native";
@@ -13,7 +14,7 @@ export function MarcaDeAgua({ texto }: { texto: string }) {
   return (
     <View
       pointerEvents="none"
-      accessibilityLabel={`Marca de agua: ${texto}`}
+      accessibilityLabel={tx`Marca de agua: ${texto}`}
       style={{
         position: "absolute",
         inset: 0,

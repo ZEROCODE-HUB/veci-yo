@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { ScrollView, Text, View, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -31,10 +32,10 @@ export function SeleccionRolScreen() {
       <ScrollView contentContainerClassName="p-4 gap-4">
         <View className="gap-1 pt-2">
           <Text className="text-2xl font-bold text-gray-900">
-            Hola{usuario?.nombre ? `, ${usuario.nombre}` : ""}
+            {tx`Hola${usuario?.nombre ? `, ${usuario.nombre}` : ""}`}
           </Text>
           <Text className="text-base text-gray-500">
-            Tienes más de un rol en Veciyo. ¿Con cuál quieres entrar?
+            {tx("Tienes más de un rol en Veciyo. ¿Con cuál quieres entrar?")}
           </Text>
         </View>
 
@@ -78,11 +79,11 @@ export function SeleccionRolScreen() {
         <Pressable
           onPress={cerrarSesion}
           accessibilityRole="button"
-          accessibilityLabel="Cerrar sesión"
+          accessibilityLabel={tx("Cerrar sesión")}
           className="items-center py-3"
         >
           <Text className="text-sm font-semibold text-gray-500 underline">
-            Cerrar sesión
+            {tx("Cerrar sesión")}
           </Text>
         </Pressable>
       </ScrollView>

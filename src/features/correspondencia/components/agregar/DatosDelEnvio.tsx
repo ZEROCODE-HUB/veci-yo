@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Controller, type Control, type FieldErrors } from "react-hook-form";
 import { Input, Select } from "@/shared/components";
@@ -52,7 +53,7 @@ export function DatosDelEnvio({ control, errors, categorias }: Props) {
         name="categoria"
         render={({ field: { onChange, value } }) => (
           <Select
-            label="Categoría *"
+            label={tx("Categoría *")}
             value={value || null}
             options={categorias}
             onChange={(v) => onChange(String(v))}
@@ -62,13 +63,13 @@ export function DatosDelEnvio({ control, errors, categorias }: Props) {
       />
 
       <EmpresaDeMensajeria control={control} campoLibre={texto("logistica", "Escribe la empresa")} />
-      {texto("nombre", "Nombre de quien lo recibe", { label: "Destinatario (opcional)" })}
+      {texto("nombre", "Nombre de quien lo recibe", { label: tx("Destinatario (opcional)") })}
 
       {texto("ci", "Número de documento", {
-        label: "Identificación del destinatario (opcional)",
+        label: tx("Identificación del destinatario (opcional)"),
       })}
       {texto("instrucciones", "Ej.: frágil, entregar en mano", {
-        label: "Instrucciones adicionales (opcional)",
+        label: tx("Instrucciones adicionales (opcional)"),
         multiline: true,
         showEditIcon: true,
       })}
@@ -103,11 +104,11 @@ function EmpresaDeMensajeria({
         return (
           <>
             <Select
-              label="Logística (opcional)"
-              explicacion="La empresa que trae el envío. Si no está en la lista, elige «Otro» y escríbela."
+              label={tx("Logística (opcional)")}
+              explicacion={tx("La empresa que trae el envío. Si no está en la lista, elige «Otro» y escríbela.")}
               value={libre ? (otro?.etiqueta ?? null) : value || null}
               options={opciones.map((o) => o.etiqueta)}
-              placeholder="Elige la empresa"
+              placeholder={tx("Elige la empresa")}
               onChange={(v) => {
                 const elegida = String(v);
                 const esOtro = elegida === otro?.etiqueta;

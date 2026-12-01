@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { listaDe } from "@/shared/utils";
 import { Linking } from "react-native";
@@ -98,7 +99,7 @@ export function useReglas() {
     // nada: ni éxito ni motivo.
     onError: (fallo) =>
       addToast(
-        mensajeDeError(fallo, "No se pudo anotar la comprobación"),
+        mensajeDeError(fallo, tx("No se pudo anotar la comprobación")),
         "error",
       ),
   });

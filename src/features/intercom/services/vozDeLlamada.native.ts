@@ -45,6 +45,7 @@
  *     nativo (`CentralDeLlamadas.swift`, `didActivate`), para la próxima
  *     versión de la tienda.
  */
+import { tx } from "@/shared/idioma";
 import { AppState, PermissionsAndroid, Platform } from "react-native";
 import type { Room as RoomTipo } from "livekit-client";
 import { Camera } from "expo-camera";
@@ -68,7 +69,7 @@ type LiveKit = typeof import("livekit-client");
 
 let nativo: Nativo | null = null;
 
-const DONDE = "voz de la llamada";
+const DONDE = tx("voz de la llamada");
 
 function piezasNativas(): Nativo {
   if (nativo) return nativo;
@@ -79,7 +80,7 @@ function piezasNativas(): Nativo {
     return lk;
   } catch {
     throw new Error(
-      "Para llamar desde el celular hay que instalar la versión nueva de la app (el APK nuevo).",
+      tx("Para llamar desde el celular hay que instalar la versión nueva de la app (el APK nuevo)."),
     );
   }
 }
@@ -134,9 +135,9 @@ export async function prepararMicrofono(): Promise<void> {
       const permiso = PermissionsAndroid.PERMISSIONS.RECORD_AUDIO;
       if (await PermissionsAndroid.check(permiso)) return;
       const respuesta = await PermissionsAndroid.request(permiso);
-      void anotarEnLaBase("rastro", DONDE, `permiso del micrófono: ${respuesta}`);
+      void anotarEnLaBase("rastro", DONDE, tx`permiso del micrófono: ${respuesta}`);
     } catch (e) {
-      anotarFallo("pedir el micrófono", e);
+      anotarFallo(tx("pedir el micrófono"), e);
     }
     return;
   }
@@ -145,10 +146,10 @@ export async function prepararMicrofono(): Promise<void> {
     const actual = await Camera.getMicrophonePermissionsAsync();
     if (actual.status === "undetermined") {
       const respuesta = await Camera.requestMicrophonePermissionsAsync();
-      void anotarEnLaBase("rastro", DONDE, `permiso del micrófono: ${respuesta.status}`);
+      void anotarEnLaBase("rastro", DONDE, tx`permiso del micrófono: ${respuesta.status}`);
     }
   } catch (e) {
-    anotarFallo("pedir el micrófono", e);
+    anotarFallo(tx("pedir el micrófono"), e);
   }
 }
 
@@ -157,7 +158,7 @@ async function pedirMicrofono() {
     const actual = await Camera.getMicrophonePermissionsAsync().catch(() => null);
     if (actual?.status === "denied") {
       throw new Error(
-        "Sin permiso del micrófono no se puede hablar. Puedes darlo en Ajustes › Veciyo › Micrófono.",
+        tx("Sin permiso del micrófono no se puede hablar. Puedes darlo en Ajustes › Veciyo › Micrófono."),
       );
     }
     return;
@@ -171,7 +172,7 @@ async function pedirMicrofono() {
     : await PermissionsAndroid.request(microfono);
   if (permiso !== PermissionsAndroid.RESULTS.GRANTED) {
     throw new Error(
-      "Sin permiso del micrófono no se puede hablar. Puedes darlo en los ajustes del celular.",
+      tx("Sin permiso del micrófono no se puede hablar. Puedes darlo en los ajustes del celular."),
     );
   }
   /*
@@ -252,17 +253,17 @@ async function audioPorCallKit(): Promise<boolean> {
   const webrtc = require("@livekit/react-native-webrtc") as typeof import("@livekit/react-native-webrtc");
   const { AudioDeviceModule, AudioEngineAvailability, RTCAudioSession } = webrtc;
   await AudioDeviceModule.setEngineAvailability(AudioEngineAvailability.none).catch((e: unknown) =>
-    anotarFallo("pausar el motor de audio", e),
+    anotarFallo(tx("pausar el motor de audio"), e),
   );
   const llego = await espera;
-  void anotarEnLaBase("rastro", DONDE, llego ? "CallKit entregó el audio" : "CallKit no avisó del audio a tiempo");
+  void anotarEnLaBase("rastro", DONDE, llego ? tx("CallKit entregó el audio") : tx("CallKit no avisó del audio a tiempo"));
   try {
     RTCAudioSession.audioSessionDidActivate();
   } catch (e) {
-    anotarFallo("avisar el audio de CallKit", e);
+    anotarFallo(tx("avisar el audio de CallKit"), e);
   }
   await AudioDeviceModule.setEngineAvailability(AudioEngineAvailability.default).catch((e: unknown) =>
-    anotarFallo("encender el motor de audio", e),
+    anotarFallo(tx("encender el motor de audio"), e),
   );
   return true;
 }
@@ -294,14 +295,14 @@ export async function conectarVoz(
       400,
     );
     if (falloAudio) {
-      anotarFallo("abrir el audio", falloAudio);
+      anotarFallo(tx("abrir el audio"), falloAudio);
       if (!enIphone) throw falloAudio;
       // El de antes: por si el audio lo tiene otra llamada del sistema.
       try {
         const webrtc = require("@livekit/react-native-webrtc") as typeof import("@livekit/react-native-webrtc");
         webrtc.RTCAudioSession.audioSessionDidActivate();
       } catch (e) {
-        anotarFallo("avisar el audio a WebRTC", e);
+        anotarFallo(tx("avisar el audio a WebRTC"), e);
       }
     }
   })();
@@ -320,7 +321,7 @@ export async function conectarVoz(
     await AudioSession.stopAudioSession().catch(() => {});
   };
   const conectar = sala.connect(servidor, token).catch((e: unknown) => {
-    anotarFallo("conectar a la sala", e);
+    anotarFallo(tx("conectar a la sala"), e);
     throw e;
   });
   const [audio, conexion] = await Promise.allSettled([abrirAudio, conectar]);
@@ -332,7 +333,7 @@ export async function conectarVoz(
   }
 
   // La salida elegida. Si falla, se oye por la de siempre.
-  await elegirSalida(opciones.altavoz).catch((e) => anotarFallo("elegir la salida", e));
+  await elegirSalida(opciones.altavoz).catch((e) => anotarFallo(tx("elegir la salida"), e));
 
   // El micrófono: si falla, la llamada sigue (se oye al otro) y se vuelve a
   // intentar al abrir la app.
@@ -345,13 +346,13 @@ export async function conectarVoz(
       700,
     );
     microfonoListo = !fallo;
-    if (fallo) anotarFallo("encender el micrófono", fallo);
-    else void anotarEnLaBase("rastro", DONDE, "conectada con micrófono");
+    if (fallo) anotarFallo(tx("encender el micrófono"), fallo);
+    else void anotarEnLaBase("rastro", DONDE, tx("conectada con micrófono"));
   };
   await encenderMicrofono(enIphone ? 4 : 1);
   if (!microfonoListo && !enIphone) {
     await deshacer();
-    throw new Error("No se pudo encender el micrófono");
+    throw new Error(tx("No se pudo encender el micrófono"));
   }
   const alVolver = AppState.addEventListener("change", (estado) => {
     if (estado === "active" && !microfonoListo && !silenciado) void encenderMicrofono(2);

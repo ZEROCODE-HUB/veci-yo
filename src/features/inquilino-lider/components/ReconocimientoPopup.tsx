@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -88,7 +89,7 @@ export function ReconocimientoPopup({
     onSuccess: () => {
       const insignia = catalogo.find((i) => i.id === insigniaId);
       addToast(
-        `Reconocimiento "${insignia?.etiqueta}" enviado a ${elegido?.nombre}`,
+        tx`Reconocimiento "${insignia?.etiqueta}" enviado a ${elegido?.nombre}`,
         "success",
       );
       queryClient.invalidateQueries({ queryKey: ["cuadro-honor"] });
@@ -109,7 +110,7 @@ export function ReconocimientoPopup({
     !!elegido?.usuarioId && !!insigniaId && !mutacion.isPending;
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Gratitud">
+    <Modal visible={visible} onClose={onClose} title={tx("Gratitud")}>
       <View className="gap-4">
         {!tieneDestinatario && (
           <>
@@ -117,12 +118,12 @@ export function ReconocimientoPopup({
               label=""
               value={searchTerm}
               onChangeText={setSearchTerm}
-              placeholder="Buscar residente..."
+              placeholder={tx("Buscar residente...")}
             />
 
             {/* Dentro del scroll de la ventana: sin `nestedScrollEnabled`, en
                 Android la lista de vecinos no se desliza (25/10/2026). */}
-            <SegunLaCarga estado={cargaCandidatos} texto="los residentes" forma="lista" cuantos={3} enLinea>
+            <SegunLaCarga estado={cargaCandidatos} texto={tx("los residentes")} forma="lista" cuantos={3} enLinea>
               <ScrollView
                 nestedScrollEnabled
                 keyboardShouldPersistTaps="handled"
@@ -184,7 +185,7 @@ export function ReconocimientoPopup({
                 })}
                 {filtered.length === 0 && (
                   <Text className="text-sm text-gray-400 text-center py-5">
-                    No se encontraron residentes
+                    {tx("No se encontraron residentes")}
                   </Text>
                 )}
               </ScrollView>
@@ -194,16 +195,16 @@ export function ReconocimientoPopup({
 
         {tieneDestinatario && (
           <Text className="text-base font-semibold text-gray-900 text-center py-2">
-            Reconocer a: {destinatarioPreseleccionado?.nombre}
+            {tx`Reconocer a: ${destinatarioPreseleccionado?.nombre}`}
           </Text>
         )}
 
         <View>
           <Text className="text-sm font-semibold text-gray-900 mb-2 text-center">
-            Elige un reconocimiento:
+            {tx("Elige un reconocimiento:")}
           </Text>
           {/* Las insignias aparecían de golpe al llegar (13/11/2026). */}
-          <SegunLaCarga estado={estadoDe(consultaCatalogo)} texto="los reconocimientos" forma="lineas" cuantos={2} enLinea>
+          <SegunLaCarga estado={estadoDe(consultaCatalogo)} texto={tx("los reconocimientos")} forma="lineas" cuantos={2} enLinea>
             <View className="flex-row gap-2 flex-wrap justify-center">
               {catalogo.map((insignia) => (
                 <Pressable
@@ -243,10 +244,10 @@ export function ReconocimientoPopup({
           loading={mutacion.isPending}
         >
           {mutacion.isPending
-            ? "Enviando..."
+            ? tx("Enviando...")
             : elegido
-              ? `Reconocer a ${elegido.nombre}`
-              : "Selecciona un destinatario"}
+              ? tx`Reconocer a ${elegido.nombre}`
+              : tx("Selecciona un destinatario")}
         </Button>
       </View>
     </Modal>

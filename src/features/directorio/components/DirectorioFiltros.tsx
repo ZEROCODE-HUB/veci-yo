@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 import { SearchBar, Select } from "@/shared/components";
@@ -7,7 +8,7 @@ export type PestanaDelDirectorio = "departamentos" | "estacionamientos" | "depos
 const PESTANAS: { key: PestanaDelDirectorio; label: string }[] = [
   { key: "departamentos", label: "Departamentos" },
   // Una persona por fila (16/11/2026, cliente: «poder filtrar por […] residentes»).
-  { key: "residentes", label: "Residentes" },
+  { key: "residentes", label: tx("Residentes") },
   { key: "estacionamientos", label: "Estacionamientos" },
   { key: "depositos", label: "Depósitos" },
 ];
@@ -58,16 +59,16 @@ export function DirectorioFiltros({
         value={search}
         onChange={onSearch}
         // Corto, para que quepa en una línea en el celular (Para Claude 184).
-        placeholder="Buscar depto, persona, código o placa"
+        placeholder={tx("Buscar depto, persona, código o placa")}
       />
       <Select
         value={torre}
         options={[
-          { value: "", label: "Todas las torres" },
+          { value: "", label: tx("Todas las torres") },
           ...torres.map((item) => ({ value: item, label: item })),
         ]}
         onChange={(value) => onTorre(String(value))}
-        placeholder="Filtrar por torre"
+        placeholder={tx("Filtrar por torre")}
       />
       <View
         style={{
@@ -119,21 +120,21 @@ export function DirectorioFiltros({
             <Select
               value={piso}
               options={[
-                { value: "", label: "Todos los pisos" },
-                ...pisos.map((p) => ({ value: p, label: `Piso ${p}` })),
+                { value: "", label: tx("Todos los pisos") },
+                ...pisos.map((p) => ({ value: p, label: tx`Piso ${p}` })),
               ]}
               onChange={(value) => onPiso(String(value))}
-              placeholder="Filtrar por piso"
+              placeholder={tx("Filtrar por piso")}
             />
           ) : null}
           <View style={{ flexDirection: "row", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
             <Chip
-              texto="Renta corta"
+              texto={tx("Renta corta")}
               activo={soloRentaCorta}
               onPress={() => onSoloRentaCorta(!soloRentaCorta)}
             />
             <Chip
-              texto="Sin propietario"
+              texto={tx("Sin propietario")}
               activo={soloSinPropietario}
               onPress={() => onSoloSinPropietario(!soloSinPropietario)}
             />
@@ -144,15 +145,15 @@ export function DirectorioFiltros({
         <Select
           value={nivel}
           options={[
-            { value: "", label: "Todos los niveles" },
+            { value: "", label: tx("Todos los niveles") },
             ...niveles.map((n) => ({ value: n, label: n })),
           ]}
           onChange={(value) => onNivel(String(value))}
-          placeholder="Filtrar por nivel"
+          placeholder={tx("Filtrar por nivel")}
         />
       ) : null}
       <Text className="text-xs text-gray-400 text-center">
-        Solo consulta — la edición se hace en Arquitectura
+        {tx("Solo consulta — la edición se hace en Arquitectura")}
       </Text>
     </>
   );

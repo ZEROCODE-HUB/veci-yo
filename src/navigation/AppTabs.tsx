@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, useWindowDimensions } from "react-native";
@@ -97,7 +98,7 @@ export function AppTabs() {
           component={HomeStack}
           options={{
             tabBarLabel: ({ color }) => (
-              <EtiquetaDePestana color={color} texto="Inicio" />
+              <EtiquetaDePestana color={color} texto={tx("Inicio")} />
             ),
             tabBarAccessibilityLabel: "Inicio",
             tabBarIcon: ({ color, size }) => (
@@ -118,7 +119,7 @@ export function AppTabs() {
         component={ViviendaStack}
         options={{
           tabBarLabel: ({ color }) => (
-            <EtiquetaDePestana color={color} texto={esGuardia ? "Portería" : "Viviendas"} />
+            <EtiquetaDePestana color={color} texto={esGuardia ? "Portería" : tx("Viviendas")} />
           ),
           tabBarAccessibilityLabel: esGuardia ? "Portería" : "Viviendas",
           tabBarIcon: ({ color, size }) => (
@@ -132,7 +133,7 @@ export function AppTabs() {
         component={PerfilStack}
         options={{
           tabBarLabel: ({ color }) => (
-            <EtiquetaDePestana color={color} texto="Perfil" />
+            <EtiquetaDePestana color={color} texto={tx("Perfil")} />
           ),
           tabBarAccessibilityLabel: "Perfil",
           tabBarIcon: ({ color, size }) => (

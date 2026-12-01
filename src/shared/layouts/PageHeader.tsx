@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -41,7 +42,7 @@ export function PageHeader({
           hitSlop={10}
           onPress={onBack ?? navigation.goBack}
           accessibilityRole="button"
-          accessibilityLabel="Volver"
+          accessibilityLabel={tx("Volver")}
           className="p-1"
         >
           <Ionicons name="chevron-back" size={22} color={theme.colors.text} />

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo } from "react";
 import type { VisitaItem } from "@/shared/types";
 import type { RolActivo } from "@/shared/types";
@@ -78,7 +79,7 @@ export function permisosDeVisitas(
     return [
       { value: "todos", label: "Todos" },
       { value: "visitas", label: "Visitas" },
-      { value: "huespedes", label: "Huéspedes" },
+      { value: "huespedes", label: tx("Huéspedes") },
     ];
   })();
 

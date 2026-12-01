@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { motivoDeLaFuncion } from "@/shared/services/errorDeFuncion";
 import { ahoraMs, haciaLaBase } from "@/shared/utils/reloj.util";
@@ -191,7 +192,7 @@ async function pedirPermisoDeVoz(llamadaId: string): Promise<PermisoDeVoz> {
     body: { llamadaId },
   });
   if (error) {
-    throw new Error((await motivoDeLaFuncion(error)) ?? "No se pudo conectar la llamada");
+    throw new Error((await motivoDeLaFuncion(error)) ?? tx("No se pudo conectar la llamada"));
   }
   return data as PermisoDeVoz;
 }
@@ -229,7 +230,7 @@ export function olvidarPermisoDeVoz(llamadaId: string): void {
 export function contestarYaNoSePuede(e: unknown): string | null {
   const mensaje =
     e && typeof e === "object" && "message" in e ? String((e as { message: unknown }).message) : "";
-  if (/ya contestó otra persona/i.test(mensaje)) return "Ya contestó otra persona";
-  if (/ya no está sonando/i.test(mensaje)) return "Esa llamada ya no está sonando";
+  if (/ya contestó otra persona/i.test(mensaje)) return tx("Ya contestó otra persona");
+  if (/ya no está sonando/i.test(mensaje)) return tx("Esa llamada ya no está sonando");
   return null;
 }

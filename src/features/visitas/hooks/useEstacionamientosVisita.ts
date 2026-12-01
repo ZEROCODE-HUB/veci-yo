@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { supabase } from "@/shared/services/supabase";
@@ -83,10 +84,10 @@ export function useEstacionamientosVisita() {
     mutationFn: (params: { estacionamientoUuid: string; visitaUuid: string }) =>
       asignarEstacionamiento(params.estacionamientoUuid, params.visitaUuid),
     onSuccess: () => {
-      addToast("Estacionamiento asignado", "success");
+      addToast(tx("Estacionamiento asignado"), "success");
       refrescar();
     },
-    onError: (error: Error) => addToast(mensajeDeError(error, "No se pudo guardar el cambio"), "error"),
+    onError: (error: Error) => addToast(mensajeDeError(error, tx("No se pudo guardar el cambio")), "error"),
   });
 
   /**
@@ -107,10 +108,10 @@ export function useEstacionamientosVisita() {
     mutationFn: (estacionamientoUuid: string) =>
       liberarEstacionamiento(estacionamientoUuid),
     onSuccess: () => {
-      addToast("Estacionamiento liberado", "success");
+      addToast(tx("Estacionamiento liberado"), "success");
       refrescar();
     },
-    onError: (error: Error) => addToast(mensajeDeError(error, "No se pudo guardar el cambio"), "error"),
+    onError: (error: Error) => addToast(mensajeDeError(error, tx("No se pudo guardar el cambio")), "error"),
   });
 
   const cupos = query.data ?? [];

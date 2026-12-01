@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useRef, useEffect, useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
@@ -68,9 +69,9 @@ export function ChatThread({
           fondo={theme.colors.secondaryLight}
           color={theme.colors.secondaryDark}
         >
-          Personal de seguridad de turno:{" "}
+          {tx("Personal de seguridad de turno:")}{" "}
           <Text className="font-bold">
-            {guardias.join(", ") || "sin turno asignado"}
+            {guardias.join(", ") || tx("sin turno asignado")}
           </Text>
         </Aviso>
       )}
@@ -80,7 +81,7 @@ export function ChatThread({
           fondo={theme.colors.successSoft}
           color={theme.colors.badgeGreenText}
         >
-          Lo que escribas aquí lo ve todo el equipo de la administración.
+          {tx("Lo que escribas aquí lo ve todo el equipo de la administración.")}
         </Aviso>
       )}
 
@@ -95,7 +96,7 @@ export function ChatThread({
           alignSelf: "center",
         }}
       >
-        <SegunLaCarga estado={carga} texto="los mensajes" forma="lista" cuantos={4} enLinea>
+        <SegunLaCarga estado={carga} texto={tx("los mensajes")} forma="lista" cuantos={4} enLinea>
           {messages.length === 0 ? (
             <View className="items-center py-16 gap-2">
               <Text style={{ fontSize: 36 }}>💬</Text>
@@ -103,7 +104,7 @@ export function ChatThread({
                 className="text-sm text-center"
                 style={{ color: theme.colors.textMuted }}
               >
-                Todavía no hay mensajes. Escribe el primero.
+                {tx("Todavía no hay mensajes. Escribe el primero.")}
               </Text>
             </View>
           ) : (
@@ -207,8 +208,8 @@ export function ChatThread({
                             style={{ color: theme.colors.textMuted }}
                           >
                             {msg.retiradoPor === "administracion"
-                              ? "Mensaje retirado por la administración"
-                              : "Mensaje retirado"}
+                              ? tx("Mensaje retirado por la administración")
+                              : tx("Mensaje retirado")}
                           </Text>
                         ) : (
                           <>
@@ -252,10 +253,10 @@ export function ChatThread({
                               className="text-xs"
                               style={{ color: theme.colors.textMuted }}
                             >
-                              ¿Retirarlo? No se puede deshacer.
+                              {tx("¿Retirarlo? No se puede deshacer.")}
                             </Text>
                             <Pressable
-                              accessibilityLabel="Confirmar que se retira el mensaje"
+                              accessibilityLabel={tx("Confirmar que se retira el mensaje")}
                               disabled={retirando}
                               onPress={() => {
                                 onRetirar?.(String(msg.id));
@@ -266,24 +267,24 @@ export function ChatThread({
                                 className="text-xs font-bold"
                                 style={{ color: theme.colors.danger }}
                               >
-                                Sí, retirar
+                                {tx("Sí, retirar")}
                               </Text>
                             </Pressable>
                             <Pressable
-                              accessibilityLabel="Dejar el mensaje como está"
+                              accessibilityLabel={tx("Dejar el mensaje como está")}
                               onPress={() => setConfirmando(null)}
                             >
                               <Text
                                 className="text-xs"
                                 style={{ color: theme.colors.textSecondary }}
                               >
-                                Cancelar
+                                {tx("Cancelar")}
                               </Text>
                             </Pressable>
                           </View>
                         ) : (
                           <Pressable
-                            accessibilityLabel={`Retirar el mensaje de ${msg.de}`}
+                            accessibilityLabel={tx`Retirar el mensaje de ${msg.de}`}
                             onPress={() => setConfirmando(String(msg.id))}
                             style={{ alignSelf: mio ? "flex-end" : "flex-start" }}
                             hitSlop={6}
@@ -292,7 +293,7 @@ export function ChatThread({
                               className="text-[11px] mt-0.5 px-1"
                               style={{ color: theme.colors.textMuted }}
                             >
-                              Retirar
+                              {tx("Retirar")}
                             </Text>
                           </Pressable>
                         )

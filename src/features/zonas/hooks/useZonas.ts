@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/shared/services/supabase";
@@ -107,7 +108,7 @@ export function useZonas() {
 
   const alFallar = (error: unknown) =>
     addToast(
-      mensajeDeError(error, "No se pudo guardar el cambio"),
+      mensajeDeError(error, tx("No se pudo guardar el cambio")),
       "error",
     );
 
@@ -174,13 +175,13 @@ export function useZonas() {
     mutationFn: ({ reservaUuid, archivo }: { reservaUuid: string; archivo: ArchivoElegido }) =>
       enviarComprobante(reservaUuid, archivo),
     // Que se vea que está subiendo (Para Claude 153, 29/10/2026).
-    onMutate: () => addToast("Subiendo el comprobante…", "info"),
+    onMutate: () => addToast(tx("Subiendo el comprobante…"), "info"),
     onSuccess: () => {
       invalidar();
-      addToast("Comprobante enviado. La administración ya puede revisarlo.", "success");
+      addToast(tx("Comprobante enviado. La administración ya puede revisarlo."), "success");
     },
     onError: (error: unknown) =>
-      addToast(mensajeDeError(error, "No se pudo enviar el comprobante"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo enviar el comprobante")), "error"),
   });
 
   const borrarReserva = useMutation({

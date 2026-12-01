@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { mensajeDeError } from "@/shared/utils";
 import { Text, View } from "react-native";
@@ -66,7 +67,7 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
         setEnlace(resultado.enlace);
       }
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo generar el enlace"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo generar el enlace")), "error");
     } finally {
       setGenerando(false);
     }
@@ -102,7 +103,7 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
       if (resultado.correoEnviado) setPorCorreo(true);
       else setEnlace(resultado.enlace);
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo reenviar el acceso"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo reenviar el acceso")), "error");
     } finally {
       setGenerando(false);
     }
@@ -113,16 +114,15 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
       <View className="gap-2">
         <View className="rounded-xl bg-green-50 px-4 py-3">
           <Text className="text-sm font-semibold text-green-900">
-            Tu huésped ya completó su preregistro
+            {tx("Tu huésped ya completó su preregistro")}
           </Text>
           <Text className="text-xs text-green-800 mt-1">
-            Si perdió el enlace con el que entra a la aplicación, puedes
-            volver a mandárselo.
+            {tx("Si perdió el enlace con el que entra a la aplicación, puedes volver a mandárselo.")}
           </Text>
         </View>
 
         <Button onPress={reemitir} loading={generando} fullWidth>
-          Reenviar su acceso a la app
+          {tx("Reenviar su acceso a la app")}
         </Button>
 
         {/*
@@ -164,19 +164,17 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
             setEnlace(null);
             setPorCorreo(false);
           }}
-          title="Acceso del huésped"
+          title={tx("Acceso del huésped")}
         >
           {porCorreo ? (
             <Text className="text-sm text-gray-700">
-              Se lo reenviamos por correo.
+              {tx("Se lo reenviamos por correo.")}
             </Text>
           ) : (
             <View className="gap-4">
               <Text className="text-sm text-gray-700">
                 {/* Hueco 23 (26/10/2026): se cierra antes de la llegada. */}
-                Con este enlace tu huésped hace su preregistro. Se cierra unas
-                horas antes de su llegada; si ya lo terminó, le sigue sirviendo
-                para ver su QR hasta que se va.
+                {tx("Con este enlace tu huésped hace su preregistro. Se cierra unas horas antes de su llegada; si ya lo terminó, le sigue sirviendo para ver su QR hasta que se va.")}
               </Text>
               <View className="rounded-xl bg-gray-100 px-3.5 py-3">
                 <Text
@@ -188,11 +186,10 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
                 </Text>
               </View>
               <Button onPress={copiar} fullWidth>
-                {copiado ? "✓ Copiado" : "Copiar enlace"}
+                {copiado ? tx("✓ Copiado") : tx("Copiar enlace")}
               </Button>
               <Text className="text-xs text-gray-500">
-                El anterior deja de valer. Guárdalo: tampoco este se puede
-                volver a mostrar.
+                {tx("El anterior deja de valer. Guárdalo: tampoco este se puede volver a mostrar.")}
               </Text>
             </View>
           )}
@@ -206,11 +203,11 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
       {/* `children` y no `title`: es la API de este `Button`, y el texto de
           dentro es además lo que lee un lector de pantalla. */}
       <Button onPress={generar} loading={generando} fullWidth>
-        {yaEnviado ? "Generar un enlace nuevo" : "Enviar preregistro"}
+        {yaEnviado ? tx("Generar un enlace nuevo") : tx("Enviar preregistro")}
       </Button>
       {yaEnviado && (
         <Text className="text-xs text-gray-500 px-1">
-          Ya se generó uno. Si pides otro, el anterior deja de funcionar.
+          {tx("Ya se generó uno. Si pides otro, el anterior deja de funcionar.")}
         </Text>
       )}
 
@@ -220,18 +217,16 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
           setEnlace(null);
           setPorCorreo(false);
         }}
-        title="Preregistro del huésped"
+        title={tx("Preregistro del huésped")}
       >
         {porCorreo ? (
           <Text className="text-sm text-gray-700">
-            Le llegó por correo. Avísale que lo complete antes de llegar.
+            {tx("Le llegó por correo. Avísale que lo complete antes de llegar.")}
           </Text>
         ) : (
           <View className="gap-4">
             <Text className="text-sm text-gray-700">
-              Pásale este mensaje a tu huésped (por Airbnb o WhatsApp). Con el
-              enlace carga su documento y el de quienes vengan con él, sin
-              necesidad de crear una cuenta.
+              {tx("Pásale este mensaje a tu huésped (por Airbnb o WhatsApp). Con el enlace carga su documento y el de quienes vengan con él, sin necesidad de crear una cuenta.")}
             </Text>
 
             <View className="rounded-xl bg-gray-100 px-3.5 py-3">
@@ -242,7 +237,7 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
 
             <View className="items-center">
               <Button size="sm" onPress={copiar}>
-                {copiado ? "✓ Copiado" : "Copiar mensaje"}
+                {copiado ? tx("✓ Copiado") : tx("Copiar mensaje")}
               </Button>
             </View>
 
@@ -252,8 +247,7 @@ export function EnlacePrecheckin({ visitaUuid, yaEnviado, cerrado, datosDelMensa
               esta ventana sin copiarlo hay que generar otro.
             */}
             <Text className="text-xs text-gray-500">
-              Guárdalo ahora: por seguridad no se puede volver a mostrar. Si lo
-              pierdes, genera uno nuevo y el anterior dejará de valer.
+              {tx("Guárdalo ahora: por seguridad no se puede volver a mostrar. Si lo pierdes, genera uno nuevo y el anterior dejará de valer.")}
             </Text>
           </View>
         )}

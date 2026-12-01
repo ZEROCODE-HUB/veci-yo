@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -32,14 +33,14 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
 
   if (cargando) {
     return (
-      <Cargando variante="enLinea" texto="los documentos" />
+      <Cargando variante="enLinea" texto={tx("los documentos")} />
     );
   }
 
   if (docs.length === 0) {
     return (
       <Text className="text-sm text-center text-gray-500">
-        No se pudieron cargar los documentos legales.
+        {tx("No se pudieron cargar los documentos legales.")}
       </Text>
     );
   }

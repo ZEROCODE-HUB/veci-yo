@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -18,7 +19,7 @@ export function SuscribirseARentaCorta({
   onSuscribirse: () => void;
 }) {
   return (
-    <Modal visible={visible} onClose={onClose} title="Veciyo Huésped Temporal">
+    <Modal visible={visible} onClose={onClose} title={tx("Veciyo Huésped Temporal")}>
       <View className="gap-4 items-center">
         <View
           className="w-full h-40 rounded-2xl items-center justify-center"
@@ -27,11 +28,10 @@ export function SuscribirseARentaCorta({
           <Text style={{ fontSize: 42 }}>▶️</Text>
         </View>
         <Text className="text-sm text-gray-700 text-center">
-          Activa la renta corta de esta vivienda para registrar huéspedes
-          temporales, mandarles su preregistro y reportarlos.
+          {tx("Activa la renta corta de esta vivienda para registrar huéspedes temporales, mandarles su preregistro y reportarlos.")}
         </Text>
         <Button variant="primary" fullWidth onPress={onSuscribirse}>
-          Suscribirse
+          {tx("Suscribirse")}
         </Button>
       </View>
     </Modal>

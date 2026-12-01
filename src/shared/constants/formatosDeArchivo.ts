@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Qué archivos se aceptan en cada sitio (29/10/2026).
  *
@@ -26,20 +27,20 @@ export interface FormatoDeArchivo {
 const IMAGENES = ["image/jpeg", "image/png", "image/webp"];
 
 export const FORMATOS_DE_RESPALDO: Record<SitioDeArchivo, FormatoDeArchivo> = {
-  foto_condominio: { tiposMime: IMAGENES, extensiones: "JPG, PNG o WEBP" },
-  foto_zona: { tiposMime: IMAGENES, extensiones: "JPG, PNG o WEBP" },
+  foto_condominio: { tiposMime: IMAGENES, extensiones: tx("JPG, PNG o WEBP") },
+  foto_zona: { tiposMime: IMAGENES, extensiones: tx("JPG, PNG o WEBP") },
   reglamento: {
     tiposMime: [
       "application/pdf",
       "application/msword",
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     ],
-    extensiones: "PDF, DOC o DOCX",
+    extensiones: tx("PDF, DOC o DOCX"),
   },
-  documento_huesped: { tiposMime: IMAGENES, extensiones: "JPG, PNG o WEBP" },
+  documento_huesped: { tiposMime: IMAGENES, extensiones: tx("JPG, PNG o WEBP") },
   autorizacion_menor: {
     tiposMime: [...IMAGENES, "application/pdf"],
-    extensiones: "JPG, PNG, WEBP o PDF",
+    extensiones: tx("JPG, PNG, WEBP o PDF"),
   },
 };
 

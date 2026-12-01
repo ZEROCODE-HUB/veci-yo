@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import { Input, SegunLaCarga } from "@/shared/components";
@@ -10,11 +11,11 @@ export function EstanciaYAforo({ renta: r, parametros }: { renta: RentaCorta; pa
   const tope = (clave: string, v: string) =>
     Math.min(parametros.numero(clave), Number(v.replace(/\D/g, "")) || 0);
   return (
-    <SeccionDeConfiguracion titulo="Parámetros de estancia y aforo">
+    <SeccionDeConfiguracion titulo={tx("Parámetros de estancia y aforo")}>
       {/* Sin los límites decía «el edificio no ha fijado un mínimo» (13/11/2026). */}
       <SegunLaCarga
         estado={r.cargaDeLimites}
-        texto="los límites del edificio"
+        texto={tx("los límites del edificio")}
         forma="lineas"
         cuantos={2}
         enLinea
@@ -24,8 +25,8 @@ export function EstanciaYAforo({ renta: r, parametros }: { renta: RentaCorta; pa
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Input
-            label="Mínimo de noches *"
-            explicacion="Lo menos que puede quedarse un huésped en una reserva."
+            label={tx("Mínimo de noches *")}
+            explicacion={tx("Lo menos que puede quedarse un huésped en una reserva.")}
             value={r.minDias ? String(r.minDias) : ""}
             error={r.erroresConfig.minDias}
             // Solo cifras: vaciarlo volvía a 1 y teclear «5» daba «15».
@@ -36,11 +37,11 @@ export function EstanciaYAforo({ renta: r, parametros }: { renta: RentaCorta; pa
         <View className="flex-1">
           {/* Vacío = sin máximo. El calendario de la nueva reserva no deja pasarse (24/10/2026). */}
           <Input
-            label="Máximo de noches (opcional)"
-            explicacion="Lo más que puede quedarse un huésped. Déjalo vacío si no hay máximo."
+            label={tx("Máximo de noches (opcional)")}
+            explicacion={tx("Lo más que puede quedarse un huésped. Déjalo vacío si no hay máximo.")}
             value={r.maxDias ? String(r.maxDias) : ""}
             error={r.erroresConfig.maxDias}
-            placeholder="Sin máximo"
+            placeholder={tx("Sin máximo")}
             onChangeText={(v) => r.setMaxDias(tope("renta_corta_estancia_maxima_noches", v))}
             soloCifras
           />
@@ -49,13 +50,13 @@ export function EstanciaYAforo({ renta: r, parametros }: { renta: RentaCorta; pa
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Input
-            label="Capacidad máxima *"
-            explicacion="Cuántas personas pueden alojarse a la vez en la vivienda, contando a los niños."
+            label={tx("Capacidad máxima *")}
+            explicacion={tx("Cuántas personas pueden alojarse a la vez en la vivienda, contando a los niños.")}
             value={r.maxHuespedes ? String(r.maxHuespedes) : ""}
             error={r.erroresConfig.maxHuespedes}
             // Obligatoria, como el mínimo de noches: al guardar se pide al menos 1
             // (Para Claude 113, 27/10/2026).
-            placeholder="Ej.: 4"
+            placeholder={tx("Ej.: 4")}
             onChangeText={(v) => r.setMaxHuespedes(tope("renta_corta_capacidad_maxima", v))}
             soloCifras
           />

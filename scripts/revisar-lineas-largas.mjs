@@ -43,7 +43,8 @@ const culpables = [];
 for (const ruta of archivos(join(RAIZ, "src"))) {
   const lineas = readFileSync(ruta, "utf-8").split(/\r?\n/);
   lineas.forEach((linea, indice) => {
-    if (linea.length > TOPE) {
+    // Un texto es su propia clave de traducción: `tx("…")` va de una pieza.
+    if (linea.replace(/tx\("(?:[^"\\]|\\.)*"\)/g, 'tx("")').length > TOPE) {
       culpables.push({
         ruta: relative(RAIZ, ruta),
         linea: indice + 1,

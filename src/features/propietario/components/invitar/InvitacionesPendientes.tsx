@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -29,7 +30,7 @@ export function InvitacionesPendientes({
   return (
     <View className="gap-2">
       <Text className="text-base font-bold text-gray-900">
-        Invitaciones sin aceptar
+        {tx("Invitaciones sin aceptar")}
       </Text>
 
       {pendientes.map((invitacion) => (
@@ -48,7 +49,7 @@ export function InvitacionesPendientes({
               >
                 {invitacion.correo} · {etiquetaRol(invitacion.rol)}
                 {invitacion.vigenteHasta
-                  ? ` · estancia hasta el ${formatDateIso(invitacion.vigenteHasta)}`
+                  ? tx` · estancia hasta el ${formatDateIso(invitacion.vigenteHasta)}`
                   : ""}
               </Text>
             </View>
@@ -64,14 +65,14 @@ export function InvitacionesPendientes({
                 className="text-xs font-medium"
                 style={{ color: theme.colors.danger }}
               >
-                Revocar
+                {tx("Revocar")}
               </Text>
             </Pressable>
           </View>
           {porRevocar === invitacion.id ? (
             <ConfirmacionEnLinea
-              pregunta={`¿Revocar la invitación de ${invitacion.nombre || invitacion.correo}? Su enlace dejará de valer y no podrá entrar con él.`}
-              confirmar="Sí, revocar"
+              pregunta={tx`¿Revocar la invitación de ${invitacion.nombre || invitacion.correo}? Su enlace dejará de valer y no podrá entrar con él.`}
+              confirmar={tx("Sí, revocar")}
               ocupado={revocandoId === invitacion.id}
               onCancelar={() => setPorRevocar(null)}
               /*

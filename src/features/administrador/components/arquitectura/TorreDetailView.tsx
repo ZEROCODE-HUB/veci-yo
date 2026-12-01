@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Tabs } from "@/shared/components";
@@ -94,10 +95,10 @@ export function TorreDetailView({
   */
   const propietarioDe = (uuid?: string) =>
     consultaPropietarios.data
-      ? propietarios[uuid ?? ""] || "Sin propietario"
+      ? propietarios[uuid ?? ""] || tx("Sin propietario")
       : consultaPropietarios.isError
-        ? "Propietario sin cargar"
-        : "Buscando propietario…";
+        ? tx("Propietario sin cargar")
+        : tx("Buscando propietario…");
   const [depositModal, setDepositModal] = useState(false);
   const [depositEditing, setDepositEditing] = useState<Deposito | null>(null);
   const unitInitial = useMemo(() => unitToForm(unitEditing), [unitEditing]);
@@ -140,7 +141,7 @@ export function TorreDetailView({
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title={`Torre ${tower.numero}`} onBack={onBack} />
+      <PageHeader title={tx`Torre ${tower.numero}`} onBack={onBack} />
       <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
         <Tabs
           tabs={["Departamentos", "Estacionamientos", "Depósitos"]}
@@ -151,15 +152,15 @@ export function TorreDetailView({
           <>
             <View className="items-end">
               <Button size="sm" onPress={() => openUnit()}>
-                + Agregar departamento
+                {tx("+ Agregar departamento")}
               </Button>
             </View>
             <AdminSectionCard title="Departamentos">
               {units.map((unit) => (
                 <FilaDeDepartamento
                   key={unit.id}
-                  titulo={`Departamento ${unit.codigo}`}
-                  subtitulo={`Piso ${unit.piso} · ${propietarioDe(unit.uuid)}`}
+                  titulo={tx`Departamento ${unit.codigo}`}
+                  subtitulo={tx`Piso ${unit.piso} · ${propietarioDe(unit.uuid)}`}
                   estado={unit.estado}
                   onEditar={() => openUnit(unit)}
                   onVerDetalle={() => setUnitDetalle(unit)}
@@ -168,7 +169,7 @@ export function TorreDetailView({
               ))}
               {!units.length && (
                 <Text className="text-sm text-gray-500 text-center">
-                  No hay departamentos registrados.
+                  {tx("No hay departamentos registrados.")}
                 </Text>
               )}
             </AdminSectionCard>
@@ -186,7 +187,7 @@ export function TorreDetailView({
           <>
             <View className="items-end">
               <Button size="sm" onPress={() => openParking()}>
-                + Agregar cochera
+                {tx("+ Agregar cochera")}
               </Button>
             </View>
             <AdminSectionCard title="Estacionamientos">
@@ -212,7 +213,7 @@ export function TorreDetailView({
               ))}
               {!parkings.length && (
                 <Text className="text-sm text-gray-500 text-center">
-                  No hay cocheras registradas en esta torre.
+                  {tx("No hay cocheras registradas en esta torre.")}
                 </Text>
               )}
             </AdminSectionCard>
@@ -222,7 +223,7 @@ export function TorreDetailView({
           <>
             <View className="items-end">
               <Button size="sm" onPress={() => openDeposit()}>
-                + Agregar depósito
+                {tx("+ Agregar depósito")}
               </Button>
             </View>
             <AdminSectionCard title="Depósitos">
@@ -237,7 +238,7 @@ export function TorreDetailView({
               ))}
               {!deposits.length && (
                 <Text className="text-sm text-gray-500 text-center">
-                  No hay depositos registrados.
+                  {tx("No hay depositos registrados.")}
                 </Text>
               )}
             </AdminSectionCard>
@@ -308,13 +309,13 @@ export function TorreDetailView({
                         que al asignarlo desde «Editar».
                       */
                       r.correoEnviado
-                        ? `Invitación enviada a ${propietario.nombre}. Queda propietario cuando la acepte en la app.`
-                        : `Invitación creada para ${propietario.nombre}, pero no salió el correo (${r.motivo}): avísale tú.`,
+                        ? tx`Invitación enviada a ${propietario.nombre}. Queda propietario cuando la acepte en la app.`
+                        : tx`Invitación creada para ${propietario.nombre}, pero no salió el correo (${r.motivo}): avísale tú.`,
                       r.correoEnviado ? "success" : "info",
                     );
                   } catch (e) {
                     addToast(
-                      (e as { message?: string } | null)?.message ?? "No se pudo asignar el propietario",
+                      (e as { message?: string } | null)?.message ?? tx("No se pudo asignar el propietario"),
                       "error",
                     );
                   }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Los días de la semana en que viene un profesional permanente.
  *
@@ -24,8 +25,8 @@ export function textoDeDias(dias?: number[] | null): string {
   const elegidos = DIAS_DE_LA_SEMANA.filter((dia) =>
     (dias ?? []).includes(dia.valor),
   );
-  if (!elegidos.length) return "Sin días asignados";
-  if (elegidos.length === 7) return "Todos los días";
+  if (!elegidos.length) return tx("Sin días asignados");
+  if (elegidos.length === 7) return tx("Todos los días");
 
   // Un tramo seguido de tres o más se lee mejor como rango.
   const posiciones = elegidos.map((dia) =>

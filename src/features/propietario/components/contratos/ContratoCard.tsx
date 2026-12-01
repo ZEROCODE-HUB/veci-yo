@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -40,7 +41,7 @@ export function ContratoCard({
           color={theme.colors.textSecondary}
         />
         <Text className="text-base font-semibold text-gray-900">
-          Contrato N°: {contrato.numero}
+          {tx`Contrato N°: ${contrato.numero}`}
         </Text>
       </View>
       <View className="flex-row items-center justify-between">

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Image, Pressable, Text, TextInput, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
@@ -32,14 +33,14 @@ function FotoGuardada({ ruta, onAbrir }: { ruta: string; onAbrir: (url: string) 
   return (
     <Pressable
       onPress={() => url && onAbrir(url)}
-      accessibilityLabel="Ver el archivo en grande"
+      accessibilityLabel={tx("Ver el archivo en grande")}
       className="items-center justify-center rounded-lg"
       style={{ width: 64, height: 64, backgroundColor: theme.colors.bgMuted }}
     >
       {url ? (
         <Image source={{ uri: url }} style={{ width: 64, height: 64, borderRadius: 8 }} resizeMode="cover" />
       ) : (
-        <Cargando variante="control" texto="el archivo" />
+        <Cargando variante="control" texto={tx("el archivo")} />
       )}
     </Pressable>
   );
@@ -75,7 +76,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
       setElegidas([]);
       void client.invalidateQueries({ queryKey: clave });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo guardar la anotación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo guardar la anotación")), "error"),
   });
 
   const elegir = async () => {
@@ -95,7 +96,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
 
   return (
     <View className="gap-2">
-      <Text className="text-xs font-semibold text-gray-600">Anotaciones</Text>
+      <Text className="text-xs font-semibold text-gray-600">{tx("Anotaciones")}</Text>
 
       {conAnteriores.map((a) => (
         <View key={a.etiqueta} className="gap-1 rounded-xl p-2.5" style={{ backgroundColor: theme.colors.bgMuted }}>
@@ -118,7 +119,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
       */}
       <SegunLaCarga
         estado={estadoDe(anotaciones)}
-        texto="las anotaciones"
+        texto={tx("las anotaciones")}
         forma="lineas"
         cuantos={2}
         enLinea
@@ -143,7 +144,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
       <TextInput
         value={texto}
         onChangeText={setTexto}
-        placeholder="Escribe una anotación"
+        placeholder={tx("Escribe una anotación")}
         multiline
         className="min-h-[64px] rounded-xl px-3 py-2 text-sm text-gray-900"
         style={{ borderWidth: 1, borderColor: theme.colors.border, textAlignVertical: "top" }}
@@ -154,7 +155,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
         <View className="flex-row flex-wrap gap-2">
           {elegidas.map((uri, i) => (
             <View key={uri} style={{ width: 64, height: 64 }}>
-              <Pressable onPress={() => setEnGrande(uri)} accessibilityLabel="Ver el archivo en grande">
+              <Pressable onPress={() => setEnGrande(uri)} accessibilityLabel={tx("Ver el archivo en grande")}>
                 <Image source={{ uri }} style={{ width: 64, height: 64, borderRadius: 8 }} resizeMode="cover" />
               </Pressable>
               {guardar.isPending ? (
@@ -162,12 +163,12 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
                   className="absolute inset-0 items-center justify-center rounded-lg"
                   style={{ backgroundColor: theme.colors.bgOverlay }}
                 >
-                  <Cargando variante="control" texto="la subida del archivo" />
+                  <Cargando variante="control" texto={tx("la subida del archivo")} />
                 </View>
               ) : (
                 <Pressable
                   onPress={() => setElegidas((antes) => antes.filter((_, j) => j !== i))}
-                  accessibilityLabel="Quitar este archivo"
+                  accessibilityLabel={tx("Quitar este archivo")}
                   hitSlop={6}
                   className="absolute -right-1.5 -top-1.5 h-5 w-5 items-center justify-center rounded-full"
                   style={{ backgroundColor: theme.colors.danger }}
@@ -183,7 +184,7 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
       <View className="flex-row gap-2">
         <View className="flex-1">
           <Button size="sm" variant="secondary" fullWidth onPress={elegir} disabled={guardar.isPending}>
-            Adjuntar archivo
+            {tx("Adjuntar archivo")}
           </Button>
         </View>
         <View className="flex-1">
@@ -194,12 +195,12 @@ export function AnotacionesDeLaVisita({ visitaUuid, invitadoUuid, anteriores = [
             loading={guardar.isPending}
             disabled={!hayAlgo || guardar.isPending || !visitaUuid}
           >
-            {guardar.isPending ? "Guardando…" : "Guardar anotación"}
+            {guardar.isPending ? tx("Guardando…") : tx("Guardar anotación")}
           </Button>
         </View>
       </View>
 
-      <Modal visible={Boolean(enGrande)} onClose={() => setEnGrande(null)} title="Archivo">
+      <Modal visible={Boolean(enGrande)} onClose={() => setEnGrande(null)} title={tx("Archivo")}>
         {enGrande ? (
           <Image source={{ uri: enGrande }} style={{ width: "100%", height: 360 }} resizeMode="contain" />
         ) : null}

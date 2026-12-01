@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/shared/components";
@@ -37,7 +38,7 @@ export function EstacionamientosTab({
 }) {
   const [formulario, setFormulario] = useState<{ editando: NivelDeEstacionamiento | null } | null>(null);
   const nombreDeTorre = (uuid: string | null) =>
-    torres.find((t) => t.uuid === uuid)?.nombre ?? "Sin torre";
+    torres.find((t) => t.uuid === uuid)?.nombre ?? tx("Sin torre");
   const cuantos = (uuid: string) => estacionamientos.filter((e) => e.nivelId === uuid).length;
   const sinNivel = estacionamientos.filter((e) => !e.nivelId).length;
   const editando = formulario?.editando ?? null;
@@ -50,32 +51,32 @@ export function EstacionamientosTab({
           disabled={!torres.length}
           onPress={() => setFormulario({ editando: null })}
         >
-          + Nuevo sótano o nivel
+          {tx("+ Nuevo sótano o nivel")}
         </Button>
       </View>
       {torres.length ? null : (
         <Text className="text-sm text-gray-500 text-center">
-          Primero crea una torre en la pestaña Torres. Después agregas aquí sus sótanos.
+          {tx("Primero crea una torre en la pestaña Torres. Después agregas aquí sus sótanos.")}
         </Text>
       )}
-      <AdminSectionCard title="Niveles de estacionamiento">
+      <AdminSectionCard title={tx("Niveles de estacionamiento")}>
         {niveles.map((nivel) => (
           <AdminRow
             key={nivel.uuid}
             title={nivel.nombre}
-            subtitle={`${nombreDeTorre(nivel.torreId)} · Nomenclatura ${nivel.nomenclatura} · ${cuantos(nivel.uuid)} estacionamientos`}
+            subtitle={tx`${nombreDeTorre(nivel.torreId)} · Nomenclatura ${nivel.nomenclatura} · ${cuantos(nivel.uuid)} estacionamientos`}
             onPress={() => setFormulario({ editando: nivel })}
             onDelete={() => onDelete(nivel.uuid)}
           />
         ))}
         {niveles.length ? null : (
           <Text className="text-sm text-gray-500 text-center">
-            Todavía no hay sótanos ni niveles.
+            {tx("Todavía no hay sótanos ni niveles.")}
           </Text>
         )}
         {sinNivel ? (
           <Text className="text-xs text-gray-500 mt-2">
-            {`${sinNivel} ${sinNivel === 1 ? "estacionamiento creado antes no tiene" : "estacionamientos creados antes no tienen"} nivel. Puedes ponérselo al editarlo en su torre.`}
+            {tx`${sinNivel} ${sinNivel === 1 ? tx("estacionamiento creado antes no tiene") : tx("estacionamientos creados antes no tienen")} nivel. Puedes ponérselo al editarlo en su torre.`}
           </Text>
         ) : null}
       </AdminSectionCard>

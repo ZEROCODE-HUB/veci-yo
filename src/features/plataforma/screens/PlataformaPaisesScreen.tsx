@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -23,13 +24,13 @@ export function PlataformaPaisesScreen() {
   const { paises, cargando, error } = usePaisesDeLaApp();
   const lista = paisesDelPanel(paises);
 
-  if (cargando) return <Cargando texto="los países" />;
+  if (cargando) return <Cargando texto={tx("los países")} />;
 
   return (
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar los países")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar los países"))}</Text>
         </Card>
       ) : null}
 
@@ -39,8 +40,8 @@ export function PlataformaPaisesScreen() {
           const estado = !p.activo
             ? "Inactivo"
             : p.altaDeEdificio
-              ? "Con alta de edificios"
-              : "Sin alta de edificios";
+              ? tx("Con alta de edificios")
+              : tx("Sin alta de edificios");
           return (
             <Pressable
               key={p.codigo}
@@ -53,7 +54,7 @@ export function PlataformaPaisesScreen() {
               <View className="flex-1">
                 <Text className="text-sm font-semibold text-gray-900">{p.nombre}</Text>
                 <Text className="text-xs text-gray-500">
-                  {`${estado} · ${documentos} documento${documentos === 1 ? "" : "s"}${
+                  {tx`${estado} · ${documentos} documento${documentos === 1 ? "" : "s"}${
                     p.edificios > 0 ? ` · ${p.edificios} edificio${p.edificios === 1 ? "" : "s"}` : ""
                   }`}
                 </Text>

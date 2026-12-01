@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Qué le falta a la reserva para poder guardarse.
  *
@@ -34,5 +35,5 @@ export function frasede(falta: readonly string[]): string {
   if (falta.length === 0) return "";
   if (falta.length === 1) return `Falta ${falta[0]}.`;
   const ultimo = falta[falta.length - 1];
-  return `Falta ${falta.slice(0, -1).join(", ")} y ${ultimo}.`;
+  return tx`Falta ${falta.slice(0, -1).join(", ")} y ${ultimo}.`;
 }

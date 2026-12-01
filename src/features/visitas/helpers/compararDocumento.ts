@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Compara el texto leído del documento físico con lo que el huésped registró
  * en su preregistro (23/10/2026, hueco 2).
@@ -88,11 +89,7 @@ export function diagnosticoDeLaComparacion(
     ? Math.min(...delNombre.flatMap((p) => leidas.map((l) => distancia(p, l))), 99)
     : null;
   return (
-    `número: ${mejor} de ${numero.length} cifras; ` +
-    `nombre: ${cuantas(delNombre)} de ${delNombre.length}; ` +
-    `apellidos: ${cuantas(deApellidos)} de ${deApellidos.length}` +
-    (largos.length ? `; números leídos de ${largos.join(", ")} cifras` : "; ningún número leído") +
-    (cerca !== null && cuantas(delNombre) < delNombre.length ? `; nombre a ${cerca} letras` : "")
+    tx`número: ${mejor} de ${numero.length} cifras; nombre: ${cuantas(delNombre)} de ${delNombre.length}; apellidos: ${cuantas(deApellidos)} de ${deApellidos.length}${(largos.length ? tx`; números leídos de ${largos.join(", ")} cifras` : tx("; ningún número leído"))}${(cerca !== null && cuantas(delNombre) < delNombre.length ? `; nombre a ${cerca} letras` : "")}`
   );
 }
 

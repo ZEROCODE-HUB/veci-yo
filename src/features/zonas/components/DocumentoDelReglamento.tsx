@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -26,7 +27,7 @@ export function DocumentoDelReglamento({ ruta, nombre }: DocumentoDelReglamentoP
     try {
       await Linking.openURL(await urlDocumentoDelReglamento(ruta));
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo abrir el reglamento"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo abrir el reglamento")), "error");
     } finally {
       setAbriendo(false);
     }
@@ -37,14 +38,14 @@ export function DocumentoDelReglamento({ ruta, nombre }: DocumentoDelReglamentoP
       onPress={() => void abrir()}
       disabled={abriendo}
       accessibilityRole="button"
-      accessibilityLabel="Abrir el documento del reglamento"
+      accessibilityLabel={tx("Abrir el documento del reglamento")}
       className="flex-row items-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 active:opacity-70"
       style={{ opacity: abriendo ? 0.5 : 1 }}
     >
       <Ionicons name="document-text-outline" size={18} color={theme.colors.primary} />
       <View className="flex-1">
         <Text className="text-sm font-semibold text-primary">
-          {abriendo ? "Abriendo…" : "Abrir el documento del reglamento"}
+          {abriendo ? tx("Abriendo…") : tx("Abrir el documento del reglamento")}
         </Text>
         {nombre ? (
           <Text className="text-xs text-gray-500" numberOfLines={1}>

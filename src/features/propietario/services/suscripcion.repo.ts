@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import {
   ahora,
   desdeLaBase,
@@ -172,7 +173,7 @@ export async function cancelarSuscripcion(
   if (error) throw error;
 
   const fila = Array.isArray(data) ? data[0] : data;
-  if (!fila) throw new Error("Esta vivienda no tiene renta corta.");
+  if (!fila) throw new Error(tx("Esta vivienda no tiene renta corta."));
   return { terminaEn: fila.termina_en, inmediata: fila.inmediata };
 }
 
@@ -223,7 +224,7 @@ export async function reservasPendientes(unidadId: string): Promise<ReservaPendi
     id: v.id,
     desde: v.fecha_desde,
     hasta: v.fecha_hasta,
-    titular: v.invitados?.find((i) => i.es_titular)?.nombre ?? "Huésped por confirmar",
+    titular: v.invitados?.find((i) => i.es_titular)?.nombre ?? tx("Huésped por confirmar"),
   }));
 }
 
@@ -601,7 +602,7 @@ export async function sincronizarCalendario(
   );
   if (error) {
     const detalle = await motivoDeLaFuncion(error);
-    throw new Error(detalle ?? "No se pudo leer el calendario");
+    throw new Error(detalle ?? tx("No se pudo leer el calendario"));
   }
   return data as ResultadoSincronizacion;
 }

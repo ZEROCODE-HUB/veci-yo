@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -48,7 +49,7 @@ export function PorteriaFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? "Editar portería" : "Nueva portería"}
+      title={editing ? tx("Editar portería") : tx("Nueva portería")}
     >
       <View className="gap-3">
         <Controller
@@ -56,10 +57,10 @@ export function PorteriaFormModal({
           name="nombre"
           render={({ field, fieldState }) => (
             <Input
-              label="Nombre *"
+              label={tx("Nombre *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej: Principal"
+              placeholder={tx("Ej: Principal")}
             error={fieldState.error?.message}
             />
           )}
@@ -74,7 +75,7 @@ export function PorteriaFormModal({
           name="tipo"
           render={({ field }) => (
             <Select
-              label="Tipo de acceso *"
+              label={tx("Tipo de acceso *")}
               value={field.value}
               options={Object.entries(TIPO_PORTERIA).map(([value, label]) => ({
                 value,
@@ -90,12 +91,12 @@ export function PorteriaFormModal({
             name="torreId"
             render={({ field, fieldState }) => (
               <Select
-                label="Torre *"
+                label={tx("Torre *")}
                 value={field.value}
-                placeholder="Elegir la torre…"
+                placeholder={tx("Elegir la torre…")}
                 options={torres
                   .filter((t) => t.uuid)
-                  .map((t) => ({ value: t.uuid ?? "", label: t.nombre || `Torre ${t.numero}` }))}
+                  .map((t) => ({ value: t.uuid ?? "", label: t.nombre || tx`Torre ${t.numero}` }))}
                 onChange={(valor) => field.onChange(String(valor))}
                 error={fieldState.error?.message}
               />
@@ -107,10 +108,10 @@ export function PorteriaFormModal({
           name="ubicacion"
           render={({ field, fieldState }) => (
             <Input
-              label="Ubicación (opcional)"
+              label={tx("Ubicación (opcional)")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej: Entrada principal"
+              placeholder={tx("Ej: Entrada principal")}
             error={fieldState.error?.message}
             />
           )}
@@ -128,7 +129,7 @@ export function PorteriaFormModal({
               y un numero sin pais no se puede marcar desde fuera.
             */
             <CampoTelefono
-              label="Teléfono (opcional)"
+              label={tx("Teléfono (opcional)")}
               codigoPais={watch("codigoPais")}
               onCodigoPaisChange={(codigo) =>
                 setValue("codigoPais", codigo, { shouldValidate: true })
@@ -146,7 +147,7 @@ export function PorteriaFormModal({
           loading={isSubmitting}
           onPress={() => void handleSubmit(onSave)()}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
       </View>
     </Modal>

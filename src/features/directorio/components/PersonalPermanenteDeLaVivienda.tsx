@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { SegunLaCarga, estadoDe } from "@/shared/components";
@@ -36,9 +37,9 @@ export function PersonalPermanenteDeLaVivienda({ unidadId }: { unidadId: string 
   const agregados = trabajadores.data ?? [];
 
   return (
-    <SegunLaCarga estado={estadoDe(personal)} texto="el personal permanente" enLinea>
+    <SegunLaCarga estado={estadoDe(personal)} texto={tx("el personal permanente")} enLinea>
       {deVisitas.length === 0 && agregados.length === 0 ? (
-        <Text className="text-sm text-gray-500">No tiene personal permanente registrado.</Text>
+        <Text className="text-sm text-gray-500">{tx("No tiene personal permanente registrado.")}</Text>
       ) : (
         <View className="gap-2">
           {agregados.map((t) => (
@@ -46,7 +47,7 @@ export function PersonalPermanenteDeLaVivienda({ unidadId }: { unidadId: string 
               <Text className="text-sm font-semibold text-gray-900">{t.nombre}</Text>
               <Text className="text-xs text-gray-500">{detalleDelTrabajador(t)}</Text>
               <Text className="text-xs text-gray-500">
-                {t.telefono ? numeroParaMarcar(t.codigoPais, t.telefono) : "Sin teléfono"}
+                {t.telefono ? numeroParaMarcar(t.codigoPais, t.telefono) : tx("Sin teléfono")}
               </Text>
             </View>
           ))}
@@ -56,9 +57,9 @@ export function PersonalPermanenteDeLaVivienda({ unidadId }: { unidadId: string 
               <Text className="text-xs text-gray-500">
                 {`${p.profesion ?? "Oficio sin indicar"} · ${textoDeDias(p.diasTrabajo)}`}
               </Text>
-              <Text className="text-xs text-gray-500">{p.documento ?? "Sin documento"}</Text>
+              <Text className="text-xs text-gray-500">{p.documento ?? tx("Sin documento")}</Text>
               <Text className="text-xs text-gray-500">
-                {p.telefono ? numeroParaMarcar(p.codigoPais, p.telefono) : "Sin teléfono"}
+                {p.telefono ? numeroParaMarcar(p.codigoPais, p.telefono) : tx("Sin teléfono")}
               </Text>
             </View>
           ))}

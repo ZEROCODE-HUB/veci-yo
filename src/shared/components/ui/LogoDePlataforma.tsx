@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import { SvgXml } from "react-native-svg";
@@ -24,7 +25,7 @@ export function LogoDePlataforma({
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={plataforma === "airbnb" ? "Airbnb" : "Booking"}
+      accessibilityLabel={plataforma === "airbnb" ? tx("Airbnb") : tx("Booking")}
       style={{ width: Math.round(alto * logo.proporcion), height: alto }}
     >
       <SvgXml xml={logo.svg} width="100%" height="100%" />

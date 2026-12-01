@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
 import type { PreguntaFrecuente } from "../../services";
@@ -51,7 +52,7 @@ export function PreguntaFrecuenteItem({
           </Text>
           {onEdit ? (
             <Pressable onPress={onEdit} accessibilityRole="button" className="mt-3">
-              <Text className="text-sm font-semibold text-primary">Editar</Text>
+              <Text className="text-sm font-semibold text-primary">{tx("Editar")}</Text>
             </Pressable>
           ) : null}
         </View>

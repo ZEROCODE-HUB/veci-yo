@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -36,13 +37,13 @@ export function InvitacionDeTrabajador() {
     onSuccess: async (_r, datos) => {
       await client.invalidateQueries({ queryKey: CLAVE });
       if (datos.acepta) {
-        addToast("Invitación aceptada: ya contestas el intercomunicador de la vivienda", "success");
+        addToast(tx("Invitación aceptada: ya contestas el intercomunicador de la vivienda"), "success");
         await refrescarContexto();
       } else {
-        addToast("Invitación rechazada", "info");
+        addToast(tx("Invitación rechazada"), "info");
       }
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo responder la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo responder la invitación")), "error"),
   });
 
   const lista = invitaciones.data ?? [];
@@ -59,12 +60,12 @@ export function InvitacionDeTrabajador() {
             style={{ backgroundColor: theme.colors.warningSoft }}
           >
             <Text className="text-sm font-semibold" style={{ color: theme.colors.badgeAmberText }}>
-              {`Te invitaron como trabajador permanente de Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
+              {tx`Te invitaron como trabajador permanente de Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
             </Text>
             <Text className="text-xs" style={{ color: theme.colors.badgeAmberText }}>
               {inv.invitadaPor
-                ? `Te invitó ${inv.invitadaPor}. Podrás contestar el intercomunicador de la vivienda.`
-                : "Podrás contestar el intercomunicador de la vivienda."}
+                ? tx`Te invitó ${inv.invitadaPor}. Podrás contestar el intercomunicador de la vivienda.`
+                : tx("Podrás contestar el intercomunicador de la vivienda.")}
             </Text>
             <View className="flex-row gap-2">
               <Button
@@ -73,7 +74,7 @@ export function InvitacionDeTrabajador() {
                 disabled={responder.isPending}
                 onPress={() => responder.mutate({ id: inv.id, acepta: true })}
               >
-                Aceptar
+                {tx("Aceptar")}
               </Button>
               <Button
                 size="sm"
@@ -82,7 +83,7 @@ export function InvitacionDeTrabajador() {
                 disabled={responder.isPending}
                 onPress={() => responder.mutate({ id: inv.id, acepta: false })}
               >
-                Rechazar
+                {tx("Rechazar")}
               </Button>
             </View>
           </View>

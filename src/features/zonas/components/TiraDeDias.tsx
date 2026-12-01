@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { ahora } from "@/shared/utils/reloj.util";
 import React from "react";
@@ -39,7 +40,7 @@ export function TiraDeDias({ seleccionado, onSeleccionar, dias }: Props) {
     <ScrollView
       horizontal
       accessibilityRole="radiogroup"
-      accessibilityLabel="Día que se está viendo"
+      accessibilityLabel={tx("Día que se está viendo")}
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ gap: 8, paddingVertical: 2 }}
     >
@@ -64,9 +65,9 @@ export function TiraDeDias({ seleccionado, onSeleccionar, dias }: Props) {
             */
             accessibilityLabel={
               dia.esHoy
-                ? `Hoy, ${dia.diaSemana} ${dia.diaMes}`
+                ? tx`Hoy, ${dia.diaSemana} ${dia.diaMes}`
                 : dia.esManana
-                  ? `Mañana, ${dia.diaSemana} ${dia.diaMes}`
+                  ? tx`Mañana, ${dia.diaSemana} ${dia.diaMes}`
                   : `${dia.diaSemana} ${dia.diaMes}`
             }
             className="rounded-xl items-center justify-center"

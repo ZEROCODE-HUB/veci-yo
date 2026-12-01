@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -37,12 +38,12 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
 
   const agregarVehiculo = () => {
     if (!form.placa.trim()) {
-      setErrores({ placa: "Escribe la placa del vehículo." });
-      addToast("Ingresa la placa del vehículo", "error");
+      setErrores({ placa: tx("Escribe la placa del vehículo.") });
+      addToast(tx("Ingresa la placa del vehículo"), "error");
       return;
     }
     if (vehiculos.length >= cocheras) {
-      addToast(`Esta vivienda tiene ${cocheras} cochera(s): no caben más vehículos.`, "error");
+      addToast(tx`Esta vivienda tiene ${cocheras} cochera(s): no caben más vehículos.`, "error");
       return;
     }
     // La regla de todas las placas, con el largo de la base: aquí eran 4 a
@@ -59,8 +60,8 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
       return;
     }
     if (!tipoElegido) {
-      setErrores({ tipo: "Elige el tipo de vehículo." });
-      addToast("Elige el tipo de vehículo", "error");
+      setErrores({ tipo: tx("Elige el tipo de vehículo.") });
+      addToast(tx("Elige el tipo de vehículo"), "error");
       return;
     }
     // El código sale de la lista `tipos_de_vehiculo`, cuyos códigos son los
@@ -76,11 +77,11 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
 
   return (
     <>
-      <Text className="text-sm font-bold text-gray-900 mt-2">Mis Vehículos</Text>
+      <Text className="text-sm font-bold text-gray-900 mt-2">{tx("Mis Vehículos")}</Text>
       <View className="rounded-2xl p-4" style={ESTILO_DE_TARJETA}>
-        <SegunLaCarga estado={carga} texto="tus vehículos" forma="filas" cuantos={2} enLinea>
+        <SegunLaCarga estado={carga} texto={tx("tus vehículos")} forma="filas" cuantos={2} enLinea>
           <Text className="text-xs text-center mb-3" style={{ color: theme.colors.textMuted }}>
-            {vehiculos.length} de {cocheras} estacionamiento(s) asignado(s)
+            {tx`${vehiculos.length} de ${cocheras} estacionamiento(s) asignado(s)`}
           </Text>
           {vehiculos.length > 0 && (
             <View className="flex-col gap-2 mb-3">
@@ -97,7 +98,7 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
                     </Text>
                   </View>
                   {quitandoId === v.uuid ? (
-                    <Cargando variante="control" texto="quitando el vehículo" />
+                    <Cargando variante="control" texto={tx("quitando el vehículo")} />
                   ) : (
                     <Pressable
                       onPress={() => quitar(v.uuid)}
@@ -106,7 +107,7 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
                       style={{ opacity: quitandoId !== undefined ? 0.5 : 1 }}
                     >
                       <Text className="text-xs font-medium" style={{ color: theme.colors.danger }}>
-                        Eliminar
+                        {tx("Eliminar")}
                       </Text>
                     </Pressable>
                   )}
@@ -116,7 +117,7 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
           )}
           {vehiculos.length < cocheras && (
             <Button variant="primary" onPress={() => setMostrarAlta(true)}>
-              + Agregar vehículo
+              {tx("+ Agregar vehículo")}
             </Button>
           )}
           {/*
@@ -126,8 +127,7 @@ export function MisVehiculos({ unidadId }: { unidadId: string }) {
           */}
           {cocheras === 0 && (
             <Text className="text-xs text-gray-500">
-              Esta vivienda no tiene cocheras asignadas. Se asignan desde la
-              administración del edificio.
+              {tx("Esta vivienda no tiene cocheras asignadas. Se asignan desde la administración del edificio.")}
             </Text>
           )}
         </SegunLaCarga>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -10,20 +11,20 @@ import { FilaConInterruptor } from "../components/FilaConInterruptor";
 import type { AccionDeRol, PermisoDeRol, RolConPermisos } from "../services/plataforma.repo";
 
 const ROLES: { rol: RolConPermisos; titulo: string; detalle: string }[] = [
-  { rol: "inquilino_lider", titulo: "Inquilino líder", detalle: "Quien alquila la vivienda y la gestiona" },
-  { rol: "residente", titulo: "Residente", detalle: "Vive en la vivienda" },
+  { rol: "inquilino_lider", titulo: tx("Inquilino líder"), detalle: tx("Quien alquila la vivienda y la gestiona") },
+  { rol: "residente", titulo: "Residente", detalle: tx("Vive en la vivienda") },
   // 17/11/2026: sin corresidentes (pasaron a residente) y el coadministrador
   // de la vivienda se llama «Anfitrión», que es lo que hace.
-  { rol: "coadministrador_vivienda", titulo: "Anfitrión", detalle: "Atiende la renta corta por el dueño, por ejemplo una empresa de Airbnb o un familiar" },
-  { rol: "coadministrador_edificio", titulo: "Coadministrador del edificio", detalle: "Ayuda a la administración del edificio" },
+  { rol: "coadministrador_vivienda", titulo: "Anfitrión", detalle: tx("Atiende la renta corta por el dueño, por ejemplo una empresa de Airbnb o un familiar") },
+  { rol: "coadministrador_edificio", titulo: tx("Coadministrador del edificio"), detalle: tx("Ayuda a la administración del edificio") },
 ];
 
 const ACCION: Record<AccionDeRol, string> = {
   registrar_visitas: "Registrar visitas",
   reservar_zonas: "Reservar zonas comunes",
-  invitar_a_la_vivienda: "Invitar a la vivienda",
-  crear_zonas: "Crear y editar zonas comunes",
-  crear_anuncios: "Publicar anuncios y encuestas",
+  invitar_a_la_vivienda: tx("Invitar a la vivienda"),
+  crear_zonas: tx("Crear y editar zonas comunes"),
+  crear_anuncios: tx("Publicar anuncios y encuestas"),
 };
 
 /**
@@ -46,9 +47,9 @@ export function PlataformaPermisosScreen() {
   const guardar = async (p: PermisoDeRol, permitido: boolean | null) => {
     try {
       await cambiar({ rol: p.rol, accion: p.accion, permitido });
-      addToast("Permiso guardado", "success");
+      addToast(tx("Permiso guardado"), "success");
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo guardar el permiso"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo guardar el permiso")), "error");
     }
   };
 
@@ -56,27 +57,27 @@ export function PlataformaPermisosScreen() {
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       <Card className="gap-3 p-4">
         <Select
-          label="Dónde se aplica"
+          label={tx("Dónde se aplica")}
           value={condominioId ?? "general"}
           options={[
-            { value: "general", label: "Regla general (todos los edificios)" },
+            { value: "general", label: tx("Regla general (todos los edificios)") },
             ...edificios.map((e) => ({ value: e.id, label: e.nombre })),
           ]}
           onChange={(v) => setCondominioId(v === "general" ? null : String(v))}
         />
         <Text className="text-xs text-gray-500">
           {condominioId
-            ? "Lo que cambies aquí solo vale para este edificio. Lo que no cambies sigue la regla general."
-            : "Vale para todos los edificios, salvo los que tengan una excepción. El propietario, el administrador y la portería siempre pueden."}
+            ? tx("Lo que cambies aquí solo vale para este edificio. Lo que no cambies sigue la regla general.")
+            : tx("Vale para todos los edificios, salvo los que tengan una excepción. El propietario, el administrador y la portería siempre pueden.")}
         </Text>
       </Card>
 
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar los permisos")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar los permisos"))}</Text>
         </Card>
       ) : null}
-      {cargando ? <Cargando variante="enLinea" texto="los permisos" /> : null}
+      {cargando ? <Cargando variante="enLinea" texto={tx("los permisos")} /> : null}
 
       {ROLES.map((r) => {
         const suyos = permisos.filter((p) => p.rol === r.rol);
@@ -101,7 +102,7 @@ export function PlataformaPermisosScreen() {
                   p.esExcepcion ? (
                     <View className="flex-row flex-wrap items-center gap-2">
                       <Text className="text-xs text-gray-500">
-                        {`Excepción de este edificio (la regla general dice ${p.general ? "sí" : "no"}).`}
+                        {tx`Excepción de este edificio (la regla general dice ${p.general ? tx("sí") : tx("no")}).`}
                       </Text>
                       {esDueno ? (
                         <Pressable
@@ -109,7 +110,7 @@ export function PlataformaPermisosScreen() {
                           // Mientras se guarda cualquier permiso, no se manda otro encima.
                           disabled={guardando}
                           accessibilityRole="button"
-                          accessibilityLabel={`Volver a la regla general: ${ACCION[p.accion]}`}
+                          accessibilityLabel={tx`Volver a la regla general: ${ACCION[p.accion]}`}
                           accessibilityState={{ disabled: guardando, busy: esEste(p) }}
                           aria-disabled={guardando}
                           aria-busy={esEste(p)}
@@ -117,13 +118,13 @@ export function PlataformaPermisosScreen() {
                           className="flex-row items-center gap-1"
                           style={{ opacity: guardando && !esEste(p) ? 0.5 : 1 }}
                         >
-                          {esEste(p) ? <Cargando variante="control" texto="la regla general" /> : null}
-                          <Text className="text-xs font-semibold text-primary">Volver a la regla general</Text>
+                          {esEste(p) ? <Cargando variante="control" texto={tx("la regla general")} /> : null}
+                          <Text className="text-xs font-semibold text-primary">{tx("Volver a la regla general")}</Text>
                         </Pressable>
                       ) : null}
                     </View>
                   ) : (
-                    <Text className="text-xs text-gray-500">Como la regla general.</Text>
+                    <Text className="text-xs text-gray-500">{tx("Como la regla general.")}</Text>
                   )
                 ) : null}
               </View>

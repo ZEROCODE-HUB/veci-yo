@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -23,7 +24,7 @@ export function PlataformaTextosLegalesScreen() {
   // Publicar sin título o sin texto: el error sale debajo de cada campo.
   const [intento, setIntento] = useState(false);
 
-  if (cargando) return <Cargando texto="los textos legales" />;
+  if (cargando) return <Cargando texto={tx("los textos legales")} />;
 
   const abrir = (t: string) => {
     const vigente = textos.find((x) => x.tipo === t);
@@ -47,10 +48,10 @@ export function PlataformaTextosLegalesScreen() {
     }
     try {
       const version = await publicar.mutateAsync({ tipo, titulo, contenido });
-      addToast(`Publicada la versión ${version}`, "success");
+      addToast(tx`Publicada la versión ${version}`, "success");
       setTipo(null);
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo publicar"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo publicar")), "error");
     }
   };
 
@@ -58,7 +59,7 @@ export function PlataformaTextosLegalesScreen() {
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar los textos")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar los textos"))}</Text>
         </Card>
       ) : null}
 
@@ -68,24 +69,24 @@ export function PlataformaTextosLegalesScreen() {
           <Card key={t} className="gap-2 p-4">
             <Text className="text-base font-semibold text-gray-900">{nombre}</Text>
             <Text className="text-xs text-gray-500">
-              {vigente ? `Versión ${vigente.version} · ${vigente.actualizadoEn}` : "Sin publicar todavía"}
+              {vigente ? tx`Versión ${vigente.version} · ${vigente.actualizadoEn}` : tx("Sin publicar todavía")}
             </Text>
 
             {tipo === t ? (
               <View className="gap-2">
                 <Input
-                  label="Título *"
+                  label={tx("Título *")}
                   value={titulo}
                   onChangeText={setTitulo}
-                  error={intento && !titulo.trim() ? "Escribe el título" : undefined}
+                  error={intento && !titulo.trim() ? tx("Escribe el título") : undefined}
                 />
                 <Input
-                  label="Texto *"
+                  label={tx("Texto *")}
                   value={contenido}
                   onChangeText={setContenido}
                   multiline
                   rows={12}
-                  error={intento && !contenido.trim() ? "Escribe el texto" : undefined}
+                  error={intento && !contenido.trim() ? tx("Escribe el texto") : undefined}
                 />
                 <Button
                   fullWidth
@@ -93,10 +94,10 @@ export function PlataformaTextosLegalesScreen() {
                   onPress={enviar}
                   loading={publicar.isPending}
                 >
-                  {confirmando ? "Confirmar: publicar para todos" : "Publicar versión nueva"}
+                  {confirmando ? tx("Confirmar: publicar para todos") : tx("Publicar versión nueva")}
                 </Button>
                 <Button variant="secondary" fullWidth onPress={() => setTipo(null)}>
-                  Cancelar
+                  {tx("Cancelar")}
                 </Button>
               </View>
             ) : (
@@ -108,7 +109,7 @@ export function PlataformaTextosLegalesScreen() {
                 ) : null}
                 {esDueno ? (
                   <Button size="sm" variant="secondary" onPress={() => abrir(t)} style={{ alignSelf: "flex-start" }}>
-                    {vigente ? "Editar y publicar" : "Escribir y publicar"}
+                    {vigente ? tx("Editar y publicar") : tx("Escribir y publicar")}
                   </Button>
                 ) : null}
               </>

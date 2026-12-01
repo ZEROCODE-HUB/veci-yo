@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -34,17 +35,17 @@ export function AdjuntarReglamento({ nombreGuardado, elegido, onCambiar }: Adjun
       const archivo = await elegirDocumento(tipos.tiposMime);
       if (archivo) onCambiar(archivo);
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo elegir el archivo"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo elegir el archivo")), "error");
     }
   };
 
   return (
     <View className="gap-2">
-      <Text className="text-sm font-semibold text-gray-900">Documento del reglamento (opcional)</Text>
+      <Text className="text-sm font-semibold text-gray-900">{tx("Documento del reglamento (opcional)")}</Text>
       <Text className="text-xs leading-4 text-gray-500">
         {nombre
           ? `${nombre}${elegido ? " · se sube al guardar" : ""}`
-          : `Sin documento. Puedes adjuntar un ${tipos.extensiones}.`}
+          : tx`Sin documento. Puedes adjuntar un ${tipos.extensiones}.`}
       </Text>
       <View className="flex-row flex-wrap gap-2">
         <Pressable
@@ -53,7 +54,7 @@ export function AdjuntarReglamento({ nombreGuardado, elegido, onCambiar }: Adjun
           className="rounded-full border border-primary px-3 py-1.5 active:opacity-70"
         >
           <Text className="text-xs font-semibold text-primary">
-            {nombre ? "Cambiar documento" : "Adjuntar documento"}
+            {nombre ? tx("Cambiar documento") : tx("Adjuntar documento")}
           </Text>
         </Pressable>
         {nombre ? (
@@ -62,7 +63,7 @@ export function AdjuntarReglamento({ nombreGuardado, elegido, onCambiar }: Adjun
             accessibilityRole="button"
             className="rounded-full border border-gray-200 px-3 py-1.5 active:opacity-70"
           >
-            <Text className="text-xs text-gray-600">Quitar</Text>
+            <Text className="text-xs text-gray-600">{tx("Quitar")}</Text>
           </Pressable>
         ) : null}
       </View>

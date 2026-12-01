@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
@@ -57,7 +58,7 @@ export function useCompletarDatos() {
     mutationFn: completarMisDatos,
     // Con el perfil completo, la navegación deja de pedir esta pantalla.
     onSuccess: () => sincronizarContexto(),
-    onError: (e) => addToast(mensajeDeError(e, "No se pudieron guardar tus datos"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudieron guardar tus datos")), "error"),
   });
 
   const onSubmit = (datos: DatosPersonalesFormData) => {

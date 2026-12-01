@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -64,14 +65,14 @@ export function CamaraDelDocumento({ etiqueta, ocupado, onFoto, onError, onCodig
     return (
       <View className="gap-2">
         <Text className="text-xs text-gray-500">
-          Hace falta permiso para usar la cámara.
+          {tx("Hace falta permiso para usar la cámara.")}
         </Text>
         <Button
           variant="secondary"
           fullWidth
-          onPress={() => pedirPermiso().catch(() => onError("No se pudo pedir el permiso de la cámara."))}
+          onPress={() => pedirPermiso().catch(() => onError(tx("No se pudo pedir el permiso de la cámara.")))}
         >
-          Dar permiso a la cámara
+          {tx("Dar permiso a la cámara")}
         </Button>
       </View>
     );
@@ -101,8 +102,8 @@ export function CamaraDelDocumento({ etiqueta, ocupado, onFoto, onError, onCodig
       await anotarYEsperar("escaneo: foto tomada", `${foto?.width ?? "?"}x${foto?.height ?? "?"}`);
       if (foto?.uri) onFoto(foto.uri);
     } catch (e) {
-      anotarError("escaneo: tomar la foto", e);
-      onError("No se pudo tomar la foto. Inténtalo otra vez o apruébalo a mano.");
+      anotarError(tx("escaneo: tomar la foto"), e);
+      onError(tx("No se pudo tomar la foto. Inténtalo otra vez o apruébalo a mano."));
     } finally {
       setDisparando(false);
     }
@@ -137,7 +138,7 @@ export function CamaraDelDocumento({ etiqueta, ocupado, onFoto, onError, onCodig
           className="absolute inset-0 items-center justify-center"
         >
           <View
-            accessibilityLabel="Marco para el documento"
+            accessibilityLabel={tx("Marco para el documento")}
             style={{
               /*
                 09/11/2026, iPhone: con el marco al 88 % la cédula quedaba a
@@ -158,8 +159,8 @@ export function CamaraDelDocumento({ etiqueta, ocupado, onFoto, onError, onCodig
             style={{ color: theme.colors.textInverse, backgroundColor: theme.colors.bgOverlay }}
           >
             {Platform.OS === "ios"
-              ? "El documento dentro del marco, a unos 20 cm"
-              : "El documento dentro del marco, de cerca"}
+              ? tx("El documento dentro del marco, a unos 20 cm")
+              : tx("El documento dentro del marco, de cerca")}
           </Text>
         </View>
       </View>
@@ -170,7 +171,7 @@ export function CamaraDelDocumento({ etiqueta, ocupado, onFoto, onError, onCodig
         disabled={!lista}
         onPress={() => setLinterna((antes) => !antes)}
       >
-        {linterna ? "🔦 Apagar la linterna" : "🔦 Encender la linterna"}
+        {linterna ? tx("🔦 Apagar la linterna") : tx("🔦 Encender la linterna")}
       </Button>
       <Button
         variant="secondary"

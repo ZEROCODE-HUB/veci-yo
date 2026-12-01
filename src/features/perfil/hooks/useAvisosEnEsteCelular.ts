@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useCallback, useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useUIStore } from "@/stores";
@@ -30,7 +31,7 @@ export function useAvisosEnEsteCelular() {
     onSuccess: (concedido) => {
       refrescar();
       if (!concedido) {
-        addToast("Sin permiso no llegan avisos. Puedes darlo en los ajustes del celular.", "error");
+        addToast(tx("Sin permiso no llegan avisos. Puedes darlo en los ajustes del celular."), "error");
       }
     },
     onError: (error: Error) => addToast(error.message, "error"),

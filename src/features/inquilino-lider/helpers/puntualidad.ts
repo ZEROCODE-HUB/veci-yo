@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { formatMoney } from "@/shared/utils/date.util";
 
 /**
@@ -36,7 +37,7 @@ export function porcentajeDe(parte: number, total: number): number {
 
 /** «180 de 240 al día (75 %)», como lo pidió el cliente. */
 export function lineaDeViviendas(cantidad: number, total: number, que: string): string {
-  return `${cantidad} de ${total} ${que} (${porcentajeDe(cantidad, total)} %)`;
+  return tx`${cantidad} de ${total} ${que} (${porcentajeDe(cantidad, total)} %)`;
 }
 
 /** «1.200.000 COP (75 %)»; sin moneda, solo el porcentaje. */
@@ -70,19 +71,19 @@ export function filasDePuntualidad(p: PuntualidadMes): FilaDePuntualidad[] {
     {
       tono: "enFecha",
       viviendas: lineaDeViviendas(p.enFecha, p.viviendas, "al día"),
-      monto: conMonto("Pagado en fecha", p.pagadoEnFecha),
+      monto: conMonto(tx("Pagado en fecha"), p.pagadoEnFecha),
       parte: fraccion(p.enFecha, p.viviendas),
     },
     {
       tono: "conAtraso",
-      viviendas: lineaDeViviendas(p.conAtraso, p.viviendas, "pagaron con atraso"),
-      monto: conMonto("Pagado en mora", p.pagadoConAtraso),
+      viviendas: lineaDeViviendas(p.conAtraso, p.viviendas, tx("pagaron con atraso")),
+      monto: conMonto(tx("Pagado en mora"), p.pagadoConAtraso),
       parte: fraccion(p.conAtraso, p.viviendas),
     },
     {
       tono: "pendiente",
-      viviendas: lineaDeViviendas(p.sinPagar, p.viviendas, p.yaVencio ? "en mora" : "todavía sin pagar"),
-      monto: conMonto(p.yaVencio ? "Falta, en mora" : "Falta, aún a tiempo", p.pendiente),
+      viviendas: lineaDeViviendas(p.sinPagar, p.viviendas, p.yaVencio ? "en mora" : tx("todavía sin pagar")),
+      monto: conMonto(p.yaVencio ? tx("Falta, en mora") : tx("Falta, aún a tiempo"), p.pendiente),
       parte: fraccion(p.sinPagar, p.viviendas),
     },
   ];

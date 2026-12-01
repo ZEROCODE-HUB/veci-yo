@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable } from "react-native";
 import { theme } from "@/config";
@@ -31,7 +32,7 @@ export function BotonDeContacto({
       onPress={onPress}
       disabled={cargando}
       accessibilityRole="button"
-      accessibilityLabel={hecho ? `${nombre}: hecho` : nombre}
+      accessibilityLabel={hecho ? tx`${nombre}: hecho` : nombre}
       className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
       style={{ backgroundColor: hecho ? theme.colors.successLight : theme.colors.primaryLight }}
     >

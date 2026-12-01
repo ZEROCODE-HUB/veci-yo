@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useLayoutEffect, useState } from "react";
 import { View, Text, FlatList } from "react-native";
 import { useAuthStore, useUbicacionStore, useAdminStore, useUIStore } from "@/stores";
@@ -300,13 +301,13 @@ export function VisitasHistorialScreen() {
           vistaSub === "lista" && listaLista ? (
             <View className="items-center mt-2">
               <Text className="text-xs text-gray-400">
-                Mostrando {filteredItems.length} de {items.length} visitas
+                {tx`Mostrando ${filteredItems.length} de ${items.length} visitas`}
               </Text>
             </View>
           ) : null
         }
         ListEmptyComponent={
-          <SegunLaCarga estado={cargaDeLaLista} texto="las visitas" forma="tarjetas" enLinea>
+          <SegunLaCarga estado={cargaDeLaLista} texto={tx("las visitas")} forma="tarjetas" enLinea>
             {vistaSub === "calendario" ? (
               <CalendarioVisitasComponent
                 items={filteredItems}
@@ -363,7 +364,7 @@ export function VisitasHistorialScreen() {
           navigateToRoute(navigation, "ReclamoNuevo", {
             categoriaPreseleccionada: "Denuncia entre departamentos",
             tituloPreseleccionado: `Denuncia: ${m.nombre || ""}`,
-            descripcionPreseleccionada: `Reporte desde visitas contra: ${m.nombre || ""} (CI: ${m.ci || ""})`,
+            descripcionPreseleccionada: tx`Reporte desde visitas contra: ${m.nombre || ""} (CI: ${m.ci || ""})`,
           })
         }
       />
@@ -379,7 +380,7 @@ export function VisitasHistorialScreen() {
           eliminarVisita(deleteItem.uuid ?? "")
             .then(() =>
               addToast(
-                esReserva ? "Reserva eliminada correctamente" : "Visita eliminada correctamente",
+                esReserva ? tx("Reserva eliminada correctamente") : tx("Visita eliminada correctamente"),
                 "success",
               ),
             )

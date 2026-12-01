@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 import { ahora, formatDateInput } from "@/shared/utils";
 
@@ -30,17 +31,17 @@ export function crearEsquemaAnuncio({
       titulo: z
         .string()
         .trim()
-        .min(1, "Escribe el título")
-        .max(tituloMax, `El título no puede pasar de ${tituloMax} caracteres`),
+        .min(1, tx("Escribe el título"))
+        .max(tituloMax, tx`El título no puede pasar de ${tituloMax} caracteres`),
       descripcion: z
         .string()
         .trim()
-        .min(1, "Escribe la descripción")
+        .min(1, tx("Escribe la descripción"))
         .max(
           descripcionMax,
-          `La descripción no puede pasar de ${descripcionMax} caracteres`,
+          tx`La descripción no puede pasar de ${descripcionMax} caracteres`,
         ),
-      categoria: z.string().min(1, "Elige una categoría"),
+      categoria: z.string().min(1, tx("Elige una categoría")),
       paraPropietarios: z.boolean(),
       paraResidentes: z.boolean(),
       paraHuespedes: z.boolean(),
@@ -51,7 +52,7 @@ export function crearEsquemaAnuncio({
         .trim()
         .refine(
           (v) => v === "" || /^https?:\/\/\S+\.\S+/.test(v),
-          "El enlace del video tiene que empezar por http:// o https://",
+          tx("El enlace del video tiene que empezar por http:// o https://"),
         ),
       votacion: z.boolean(),
       umbral: z
@@ -60,7 +61,7 @@ export function crearEsquemaAnuncio({
           // Un porcentaje de participación de las viviendas (hueco 26,
           // 21/10/2026). El 25/10 se cambió por error a «votos esperados».
           (v) => v === "" || (/^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 100),
-          "Escribe un porcentaje entre 1 y 100",
+          tx("Escribe un porcentaje entre 1 y 100"),
         ),
       fechaPublicada: z.date().nullable(),
       fechaFinalizacion: z.date().nullable(),
@@ -78,7 +79,7 @@ export function crearEsquemaAnuncio({
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["paraPropietarios"],
-          message: "Elige a quién va dirigido",
+          message: tx("Elige a quién va dirigido"),
         });
       }
 
@@ -97,13 +98,13 @@ export function crearEsquemaAnuncio({
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ["fechaFinalizacion"],
-            message: "La fecha de finalización ya pasó",
+            message: tx("La fecha de finalización ya pasó"),
           });
         } else if (cierra < publica) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ["fechaFinalizacion"],
-            message: "La finalización no puede ser anterior a la publicación",
+            message: tx("La finalización no puede ser anterior a la publicación"),
           });
         }
       }
@@ -117,7 +118,7 @@ export function crearEsquemaAnuncio({
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ["umbralAprobacion"],
-            message: "Escribe el umbral para aprobar: un porcentaje entre 1 y 100",
+            message: tx("Escribe el umbral para aprobar: un porcentaje entre 1 y 100"),
           });
         }
       }
@@ -129,7 +130,7 @@ export function crearEsquemaAnuncio({
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["opcionesVotacion"],
-          message: `Una encuesta necesita al menos ${opcionesMin} opciones`,
+          message: tx`Una encuesta necesita al menos ${opcionesMin} opciones`,
         });
       }
       const vistas = new Set(opciones.map((o) => o.toLowerCase()));
@@ -137,7 +138,7 @@ export function crearEsquemaAnuncio({
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["opcionesVotacion"],
-          message: "Hay dos opciones iguales",
+          message: tx("Hay dos opciones iguales"),
         });
       }
     });

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * El turno de la gente de la portería, para elegir a quién escribir
  * (17/11/2026, pedido aprobado por el cliente).
@@ -153,9 +154,9 @@ export function textoDeProximaEntrada(
   const proxima = proximaEntrada(horario, ahoraLocal);
   if (!proxima) return null;
   const hora = horaCorta(proxima.inicio);
-  if (proxima.enDias === 0) return `Entra hoy ${hora}`;
-  if (proxima.enDias === 1) return `Entra mañana ${hora}`;
-  return `Entra el ${DIAS_LARGOS[diaDeLaSemana(proxima.fecha)]} ${hora}`;
+  if (proxima.enDias === 0) return tx`Entra hoy ${hora}`;
+  if (proxima.enDias === 1) return tx`Entra mañana ${hora}`;
+  return tx`Entra el ${DIAS_LARGOS[diaDeLaSemana(proxima.fecha)]} ${hora}`;
 }
 
 /** [1,2,3,4,5] → «lun–vie»; [1,3] → «lun, mié». En orden de lunes a domingo. */

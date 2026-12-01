@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { ahora as ahoraEnElEdificio, formatDateInput } from "@/shared/utils";
 
 /**
@@ -47,8 +48,8 @@ export function horarioDelDia(datos: {
     return {
       abre: false,
       motivo: especial.motivo
-        ? `La zona está cerrada ese día: ${especial.motivo}.`
-        : "La zona está cerrada ese día.",
+        ? tx`La zona está cerrada ese día: ${especial.motivo}.`
+        : tx("La zona está cerrada ese día."),
     };
   }
 
@@ -66,7 +67,7 @@ export function horarioDelDia(datos: {
     datos.diasHabilitados &&
     !datos.diasHabilitados.includes(datos.diaDeLaSemana)
   ) {
-    return { abre: false, motivo: "La zona no abre ese día de la semana." };
+    return { abre: false, motivo: tx("La zona no abre ese día de la semana.") };
   }
 
   // Sin horario no hay franjas que ofrecer. Antes la grilla salía vacía sin
@@ -75,7 +76,7 @@ export function horarioDelDia(datos: {
     return {
       abre: false,
       motivo:
-        "Esta zona todavía no tiene horario. La administración lo pone en la configuración de la zona.",
+        tx("Esta zona todavía no tiene horario. La administración lo pone en la configuración de la zona."),
     };
   }
 

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Image, Pressable, Text, View, type ImageSourcePropType } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -57,20 +58,20 @@ export function PorteriaResumen() {
     },
     {
       clave: "correspondencia",
-      titulo: "Correspondencia",
+      titulo: tx("Correspondencia"),
       imagen: imagenCorrespondencia,
       accion: () => navigateToRoute(navigation, "Correspondencia"),
     },
     {
       clave: "zonas",
-      titulo: "Zonas Comunes",
+      titulo: tx("Zonas Comunes"),
       imagen: imagenZonas,
       accion: () => navigateToRoute(navigation, "ZonasComunes"),
     },
     {
       // Los que la administración dirige a la portería (15/10/2026, hueco 31).
       clave: "anuncios",
-      titulo: "Anuncios",
+      titulo: tx("Anuncios"),
       imagen: imagenAnuncios,
       accion: () => navigateToRoute(navigation, "Anuncios"),
     },
@@ -104,7 +105,7 @@ export function PorteriaResumen() {
         >
           <Text style={{ fontSize: 12 }}>🛡️</Text>
           <Text className="text-xs font-semibold text-gray-500 uppercase tracking-widest">
-            Portería
+            {tx("Portería")}
           </Text>
         </View>
       </View>

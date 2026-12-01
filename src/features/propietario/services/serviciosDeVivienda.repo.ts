@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { paisPorDefecto } from "@/shared/constants";
 
@@ -122,6 +123,6 @@ export async function borrarServicioDeVivienda(id: string): Promise<void> {
     servicio seguía en la lista (13/10/2026).
   */
   if (!data?.length) {
-    throw new Error("No tienes permiso para eliminar ese servicio.");
+    throw new Error(tx("No tienes permiso para eliminar ese servicio."));
   }
 }

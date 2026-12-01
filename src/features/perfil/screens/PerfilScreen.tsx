@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
@@ -76,7 +77,7 @@ export function PerfilScreen() {
               name="person"
               size={64}
               color={theme.colors.primary}
-              accessibilityLabel="Foto de perfil"
+              accessibilityLabel={tx("Foto de perfil")}
             />
           </View>
           {/*
@@ -95,7 +96,7 @@ export function PerfilScreen() {
           fullWidth
           onPress={() => navigation.navigate("Configuracion")}
         >
-          Configuración
+          {tx("Configuración")}
         </Button>
       </View>
 
@@ -110,7 +111,7 @@ export function PerfilScreen() {
             />
             <PerfilAccionCard
               icon={iconSOS}
-              label="S.O.S"
+              label={tx("S.O.S")}
               onPress={() => navigation.navigate("SOS")}
             />
           </View>
@@ -120,16 +121,12 @@ export function PerfilScreen() {
             className="flex-row gap-2.5 p-3.5 rounded-xl"
             style={{ backgroundColor: theme.colors.warningLight }}
           >
-            <Text style={{ fontSize: 18, marginTop: 1 }}>ℹ️</Text>
+            <Text style={{ fontSize: 18, marginTop: 1 }}>{tx("ℹ️")}</Text>
             <Text
               className="flex-1 text-xs"
               style={{ color: theme.colors.iconAmberDark, lineHeight: 18 }}
             >
-              El botón de S.O.S activa una alarma sonora en la aplicación que
-              reciben el personal de seguridad de turno y la administración. Si
-              la activa un huésped, también se entera su anfitrión. Se brindan
-              los datos de la persona que activó la alarma: departamento, nombre
-              y demás datos relevantes.
+              {tx("El botón de S.O.S activa una alarma sonora en la aplicación que reciben el personal de seguridad de turno y la administración. Si la activa un huésped, también se entera su anfitrión. Se brindan los datos de la persona que activó la alarma: departamento, nombre y demás datos relevantes.")}
             </Text>
           </View>
           {/* El historial (15/10/2026): abrirlo no activa nada. */}
@@ -142,7 +139,7 @@ export function PerfilScreen() {
               className="text-sm font-semibold"
               style={{ color: theme.colors.primary }}
             >
-              Ver el historial de S.O.S. ›
+              {tx("Ver el historial de S.O.S. ›")}
             </Text>
           </Pressable>
         </>
@@ -161,7 +158,7 @@ export function PerfilScreen() {
       {!esGuardia && (
         <SegunLaCarga
           estado={aliasForm.carga}
-          texto="tu alias"
+          texto={tx("tu alias")}
           forma="formulario"
           cuantos={2}
           enLinea
@@ -184,12 +181,12 @@ export function PerfilScreen() {
             barra de arriba (pedido del cliente, 06/11/2026). */}
         <PerfilOpcionFila
           emoji="🎧"
-          label="Soporte"
+          label={tx("Soporte")}
           onPress={() => navigation.navigate("Soporte")}
         />
         <PerfilOpcionFila
           emoji="🚪"
-          label="Cerrar sesión"
+          label={tx("Cerrar sesión")}
           onPress={handleCerrarSesion}
         />
       </View>

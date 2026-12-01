@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, haciaLaBase } from "@/shared/utils/reloj.util";
 
@@ -30,7 +31,7 @@ export async function activarSos(params: {
 }): Promise<AlarmaActivada> {
   const { data: sesion } = await supabase.auth.getUser();
   const usuarioId = sesion.user?.id;
-  if (!usuarioId) throw new Error("No hay sesión activa");
+  if (!usuarioId) throw new Error(tx("No hay sesión activa"));
 
   const { data, error } = await supabase
     .from("alarma_sos")
@@ -67,7 +68,7 @@ export async function cerrarSos(
 ): Promise<void> {
   const { data: sesion } = await supabase.auth.getUser();
   const usuarioId = sesion.user?.id;
-  if (!usuarioId) throw new Error("No hay sesión activa");
+  if (!usuarioId) throw new Error(tx("No hay sesión activa"));
 
   const { error } = await supabase
     .from("alarma_sos")

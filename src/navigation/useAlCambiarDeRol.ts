@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useRef } from "react";
 import { useAuthStore } from "@/stores/auth-store";
 import { useUIStore } from "@/stores";
@@ -35,6 +36,6 @@ export function useAlCambiarDeRol() {
     if (!conPlataforma) irAlInicio();
     useUIStore
       .getState()
-      .addToast(`Cambiaste al rol ${PRESENTACION_DE_ROL[rolActivo].titulo}`, "success");
+      .addToast(tx`Cambiaste al rol ${PRESENTACION_DE_ROL[rolActivo].titulo}`, "success");
   }, [rolActivo]);
 }

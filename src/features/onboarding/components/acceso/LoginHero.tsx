@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, Text, Image } from "react-native";
 
 const fondoOnboarding = require("@/assets/branding/fondo-onboarding-3.jpg");
@@ -21,7 +22,7 @@ export function LoginHero() {
       />
       <View className="p-4 gap-3.5">
         <Text className="text-base font-semibold text-gray-900 text-center leading-5">
-          Tu app gratuita para llevar tus relaciones vecinales
+          {tx("Tu app gratuita para llevar tus relaciones vecinales")}
         </Text>
       </View>
     </View>

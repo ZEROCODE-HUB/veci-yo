@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useRef, useState } from "react";
 import { View, Text, Pressable, FlatList } from "react-native";
@@ -41,7 +42,7 @@ export function Select({
   options,
   onChange,
   placeholder = "Elegir…",
-  textoSinOpciones = "No hay opciones para elegir",
+  textoSinOpciones = tx("No hay opciones para elegir"),
   error,
 }: SelectProps) {
   const [open, setOpen] = useState(false);

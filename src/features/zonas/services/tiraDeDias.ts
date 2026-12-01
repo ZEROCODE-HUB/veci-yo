@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { ahora, formatDateInput } from "@/shared/utils";
 /**
  * Los días que ofrece la tira de la pantalla de una zona.
@@ -102,6 +103,6 @@ export function diaEnLetra(fecha: Date, hoy: Date = ahora()): string {
   const iso = enISO(fecha);
   const largo = `${DIAS_LARGOS[fecha.getDay()]} ${fecha.getDate()} de ${MESES[fecha.getMonth()]}`;
   if (iso === dHoy.iso) return `Hoy, ${largo}`;
-  if (iso === dManana.iso) return `Mañana, ${largo}`;
+  if (iso === dManana.iso) return tx`Mañana, ${largo}`;
   return largo.charAt(0).toUpperCase() + largo.slice(1);
 }

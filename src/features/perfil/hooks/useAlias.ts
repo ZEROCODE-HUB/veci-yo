@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores/auth-store";
@@ -46,7 +47,7 @@ export function useAlias() {
         datos: { alias, usaEnCuadroHonor },
       }),
     onSuccess: () => {
-      addToast("Alias actualizado", "success");
+      addToast(tx("Alias actualizado"), "success");
       queryClient.invalidateQueries({ queryKey: ["perfil", "alias"] });
     },
     onError: (error: Error) => addToast(error.message, "error"),

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -53,12 +54,12 @@ export function InvitacionesPendientes() {
   const vivienda = useMutation({
     mutationFn: (acepta: boolean) => responderInvitacion(abierta ?? "", acepta),
     onSuccess: alTerminar,
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo responder la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo responder la invitación")), "error"),
   });
   const delEspacio = useMutation({
     mutationFn: (acepta: boolean) => responderEspacio(espacio?.id ?? "", acepta),
     onSuccess: alTerminar,
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo responder"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo responder")), "error"),
   });
 
   if (lista.length === 0) return null;
@@ -78,8 +79,8 @@ export function InvitacionesPendientes() {
         >
           <Text className="flex-1 text-sm" style={{ color: theme.colors.badgeAmberText }}>
             {inv.aceptada
-              ? `Te falta responder lo que va con Torre ${inv.torre} · Depto ${inv.unidad}.`
-              : `Recibiste una invitación a una propiedad: Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
+              ? tx`Te falta responder lo que va con Torre ${inv.torre} · Depto ${inv.unidad}.`
+              : tx`Recibiste una invitación a una propiedad: Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
           </Text>
           <Button
             size="sm"
@@ -88,7 +89,7 @@ export function InvitacionesPendientes() {
               setAbierta(inv.id);
             }}
           >
-            Ver
+            {tx("Ver")}
           </Button>
         </View>
       ))}
@@ -96,19 +97,19 @@ export function InvitacionesPendientes() {
       <Modal
         visible={Boolean(actual)}
         onClose={() => setAbierta(null)}
-        title={espacio ? nombreDelEspacio : "Invitación a una propiedad"}
+        title={espacio ? nombreDelEspacio : tx("Invitación a una propiedad")}
       >
         {actual && !actual.aceptada ? (
           <View className="gap-3">
             <Text className="text-sm text-gray-900">
-              {`Edificio: ${actual.edificio}\nTorre ${actual.torre} · Depto ${actual.unidad}`}
+              {tx`Edificio: ${actual.edificio}\nTorre ${actual.torre} · Depto ${actual.unidad}`}
             </Text>
             {actual.invitadaPor ? (
-              <Text className="text-xs text-gray-500">{`Te invitó: ${actual.invitadaPor}`}</Text>
+              <Text className="text-xs text-gray-500">{tx`Te invitó: ${actual.invitadaPor}`}</Text>
             ) : null}
             {actual.espacios.length > 0 ? (
               <Text className="text-xs text-gray-500">
-                {`Va con ${actual.espacios.length} ${actual.espacios.length === 1 ? "espacio" : "espacios"} (estacionamiento o depósito) que aceptarás aparte.`}
+                {tx`Va con ${actual.espacios.length} ${actual.espacios.length === 1 ? tx("espacio") : tx("espacios")} (estacionamiento o depósito) que aceptarás aparte.`}
               </Text>
             ) : null}
             <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.bgMuted }}>
@@ -117,7 +118,7 @@ export function InvitacionesPendientes() {
             <Checkbox
               checked={aceptoTerminos}
               onChange={setAceptoTerminos}
-              label="Acepto los términos y condiciones"
+              label={tx("Acepto los términos y condiciones")}
             />
             <Button
               fullWidth
@@ -125,10 +126,10 @@ export function InvitacionesPendientes() {
               loading={vivienda.isPending}
               onPress={() => vivienda.mutate(true)}
             >
-              Aceptar la invitación
+              {tx("Aceptar la invitación")}
             </Button>
             <Button variant="secondary" fullWidth disabled={ocupado} onPress={() => vivienda.mutate(false)}>
-              No es mía, rechazar
+              {tx("No es mía, rechazar")}
             </Button>
           </View>
         ) : null}
@@ -136,7 +137,7 @@ export function InvitacionesPendientes() {
         {actual && espacio ? (
           <View className="gap-3">
             <Text className="text-sm text-gray-900">
-              {`${nombreDelEspacio}${espacio.ubicacion ? ` · ${espacio.ubicacion}` : ""}\nDe Torre ${actual.torre} · Depto ${actual.unidad}`}
+              {tx`${nombreDelEspacio}${espacio.ubicacion ? ` · ${espacio.ubicacion}` : ""}\nDe Torre ${actual.torre} · Depto ${actual.unidad}`}
             </Text>
             <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.bgMuted }}>
               <Text className="text-xs text-gray-700">{espacio.terminos ?? ""}</Text>
@@ -144,7 +145,7 @@ export function InvitacionesPendientes() {
             <Checkbox
               checked={aceptoTerminos}
               onChange={setAceptoTerminos}
-              label="Acepto los términos y condiciones"
+              label={tx("Acepto los términos y condiciones")}
             />
             <Button
               fullWidth
@@ -152,12 +153,12 @@ export function InvitacionesPendientes() {
               loading={delEspacio.isPending}
               onPress={() => delEspacio.mutate(true)}
             >
-              Aceptar
+              {tx("Aceptar")}
             </Button>
             <Button variant="secondary" fullWidth disabled={ocupado} onPress={() => delEspacio.mutate(false)}>
-              No lo acepto
+              {tx("No lo acepto")}
             </Button>
-            <Text className="text-xs text-gray-500">Si no lo aceptas, no queda asignado a tu vivienda.</Text>
+            <Text className="text-xs text-gray-500">{tx("Si no lo aceptas, no queda asignado a tu vivienda.")}</Text>
           </View>
         ) : null}
       </Modal>

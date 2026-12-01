@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { TIPO_DOCUMENTO } from "@/shared/constants";
 import { useLista } from "@/shared/hooks/useLista";
@@ -129,7 +130,7 @@ export function ReservaGuardiaDetail({
             color={theme.colors.primary}
           />
           <Text className="text-sm font-semibold text-primary">
-            {esHuespedTemporal ? "Volver a reservas" : "Volver a visitas"}
+            {esHuespedTemporal ? tx("Volver a reservas") : tx("Volver a visitas")}
           </Text>
         </Pressable>
 
@@ -150,7 +151,7 @@ export function ReservaGuardiaDetail({
                 className="text-base font-bold text-gray-900"
                 numberOfLines={1}
               >
-                {item.reserva ? `Reserva ${item.reserva}` : item.nombre}
+                {item.reserva ? tx`Reserva ${item.reserva}` : item.nombre}
               </Text>
               <Text className="text-sm text-gray-500" numberOfLines={1}>
                 {[item.torre, item.depto].filter(Boolean).join(" · ")}
@@ -163,17 +164,17 @@ export function ReservaGuardiaDetail({
           <View className="flex-row flex-wrap gap-x-5 gap-y-2 px-4 pb-3">
             <Dato
               icono="calendar-outline"
-              etiqueta="Desde"
+              etiqueta={tx("Desde")}
               valor={item.fechaDesde}
             />
             <Dato
               icono="calendar-outline"
-              etiqueta="Hasta"
+              etiqueta={tx("Hasta")}
               valor={item.fechaHasta}
             />
             <Dato
               icono="people-outline"
-              etiqueta={esHuespedTemporal ? "Huéspedes" : "Personas"}
+              etiqueta={esHuespedTemporal ? tx("Huéspedes") : tx("Personas")}
               valor={String(guests.length)}
             />
           </View>
@@ -182,7 +183,7 @@ export function ReservaGuardiaDetail({
             <View className="px-4 pb-3">
               <Dato
                 icono="person-outline"
-                etiqueta="Responsable"
+                etiqueta={tx("Responsable")}
                 valor={nombreCompletoDeLaVisita(item)}
               />
             </View>
@@ -214,7 +215,7 @@ export function ReservaGuardiaDetail({
             {item.tieneVehiculo && (
               <Pastilla
                 icono="car-outline"
-                texto={placas || "Con vehículo"}
+                texto={placas || tx("Con vehículo")}
                 fondo={theme.colors.borderLight}
                 color={theme.colors.textSecondary}
               />
@@ -230,7 +231,7 @@ export function ReservaGuardiaDetail({
             ) : item.traeMascota ? (
               <Pastilla
                 icono="paw-outline"
-                texto="Trae mascota"
+                texto={tx("Trae mascota")}
                 fondo={theme.colors.borderLight}
                 color={theme.colors.textSecondary}
               />
@@ -240,8 +241,8 @@ export function ReservaGuardiaDetail({
                 icono="car-outline"
                 texto={
                   lugaresDisponibles === 1
-                    ? "1 lugar libre"
-                    : `${lugaresDisponibles} lugares libres`
+                    ? tx("1 lugar libre")
+                    : tx`${lugaresDisponibles} lugares libres`
                 }
                 fondo={theme.colors.successSoft}
                 color={theme.colors.success}
@@ -305,8 +306,8 @@ export function ReservaGuardiaDetail({
                             ? TIPO_DOCUMENTO[guest.tipoDocumento]
                             : "Documento"
                         } declarado`
-                      : "Sin documento declarado"}
-                    {guest.esMenor ? " · Menor de edad" : ""}
+                      : tx("Sin documento declarado")}
+                    {guest.esMenor ? ` ${tx("· Menor de edad")}` : ""}
                   </Text>
                   {/*
                     Con quien viene el niño. Hasta el 03/10/2026 aqui ponia
@@ -326,9 +327,9 @@ export function ReservaGuardiaDetail({
                   {Boolean(guest.esMenor && (esHuespedTemporal || guest.responsableId)) && (
                     <Text className="text-xs text-gray-500" numberOfLines={1}>
                       {guest.responsableId
-                        ? `Responde por él: ${
+                        ? tx`Responde por él: ${
                             guests.find((o) => o.uuid === guest.responsableId)
-                              ?.nombre ?? "alguien de la reserva"
+                              ?.nombre ?? tx("alguien de la reserva")
                           }${
                             guest.parentesco
                               ? ` · ${parentescos.etiquetaDe(guest.parentesco)}`
@@ -339,11 +340,11 @@ export function ReservaGuardiaDetail({
                             (guest.parentesco === "tutor_legal" ||
                               guest.parentesco === "otro")
                               ? guest.tieneAutorizacion
-                                ? " · con autorización"
-                                : " · SIN autorización"
+                                ? ` ${tx("· con autorización")}`
+                                : ` ${tx("· SIN autorización")}`
                               : ""
                           }`
-                        : "Sin responsable declarado"}
+                        : tx("Sin responsable declarado")}
                     </Text>
                   )}
                 </View>
@@ -370,8 +371,8 @@ export function ReservaGuardiaDetail({
                     />
                     <Text className="text-xs text-gray-500">
                       {guest.fotoDePorteria
-                        ? "Foto de portería guardada"
-                        : "Sin foto de portería todavía"}
+                        ? tx("Foto de portería guardada")
+                        : tx("Sin foto de portería todavía")}
                     </Text>
                   </View>
                   {guest.ciVerificado && (
@@ -382,7 +383,7 @@ export function ReservaGuardiaDetail({
                         color={theme.colors.success}
                       />
                       <Text className="text-xs font-semibold text-green-700">
-                        Documento verificado en portería
+                        {tx("Documento verificado en portería")}
                       </Text>
                     </View>
                   )}
@@ -430,7 +431,7 @@ export function ReservaGuardiaDetail({
                       style={{ backgroundColor: theme.colors.warningLight }}
                     >
                       <Text className="text-sm font-semibold text-amber-800">
-                        👶 Confirmar al menor con su documento
+                        {tx("👶 Confirmar al menor con su documento")}
                       </Text>
                     </Pressable>
                   ) : null}
@@ -446,7 +447,7 @@ export function ReservaGuardiaDetail({
                       className="py-1 items-center"
                     >
                       <Text className="text-xs font-semibold text-primary underline">
-                        Cambiar lo anotado sobre el menor
+                        {tx("Cambiar lo anotado sobre el menor")}
                       </Text>
                     </Pressable>
                   ) : null}
@@ -459,8 +460,8 @@ export function ReservaGuardiaDetail({
                   <View className="flex-row items-center justify-between">
                     <Text className="shrink text-sm text-gray-900">
                       {bloqueo?.seVerificaAqui
-                        ? "Registrar llegada (verifica su documento)"
-                        : "Registrar llegada"}
+                        ? tx("Registrar llegada (verifica su documento)")
+                        : tx("Registrar llegada")}
                     </Text>
                     <Toggle
                       value={Boolean(guest.llego)}
@@ -481,7 +482,7 @@ export function ReservaGuardiaDetail({
                   */}
                   <View className="flex-row items-center justify-between">
                     <Text className="shrink text-sm text-gray-900">
-                      Registrar salida
+                      {tx("Registrar salida")}
                     </Text>
                     <Toggle
                       value={Boolean(guest.horaSalida)}
@@ -504,12 +505,12 @@ export function ReservaGuardiaDetail({
                   ) : null}
                   <View className="flex-row gap-2">
                     <HoraCampo
-                      label="Ingreso"
+                      label={tx("Ingreso")}
                       value={guest.horaIngreso}
                       onPress={() => setTimePicker({ index, field: "arrival" })}
                     />
                     <HoraCampo
-                      label="Salida"
+                      label={tx("Salida")}
                       value={guest.horaSalida}
                       showWarning={Boolean(guest.horaSalida)}
                       onPress={() =>
@@ -558,7 +559,7 @@ export function ReservaGuardiaDetail({
                       className="text-sm font-semibold text-gray-700"
                       numberOfLines={1}
                     >
-                      Estacionamiento y vehículo
+                      {tx("Estacionamiento y vehículo")}
                     </Text>
                   </Pressable>
                 )}
@@ -570,7 +571,7 @@ export function ReservaGuardiaDetail({
                     className="text-sm font-semibold text-primary"
                     numberOfLines={1}
                   >
-                    Ver detalles
+                    {tx("Ver detalles")}
                   </Text>
                   <Ionicons
                     name="chevron-forward"
@@ -600,7 +601,7 @@ export function ReservaGuardiaDetail({
           <Modal
             visible
             onClose={() => setPorVerificar(null)}
-            title="Registro de entrada"
+            title={tx("Registro de entrada")}
           >
             <EntradaDelHuesped
               persona={guests[porVerificar]}

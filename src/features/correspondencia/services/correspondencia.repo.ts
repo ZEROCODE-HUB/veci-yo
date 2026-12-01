@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { CorrespondenciaItem } from "@/shared/types";
 import type { Database } from "@/shared/types/database.types";
@@ -425,7 +426,7 @@ export async function cambiarEstadoCorrespondencia(
     .select("id");
   if (error) throw error;
   if (!actualizadas?.length) {
-    throw new Error("No tienes permiso para cambiar ese envío.");
+    throw new Error(tx("No tienes permiso para cambiar ese envío."));
   }
 
   /*
@@ -467,7 +468,7 @@ export async function eliminarCorrespondencia(uuid: string) {
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para eliminar ese registro.");
+    throw new Error(tx("No tienes permiso para eliminar ese registro."));
   }
 }
 

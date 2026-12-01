@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -56,7 +57,7 @@ export function CommsFab() {
         <Pressable
           style={{ position: "absolute", inset: 0, zIndex: 98 }}
           onPress={() => setExpanded(false)}
-          accessibilityLabel="Cerrar el menú"
+          accessibilityLabel={tx("Cerrar el menú")}
         />
       )}
       <View
@@ -94,7 +95,7 @@ export function CommsFab() {
         )}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={expanded ? "Cerrar el menú" : "Chat y llamadas"}
+          accessibilityLabel={expanded ? tx("Cerrar el menú") : tx("Chat y llamadas")}
           onPress={() => setExpanded(!expanded)}
           style={{
             width: 56,

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,32 +32,32 @@ export function ProrrogaTurnoScreen() {
   const responder = useMutation({
     mutationFn: (acepta: boolean) => resolverProrroga(id, acepta),
     onSuccess: (_d, acepta) => {
-      addToast(acepta ? "Prórroga aceptada" : "Prórroga rechazada", "success");
+      addToast(acepta ? tx("Prórroga aceptada") : tx("Prórroga rechazada"), "success");
       void client.invalidateQueries({ queryKey: clave });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo responder la prórroga"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo responder la prórroga")), "error"),
   });
 
   const p = detalle.data;
   return (
     <ScreenLayout withScroll>
-      {detalle.isLoading ? <Cargando variante="enLinea" texto="la prórroga" /> : null}
+      {detalle.isLoading ? <Cargando variante="enLinea" texto={tx("la prórroga")} /> : null}
       {detalle.isError ? (
         <Text className="text-sm text-gray-500">
-          {mensajeDeError(detalle.error, "No se pudo cargar la prórroga")}
+          {mensajeDeError(detalle.error, tx("No se pudo cargar la prórroga"))}
         </Text>
       ) : null}
       {detalle.isSuccess && !p ? (
-        <Text className="text-sm text-gray-500">Esta prórroga ya no está disponible.</Text>
+        <Text className="text-sm text-gray-500">{tx("Esta prórroga ya no está disponible.")}</Text>
       ) : null}
       {p ? (
         <View className="gap-3 rounded-2xl p-4" style={{ backgroundColor: theme.colors.bgCard }}>
-          <Text className="text-base font-bold text-gray-900">Solicitud de prórroga</Text>
-          <Text className="text-sm text-gray-900">{`Guardia: ${p.guardia}`}</Text>
-          <Text className="text-sm text-gray-900">{`Hasta: ${p.hastaHora} del ${p.hastaFecha}`}</Text>
-          <Text className="text-sm text-gray-900">{`Motivo: ${p.motivo}`}</Text>
+          <Text className="text-base font-bold text-gray-900">{tx("Solicitud de prórroga")}</Text>
+          <Text className="text-sm text-gray-900">{tx`Guardia: ${p.guardia}`}</Text>
+          <Text className="text-sm text-gray-900">{tx`Hasta: ${p.hastaHora} del ${p.hastaFecha}`}</Text>
+          <Text className="text-sm text-gray-900">{tx`Motivo: ${p.motivo}`}</Text>
           <Text className="text-xs text-gray-500">
-            {`Pedida el ${p.pedidaFecha} a las ${p.pedidaHora} · ${ESTADO[p.estado] ?? p.estado}`}
+            {tx`Pedida el ${p.pedidaFecha} a las ${p.pedidaHora} · ${ESTADO[p.estado] ?? p.estado}`}
           </Text>
           {p.estado === "pendiente" && rolActivo === "administrador" ? (
             <View className="flex-row gap-2">
@@ -67,7 +68,7 @@ export function ProrrogaTurnoScreen() {
                   disabled={responder.isPending}
                   onPress={() => responder.mutate(false)}
                 >
-                  Rechazar
+                  {tx("Rechazar")}
                 </Button>
               </View>
               <View className="flex-1">
@@ -77,7 +78,7 @@ export function ProrrogaTurnoScreen() {
                   loading={responder.isPending}
                   onPress={() => responder.mutate(true)}
                 >
-                  Aceptar
+                  {tx("Aceptar")}
                 </Button>
               </View>
             </View>

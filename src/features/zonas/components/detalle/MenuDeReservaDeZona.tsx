@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { BottomSheet, BottomSheetOption } from "@/shared/components";
 import { useUIStore } from "@/stores/ui-store";
@@ -26,14 +27,14 @@ export function MenuDeReservaDeZona({ zona: z }: { zona: DetalleDeZona }) {
       {z.esGuardia ? (
         <>
           <BottomSheetOption
-            label="Editar personas en la reserva"
+            label={tx("Editar personas en la reserva")}
             onPress={() => {
               if (item) z.openPeople(item);
               cerrar();
             }}
           />
           <BottomSheetOption
-            label="Añadir incidencia"
+            label={tx("Añadir incidencia")}
             onPress={() => {
               z.setIncidenciaItem(item);
               z.setIncidenciaTexto("");
@@ -43,7 +44,7 @@ export function MenuDeReservaDeZona({ zona: z }: { zona: DetalleDeZona }) {
           {/* No sale en una ya cancelada. */}
           {item?.estado !== "Cancelado" ? (
             <BottomSheetOption
-              label="Cancelar reserva"
+              label={tx("Cancelar reserva")}
               variant="danger"
               onPress={() => {
                 z.setDeleteItem(item);
@@ -71,10 +72,10 @@ export function MenuDeReservaDeZona({ zona: z }: { zona: DetalleDeZona }) {
                 */
                 label={
                   z.enviandoComprobante
-                    ? "Subiendo el comprobante…"
+                    ? tx("Subiendo el comprobante…")
                     : item.comprobante
-                      ? "Cambiar el comprobante de pago"
-                      : "Enviar comprobante de pago"
+                      ? tx("Cambiar el comprobante de pago")
+                      : tx("Enviar comprobante de pago")
                 }
                 disabled={z.enviandoComprobante}
                 onPress={() => {
@@ -85,7 +86,7 @@ export function MenuDeReservaDeZona({ zona: z }: { zona: DetalleDeZona }) {
                       if (archivo) z.enviarComprobante({ reservaUuid, archivo });
                     })
                     .catch((e: unknown) =>
-                      addToast(mensajeDeError(e, "No se pudo abrir el archivo"), "error"),
+                      addToast(mensajeDeError(e, tx("No se pudo abrir el archivo")), "error"),
                     );
                 }}
               />
@@ -96,7 +97,7 @@ export function MenuDeReservaDeZona({ zona: z }: { zona: DetalleDeZona }) {
                 es lo correcto --una reserva cancelada es una constancia, y la
                 franja se libera igual--.
               */
-              label="Cancelar reserva"
+              label={tx("Cancelar reserva")}
               variant="danger"
               onPress={() => {
                 z.setDeleteItem(item);

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { TIPO_LABELS } from "../constants";
 import type { VisitaItem } from "@/shared/types";
@@ -106,9 +107,9 @@ export function visitDateLabel(item: VisitaItem): string {
         para lo anterior a que se guardara la marca.
       */
       const dia = personWithEntry.fechaIngreso || item.fechaDesde || "";
-      return `Ingresó el ${dia} a las ${personWithEntry.horaIngreso}`;
+      return tx`Ingresó el ${dia} a las ${personWithEntry.horaIngreso}`;
     }
-    return `Visitó el ${item.fechaDesde || ""}`;
+    return tx`Visitó el ${item.fechaDesde || ""}`;
   }
   return `${item.fechaDesde || ""}${item.fechaHasta ? ` a ${item.fechaHasta}` : ""}`;
 }
@@ -116,14 +117,14 @@ export function visitDateLabel(item: VisitaItem): string {
 export function authorizationLabel(item: VisitaItem): string | null {
   if (item.autorizadoPor) {
     if (item.autorizadoPorRol === "guardia") {
-      return `Autorizado por guardia de seguridad ${item.autorizadoPor}`;
+      return tx`Autorizado por guardia de seguridad ${item.autorizadoPor}`;
     }
     if (item.autorizadoPorRol === "administrador") {
-      return `Autorizado por administrador ${item.autorizadoPor}`;
+      return tx`Autorizado por administrador ${item.autorizadoPor}`;
     }
-    return `Autorizado por ${item.autorizadoPor}`;
+    return tx`Autorizado por ${item.autorizadoPor}`;
   }
-  return item.registradoPor ? `Registrado por ${item.registradoPor}` : null;
+  return item.registradoPor ? tx`Registrado por ${item.registradoPor}` : null;
 }
 
 export function visitTypeLabel(type: VisitaItem["tipo"]): string {
@@ -181,7 +182,7 @@ export function obtenerEstadoCheckin(
 
   if (dias > 0) {
     return {
-      label: dias === 1 ? "Check-in mañana" : `Faltan ${dias} días para check-in`,
+      label: dias === 1 ? tx("Check-in mañana") : tx`Faltan ${dias} días para check-in`,
       color: dias <= diasDeAlerta ? theme.colors.danger : theme.colors.secondary,
       background:
         dias <= diasDeAlerta ? theme.colors.dangerLight : theme.colors.secondaryLight,
@@ -190,7 +191,7 @@ export function obtenerEstadoCheckin(
 
   if (dias === 0) {
     return {
-      label: "Hoy es check-in",
+      label: tx("Hoy es check-in"),
       color: theme.colors.secondary,
       background: theme.colors.secondaryLight,
     };
@@ -201,15 +202,15 @@ export function obtenerEstadoCheckin(
     return {
       label:
         diasTranscurridos === 1
-          ? "El check-out se realizó hace 1 día"
-          : `El check-out se realizó hace ${diasTranscurridos} días`,
+          ? tx("El check-out se realizó hace 1 día")
+          : tx`El check-out se realizó hace ${diasTranscurridos} días`,
       color: theme.colors.textSecondary,
       background: theme.colors.bgMuted,
     };
   }
 
   return {
-    label: `Check-in fue hace ${Math.abs(dias)} días`,
+    label: tx`Check-in fue hace ${Math.abs(dias)} días`,
     color: theme.colors.secondary,
     background: theme.colors.secondaryLight,
   };

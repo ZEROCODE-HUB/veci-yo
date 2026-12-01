@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -67,8 +68,7 @@ export function CuantosVienen({
         style={{ backgroundColor: theme.colors.bgMuted }}
       >
         <Text className="text-sm text-gray-600">
-          {registradas} {registradas === 1 ? "persona" : "personas"} ·
-          preregistro cerrado
+          {tx`${registradas} ${registradas === 1 ? tx("persona") : tx("personas")} · preregistro cerrado`}
         </Text>
       </View>
     );
@@ -99,15 +99,15 @@ export function CuantosVienen({
               (cliente, 16/10/2026): lo que hay es cuántas van registradas.
             */}
             {previstas
-              ? `${registradas} de ${previstas} personas`
-              : `Sin número fijado · ${registradas} ${registradas === 1 ? "registrada" : "registradas"}`}
+              ? tx`${registradas} de ${previstas} personas`
+              : tx`Sin número fijado · ${registradas} ${registradas === 1 ? tx("registrada") : tx("registradas")}`}
             {menores > 0
-              ? ` · ${menores} menor${menores === 1 ? "" : "es"}`
+              ? tx` · ${menores} menor${menores === 1 ? "" : "es"}`
               : ""}
           </Text>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Cambiar cuántas personas vienen"
+            accessibilityLabel={tx("Cambiar cuántas personas vienen")}
             onPress={() => setEditando(true)}
             className="flex-row items-center gap-1 py-1 px-2"
           >
@@ -116,13 +116,13 @@ export function CuantosVienen({
               className="text-xs font-semibold"
               style={{ color: theme.colors.secondary }}
             >
-              Cambiar
+              {tx("Cambiar")}
             </Text>
           </Pressable>
         </View>
         {faltan > 0 ? (
           <Text className="text-xs leading-5 text-gray-600">
-            {`${faltan === 1 ? "La otra persona se registra" : `Las otras ${faltan} se registran`} desde el enlace del huésped, no hace falta que las cargues tú. Hasta que estén todas no puede terminar su preregistro; si al final vienen menos, cambia el número aquí.`}
+            {tx`${faltan === 1 ? tx("La otra persona se registra") : tx`Las otras ${faltan} se registran`} desde el enlace del huésped, no hace falta que las cargues tú. Hasta que estén todas no puede terminar su preregistro; si al final vienen menos, cambia el número aquí.`}
           </Text>
         ) : null}
         {/*
@@ -132,8 +132,8 @@ export function CuantosVienen({
         {!previstas ? (
           <Text className="text-xs leading-5 text-gray-600">
             {registradas === 1
-              ? "Por ahora solo está el titular. Él agrega a quienes vienen con él desde su enlace, hasta el aforo del alojamiento."
-              : "El titular agrega a quienes vienen con él desde su enlace, hasta el aforo del alojamiento."}
+              ? tx("Por ahora solo está el titular. Él agrega a quienes vienen con él desde su enlace, hasta el aforo del alojamiento.")
+              : tx("El titular agrega a quienes vienen con él desde su enlace, hasta el aforo del alojamiento.")}
           </Text>
         ) : null}
       </View>
@@ -154,8 +154,8 @@ export function CuantosVienen({
     >
       <Contador
         emoji="👥"
-        label="Personas"
-        ayuda="Incluye al titular de la reserva."
+        label={tx("Personas")}
+        ayuda={tx("Incluye al titular de la reserva.")}
         valor={cuantas}
         /*
           No por debajo de las que ya estan registradas: bajarlo no borra a
@@ -171,8 +171,8 @@ export function CuantosVienen({
       <View style={{ height: 1, backgroundColor: theme.colors.borderLight }} />
       <Contador
         emoji="👶"
-        label="Menores"
-        ayuda="De las personas de arriba, cuántas son menores de edad."
+        label={tx("Menores")}
+        ayuda={tx("De las personas de arriba, cuántas son menores de edad.")}
         valor={cuantosMenores}
         maximo={Math.max(0, cuantas - 1)}
         onCambiar={setCuantosMenores}
@@ -188,7 +188,7 @@ export function CuantosVienen({
               if (resultado !== false) setEditando(false);
             }}
           >
-            {guardando ? "Guardando…" : "Guardar"}
+            {guardando ? tx("Guardando…") : tx("Guardar")}
           </Button>
         </View>
         <Button
@@ -199,7 +199,7 @@ export function CuantosVienen({
             setEditando(false);
           }}
         >
-          Cancelar
+          {tx("Cancelar")}
         </Button>
       </View>
     </View>

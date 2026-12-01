@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * El índice de votación de un departamento, en % del edificio (18/11/2026,
  * pedido del cliente): «el 100 % se divide entre las propiedades».
@@ -19,10 +20,10 @@ export function leerIndiceDeVotacion(texto: string): number | null {
 export function problemaDelIndice(texto: string): string | null {
   const limpio = texto.trim().replace(",", ".");
   if (limpio === "") return null;
-  if (!/^\d+(\.\d{1,4})?$/.test(limpio)) return "Escribe un porcentaje, por ejemplo 2,5";
+  if (!/^\d+(\.\d{1,4})?$/.test(limpio)) return tx("Escribe un porcentaje, por ejemplo 2,5");
   const n = Number(limpio);
-  if (n <= 0) return "El índice tiene que ser mayor que 0 %";
-  if (n > 100) return "El índice no puede pasar de 100 %";
+  if (n <= 0) return tx("El índice tiene que ser mayor que 0 %");
+  if (n > 100) return tx("El índice no puede pasar de 100 %");
   return null;
 }
 
@@ -42,11 +43,11 @@ export function cuentaDelEdificio(sumaDeLosDemas: number, texto: string): { text
   if (total > 100) {
     return {
       pasa: true,
-      texto: `Con este, el edificio sumaría ${porcentajeParaLeer(total)} % y no puede pasar de 100 %. A este departamento le queda como máximo ${porcentajeParaLeer(queda)} %.`,
+      texto: tx`Con este, el edificio sumaría ${porcentajeParaLeer(total)} % y no puede pasar de 100 %. A este departamento le queda como máximo ${porcentajeParaLeer(queda)} %.`,
     };
   }
   return {
     pasa: false,
-    texto: `Los demás departamentos suman ${porcentajeParaLeer(sumaDeLosDemas)} %. Con este, el edificio quedaría en ${porcentajeParaLeer(total)} % de 100 %.`,
+    texto: tx`Los demás departamentos suman ${porcentajeParaLeer(sumaDeLosDemas)} %. Con este, el edificio quedaría en ${porcentajeParaLeer(total)} % de 100 %.`,
   };
 }

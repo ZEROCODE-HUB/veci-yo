@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -19,57 +20,57 @@ import type { CoadministradorFormValues } from "../types/coadministradores";
 const PERMISSIONS = [
   {
     key: "actualizarResidentes",
-    label: "Gestionar residentes",
+    label: tx("Gestionar residentes"),
     description:
-      "Alta, edición y baja de residentes, inquilinos y propietarios del padrón",
+      tx("Alta, edición y baja de residentes, inquilinos y propietarios del padrón"),
   },
   {
     key: "contestarChat",
-    label: "Responder chats",
-    description: "Responder y gestionar los chats de residentes y de portería",
+    label: tx("Responder chats"),
+    description: tx("Responder y gestionar los chats de residentes y de portería"),
   },
   {
     key: "modificarSeguridad",
-    label: "Gestionar seguridad",
+    label: tx("Gestionar seguridad"),
     description:
-      "Crear y editar guardias, porterías, turnos y personal de vigilancia",
+      tx("Crear y editar guardias, porterías, turnos y personal de vigilancia"),
   },
   {
     key: "modificarCuadroHonor",
-    label: "Administrar cuadro de honor",
+    label: tx("Administrar cuadro de honor"),
     description:
-      "Editar ranking, medallas, logros y reconocimientos por departamento",
+      tx("Editar ranking, medallas, logros y reconocimientos por departamento"),
   },
   {
     key: "visualizarVisitas",
-    label: "Consultar visitas",
+    label: tx("Consultar visitas"),
     description:
-      "Acceso de solo lectura a todas las visitas (familiares, profesionales, huéspedes temporales)",
+      tx("Acceso de solo lectura a todas las visitas (familiares, profesionales, huéspedes temporales)"),
   },
   {
     key: "visualizarCorrespondencia",
-    label: "Consultar correspondencia",
+    label: tx("Consultar correspondencia"),
     description:
-      "Ver toda la paquetería y encomiendas registradas en el edificio",
+      tx("Ver toda la paquetería y encomiendas registradas en el edificio"),
   },
   {
     key: "visualizarZonasComunes",
-    label: "Consultar zonas comunes",
+    label: tx("Consultar zonas comunes"),
     description:
-      "Ver reservas, disponibilidad y ocupación de amenidades (piscina, gimnasio, BBQ, etc.)",
+      tx("Ver reservas, disponibilidad y ocupación de amenidades (piscina, gimnasio, BBQ, etc.)"),
   },
   {
     // Para Claude 175 (30/10/2026): justo debajo de «Consultar zonas comunes».
     key: "aceptarReservasZonas",
-    label: "Aceptar reservas de zonas comunes",
+    label: tx("Aceptar reservas de zonas comunes"),
     description:
-      "Aprobar o rechazar las reservas de zonas comunes que hacen los vecinos",
+      tx("Aprobar o rechazar las reservas de zonas comunes que hacen los vecinos"),
   },
   {
     key: "visualizarEncuestas",
-    label: "Consultar encuestas",
+    label: tx("Consultar encuestas"),
     description:
-      "Ver encuestas activas, historial y resultados de participación",
+      tx("Ver encuestas activas, historial y resultados de participación"),
   },
 ] as const;
 
@@ -156,7 +157,7 @@ export function CoadministradoresScreen() {
       .then((resultado) => {
         closeForm();
         if (resultado.correoEnviado) {
-          addToast("Invitación enviada por correo", "success");
+          addToast(tx("Invitación enviada por correo"), "success");
           return;
         }
         setInvitado(formValue.nombre.trim());
@@ -172,19 +173,17 @@ export function CoadministradoresScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title="Coadministradores" />
+      <PageHeader title={tx("Coadministradores")} />
       <ScrollView className="flex-1" contentContainerClassName="p-4 gap-3">
         <View className="rounded-2xl bg-white p-4">
           <Text className="text-sm leading-5 text-gray-500">
-            Define qué puede hacer cada coadministrador. Activa solo los
-            permisos necesarios para su rol; los permisos de solo lectura no
-            permiten editar.
+            {tx("Define qué puede hacer cada coadministrador. Activa solo los permisos necesarios para su rol; los permisos de solo lectura no permiten editar.")}
           </Text>
         </View>
         <View className="items-end">
           <Button size="sm" onPress={openCreate}>
             <Ionicons name="add" size={18} color={theme.colors.text} />
-            <Text className="ml-1 font-semibold text-gray-900">Agregar</Text>
+            <Text className="ml-1 font-semibold text-gray-900">{tx("Agregar")}</Text>
           </Button>
         </View>
         {/* Mientras se piden, no se afirma que no hay ninguno. */}
@@ -193,8 +192,8 @@ export function CoadministradoresScreen() {
             <Text className="mb-2 text-3xl">{cargando ? "⏳" : "👤"}</Text>
             <Text className="text-sm text-gray-500">
               {cargando
-                ? "Buscando los coadministradores..."
-                : "No hay coadministradores registrados."}
+                ? tx("Buscando los coadministradores...")
+                : tx("No hay coadministradores registrados.")}
             </Text>
           </View>
         ) : (
@@ -233,7 +232,7 @@ export function CoadministradoresScreen() {
                           color: theme.colors.textSecondary,
                         }}
                       >
-                        Invitación sin aceptar
+                        {tx("Invitación sin aceptar")}
                       </Text>
                     )}
                   </View>
@@ -250,7 +249,7 @@ export function CoadministradoresScreen() {
                   <View className="mt-2 flex-row flex-wrap gap-1">
                     {summary.inherited ? (
                       <Text className="text-2xs text-gray-400">
-                        Todos los permisos (heredado)
+                        {tx("Todos los permisos (heredado)")}
                       </Text>
                     ) : (
                       <>
@@ -267,7 +266,7 @@ export function CoadministradoresScreen() {
                         {summary.remaining > 0 && (
                           <View className="rounded-full bg-blue-50 px-2 py-0.5">
                             <Text className="text-2xs text-blue-700">
-                              +{summary.remaining} más
+                              {tx`+${summary.remaining} más`}
                             </Text>
                           </View>
                         )}
@@ -277,7 +276,7 @@ export function CoadministradoresScreen() {
                 </View>
                 <Pressable
                   hitSlop={10}
-                  accessibilityLabel={`Opciones de ${item.nombre}`}
+                  accessibilityLabel={tx`Opciones de ${item.nombre}`}
                   onPress={() => setMenuItem(item)}
                   className="h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-gray-50"
                 >
@@ -296,11 +295,11 @@ export function CoadministradoresScreen() {
 
       <BottomSheet visible={!!menuItem} onClose={() => setMenuItem(null)}>
         <BottomSheetOption
-          label="Editar"
+          label={tx("Editar")}
           onPress={() => menuItem && openEdit(menuItem)}
         />
         <BottomSheetOption
-          label="Eliminar"
+          label={tx("Eliminar")}
           variant="danger"
           onPress={() => {
             setDeleteItem(menuItem);
@@ -312,7 +311,7 @@ export function CoadministradoresScreen() {
       <Modal
         visible={formOpen}
         onClose={closeForm}
-        title={editing ? "Editar coadministrador" : "Agregar coadministrador"}
+        title={editing ? tx("Editar coadministrador") : tx("Agregar coadministrador")}
       >
         <CoadministradorForm
           editing={editing}
@@ -326,24 +325,24 @@ export function CoadministradoresScreen() {
       <Modal
         visible={!!deleteItem}
         onClose={() => setDeleteItem(null)}
-        title="Eliminar coadministrador"
+        title={tx("Eliminar coadministrador")}
       >
         <View className="gap-4 text-center">
           <Text className="text-base text-center text-gray-900">
-            ¿Eliminar a{" "}
+            {tx("¿Eliminar a")}{" "}
             <Text className="font-bold">
               {deleteItem?.nombre} {deleteItem?.apellido}
             </Text>
             ?
           </Text>
           <Text className="-mt-2 text-sm text-center text-gray-500">
-            Perderá todos los privilegios de administración.
+            {tx("Perderá todos los privilegios de administración.")}
           </Text>
           <Button variant="danger" fullWidth onPress={confirmDelete}>
-            Eliminar
+            {tx("Eliminar")}
           </Button>
           <Button variant="ghost" fullWidth onPress={() => setDeleteItem(null)}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       </Modal>

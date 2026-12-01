@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { theme } from "@/config";
@@ -42,7 +43,7 @@ export function BarraDeVerificaciones({
           {label}
         </Text>
         <Text className="text-xs font-semibold text-gray-500 ml-2 shrink-0 text-right">
-          {disponibles} disponibles
+          {tx`${disponibles} disponibles`}
         </Text>
       </View>
       <View className="h-2 rounded-full bg-gray-200 overflow-hidden">
@@ -69,13 +70,13 @@ export function VerificacionesConsumo({
       <View className="mt-2.5 pt-2.5 border-t border-gray-200">
         <SegunLaCarga
           estado={estado ?? { cargando: false }}
-          texto="las verificaciones"
+          texto={tx("las verificaciones")}
           forma="lineas"
           cuantos={2}
           enLinea
         >
           <Text className="text-xs text-gray-400">
-            Sin información de verificaciones para esta propiedad.
+            {tx("Sin información de verificaciones para esta propiedad.")}
           </Text>
         </SegunLaCarga>
       </View>
@@ -98,19 +99,19 @@ export function VerificacionesConsumo({
     <View className="mt-2.5 pt-2.5 border-t border-gray-200">
       {!suscripcionActiva && (
         <Text className="text-2xs text-gray-400 mb-2">
-          Sin suscripción activa
+          {tx("Sin suscripción activa")}
         </Text>
       )}
       {incluidas !== undefined && baseDisponibles !== null && (
         <BarraDeVerificaciones
-          label="Verificaciones disponibles · Paquete base"
+          label={tx("Verificaciones disponibles · Paquete base")}
           disponibles={baseDisponibles}
           total={incluidas}
         />
       )}
       {adicional > 0 && (
         <BarraDeVerificaciones
-          label={`Verificaciones disponibles · Paquete adicional${vencimiento ? ` (vence ${vencimiento})` : ""}`}
+          label={tx`Verificaciones disponibles · Paquete adicional${vencimiento ? ` (vence ${vencimiento})` : ""}`}
           disponibles={adicional}
           total={Math.max(adicional, 1)}
         />
@@ -139,8 +140,8 @@ export function VerificacionesConsumo({
             style={{ color: theme.colors.primary }}
           >
             {comprando
-              ? "Comprando…"
-              : `Comprar paquete de ${parametros.numero("verificaciones_paquete_tamano")} verificaciones`}
+              ? tx("Comprando…")
+              : tx`Comprar paquete de ${parametros.numero("verificaciones_paquete_tamano")} verificaciones`}
           </Text>
         </Pressable>
       )}

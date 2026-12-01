@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useRef, useState } from "react";
 import { Linking, Text, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -67,14 +68,14 @@ export function AlarmaEnPorteria() {
     setEnviando(true);
     try {
       await atenderSos(alarma.id, quePaso, queVio);
-      addToast("S.O.S. desactivado. Quedó la incidencia en PQRS", "success");
+      addToast(tx("S.O.S. desactivado. Quedó la incidencia en PQRS"), "success");
       setAtendiendo(null);
       setQuePaso("");
       setQueVio("");
       setIntentado(false);
       await cliente.invalidateQueries({ queryKey: ["sos", "activas"] });
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo desactivar el S.O.S."), "error");
+      addToast(mensajeDeError(e, tx("No se pudo desactivar el S.O.S.")), "error");
     } finally {
       setEnviando(false);
     }
@@ -82,44 +83,44 @@ export function AlarmaEnPorteria() {
 
   return (
     // Sin botón de cerrar a propósito: la única salida es atenderlo.
-    <Modal visible onClose={() => {}} title="🆘 S.O.S. activado" showClose={false}>
+    <Modal visible onClose={() => {}} title={tx("🆘 S.O.S. activado")} showClose={false}>
       <View className="gap-3">
         <View className="rounded-xl bg-red-600 p-4 gap-1">
           <Text className="text-base font-bold text-white">
             {alarma.unidad
-              ? `Vivienda ${alarma.unidad}${alarma.torre ? ` · Torre ${alarma.torre}` : ""}`
-              : "Sin vivienda"}
+              ? tx`Vivienda ${alarma.unidad}${alarma.torre ? ` · Torre ${alarma.torre}` : ""}`
+              : tx("Sin vivienda")}
           </Text>
           <Text className="text-sm text-white">
-            {alarma.quien ?? "Un vecino"} · {formatDateTime(desdeLaBase(alarma.activadaEn))}
+            {alarma.quien ?? tx("Un vecino")} · {formatDateTime(desdeLaBase(alarma.activadaEn))}
           </Text>
           {alarmas.length > 1 ? (
-            <Text className="text-xs text-white">Hay {alarmas.length} alarmas abiertas.</Text>
+            <Text className="text-xs text-white">{tx`Hay ${alarmas.length} alarmas abiertas.`}</Text>
           ) : null}
         </View>
         {alarma.telefono ? (
           <Button variant="secondary" fullWidth onPress={() => Linking.openURL(`tel:${alarma.telefono}`)}>
-            Llamar a quien la activó
+            {tx("Llamar a quien la activó")}
           </Button>
         ) : null}
         <Input
-          label="Qué pasó *"
+          label={tx("Qué pasó *")}
           value={quePaso}
           onChangeText={setQuePaso}
           multiline
           showEditIcon={false}
-          error={intentado && !quePaso.trim() ? "Escribe qué pasó." : undefined}
+          error={intentado && !quePaso.trim() ? tx("Escribe qué pasó.") : undefined}
         />
         <Input
-          label="Qué viste *"
+          label={tx("Qué viste *")}
           value={queVio}
           onChangeText={setQueVio}
           multiline
           showEditIcon={false}
-          error={intentado && !queVio.trim() ? "Escribe qué viste." : undefined}
+          error={intentado && !queVio.trim() ? tx("Escribe qué viste.") : undefined}
         />
         <Button variant="danger" fullWidth loading={enviando} onPress={desactivar}>
-          Desactivar y reportar incidencia
+          {tx("Desactivar y reportar incidencia")}
         </Button>
       </View>
     </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Button, Input } from "@/shared/components";
@@ -10,13 +11,13 @@ import {
 const MODELOS: Array<{ valor: Modelo; titulo: string; detalle: string }> = [
   {
     valor: "por_torre",
-    titulo: "Una garita principal y una en cada torre",
-    detalle: "Ej: Garita principal, Garita Torre 1, Garita Torre 2",
+    titulo: tx("Una garita principal y una en cada torre"),
+    detalle: tx("Ej: Garita principal, Garita Torre 1, Garita Torre 2"),
   },
   {
     valor: "vehicular",
-    titulo: "Una garita principal y una vehicular",
-    detalle: "Ej: Garita principal y Garita vehicular",
+    titulo: tx("Una garita principal y una vehicular"),
+    detalle: tx("Ej: Garita principal y Garita vehicular"),
   },
 ];
 
@@ -47,7 +48,7 @@ export function ModeloDeGaritas({
 
   return (
     <View className="gap-3 rounded-xl border border-gray-200 bg-white p-3">
-      <Text className="text-sm font-bold text-gray-900">¿Cómo son las garitas del edificio?</Text>
+      <Text className="text-sm font-bold text-gray-900">{tx("¿Cómo son las garitas del edificio?")}</Text>
       {MODELOS.map((m) => {
         const elegido = modelo === m.valor;
         return (
@@ -72,18 +73,18 @@ export function ModeloDeGaritas({
         );
       })}
       {modelo === null ? null : faltan.length === 0 ? (
-        <Text className="text-sm text-gray-600">Ya tienes todas las garitas de este modelo.</Text>
+        <Text className="text-sm text-gray-600">{tx("Ya tienes todas las garitas de este modelo.")}</Text>
       ) : (
         <View className="gap-2">
           <Text className="text-xs text-gray-500">
-            Faltan estas. Puedes cambiarles el nombre antes de crearlas:
+            {tx("Faltan estas. Puedes cambiarles el nombre antes de crearlas:")}
           </Text>
           {faltan.map((g) => (
             <Input
               key={g.clave}
               label={`${g.tipo === "garita_torre" ? "Garita de torre" : g.tipo === "acceso_vehicular" ? "Garita vehicular" : "Garita principal"} *`}
               value={nombreDe(g)}
-              error={nombreDe(g).trim() ? "" : "Escribe un nombre para esta garita"}
+              error={nombreDe(g).trim() ? "" : tx("Escribe un nombre para esta garita")}
               onChangeText={(v) => setNombres({ ...nombres, [g.clave]: v })}
             />
           ))}
@@ -102,7 +103,7 @@ export function ModeloDeGaritas({
               });
             }}
           >
-            {faltan.length === 1 ? "Crear 1 garita" : `Crear ${faltan.length} garitas`}
+            {faltan.length === 1 ? tx("Crear 1 garita") : tx`Crear ${faltan.length} garitas`}
           </Button>
         </View>
       )}

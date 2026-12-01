@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { FotoDeVisita } from "./FotoDeVisita";
 import React from "react";
 import { Image, Text, View } from "react-native";
@@ -78,17 +79,17 @@ export function VisitaDetailModal({
       {!esHT && (
         <View className="rounded-xl bg-gray-50 p-3 gap-2">
           <Text className="text-sm font-semibold text-gray-900">
-            Datos de la visita
+            {tx("Datos de la visita")}
           </Text>
           {Boolean(item.profesion) && (
             <Text className="text-xs text-gray-500">
-              Profesión: {item.profesion}
+              {tx("Profesión:")}{" "}{item.profesion}
               {item.profesionOtro ? ` (${item.profesionOtro})` : ""}
             </Text>
           )}
           {Boolean(item.ci) && (
             <Text className="text-xs text-gray-500">
-              Identificación: {item.ci}
+              {tx`Identificación: ${item.ci}`}
             </Text>
           )}
           {Boolean((item.autorizadoPor || item.registradoPor)) && (
@@ -96,27 +97,27 @@ export function VisitaDetailModal({
               <Text className="text-xs font-semibold text-gray-900">
                 🛡️{" "}
                 {item.autorizadoPor
-                  ? `Autorizado por: ${item.autorizadoPor}${item.autorizadoPorRol ? ` (${item.autorizadoPorRol})` : ""}`
-                  : `Registrado por: ${item.registradoPor}`}
+                  ? tx`Autorizado por: ${item.autorizadoPor}${item.autorizadoPorRol ? ` (${item.autorizadoPorRol})` : ""}`
+                  : tx`Registrado por: ${item.registradoPor}`}
               </Text>
             </View>
           )}
           {Boolean(item.anotacionesIngreso) && (
             <Text className="text-xs text-gray-500">
-              <Text className="font-semibold">Anotaciones ingreso:</Text>{" "}
+              <Text className="font-semibold">{tx("Anotaciones ingreso:")}</Text>{" "}
               {item.anotacionesIngreso}
             </Text>
           )}
           {Boolean(item.anotacionesSalida) && (
             <Text className="text-xs text-gray-500">
-              <Text className="font-semibold">Anotaciones salida:</Text>{" "}
+              <Text className="font-semibold">{tx("Anotaciones salida:")}</Text>{" "}
               {item.anotacionesSalida}
             </Text>
           )}
           {item.fotosIngreso?.length || item.fotosSalida?.length ? (
             <View className="gap-1">
               <Text className="text-xs font-semibold text-gray-500">
-                📷 Fotos de ingreso / salida
+                {tx("📷 Fotos de ingreso / salida")}
               </Text>
               <View className="flex-row flex-wrap gap-1.5">
                 {[
@@ -134,7 +135,7 @@ export function VisitaDetailModal({
       {totalSpots > 0 && (
         <View className="rounded-xl bg-gray-50 p-3 gap-2">
           <Text className="text-sm font-semibold text-gray-900">
-            🚗 Estacionamientos asignados: {totalSpots}
+            {tx`🚗 Estacionamientos asignados: ${totalSpots}`}
           </Text>
           {spots > 0 && (
             <View className="flex-row flex-wrap gap-1.5">
@@ -149,9 +150,9 @@ export function VisitaDetailModal({
           )}
           {item.vehiculos?.map((vehicle, index) => (
             <Text key={index} className="text-xs text-gray-500">
-              🅿️ Vehículo {index + 1}:{" "}
+              {tx("🅿️ Vehículo")}{" "}{index + 1}:{" "}
               <Text className="font-medium text-gray-900">
-                {vehicle.placa || "Sin placa"}
+                {vehicle.placa || tx("Sin placa")}
               </Text>
             </Text>
           ))}
@@ -163,7 +164,7 @@ export function VisitaDetailModal({
           fullWidth
           onPress={onAssignParking || (() => {})}
         >
-          🅿️ Asignar estacionamiento
+          {tx("🅿️ Asignar estacionamiento")}
         </Button>
       )}
 
@@ -196,8 +197,8 @@ export function VisitaDetailModal({
                   <Text className="text-2xs text-gray-500">
                     🔔{" "}
                     {item.aviso === "notificar_y_anunciar"
-                      ? "Notificar y anunciar con llamada"
-                      : "Solo notificar en app"}
+                      ? tx("Notificar y anunciar con llamada")
+                      : tx("Solo notificar en app")}
                   </Text>
                 </View>
                 {item.tieneVehiculo && (
@@ -209,14 +210,14 @@ export function VisitaDetailModal({
                             .map((vehicle) => vehicle.placa)
                             .filter(Boolean)
                             .join(", ")
-                        : "Con vehículo"}
+                        : tx("Con vehículo")}
                     </Text>
                   </View>
                 )}
                 {Boolean(item.tipo === "temporal" && item.ci) && (
                   <View className="rounded-full bg-white px-2 py-0.5">
                     <Text className="text-2xs text-gray-500">
-                      🆔 DNI: {item.ci}
+                      {tx`🆔 DNI: ${item.ci}`}
                     </Text>
                   </View>
                 )}
@@ -227,16 +228,16 @@ export function VisitaDetailModal({
                     🕐{" "}
                     {isPastVisit(item.fechaHasta || item.fechaDesde)
                       ? "Ingresó"
-                      : "Ingreso"}{" "}
-                    el {person.fechaIngreso || item.fechaDesde} a las{" "}
+                      : tx("Ingreso")}{" "}
+                    {tx("el")}{" "}{person.fechaIngreso || item.fechaDesde}{" "}{tx("a las")}{" "}
                     {person.horaIngreso}
                   </Text>
                   {person.horaSalida ? (
                     <View className="rounded-full bg-amber-100 px-1.5 py-0.5">
                       <Text className="text-xs text-amber-800">
-                        ⚠ Salida el{" "}
+                        {tx("⚠ Salida el")}{" "}
                         {person.fechaSalida || item.fechaHasta || item.fechaDesde}{" "}
-                        a las {person.horaSalida}
+                        {tx("a las")}{" "}{person.horaSalida}
                       </Text>
                     </View>
                   ) : null}
@@ -250,7 +251,7 @@ export function VisitaDetailModal({
       {esHT && item.invitados?.length > 0 && (
         <View className="gap-2">
           <Text className="text-base font-bold text-gray-900 underline">
-            Huéspedes:
+            {tx("Huéspedes:")}
           </Text>
           {item.invitados.map((guest, index) => (
             <View key={index} className="rounded-xl bg-gray-50 p-3 gap-2">

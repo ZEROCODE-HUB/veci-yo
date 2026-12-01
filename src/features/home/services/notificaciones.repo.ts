@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { Audiencia } from "@/shared/utils/audienciaPorRol";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, desdeLaBase, formatDate, formatTime, haciaLaBase } from "@/shared/utils";
@@ -229,44 +230,44 @@ export interface PreferenciaDeAviso {
 
 /** Cómo se llama cada motivo en la pantalla. El enum no es para leerlo. */
 const ETIQUETA_MOTIVO: Record<MotivoNotificacion, string> = {
-  correspondencia_recibida: "Llega un paquete",
-  correspondencia_entregada: "Me entregan un paquete",
-  correspondencia_incidencia: "Hay una novedad con un paquete mío",
-  menor_revisado: "El anfitrión decide sobre un menor que dejé en espera",
-  reclamo_nuevo: "Llega una PQRS que me toca atender o ver",
-  reclamo_respondido: "Responden una PQRS mía",
-  visita_ingreso: "Entra una visita mía",
-  reserva_aprobada: "Me aprueban una reserva",
-  reserva_rechazada: "Me rechazan una reserva",
-  reserva_creada: "Me hacen una reserva a nombre de mi vivienda",
-  reserva_cambiada: "Me cambian una reserva",
-  reserva_cancelada: "Me cancelan una reserva",
-  anuncio_publicado: "Se publica un anuncio",
-  reconocimiento_recibido: "Recibo un reconocimiento",
-  sos_activado: "Alarma de S.O.S.",
-  sos_atendido: "Atienden el S.O.S. que pedí",
-  llamada_perdida: "Nadie contesta una llamada a portería que me tocaba",
-  reserva_por_aprobar: "Hay una reserva que tengo que aprobar",
+  correspondencia_recibida: tx("Llega un paquete"),
+  correspondencia_entregada: tx("Me entregan un paquete"),
+  correspondencia_incidencia: tx("Hay una novedad con un paquete mío"),
+  menor_revisado: tx("El anfitrión decide sobre un menor que dejé en espera"),
+  reclamo_nuevo: tx("Llega una PQRS que me toca atender o ver"),
+  reclamo_respondido: tx("Responden una PQRS mía"),
+  visita_ingreso: tx("Entra una visita mía"),
+  reserva_aprobada: tx("Me aprueban una reserva"),
+  reserva_rechazada: tx("Me rechazan una reserva"),
+  reserva_creada: tx("Me hacen una reserva a nombre de mi vivienda"),
+  reserva_cambiada: tx("Me cambian una reserva"),
+  reserva_cancelada: tx("Me cancelan una reserva"),
+  anuncio_publicado: tx("Se publica un anuncio"),
+  reconocimiento_recibido: tx("Recibo un reconocimiento"),
+  sos_activado: tx("Alarma de S.O.S."),
+  sos_atendido: tx("Atienden el S.O.S. que pedí"),
+  llamada_perdida: tx("Nadie contesta una llamada a portería que me tocaba"),
+  reserva_por_aprobar: tx("Hay una reserva que tengo que aprobar"),
   /*
     «Me escriben» y no «mensaje de chat»: la lista de avisos se lee como una
     frase en primera persona --«Llega un paquete», «Entra una visita mía»-- y
     una que diga el nombre interno del motivo se nota.
   */
-  mensaje_de_chat: "Me escriben por el chat",
+  mensaje_de_chat: tx("Me escriben por el chat"),
   // Los de la estancia, para el anfitrión (14/10/2026).
-  huesped_salida_parcial: "Sale alguien de mi estancia y quedan otros",
-  huesped_salida: "Sale el último huésped de mi estancia",
-  verificacion_requiere_revision: "Un huésped necesita mi aprobación",
-  menor_por_revisar: "La portería duda de un menor de mi estancia",
-  preregistro_incompleto: "Un huésped llega pronto sin preregistro",
-  visitas_en_la_estancia: "Una reserva de mi calendario pisa visitas de amigos",
+  huesped_salida_parcial: tx("Sale alguien de mi estancia y quedan otros"),
+  huesped_salida: tx("Sale el último huésped de mi estancia"),
+  verificacion_requiere_revision: tx("Un huésped necesita mi aprobación"),
+  menor_por_revisar: tx("La portería duda de un menor de mi estancia"),
+  preregistro_incompleto: tx("Un huésped llega pronto sin preregistro"),
+  visitas_en_la_estancia: tx("Una reserva de mi calendario pisa visitas de amigos"),
   // No sale en la lista de preferencias (no se apaga), pero el tipo lo pide.
-  aviso_de_prueba: "Aviso de prueba",
-  prorroga_solicitada: "Un guardia pide seguir después de su turno",
-  prorroga_respondida: "Responden la prórroga de turno que pedí",
-  app_actualizada: "La app se actualiza a una versión nueva",
-  servicio_por_pagar: "Llega el día de pagar un servicio de mi vivienda",
-  residencia_cambiada: "Me marcan como no residente porque llega un inquilino líder",
+  aviso_de_prueba: tx("Aviso de prueba"),
+  prorroga_solicitada: tx("Un guardia pide seguir después de su turno"),
+  prorroga_respondida: tx("Responden la prórroga de turno que pedí"),
+  app_actualizada: tx("La app se actualiza a una versión nueva"),
+  servicio_por_pagar: tx("Llega el día de pagar un servicio de mi vivienda"),
+  residencia_cambiada: tx("Me marcan como no residente porque llega un inquilino líder"),
 };
 
 export async function obtenerPreferenciasDeAviso(): Promise<PreferenciaDeAviso[]> {

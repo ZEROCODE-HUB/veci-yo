@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useMemo, useState } from "react";
 import { Image, Pressable, Text, View, type ImageSourcePropType } from "react-native";
@@ -123,7 +124,7 @@ export function MisReservas({
         onPress={collapsible ? () => setOpen((value) => !value) : undefined}
         className="flex-row items-center justify-between"
       >
-        <Text className="text-lg font-bold text-gray-900">Mis reservas</Text>
+        <Text className="text-lg font-bold text-gray-900">{tx("Mis reservas")}</Text>
         <View className="flex-row items-center gap-2">
           <Text
             className="rounded-full px-2 py-0.5 text-xs font-bold text-white"
@@ -143,21 +144,20 @@ export function MisReservas({
             className="rounded-xl bg-red-50 p-3 gap-0.5"
           >
             <Text className="text-sm font-semibold text-red-700">
-              Reserva rechazada ·{" "}
-              {zonasComunesConfig[reserva.zonaId]?.nombre ?? "Zona común"}
+              {tx`Reserva rechazada · ${zonasComunesConfig[reserva.zonaId]?.nombre ?? tx("Zona común")}`}
             </Text>
             <Text className="text-xs leading-5 text-red-700">
               {reserva.fecha} · {reserva.horario}
             </Text>
             <Text className="text-xs leading-5 text-gray-700">
               {reserva.motivoRechazo
-                ? `Motivo: ${reserva.motivoRechazo}`
-                : "La administración no indicó el motivo."}
+                ? tx`Motivo: ${reserva.motivoRechazo}`
+                : tx("La administración no indicó el motivo.")}
             </Text>
           </View>
         ))}
       {open && sinRespuesta ? (
-        <SegunLaCarga estado={estadoReservas} texto="tus reservas" forma="filas" cuantos={2} enLinea>
+        <SegunLaCarga estado={estadoReservas} texto={tx("tus reservas")} forma="filas" cuantos={2} enLinea>
           {null}
         </SegunLaCarga>
       ) : null}
@@ -165,7 +165,7 @@ export function MisReservas({
         !sinRespuesta &&
         (propias.length === 0 ? (
           <Text className="text-sm text-gray-500">
-            No tienes reservas activas.
+            {tx("No tienes reservas activas.")}
           </Text>
         ) : (
           propias.map((reserva) => {
@@ -200,7 +200,7 @@ export function MisReservas({
                   */}
                   <Text className="text-xs text-gray-500">
                     {reserva.numeroRecurso
-                      ? `${reserva.horario} · N°${reserva.numeroRecurso}`
+                      ? tx`${reserva.horario} · N°${reserva.numeroRecurso}`
                       : reserva.horario}
                     {/* Cuántas personas van (Para Claude 144, 29/10/2026). */}
                     {` · ${personasDe(reserva.acompanantes)}`}
@@ -223,17 +223,17 @@ export function MisReservas({
                     {reserva.estado}
                   </Text>
                   <Text className="text-xs text-gray-500">
-                    {reserva.fecha || "Sin fecha"}
+                    {reserva.fecha || tx("Sin fecha")}
                   </Text>
                   {reserva.uuid && rol !== "huesped-temporal" ? (
                     <Pressable
                       onPress={() => setAEditar(reserva)}
                       accessibilityRole="button"
-                      accessibilityLabel={`Editar la reserva de ${zona?.nombre ?? "la zona"}`}
+                      accessibilityLabel={tx`Editar la reserva de ${zona?.nombre ?? tx("la zona")}`}
                       hitSlop={8}
                     >
                       <Text className="text-xs font-semibold" style={{ color: theme.colors.primary }}>
-                        Editar
+                        {tx("Editar")}
                       </Text>
                     </Pressable>
                   ) : null}
@@ -241,14 +241,14 @@ export function MisReservas({
                     <Pressable
                       onPress={() => setACancelar(reserva)}
                       accessibilityRole="button"
-                      accessibilityLabel={`Cancelar la reserva de ${zona?.nombre ?? "la zona"}`}
+                      accessibilityLabel={tx`Cancelar la reserva de ${zona?.nombre ?? tx("la zona")}`}
                       hitSlop={8}
                     >
                       <Text
                         className="text-xs font-semibold"
                         style={{ color: theme.colors.danger }}
                       >
-                        Cancelar
+                        {tx("Cancelar")}
                       </Text>
                     </Pressable>
                   ) : null}
@@ -273,12 +273,11 @@ export function MisReservas({
       <Modal
         visible={!!aCancelar}
         onClose={() => setACancelar(null)}
-        title="Cancelar reserva"
+        title={tx("Cancelar reserva")}
       >
         <View className="gap-4">
           <Text className="text-sm text-gray-600 text-center">
-            ¿Seguro que quieres cancelar esta reserva? La franja vuelve a quedar
-            libre para otros vecinos.
+            {tx("¿Seguro que quieres cancelar esta reserva? La franja vuelve a quedar libre para otros vecinos.")}
           </Text>
           <View className="flex-row gap-3">
             <View className="flex-1">
@@ -287,7 +286,7 @@ export function MisReservas({
                 onPress={() => setACancelar(null)}
                 disabled={Boolean(cancelandoReserva)}
               >
-                Volver
+                {tx("Volver")}
               </Button>
             </View>
             <View className="flex-1">
@@ -303,7 +302,7 @@ export function MisReservas({
                     .catch(() => {});
                 }}
               >
-                Cancelar reserva
+                {tx("Cancelar reserva")}
               </Button>
             </View>
           </View>

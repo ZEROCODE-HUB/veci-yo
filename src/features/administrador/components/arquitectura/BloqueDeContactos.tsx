@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -57,7 +58,7 @@ export function BloqueDeContactos({
     <AdminSectionCard title={titulo}>
       {contactos.length === 0 && abierto !== "nuevo" ? (
         <Text className="text-xs text-gray-500 text-center">
-          Todavía no hay ninguno.
+          {tx("Todavía no hay ninguno.")}
         </Text>
       ) : null}
       {contactos.map((c) =>
@@ -93,19 +94,19 @@ export function BloqueDeContactos({
             <View className="flex-row gap-4 mt-1">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Editar ${c.nombre}`}
+                accessibilityLabel={tx`Editar ${c.nombre}`}
                 onPress={() => setAbierto(c.id)}
               >
                 <Text
                   className="text-xs font-semibold"
                   style={{ color: theme.colors.secondary }}
                 >
-                  Editar
+                  {tx("Editar")}
                 </Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Quitar ${c.nombre}`}
+                accessibilityLabel={tx`Quitar ${c.nombre}`}
                 // Un segundo toque mientras se quita mandaba otro borrado.
                 disabled={retirando === c.id}
                 aria-busy={retirando === c.id}
@@ -118,7 +119,7 @@ export function BloqueDeContactos({
                   className="text-xs font-semibold"
                   style={{ color: theme.colors.danger }}
                 >
-                  Quitar
+                  {tx("Quitar")}
                 </Text>
               </Pressable>
             </View>

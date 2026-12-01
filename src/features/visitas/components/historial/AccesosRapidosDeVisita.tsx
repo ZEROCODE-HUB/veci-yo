@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Image, Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -33,7 +34,7 @@ export function AccesosRapidosDeVisita({ tipos, huespedDisponible, onElegir }: P
               abre el modal para comprarlo.
             */
             accessibilityHint={
-              bloqueado ? "Hace falta un paquete de huéspedes temporales" : undefined
+              bloqueado ? tx("Hace falta un paquete de huéspedes temporales") : undefined
             }
             onPress={() => onElegir(tipo)}
             className="flex-row items-center gap-2 flex-1"

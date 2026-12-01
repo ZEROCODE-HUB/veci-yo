@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 export function DirectorioAdminTabs({
@@ -10,8 +11,8 @@ export function DirectorioAdminTabs({
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
       {[
-        { key: "directorio", label: "Directorio" },
-        { key: "pagos", label: "Pagos / Comité" },
+        { key: "directorio", label: tx("Directorio") },
+        { key: "pagos", label: tx("Pagos / Comité") },
       ].map((item) => (
         <Pressable
           key={item.key}

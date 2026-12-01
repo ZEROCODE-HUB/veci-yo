@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Controller, useForm } from "react-hook-form";
@@ -49,10 +50,10 @@ export function LoginFormulario({
           name="correo"
           render={({ field: { onChange, value } }) => (
             <Input
-              label="Correo *"
+              label={tx("Correo *")}
               value={value}
               onChangeText={onChange}
-              placeholder="tu@correo.com"
+              placeholder={tx("tu@correo.com")}
               type="email"
               error={errors.correo?.message}
               showEditIcon={false}
@@ -64,7 +65,7 @@ export function LoginFormulario({
           name="password"
           render={({ field: { onChange, value } }) => (
             <Input
-              label="Contraseña *"
+              label={tx("Contraseña *")}
               value={value}
               onChangeText={onChange}
               placeholder="••••••••"
@@ -81,7 +82,7 @@ export function LoginFormulario({
           loading={ingresando}
           disabled={entrandoConGoogle}
         >
-          Iniciar sesión
+          {tx("Iniciar sesión")}
         </Button>
         {/*
           `disabled` y no `loading`: lo de dentro no es un texto, y `loading`
@@ -95,11 +96,11 @@ export function LoginFormulario({
         >
           <View className="flex-row items-center gap-2">
             <Text className="text-base font-semibold text-gray-700">
-              Iniciar sesión con Google
+              {tx("Iniciar sesión con Google")}
             </Text>
             {/* La rueda en lugar del logo: el texto sigue diciendo qué espera. */}
             {entrandoConGoogle ? (
-              <Cargando variante="control" texto="la entrada con Google" />
+              <Cargando variante="control" texto={tx("la entrada con Google")} />
             ) : (
               <GoogleIcon />
             )}
@@ -109,12 +110,12 @@ export function LoginFormulario({
         <View className="items-center gap-1.5 mt-1.5">
           <Pressable onPress={onRegistrar}>
             <Text className="text-base font-bold text-gray-900 underline">
-              Registrarse
+              {tx("Registrarse")}
             </Text>
           </Pressable>
           <Pressable onPress={onRecuperar}>
             <Text className="text-base font-bold text-gray-900 underline">
-              Recuperar contraseña
+              {tx("Recuperar contraseña")}
             </Text>
           </Pressable>
         </View>

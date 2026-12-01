@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -36,7 +37,7 @@ import { SinAccesoAlAlta } from "../components/agregar/SinAccesoAlAlta";
 const NOMBRE_DEL_CAMPO: Partial<Record<keyof CorrespondenciaFormData, string>> =
   {
     categoria: "la categoría",
-    estadoEncomienda: "el estado de encomienda",
+    estadoEncomienda: tx("el estado de encomienda"),
     unidades: "el departamento",
   };
 
@@ -146,8 +147,8 @@ export function CorrespondenciaAgregarScreen() {
     */
     const descripcion = (watch("descripcion") || "").trim();
     if (!descripcion) {
-      setError("descripcion", { message: "Describe qué pasó con el envío" });
-      addToast("Describe qué pasó con el envío.", "error");
+      setError("descripcion", { message: tx("Describe qué pasó con el envío") });
+      addToast(tx("Describe qué pasó con el envío."), "error");
       return;
     }
     clearErrors("descripcion");
@@ -175,8 +176,8 @@ export function CorrespondenciaAgregarScreen() {
       .filter(Boolean);
     addToast(
       nombres.length > 0
-        ? `Falta elegir ${nombres.join(", ")}.`
-        : "Revisa los campos marcados.",
+        ? tx`Falta elegir ${nombres.join(", ")}.`
+        : tx("Revisa los campos marcados."),
       "error",
     );
   };
@@ -188,7 +189,7 @@ export function CorrespondenciaAgregarScreen() {
 
     if (destinos.length === 0) {
       addToast(
-        "No pudimos identificar la unidad de destino. Elige el departamento.",
+        tx("No pudimos identificar la unidad de destino. Elige el departamento."),
         "error",
       );
       return;
@@ -197,7 +198,7 @@ export function CorrespondenciaAgregarScreen() {
     if (data.entregaEnPuerta && (!ingresoNombre.trim() || ingresoFoto.length === 0)) {
       setIntentoEntrega(true);
       addToast(
-        "En la entrega en puerta falta el nombre o la foto del documento de quien entra.",
+        tx("En la entrega en puerta falta el nombre o la foto del documento de quien entra."),
         "error",
       );
       return;
@@ -239,9 +240,9 @@ export function CorrespondenciaAgregarScreen() {
               .map((f) => codigoDe(f.unidadId))
               .join(", ");
             addToast(
-              `No se registró para ${cuales}: ${mensajeDeError(
+              tx`No se registró para ${cuales}: ${mensajeDeError(
                 resultado.fallidas[0].error,
-                "no se pudo guardar",
+                tx("no se pudo guardar"),
               )}`,
               "error",
             );
@@ -263,13 +264,13 @@ export function CorrespondenciaAgregarScreen() {
 
   if (accesoBloqueado) {
     return (
-      <SinAccesoAlAlta mensaje="No tienes acceso a Correspondencia. Solo los Residentes pueden usar esta función." />
+      <SinAccesoAlAlta mensaje={tx("No tienes acceso a Correspondencia. Solo los Residentes pueden usar esta función.")} />
     );
   }
 
   if (!puedeCrear) {
     return (
-      <SinAccesoAlAlta mensaje="Esta función solo está disponible para el Guardia de Seguridad y el Administrador." />
+      <SinAccesoAlAlta mensaje={tx("Esta función solo está disponible para el Guardia de Seguridad y el Administrador.")} />
     );
   }
 
@@ -282,11 +283,11 @@ export function CorrespondenciaAgregarScreen() {
 
   const notaDeEntrega =
     elegidas.length === 0
-      ? "Elige primero el departamento."
+      ? tx("Elige primero el departamento.")
       : cargaDePermisos.cargando
         ? ""
         : sinPermiso.length > 0
-        ? `La administración no ha autorizado la entrega en puerta para ${sinPermiso
+        ? tx`La administración no ha autorizado la entrega en puerta para ${sinPermiso
             .map((u) => u.codigo)
             .join(", ")}.`
         : "";
@@ -296,7 +297,7 @@ export function CorrespondenciaAgregarScreen() {
       {/* Header with back button */}
       <View className="flex-row items-center gap-3 px-4 py-3 bg-white border-b border-gray-100">
         <Pressable
-          accessibilityLabel="Volver"
+          accessibilityLabel={tx("Volver")}
           onPress={() => navigation.goBack()}
           className="p-1"
         >
@@ -304,8 +305,8 @@ export function CorrespondenciaAgregarScreen() {
         </Pressable>
         <Text className="text-lg font-bold text-gray-900">
           {informarItem
-            ? "Informar Correspondencia"
-            : "Agregar Correspondencia"}
+            ? tx("Informar Correspondencia")
+            : tx("Agregar Correspondencia")}
         </Text>
       </View>
 
@@ -354,7 +355,7 @@ export function CorrespondenciaAgregarScreen() {
                   <Toggle
                     value={value}
                     onChange={onChange}
-                    labelRight="Entrega en puerta"
+                    labelRight={tx("Entrega en puerta")}
                     disabled={!entregaDisponible}
                   />
                 )}
@@ -371,12 +372,12 @@ export function CorrespondenciaAgregarScreen() {
                 onFotos={setIngresoFoto}
                 errorNombre={
                   intentoEntrega && !ingresoNombre.trim()
-                    ? "Escribe el nombre de quien entra"
+                    ? tx("Escribe el nombre de quien entra")
                     : undefined
                 }
                 errorFoto={
                   intentoEntrega && ingresoFoto.length === 0
-                    ? "Falta la foto de su documento"
+                    ? tx("Falta la foto de su documento")
                     : undefined
                 }
               />
@@ -394,7 +395,7 @@ export function CorrespondenciaAgregarScreen() {
               : handleSubmit(handleAgregar, alFaltarAlgo)
           }
         >
-          {informarItem ? "Enviar informe" : "Agregar"}
+          {informarItem ? tx("Enviar informe") : tx("Agregar")}
         </Button>
 
         <View style={{ height: 16 }} />

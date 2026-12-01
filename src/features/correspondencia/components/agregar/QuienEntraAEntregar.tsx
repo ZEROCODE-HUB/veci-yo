@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
@@ -26,16 +27,16 @@ export function QuienEntraAEntregar({
 }) {
   return (
     <View className="gap-3 rounded-2xl p-3" style={{ borderWidth: 1, borderColor: theme.colors.border }}>
-      <Text className="text-sm font-bold text-gray-900">Quién entra a entregarla</Text>
+      <Text className="text-sm font-bold text-gray-900">{tx("Quién entra a entregarla")}</Text>
       <Input
-        label="Nombre completo *"
+        label={tx("Nombre completo *")}
         soloLetras
         value={nombre}
         onChangeText={onNombre}
-        placeholder="Como aparece en su documento"
+        placeholder={tx("Como aparece en su documento")}
         error={errorNombre}
       />
-      <EtiquetaDelCampo label="Foto del documento de identidad *" />
+      <EtiquetaDelCampo label={tx("Foto del documento de identidad *")} />
       {/* Una sola: si se elige otra, reemplaza a la anterior. */}
       <FotosDelEnvio
         fotos={fotos}

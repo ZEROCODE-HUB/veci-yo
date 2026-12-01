@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
 import type { ArchivoElegido } from "@/shared/services/archivos";
@@ -28,13 +29,13 @@ export function ReglaCargaModal({
   onClose: () => void;
 }) {
   return (
-    <Modal visible={visible} onClose={onClose} title="Carga de reglamento">
+    <Modal visible={visible} onClose={onClose} title={tx("Carga de reglamento")}>
       <View className="items-center gap-4">
         <Text className="text-base font-semibold text-gray-900 text-center">
           {titulo}
         </Text>
         <Text className="text-sm text-gray-500 text-center">
-          Sube un PDF o un documento de Word. Reemplaza al que esté vigente.
+          {tx("Sube un PDF o un documento de Word. Reemplaza al que esté vigente.")}
         </Text>
 
         <Button
@@ -43,7 +44,7 @@ export function ReglaCargaModal({
           disabled={subiendo}
           onPress={onElegir}
         >
-          {elegido ? "Elegir otro archivo" : "Elegir archivo"}
+          {elegido ? tx("Elegir otro archivo") : tx("Elegir archivo")}
         </Button>
 
         {elegido && (
@@ -60,7 +61,7 @@ export function ReglaCargaModal({
           disabled={!elegido || subiendo}
           onPress={onSubir}
         >
-          {subiendo ? "Subiendo…" : "Subir reglamento"}
+          {subiendo ? tx("Subiendo…") : tx("Subir reglamento")}
         </Button>
       </View>
     </Modal>

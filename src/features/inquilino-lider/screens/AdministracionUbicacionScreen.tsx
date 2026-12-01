@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, ScrollView, Text } from "react-native";
 import { useAuthStore } from "@/stores";
 import { useUbicacionStore } from "@/stores/ubicacion-store";
@@ -53,18 +54,16 @@ export function AdministracionUbicacionScreen() {
           vez de ofrecerle un formulario que no le corresponde.
         */}
         {!cargadas ? (
-          <Cargando texto="tus viviendas" variante="enLinea" forma="filas" cuantos={2} />
+          <Cargando texto={tx("tus viviendas")} variante="enLinea" forma="filas" cuantos={2} />
         ) : null}
 
         {cargadas && ubicaciones.length === 0 && (
           <View className="bg-white rounded-xl p-4 gap-2">
             <Text className="text-base font-semibold text-gray-900">
-              Todavía no tienes ninguna vivienda
+              {tx("Todavía no tienes ninguna vivienda")}
             </Text>
             <Text className="text-sm text-gray-500 leading-5">
-              Las viviendas las da de alta la administración de cada edificio.
-              Cuando te inviten a una, aparecerá aquí y podrás cambiar entre
-              ellas desde el nombre que sale arriba.
+              {tx("Las viviendas las da de alta la administración de cada edificio. Cuando te inviten a una, aparecerá aquí y podrás cambiar entre ellas desde el nombre que sale arriba.")}
             </Text>
           </View>
         )}

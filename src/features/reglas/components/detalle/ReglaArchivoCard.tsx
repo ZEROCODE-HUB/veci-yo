@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,8 +12,8 @@ import type { ClaseDeDocumento } from "../../helpers/archivoDelReglamento";
 
 const LEE: Record<ClaseDeDocumento, string> = {
   pdf: "PDF",
-  word: "documentos de Word",
-  otro: "ese tipo de archivo",
+  word: tx("documentos de Word"),
+  otro: tx("ese tipo de archivo"),
 };
 
 /**
@@ -60,7 +61,7 @@ export function ReglaArchivoCard({
       }}
     >
       <Text className="text-lg font-bold text-gray-900 text-center">
-        Reglamento · {titulo}
+        {tx`Reglamento · ${titulo}`}
       </Text>
 
       <View className="flex-row items-center gap-3">
@@ -76,22 +77,22 @@ export function ReglaArchivoCard({
           </Text>
           <Text className="text-xs text-gray-500">
             {subidoEn
-              ? `${tipo.etiqueta} · subido el ${formatDate(subidoEn)}`
+              ? tx`${tipo.etiqueta} · subido el ${formatDate(subidoEn)}`
               : tipo.etiqueta}
           </Text>
         </View>
       </View>
 
       <Button fullWidth loading={abriendo} disabled={abriendo} onPress={onVer}>
-        {abriendo ? "Abriendo…" : "Ver documento"}
+        {abriendo ? tx("Abriendo…") : tx("Ver documento")}
       </Button>
       <Text className="text-xs text-gray-500 text-center">
-        Se abre con la aplicación de tu celular que lee {LEE[tipo.clase]}.
+        {tx`Se abre con la aplicación de tu celular que lee ${LEE[tipo.clase]}.`}
       </Text>
 
       {puedeReemplazar ? (
         <Button variant="secondary" fullWidth onPress={onReemplazar}>
-          Reemplazar archivo
+          {tx("Reemplazar archivo")}
         </Button>
       ) : null}
     </View>

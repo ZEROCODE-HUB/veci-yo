@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
@@ -72,7 +73,7 @@ export function ReclamoFormulario({
   const opcionesDeArea = areas.opciones.map((o) => ({
     label:
       o.codigo === "constructora" && constructoraSinConfigurar && sabeLaPostventa
-        ? `${o.etiqueta} (Por configurar)`
+        ? tx`${o.etiqueta} (Por configurar)`
         : o.etiqueta,
     value: o.codigo,
   }));
@@ -89,10 +90,10 @@ export function ReclamoFormulario({
         name="titulo"
         render={({ field }) => (
           <Input
-            label="Título *"
+            label={tx("Título *")}
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Describe brevemente el motivo"
+            placeholder={tx("Describe brevemente el motivo")}
             error={errors.titulo?.message}
           />
         )}
@@ -103,10 +104,10 @@ export function ReclamoFormulario({
         name="descripcion"
         render={({ field }) => (
           <Input
-            label="Descripción *"
+            label={tx("Descripción *")}
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Describe el problema con el mayor detalle posible"
+            placeholder={tx("Describe el problema con el mayor detalle posible")}
             multiline
             error={errors.descripcion?.message}
           />
@@ -118,7 +119,7 @@ export function ReclamoFormulario({
         name="area"
         render={({ field }) => (
           <Select
-            label="Categoría *"
+            label={tx("Categoría *")}
             value={field.value}
             options={opcionesDeArea}
             onChange={(value) => {
@@ -131,16 +132,14 @@ export function ReclamoFormulario({
               field.onChange(next);
               onAreaChange(next);
             }}
-            placeholder="Elige una categoría"
+            placeholder={tx("Elige una categoría")}
             error={errors.area?.message}
           />
         )}
       />
       {avisoConstructora ? (
         <Text className="text-xs text-amber-800 -mt-2">
-          La administración todavía no ha puesto los datos de la constructora
-          (Configuración › Arquitectura). Hasta entonces no se le puede mandar
-          una PQRS.
+          {tx("La administración todavía no ha puesto los datos de la constructora (Configuración › Arquitectura). Hasta entonces no se le puede mandar una PQRS.")}
         </Text>
       ) : null}
 
@@ -151,11 +150,11 @@ export function ReclamoFormulario({
             name="tipo"
             render={({ field }) => (
               <Select
-                label="Subcategoría *"
+                label={tx("Subcategoría *")}
                 value={field.value}
                 options={tiposDisponibles}
                 onChange={(value) => field.onChange(String(value) || "")}
-                placeholder="Elige una subcategoría"
+                placeholder={tx("Elige una subcategoría")}
                 error={errors.tipo?.message}
               />
             )}
@@ -184,10 +183,10 @@ export function ReclamoFormulario({
           name="unidadDenunciada"
           render={({ field }) => (
             <Select
-              label="¿Va contra una vivienda? (opcional)"
+              label={tx("¿Va contra una vivienda? (opcional)")}
               value={field.value ?? ""}
               options={[
-                { value: "", label: "No va contra ninguna" },
+                { value: "", label: tx("No va contra ninguna") },
                 ...viviendas,
               ]}
               onChange={(valor) => field.onChange(String(valor))}
@@ -202,10 +201,10 @@ export function ReclamoFormulario({
           name="modelo"
           render={({ field }) => (
             <Input
-              label="Modelo del dispositivo *"
+              label={tx("Modelo del dispositivo *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej. iPhone 15 Pro, Samsung Galaxy S24, Pixel 9"
+              placeholder={tx("Ej. iPhone 15 Pro, Samsung Galaxy S24, Pixel 9")}
               error={errors.modelo?.message}
             />
           )}
@@ -217,11 +216,11 @@ export function ReclamoFormulario({
         name="destinatario"
         render={({ field }) => (
           <Select
-            label="Destinatario (opcional)"
+            label={tx("Destinatario (opcional)")}
             value={field.value}
             options={ETIQUETAS_DESTINATARIO}
             onChange={(value) => field.onChange(String(value))}
-            placeholder="Elige un destinatario"
+            placeholder={tx("Elige un destinatario")}
           />
         )}
       />
@@ -231,10 +230,10 @@ export function ReclamoFormulario({
         name="correo"
         render={({ field, fieldState }) => (
           <Input
-            label="Correo electrónico (opcional)"
+            label={tx("Correo electrónico (opcional)")}
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="correo@ejemplo.com"
+            placeholder={tx("correo@ejemplo.com")}
             type="email"
             error={fieldState.error?.message}
           />
@@ -261,7 +260,7 @@ export function ReclamoFormulario({
             name="telefono"
             render={({ field: numero }) => (
               <CampoTelefono
-                label="Teléfono (opcional)"
+                label={tx("Teléfono (opcional)")}
                 codigoPais={pais.value}
                 onCodigoPaisChange={pais.onChange}
                 telefono={numero.value}
@@ -278,12 +277,12 @@ export function ReclamoFormulario({
         name="medioContacto"
         render={({ field }) => (
           <Select
-            label="Medio de contacto preferido (opcional)"
-            explicacion="Por dónde prefieres que te respondan. Si eliges correo o teléfono, escríbelo arriba."
+            label={tx("Medio de contacto preferido (opcional)")}
+            explicacion={tx("Por dónde prefieres que te respondan. Si eliges correo o teléfono, escríbelo arriba.")}
             value={field.value}
             options={ETIQUETAS_MEDIO}
             onChange={(value) => field.onChange(String(value))}
-            placeholder="Elige un medio"
+            placeholder={tx("Elige un medio")}
           />
         )}
       />
@@ -291,7 +290,7 @@ export function ReclamoFormulario({
       {adjuntos}
 
       <Button variant="primary" fullWidth onPress={onSubmit} disabled={enviando}>
-        {enviando ? "Enviando..." : "Enviar"}
+        {enviando ? tx("Enviando...") : tx("Enviar")}
       </Button>
     </>
   );

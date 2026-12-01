@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo, useParametrosDeLaBase } from "@/shared/hooks";
 import { useUIStore } from "@/stores/ui-store";
@@ -60,11 +61,11 @@ export function useAdministradorPermisos(unidadId?: string) {
         : guardarPermisos(condominioId, datos),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: permisosQueryKey });
-      addToast("Permisos actualizados", "success");
+      addToast(tx("Permisos actualizados"), "success");
     },
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudieron guardar"),
+        mensajeDeError(error, tx("No se pudieron guardar")),
         "error",
       ),
   });
@@ -76,10 +77,10 @@ export function useAdministradorPermisos(unidadId?: string) {
         : Promise.resolve(),
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: permisosQueryKey });
-      addToast("La vivienda sigue ahora la regla del edificio", "success");
+      addToast(tx("La vivienda sigue ahora la regla del edificio"), "success");
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No se pudo quitar la excepción"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo quitar la excepción")), "error"),
   });
 
   /*

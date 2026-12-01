@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -48,7 +49,7 @@ export function ConfiguracionDeCuotas({
       parametrosDeLaBase.listo
         ? Array.from(
             { length: parametrosDeLaBase.numero("cuota_dia_vencimiento_maximo") },
-            (_, i) => ({ value: String(i + 1), label: `Día ${i + 1}` }),
+            (_, i) => ({ value: String(i + 1), label: tx`Día ${i + 1}` }),
           )
         : null,
     [parametrosDeLaBase],
@@ -85,12 +86,12 @@ export function ConfiguracionDeCuotas({
     mutationFn: async () => {
       const importe = montoDesdeTexto(monto);
       if (Number.isNaN(importe) || (importe !== null && importe <= 0)) {
-        setErrorMonto("Escribe un importe mayor que cero, solo con números.");
-        throw new Error("Revisa el importe de la cuota.");
+        setErrorMonto(tx("Escribe un importe mayor que cero, solo con números."));
+        throw new Error(tx("Revisa el importe de la cuota."));
       }
       if (automatica && importe === null) {
-        setErrorMonto("Para crear el mes automáticamente hace falta el importe.");
-        throw new Error("Falta el importe de la cuota.");
+        setErrorMonto(tx("Para crear el mes automáticamente hace falta el importe."));
+        throw new Error(tx("Falta el importe de la cuota."));
       }
       setErrorMonto("");
       await guardarConfiguracionCuotas(condominioId, {
@@ -101,11 +102,11 @@ export function ConfiguracionDeCuotas({
       });
     },
     onSuccess: () => {
-      addToast("Configuración de cuotas guardada", "success");
+      addToast(tx("Configuración de cuotas guardada"), "success");
       void cliente.invalidateQueries({ queryKey: ["cuotas", "configuracion"] });
     },
     onError: (fallo) =>
-      addToast(mensajeDeError(fallo, "No se pudo guardar"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudo guardar")), "error"),
   });
 
   // Sin lo guardado delante no se guarda: se pisaría con el formulario vacío.
@@ -114,26 +115,25 @@ export function ConfiguracionDeCuotas({
   return (
     <View className="gap-3">
       <Text className="text-xs leading-5 text-gray-500">
-        Lo que paga cada vivienda al mes. Si alguna paga distinto, cámbialo en
-        Directorio › Pagos.
+        {tx("Lo que paga cada vivienda al mes. Si alguna paga distinto, cámbialo en Directorio › Pagos.")}
       </Text>
 
       {guardada.isError ? (
         <Text className="text-xs leading-5 text-red-600">
-          No pudimos leer la configuración guardada. Recarga la pantalla.
+          {tx("No pudimos leer la configuración guardada. Recarga la pantalla.")}
         </Text>
       ) : null}
 
       <View className="flex-row gap-2.5">
         <View className="flex-1">
           <Input
-            label={automatica ? "Importe mensual *" : "Importe mensual (opcional)"}
+            label={automatica ? tx("Importe mensual *") : tx("Importe mensual (opcional)")}
             value={monto}
             onChangeText={(texto) => {
               setMonto(texto);
               setErrorMonto("");
             }}
-            placeholder="Ej.: 350.000"
+            placeholder={tx("Ej.: 350.000")}
             type="numeric"
             showEditIcon={false}
             error={errorMonto || undefined}
@@ -141,7 +141,7 @@ export function ConfiguracionDeCuotas({
         </View>
         <View style={{ width: 110 }}>
           <Select
-            label="Moneda *"
+            label={tx("Moneda *")}
             value={moneda}
             options={monedasCuota}
             onChange={(valor) => setMoneda(String(valor))}
@@ -151,10 +151,10 @@ export function ConfiguracionDeCuotas({
 
       {dias ? (
         <Select
-          label="Día de vencimiento (opcional)"
-          explicacion="El día de cada mes hasta el que se puede pagar la cuota. Pasado ese día, la cuota queda vencida."
+          label={tx("Día de vencimiento (opcional)")}
+          explicacion={tx("El día de cada mes hasta el que se puede pagar la cuota. Pasado ese día, la cuota queda vencida.")}
           value={dia}
-          options={[{ value: SIN_VENCIMIENTO, label: "Sin vencimiento" }, ...dias]}
+          options={[{ value: SIN_VENCIMIENTO, label: tx("Sin vencimiento") }, ...dias]}
           onChange={(valor) => setDia(String(valor))}
         />
       ) : null}
@@ -162,17 +162,16 @@ export function ConfiguracionDeCuotas({
       <View className="flex-row items-center justify-between gap-3">
         <View className="flex-1">
           <Text className="text-sm font-semibold text-gray-900">
-            Crear el mes automáticamente
+            {tx("Crear el mes automáticamente")}
           </Text>
           <Text className="text-xs leading-5 text-gray-500">
-            Cada mes aparece solo en Directorio › Pagos. Apagado, lo creas tú
-            desde allí.
+            {tx("Cada mes aparece solo en Directorio › Pagos. Apagado, lo creas tú desde allí.")}
           </Text>
         </View>
         <Toggle
           value={automatica}
           onChange={setAutomatica}
-          accessibilityLabel="Crear el mes de cuota automáticamente"
+          accessibilityLabel={tx("Crear el mes de cuota automáticamente")}
         />
       </View>
 
@@ -182,7 +181,7 @@ export function ConfiguracionDeCuotas({
         disabled={sinLeer}
         onPress={() => guardar.mutate()}
       >
-        Guardar cuotas
+        {tx("Guardar cuotas")}
       </Button>
     </View>
   );

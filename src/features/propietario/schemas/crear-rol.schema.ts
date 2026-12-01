@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -8,9 +9,9 @@ import { z } from "zod";
  */
 export function crearEsquemaRol({ nombreMin }: { nombreMin: number }) {
   return z.object({
-    rol: z.string().min(1, "Selecciona un rol"),
-    nombre: z.string().min(nombreMin, `Mínimo ${nombreMin} caracteres`),
-    correo: z.string().email("Correo inválido").optional().or(z.literal("")),
+    rol: z.string().min(1, tx("Selecciona un rol")),
+    nombre: z.string().min(nombreMin, tx`Mínimo ${nombreMin} caracteres`),
+    correo: z.string().email(tx("Correo inválido")).optional().or(z.literal("")),
     /*
       `tipo`, `ci` y `codigoArea` se fueron el 29/09/2026 con los campos del
       formulario: se pedian y no se guardaban en ninguna parte. El documento lo

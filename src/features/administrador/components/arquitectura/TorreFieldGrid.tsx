@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Controller, type Control } from "react-hook-form";
 import { View } from "react-native";
 import { Input } from "@/shared/components";
@@ -24,10 +25,10 @@ type CampoDeTexto = {
 
 const towerFields: Array<[CampoDeTexto, string]> = [
   ["pisos", "Pisos (opcional)"],
-  ["depto", "Departamentos por torre (opcional)"],
+  ["depto", tx("Departamentos por torre (opcional)")],
   ["penthouse", "Penthouse (opcional)"],
   ["cocherasPrivadas", "Cocheras privadas (opcional)"],
-  ["cocherasVisitas", "Cocheras de visitas (opcional)"],
+  ["cocherasVisitas", tx("Cocheras de visitas (opcional)")],
   ["almacenPrivados", "Almacenes privados (opcional)"],
   ["entradasPeatonales", "Entradas peatonales (opcional)"],
   ["entradasVehiculares", "Entradas vehiculares (opcional)"],
@@ -79,10 +80,10 @@ export function TorreFieldGrid({
         name="ubicacionParkingVisitas"
         render={({ field, fieldState }) => (
           <Input
-            label="Ubicación estacionamientos de visita (opcional)"
+            label={tx("Ubicación estacionamientos de visita (opcional)")}
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Ej: Sotano -2"
+            placeholder={tx("Ej: Sotano -2")}
           error={fieldState.error?.message}
           />
         )}

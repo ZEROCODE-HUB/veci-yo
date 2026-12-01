@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Pressable, Text } from "react-native";
@@ -148,7 +149,7 @@ export function CorrespondenciaFiltros({
               color: todosActivo ? theme.colors.textInverse : COLOR_TODOS,
             }}
           >
-            Todos
+            {tx("Todos")}
           </Text>
         </Pressable>
       </View>
@@ -159,7 +160,7 @@ export function CorrespondenciaFiltros({
           onPress={onToggleFilterOpen}
           accessibilityRole="button"
           /* Y dice si esta abierto: la flecha gira, pero eso no se oye. */
-          accessibilityLabel={filterOpen ? "Ocultar filtros" : "Mostrar filtros"}
+          accessibilityLabel={filterOpen ? tx("Ocultar filtros") : tx("Mostrar filtros")}
           accessibilityState={{ expanded: filterOpen }}
           className="p-1"
         >
@@ -185,23 +186,23 @@ export function CorrespondenciaFiltros({
             */}
             <View className="flex-1">
               <CampoFecha
-                label="Fecha desde"
+                label={tx("Fecha desde")}
                 value={fechaDesde}
                 onChange={onFechaDesdeChange}
-                placeholder="Seleccionar fecha"
+                placeholder={tx("Seleccionar fecha")}
               />
             </View>
             <View className="flex-1">
               <CampoFecha
-                label="Fecha hasta"
+                label={tx("Fecha hasta")}
                 value={fechaHasta}
                 onChange={onFechaHastaChange}
-                placeholder="Seleccionar fecha"
+                placeholder={tx("Seleccionar fecha")}
               />
             </View>
           </View>
           <Select
-            label="Categoría"
+            label={tx("Categoría")}
             value={catFilter || null}
             options={["Todas", ...CATEGORIAS]}
             onChange={(v) => onCatFilterChange(v === "Todas" ? "" : String(v))}
@@ -209,7 +210,7 @@ export function CorrespondenciaFiltros({
           <Toggle
             value={entregaFilter}
             onChange={onEntregaFilterChange}
-            labelRight="Entrega en puerta"
+            labelRight={tx("Entrega en puerta")}
           />
         </View>
       )}
@@ -222,10 +223,9 @@ export function CorrespondenciaFiltros({
       {ocultosActivos > 0 ? (
         <View className="flex-row items-center justify-between gap-2">
           <Text className="flex-1 text-xs text-gray-500">
-            {ocultosActivos === 1
-              ? "Hay 1 filtro puesto"
-              : `Hay ${ocultosActivos} filtros puestos`}
-            : se ven {cuantos} de {deCuantos}.
+            {tx`${ocultosActivos === 1
+              ? tx("Hay 1 filtro puesto")
+              : tx`Hay ${ocultosActivos} filtros puestos`}: se ven ${cuantos} de ${deCuantos}.`}
           </Text>
           <Pressable
             onPress={onQuitarFiltros}
@@ -234,7 +234,7 @@ export function CorrespondenciaFiltros({
             style={{ borderWidth: 1.5, borderColor: theme.colors.border }}
           >
             <Text className="text-xs font-semibold text-gray-900">
-              Quitar filtros
+              {tx("Quitar filtros")}
             </Text>
           </Pressable>
         </View>

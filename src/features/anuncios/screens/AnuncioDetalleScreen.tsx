@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -70,12 +71,12 @@ export function AnuncioDetalleScreen() {
       void cliente.invalidateQueries({ queryKey: ["anuncios"] });
       void cliente.invalidateQueries({ queryKey: ["encuestas-por-decidir"] });
       addToast(
-        publicar ? "Resultados publicados" : "Los resultados quedan ocultos",
+        publicar ? tx("Resultados publicados") : tx("Los resultados quedan ocultos"),
         "success",
       );
     },
     onError: (fallo) =>
-      addToast(mensajeDeError(fallo, "No se pudo guardar la decisión"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudo guardar la decisión")), "error"),
   });
   useLayoutEffect(() => {
     if (anuncio) {
@@ -99,15 +100,15 @@ export function AnuncioDetalleScreen() {
     [anuncio, pendientes],
   );
   // Mientras carga se dice que carga: decía «No se encontró el anuncio».
-  if (!anuncio && isLoading) return <Cargando texto="el anuncio" />;
+  if (!anuncio && isLoading) return <Cargando texto={tx("el anuncio")} />;
   if (!anuncio && carga.fallo)
-    return <ErrorAlCargar texto="el anuncio" reintentar={carga.reintentar} />;
+    return <ErrorAlCargar texto={tx("el anuncio")} reintentar={carga.reintentar} />;
 
   if (!anuncio)
     return (
       <View className="flex-1 bg-gray-50 items-center justify-center p-4">
         <Text className="text-base text-gray-500">
-          No se encontró el anuncio.
+          {tx("No se encontró el anuncio.")}
         </Text>
       </View>
     );
@@ -152,7 +153,7 @@ export function AnuncioDetalleScreen() {
     >
       <AnuncioResumenCard anuncio={anuncio} />
       {puedeVotar && (
-        <SegunLaCarga estado={cargaMisVotos} texto="tu voto" forma="lineas" enLinea>
+        <SegunLaCarga estado={cargaMisVotos} texto={tx("tu voto")} forma="lineas" enLinea>
           <AnuncioVotacionCard
             anuncio={anuncio}
             cerrada={votacionCerrada}
@@ -168,7 +169,7 @@ export function AnuncioDetalleScreen() {
               */
               const vivienda = viviendasPorVotar[0]?.unidadId;
               if (votaPorVivienda && !vivienda) {
-                addToast("Esta vivienda ya votó en esta encuesta", "error");
+                addToast(tx("Esta vivienda ya votó en esta encuesta"), "error");
                 return;
               }
               votar(anuncio.uuid!, opcionUuid, vivienda);
@@ -214,8 +215,7 @@ export function AnuncioDetalleScreen() {
       !anuncio.resultadosPublicados &&
       !esAdmin ? (
         <Text className="text-sm text-gray-500 text-center">
-          La encuesta cerró. La administración todavía no ha publicado los
-          resultados.
+          {tx("La encuesta cerró. La administración todavía no ha publicado los resultados.")}
         </Text>
       ) : null}
       {esAdmin &&
@@ -230,8 +230,8 @@ export function AnuncioDetalleScreen() {
         >
           <Text>
             {anuncio.resultadosPublicados
-              ? "Volver a ocultar los resultados"
-              : "Publicar los resultados"}
+              ? tx("Volver a ocultar los resultados")
+              : tx("Publicar los resultados")}
           </Text>
         </Button>
       ) : null}
@@ -245,20 +245,19 @@ export function AnuncioDetalleScreen() {
           fullWidth
           onPress={() => setConfirmandoBorrado(true)}
         >
-          <Text className="text-danger">Eliminar este anuncio</Text>
+          <Text className="text-danger">{tx("Eliminar este anuncio")}</Text>
         </Button>
       ) : null}
       <View className="h-6" />
       <Modal
         visible={confirmandoBorrado}
         onClose={() => setConfirmandoBorrado(false)}
-        title="Eliminar anuncio"
+        title={tx("Eliminar anuncio")}
       >
         <View className="gap-4">
           <Text className="text-base text-center text-gray-900">
-            ¿Eliminar <Text className="font-bold">{anuncio.titulo}</Text>? Deja
-            de verse para todos
-            {anuncio.votacion ? ", y sus votos con él" : ""}.
+            {tx("¿Eliminar")}{" "}<Text className="font-bold">{anuncio.titulo}</Text>{tx("? Deja de verse para todos")}
+            {anuncio.votacion ? tx(", y sus votos con él") : ""}.
           </Text>
           <Button
             variant="danger"
@@ -268,21 +267,21 @@ export function AnuncioDetalleScreen() {
               eliminarAnuncioAsync(anuncio.uuid ?? "")
                 .then(() => {
                   setConfirmandoBorrado(false);
-                  addToast("Anuncio eliminado", "success");
+                  addToast(tx("Anuncio eliminado"), "success");
                   navigation.goBack();
                 })
                 // El motivo ya salió en pantalla (`onError` del hook).
                 .catch(() => undefined);
             }}
           >
-            <Text>Eliminar</Text>
+            <Text>{tx("Eliminar")}</Text>
           </Button>
           <Button
             variant="ghost"
             fullWidth
             onPress={() => setConfirmandoBorrado(false)}
           >
-            <Text>Cancelar</Text>
+            <Text>{tx("Cancelar")}</Text>
           </Button>
         </View>
       </Modal>

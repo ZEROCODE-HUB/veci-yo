@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Image, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -22,12 +23,12 @@ export function ComoQuedoLaFoto({
   return (
     <View className="gap-2">
       <Text className="text-sm text-gray-700">
-        Así quedó. ¿Se lee bien el documento?
+        {tx("Así quedó. ¿Se lee bien el documento?")}
       </Text>
       {/* El tamaño va en `style`: con clases, React Native Web pinta el archivo a su tamaño. */}
       <Image
         source={{ uri: url }}
-        accessibilityLabel="La foto del documento que acabas de tomar"
+        accessibilityLabel={tx("La foto del documento que acabas de tomar")}
         resizeMode="contain"
         style={{
           width: "100%",
@@ -39,12 +40,12 @@ export function ComoQuedoLaFoto({
       <View className="flex-row gap-2">
         <View className="flex-1">
           <Button variant="secondary" size="sm" fullWidth onPress={onOtra}>
-            Volver a tomarla
+            {tx("Volver a tomarla")}
           </Button>
         </View>
         <View className="flex-1">
           <Button size="sm" fullWidth onPress={onBien}>
-            Está bien
+            {tx("Está bien")}
           </Button>
         </View>
       </View>

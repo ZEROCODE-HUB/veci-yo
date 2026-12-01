@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text } from "react-native";
 import { LegalAccordion } from "../components";
@@ -27,15 +28,15 @@ export function TerminosLegalesScreen() {
           className="text-sm font-medium text-gray-900 underline self-start py-1.5"
           onPress={() => navigation.goBack()}
         >
-          ← Volver
+          {tx("← Volver")}
         </Text>
 
         <Text className="text-xl font-bold text-gray-900 text-center">
-          Documentos Legales
+          {tx("Documentos Legales")}
         </Text>
 
         <Text className="text-sm text-gray-500 text-center leading-5">
-          Revisa y acepta nuestros documentos legales para continuar.
+          {tx("Revisa y acepta nuestros documentos legales para continuar.")}
         </Text>
 
         <LegalAccordion docs={documentos} cargando={cargando} />

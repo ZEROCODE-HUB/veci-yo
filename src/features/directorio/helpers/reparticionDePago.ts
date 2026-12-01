@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { formatMoney, formatMonthYear, parseFechaIso } from "@/shared/utils/date.util";
 
 /**
@@ -30,9 +31,9 @@ export function textoDeReparticion(filas: ReparticionDePago[], moneda: string): 
   const partes = meses.map((f) => `${nombreDelMes(f.periodo as string)} (${dinero(f.aplicado)})`);
   const cubrio =
     partes.length === 0
-      ? "Pago registrado. No debía ningún mes"
+      ? tx("Pago registrado. No debía ningún mes")
       : partes.length === 1
-        ? `Pago registrado: cubrió ${partes[0]}`
-        : `Pago registrado: cubrió ${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+        ? tx`Pago registrado: cubrió ${partes[0]}`
+        : tx`Pago registrado: cubrió ${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
   return aFavor > 0 ? `${cubrio}. Quedan ${dinero(aFavor)} a favor.` : `${cubrio}.`;
 }

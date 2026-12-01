@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -153,7 +154,7 @@ export function Intercomunicador() {
       void obtenerLlamada(id)
         .then((l) => {
           if (l?.estado === "en_curso" && l.contestadaPor && l.contestadaPor !== usuarioId) {
-            addToast("Ya contestó otra persona", "info");
+            addToast(tx("Ya contestó otra persona"), "info");
           }
         })
         .catch(() => {});
@@ -211,7 +212,7 @@ export function Intercomunicador() {
     if (llamadaId === id || contestandoYa.current === id) return;
     contestandoYa.current = id;
     porContestar.current = id;
-    void anotarEnLaBase("rastro", "contestar desde fuera", `pedido ${id}`);
+    void anotarEnLaBase("rastro", tx("contestar desde fuera"), `pedido ${id}`);
     try {
       void permisoDeVoz(id).catch(() => {});
       const quien = (async () => {
@@ -234,20 +235,20 @@ export function Intercomunicador() {
       }
       if (!contestada) {
         // Se queda en `porContestar`: si aparece entre las que suenan, se contesta sola.
-        void anotarEnLaBase("rastro", "contestar desde fuera", `sin poder contestar ${id}`);
+        void anotarEnLaBase("rastro", tx("contestar desde fuera"), tx`sin poder contestar ${id}`);
         return;
       }
       const l = await quien;
       porContestar.current = null;
       iniciar(id, false, l ? deQuien(l) : "Llamada");
-      void anotarEnLaBase("rastro", "contestar desde fuera", `contestada ${id}`);
+      void anotarEnLaBase("rastro", tx("contestar desde fuera"), `contestada ${id}`);
     } catch (e) {
       porContestar.current = null;
       terminarLlamadaNativa(id);
       const yaNo = contestarYaNoSePuede(e);
-      addToast(yaNo ?? mensajeDeError(e, "No se pudo contestar"), yaNo ? "info" : "error");
+      addToast(yaNo ?? mensajeDeError(e, tx("No se pudo contestar")), yaNo ? "info" : "error");
       const { mensaje, detalle } = describirError(e);
-      void anotarEnLaBase(yaNo ? "rastro" : "error", "contestar desde fuera", mensaje, detalle);
+      void anotarEnLaBase(yaNo ? "rastro" : "error", tx("contestar desde fuera"), mensaje, detalle);
     } finally {
       contestandoYa.current = null;
     }
@@ -285,8 +286,8 @@ export function Intercomunicador() {
           servidor,
           token,
           () => {
-            void anotarEnLaBase("rastro", "voz de la llamada", `se cortó ${llamadaId}`);
-            void cerrar("Se cortó la llamada");
+            void anotarEnLaBase("rastro", tx("voz de la llamada"), tx`se cortó ${llamadaId}`);
+            void cerrar(tx("Se cortó la llamada"));
           },
           { altavoz: empiezaEnAltavoz },
         );
@@ -300,8 +301,8 @@ export function Intercomunicador() {
         // Antes no quedaba rastro: en iPhone la llamada se colgaba sola y no
         // había forma de saber por qué (09/11/2026).
         const { mensaje, detalle } = describirError(e);
-        void anotarEnLaBase("error", "voz de la llamada", `no conectó ${llamadaId}: ${mensaje}`, detalle);
-        addToast(mensajeDeError(e, "No se pudo conectar la llamada"), "error");
+        void anotarEnLaBase("error", tx("voz de la llamada"), tx`no conectó ${llamadaId}: ${mensaje}`, detalle);
+        addToast(mensajeDeError(e, tx("No se pudo conectar la llamada")), "error");
         await colgarLlamada(llamadaId).catch(() => {});
         void cerrar();
       }
@@ -317,7 +318,7 @@ export function Intercomunicador() {
   useEffect(() => {
     if (!abierta) return;
     setEstado(abierta.estado);
-    if (abierta.estado === "rechazada") void cerrar("No contestaron: la llamada fue rechazada");
+    if (abierta.estado === "rechazada") void cerrar(tx("No contestaron: la llamada fue rechazada"));
     if (abierta.estado === "perdida") void cerrar("No contestaron");
     if (abierta.estado === "terminada") void cerrar("Llamada terminada");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -372,7 +373,7 @@ export function Intercomunicador() {
               await conexion.current.altavoz(!altavoz);
               setAltavoz(!altavoz);
             } catch (e) {
-              addToast(mensajeDeError(e, "No se pudo cambiar la salida del audio"), "error");
+              addToast(mensajeDeError(e, tx("No se pudo cambiar la salida del audio")), "error");
             }
           }}
           onColgar={async () => {
@@ -391,10 +392,10 @@ export function Intercomunicador() {
     <Modal
       visible
       onClose={() => void rechazarLlamada(entrante.id).catch(() => {})}
-      title="📞 Llamada entrante"
+      title={tx("📞 Llamada entrante")}
     >
       <View className="gap-4 items-center">
-        <Text className="text-lg font-bold text-gray-900">{deQuien(entrante)} te llama</Text>
+        <Text className="text-lg font-bold text-gray-900">{tx`${deQuien(entrante)} te llama`}</Text>
         <View className="flex-row gap-2.5 w-full">
           <View className="flex-1">
             <Button
@@ -407,14 +408,14 @@ export function Intercomunicador() {
                 try {
                   await rechazarLlamada(entrante.id);
                 } catch (e) {
-                  addToast(mensajeDeError(e, "No se pudo rechazar la llamada"), "error");
+                  addToast(mensajeDeError(e, tx("No se pudo rechazar la llamada")), "error");
                 } finally {
                   setRechazando(false);
                   void cliente.invalidateQueries({ queryKey: ["intercom"] });
                 }
               }}
             >
-              Rechazar
+              {tx("Rechazar")}
             </Button>
           </View>
           <View className="flex-1">
@@ -431,14 +432,14 @@ export function Intercomunicador() {
                   iniciar(entrante.id, false, deQuien(entrante));
                 } catch (e) {
                   const yaNo = contestarYaNoSePuede(e);
-                  addToast(yaNo ?? mensajeDeError(e, "No se pudo contestar"), yaNo ? "info" : "error");
+                  addToast(yaNo ?? mensajeDeError(e, tx("No se pudo contestar")), yaNo ? "info" : "error");
                   void cliente.invalidateQueries({ queryKey: ["intercom"] });
                 } finally {
                   setContestando(false);
                 }
               }}
             >
-              Contestar
+              {tx("Contestar")}
             </Button>
           </View>
         </View>

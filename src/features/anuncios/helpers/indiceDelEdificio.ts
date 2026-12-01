@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { IndiceDelEdificio } from "../services/anuncios.repo";
 
 /** 87.5 → «87,5». */
@@ -12,22 +13,22 @@ function porcentaje(n: number): string {
  */
 export function opcionPorIndice(estado: IndiceDelEdificio | null): { detalle: string; sePuede: boolean } {
   if (!estado) {
-    return { sePuede: false, detalle: "Revisando cuánto suman los índices de los departamentos…" };
+    return { sePuede: false, detalle: tx("Revisando cuánto suman los índices de los departamentos…") };
   }
   if (estado.completo) {
     return {
       sePuede: true,
-      detalle: "Cada departamento vale su índice. Entre todos suman 100 %.",
+      detalle: tx("Cada departamento vale su índice. Entre todos suman 100 %."),
     };
   }
   const faltan =
     estado.sinIndice === 0
       ? ""
       : estado.sinIndice === 1
-        ? " y 1 departamento no tiene índice"
-        : ` y ${estado.sinIndice} departamentos no tienen índice`;
+        ? ` ${tx("y 1 departamento no tiene índice")}`
+        : tx` y ${estado.sinIndice} departamentos no tienen índice`;
   return {
     sePuede: false,
-    detalle: `Todavía no se puede: los departamentos suman ${porcentaje(estado.suma)} %${faltan}, y tienen que sumar 100 %. Se completa en Arquitectura › Torres, al editar cada departamento.`,
+    detalle: tx`Todavía no se puede: los departamentos suman ${porcentaje(estado.suma)} %${faltan}, y tienen que sumar 100 %. Se completa en Arquitectura › Torres, al editar cada departamento.`,
   };
 }

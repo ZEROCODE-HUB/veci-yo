@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -51,14 +52,14 @@ export function TarjetaDeResidente({
           <View className="flex-row flex-wrap items-center gap-1.5">
             <Etiqueta texto={NOMBRE_DEL_ROL[r.rol] ?? r.rol} fondo={colores.bg} color={colores.color} />
             {r.esAnfitrionPrimario ? (
-              <Etiqueta texto="Contacto de huéspedes" fondo={theme.colors.primaryLight} color={theme.colors.primary} />
+              <Etiqueta texto={tx("Contacto de huéspedes")} fondo={theme.colors.primaryLight} color={theme.colors.primary} />
             ) : null}
             {r.esAdministradorPrimario ? (
-              <Etiqueta texto="Contacto principal" fondo={theme.colors.accentPink} color={theme.colors.accentPinkText} />
+              <Etiqueta texto={tx("Contacto principal")} fondo={theme.colors.accentPink} color={theme.colors.accentPinkText} />
             ) : null}
             {/* Vive aquí sin la app (17/11/2026): un niño, un abuelo. */}
             {r.usuarioId ? null : (
-              <Badge status="Sin app">{r.esMenor ? "Sin app · menor de edad" : "Sin app"}</Badge>
+              <Badge status="Sin app">{r.esMenor ? tx("Sin app · menor de edad") : tx("Sin app")}</Badge>
             )}
           </View>
           {/*
@@ -70,17 +71,17 @@ export function TarjetaDeResidente({
               <Checkbox
                 checked={r.puedeRegistrarVisitas}
                 onChange={onCambiarPermisoDeVisitas}
-                label="Puede registrar visitas"
+                label={tx("Puede registrar visitas")}
                 disabled={ocupado}
               />
-              {pendiente === "visitas" ? <Cargando variante="control" texto="el permiso de visitas" /> : null}
+              {pendiente === "visitas" ? <Cargando variante="control" texto={tx("el permiso de visitas")} /> : null}
             </View>
           ) : null}
         </View>
         <Pressable
           hitSlop={10}
           accessibilityRole="button"
-          accessibilityLabel={`Opciones de ${r.nombre}`}
+          accessibilityLabel={tx`Opciones de ${r.nombre}`}
           onPress={onMenu}
           className="h-10 w-10 items-center justify-center rounded-full"
           style={{ backgroundColor: theme.colors.bgMuted }}

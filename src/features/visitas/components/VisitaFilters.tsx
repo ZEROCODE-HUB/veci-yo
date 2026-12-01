@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { ahora, ahoraMs, formatDateInput } from "@/shared/utils";
 import React from "react";
@@ -82,7 +83,7 @@ export function VisitaFilters({
       <SearchBar
         value={search}
         onChange={onSearchChange}
-        placeholder="Buscar por nombre, CI..."
+        placeholder={tx("Buscar por nombre, CI...")}
       />
 
       {/* Status tabs — only for HT tab */}
@@ -107,7 +108,7 @@ export function VisitaFilters({
         <Pressable
           onPress={onToggleFilterOpen}
           accessibilityRole="button"
-          accessibilityLabel={filterOpen ? "Ocultar filtros" : "Mostrar filtros"}
+          accessibilityLabel={filterOpen ? tx("Ocultar filtros") : tx("Mostrar filtros")}
           aria-expanded={filterOpen}
           className="w-11 h-11 rounded-full items-center justify-center"
           style={{ backgroundColor: theme.colors.bgMuted }}
@@ -127,7 +128,7 @@ export function VisitaFilters({
           {/* Category filter — only for visitas tab */}
           {showCategoriaFilter && (
             <Select
-              label="Categoría"
+              label={tx("Categoría")}
               value={tipoFilter || null}
               options={[
                 "Todos",
@@ -159,7 +160,7 @@ export function VisitaFilters({
                         : theme.colors.textSecondary,
                   }}
                 >
-                  Hoy
+                  {tx("Hoy")}
                 </Text>
               </Pressable>
               <Pressable
@@ -174,7 +175,7 @@ export function VisitaFilters({
                   className="text-xs font-semibold text-center"
                   style={{ color: theme.colors.textSecondary }}
                 >
-                  Mañana
+                  {tx("Mañana")}
                 </Text>
               </Pressable>
             </View>
@@ -191,13 +192,13 @@ export function VisitaFilters({
               habla ISO hacia fuera, que es el formato con el que se compara.
             */}
             <CampoFecha
-              label="Fecha desde"
+              label={tx("Fecha desde")}
               value={fechaDesde}
               onChange={onFechaDesdeChange}
               placeholder="dd/mm/aaaa"
             />
             <CampoFecha
-              label="Fecha hasta"
+              label={tx("Fecha hasta")}
               value={fechaHasta}
               onChange={onFechaHastaChange}
               placeholder="dd/mm/aaaa"
@@ -209,20 +210,20 @@ export function VisitaFilters({
             <View className="flex-row gap-2">
               <View className="flex-1">
                 <Select
-                  label="Torre"
+                  label={tx("Torre")}
                   value={torreFilter || null}
                   options={["", ...torres]}
                   onChange={(v) => onTorreFilterChange(String(v))}
-                  placeholder="Torre"
+                  placeholder={tx("Torre")}
                 />
               </View>
               <View className="flex-1">
                 <Select
-                  label="Departamento"
+                  label={tx("Departamento")}
                   value={deptoFilter || null}
                   options={["", ...codigosDe()]}
                   onChange={(v) => onDeptoFilterChange(String(v))}
-                  placeholder="Depto"
+                  placeholder={tx("Depto")}
                 />
               </View>
             </View>
@@ -241,7 +242,7 @@ export function VisitaFilters({
             borderColor: theme.colors.border,
           }}
         >
-          <Text className="text-xs text-gray-500">Limpiar filtros</Text>
+          <Text className="text-xs text-gray-500">{tx("Limpiar filtros")}</Text>
         </Pressable>
       )}
     </View>

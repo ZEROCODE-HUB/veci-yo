@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
@@ -54,7 +55,7 @@ export function CargaMasivaDePagos({
     try {
       await descargarPlantillaDePagos(plantilla, nombreDelMes);
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo generar la plantilla"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo generar la plantilla")), "error");
     }
   };
 
@@ -74,36 +75,36 @@ export function CargaMasivaDePagos({
       setFilas(await filasDeArchivo(elegido.uri));
       setArchivo(elegido.name ?? "Archivo seleccionado");
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo leer el archivo"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo leer el archivo")), "error");
     } finally {
       setLeyendo(false);
     }
   };
 
   return (
-    <Modal visible={visible} onClose={cerrar} title="Cargar pagos con la plantilla">
+    <Modal visible={visible} onClose={cerrar} title={tx("Cargar pagos con la plantilla")}>
       <View style={{ gap: 14 }}>
         <Text className="text-xs leading-5 text-gray-500">
-          {`1. Descarga la plantilla de ${nombreDelMes}. 2. Escribe en «${COLUMNA_PAGADO}» lo que pagó cada departamento (deja vacío el que no pagó). 3. Súbela.`}
+          {tx`1. Descarga la plantilla de ${nombreDelMes}. 2. Escribe en «${COLUMNA_PAGADO}» lo que pagó cada departamento (deja vacío el que no pagó). 3. Súbela.`}
         </Text>
         <Button variant="secondary" fullWidth onPress={() => void descargar()} disabled={!plantilla.length}>
-          Descargar plantilla Excel
+          {tx("Descargar plantilla Excel")}
         </Button>
 
         <Pressable
           onPress={() => void elegirArchivo()}
           disabled={leyendo}
           accessibilityRole="button"
-          accessibilityLabel="Subir la plantilla rellenada"
+          accessibilityLabel={tx("Subir la plantilla rellenada")}
           className="items-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-100 px-4 py-6 active:opacity-70"
         >
           <Ionicons name="document-outline" size={28} color={theme.colors.textSecondary} />
           <Text className="mt-1.5 text-center text-sm font-semibold text-gray-900">
-            {leyendo ? "Leyendo el archivo…" : "Sube la plantilla rellenada"}
+            {leyendo ? tx("Leyendo el archivo…") : tx("Sube la plantilla rellenada")}
           </Text>
           {archivo ? (
             <Text className="mt-2 text-xs font-semibold text-primary">
-              {`${archivo} · ${filas.length} pago(s) encontrados`}
+              {tx`${archivo} · ${filas.length} pago(s) encontrados`}
             </Text>
           ) : null}
         </Pressable>
@@ -111,7 +112,7 @@ export function CargaMasivaDePagos({
         {archivo && !filas.length ? (
           <View className="rounded-xl bg-amber-100 p-3">
             <Text className="text-xs leading-5 text-amber-800">
-              {`No encontramos ningún monto en «${COLUMNA_PAGADO}».`}
+              {tx`No encontramos ningún monto en «${COLUMNA_PAGADO}».`}
             </Text>
           </View>
         ) : null}
@@ -119,7 +120,7 @@ export function CargaMasivaDePagos({
         <View className="flex-row gap-2.5">
           <View className="flex-1">
             <Button variant="secondary" fullWidth onPress={cerrar}>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
           <View className="flex-1">
@@ -131,12 +132,12 @@ export function CargaMasivaDePagos({
                 cerrar();
               }}
             >
-              {`Registrar ${filas.length} pago(s)`}
+              {tx`Registrar ${filas.length} pago(s)`}
             </Button>
           </View>
         </View>
         <Text className="text-center text-xs leading-5 text-gray-400">
-          Un pago que pase de lo que falta no se registra; al terminar te decimos cuáles.
+          {tx("Un pago que pase de lo que falta no se registra; al terminar te decimos cuáles.")}
         </Text>
       </View>
     </Modal>

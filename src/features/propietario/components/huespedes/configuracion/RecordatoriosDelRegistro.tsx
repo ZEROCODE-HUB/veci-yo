@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Toggle } from "@/shared/components";
@@ -26,13 +27,13 @@ export function RecordatoriosDelRegistro({
   const { recordatorios, setRecordatorios } = r;
   return (
     <SeccionDeConfiguracion
-      titulo="Recordatorios del registro"
-      subtitulo="A quién avisar cuando un huésped no ha terminado su preregistro, y con cuánta antelación."
+      titulo={tx("Recordatorios del registro")}
+      subtitulo={tx("A quién avisar cuando un huésped no ha terminado su preregistro, y con cuánta antelación.")}
     >
       <Toggle
         value={recordatorios.alHuesped}
         onChange={(valor) => setRecordatorios((previo) => ({ ...previo, alHuesped: valor }))}
-        labelRight="Avisar al huésped"
+        labelRight={tx("Avisar al huésped")}
       />
       {/*
         Esto no es una nota al pie: cada aviso le emite un enlace nuevo y el
@@ -42,7 +43,7 @@ export function RecordatoriosDelRegistro({
       */}
       {recordatorios.alHuesped && (
         <Text className="mt-2 text-xs leading-5 text-gray-500">
-          Cada aviso le manda un enlace nuevo, y el anterior deja de funcionar.
+          {tx("Cada aviso le manda un enlace nuevo, y el anterior deja de funcionar.")}
         </Text>
       )}
 
@@ -50,12 +51,12 @@ export function RecordatoriosDelRegistro({
         <Toggle
           value={recordatorios.alAnfitrion}
           onChange={(valor) => setRecordatorios((previo) => ({ ...previo, alAnfitrion: valor }))}
-          labelRight="Avisarme a mí de quién falta"
+          labelRight={tx("Avisarme a mí de quién falta")}
         />
       </View>
 
       <Text className="mt-5 mb-2 text-xs font-semibold text-gray-700">
-        Cuántos días antes de que llegue
+        {tx("Cuántos días antes de que llegue")}
       </Text>
       <View className="flex-row flex-wrap gap-2">
         {parametros.lista<number>("preregistro_recordatorio_dias_opciones").map((dia) => {
@@ -78,7 +79,7 @@ export function RecordatoriosDelRegistro({
               */
               aria-checked={puesto}
               accessibilityState={{ checked: puesto }}
-              accessibilityLabel={`Avisar ${dia} ${dia === 1 ? "día" : "días"} antes`}
+              accessibilityLabel={tx`Avisar ${dia} ${dia === 1 ? "día" : "días"} antes`}
               onPress={() =>
                 setRecordatorios((previo) => ({
                   ...previo,
@@ -94,7 +95,7 @@ export function RecordatoriosDelRegistro({
               <Text
                 className={`text-xs font-semibold ${puesto ? "text-white" : "text-gray-700"}`}
               >
-                {dia} {dia === 1 ? "día" : "días"}
+                {dia} {dia === 1 ? tx("día") : tx("días")}
               </Text>
             </Pressable>
           );
@@ -102,7 +103,7 @@ export function RecordatoriosDelRegistro({
       </View>
       {recordatorios.dias.length === 0 && (
         <Text className="mt-3 text-xs leading-5 text-amber-700">
-          Sin ningún día marcado no se manda ningún recordatorio.
+          {tx("Sin ningún día marcado no se manda ningún recordatorio.")}
         </Text>
       )}
     </SeccionDeConfiguracion>

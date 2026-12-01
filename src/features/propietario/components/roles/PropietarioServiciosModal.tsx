@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import { Button, Modal, Toggle } from "@/shared/components";
@@ -17,11 +18,11 @@ export function PropietarioServiciosModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title="Configurar servicios del inquilino"
+      title={tx("Configurar servicios del inquilino")}
     >
       <View className="flex-col gap-4">
         <Text className="text-sm text-gray-900" style={{ lineHeight: 22 }}>
-          Elige qué paga el inquilino del departamento
+          {tx("Elige qué paga el inquilino del departamento")}
         </Text>
         <View
           className="rounded-xl overflow-hidden"
@@ -36,9 +37,9 @@ export function PropietarioServiciosModal({
             }}
           >
             <Text className="text-sm font-semibold text-gray-900">
-              Servicios
+              {tx("Servicios")}
             </Text>
-            <Text className="text-sm font-semibold text-gray-900">Estado</Text>
+            <Text className="text-sm font-semibold text-gray-900">{tx("Estado")}</Text>
           </View>
           {Object.entries(servicios).map(([key, value], index, array) => (
             <View
@@ -55,7 +56,7 @@ export function PropietarioServiciosModal({
           ))}
         </View>
         <Button variant="primary" onPress={onClose}>
-          Aceptar
+          {tx("Aceptar")}
         </Button>
       </View>
     </Modal>

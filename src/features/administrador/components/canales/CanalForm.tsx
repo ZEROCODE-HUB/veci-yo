@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -60,22 +61,21 @@ export function CanalForm({
   return (
     <View className="gap-4">
       <Input
-        label="Nombre del canal *"
+        label={tx("Nombre del canal *")}
         value={nombre}
         onChangeText={setNombre}
-        placeholder="Residentes, Obras, Asamblea…"
-        error={intento && sinNombre ? "Escribe el nombre del canal" : ""}
+        placeholder={tx("Residentes, Obras, Asamblea…")}
+        error={intento && sinNombre ? tx("Escribe el nombre del canal") : ""}
       />
 
       <View>
-        <EtiquetaDelCampo label="Quién entra *" />
+        <EtiquetaDelCampo label={tx("Quién entra *")} />
         <Text className="text-xs leading-5 text-gray-400">
-          Se entra por el rol, no uno a uno: quien llega al edificio con ese rol
-          aparece en el canal, y quien se va deja de aparecer.
+          {tx("Se entra por el rol, no uno a uno: quien llega al edificio con ese rol aparece en el canal, y quien se va deja de aparecer.")}
         </Text>
 
         <Text className="mt-3 text-xs font-semibold text-gray-500">
-          En una vivienda
+          {tx("En una vivienda")}
         </Text>
         <Casillas
           opciones={ROLES_DE_VIVIENDA}
@@ -90,7 +90,7 @@ export function CanalForm({
         />
 
         <Text className="mt-3 text-xs font-semibold text-gray-500">
-          En el edificio
+          {tx("En el edificio")}
         </Text>
         <Casillas
           opciones={ROLES_DE_EDIFICIO}
@@ -113,14 +113,14 @@ export function CanalForm({
           llegar ahí.
         */
         <Text className="text-xs" style={{ color: theme.colors.danger }}>
-          Un canal sin ningún rol no lo vería nadie. Marca al menos uno.
+          {tx("Un canal sin ningún rol no lo vería nadie. Marca al menos uno.")}
         </Text>
       )}
 
       <View className="flex-row gap-2">
         <View className="flex-1">
           <Button variant="secondary" fullWidth onPress={onCancelar}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
         <View className="flex-1">
@@ -141,7 +141,7 @@ export function CanalForm({
               });
             }}
           >
-            {guardando ? "Guardando…" : editando ? "Guardar" : "Crear canal"}
+            {guardando ? tx("Guardando…") : editando ? tx("Guardar") : tx("Crear canal")}
           </Button>
         </View>
       </View>

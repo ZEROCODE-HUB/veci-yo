@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -238,7 +239,7 @@ export function GestionZonaReservasView({
       const url = await urlComprobante(ruta);
       await Linking.openURL(url);
     } catch {
-      setFormError("No se pudo abrir el comprobante");
+      setFormError(tx("No se pudo abrir el comprobante"));
     }
   };
   const { control, handleSubmit, reset, watch } =
@@ -291,9 +292,9 @@ export function GestionZonaReservasView({
   const saveEdit = async (values: ReservaZonaEditValues) => {
     const { horaInicio, horaFin } = values;
     if (!values.fecha || !horaInicio || !horaFin)
-      return setFormError("Completa todos los campos obligatorios");
+      return setFormError(tx("Completa todos los campos obligatorios"));
     if (horaInicio >= horaFin)
-      return setFormError("La hora de fin debe ser posterior a la de inicio");
+      return setFormError(tx("La hora de fin debe ser posterior a la de inicio"));
     // El nombre y el departamento no se editan aqui: salen de la zona y de la
     // unidad reservada, que son claves foraneas.
     // Se espera: si falla, la ventana sigue abierta con lo escrito.
@@ -314,14 +315,14 @@ export function GestionZonaReservasView({
   // «Zona no encontrada» salía mientras las zonas cargaban (13/11/2026).
   if (estadoZona.cargando || estadoZona.fallo)
     return (
-      <SegunLaCarga estado={estadoZona} texto="la zona" forma="tarjetas">
+      <SegunLaCarga estado={estadoZona} texto={tx("la zona")} forma="tarjetas">
         {null}
       </SegunLaCarga>
     );
   if (!zona)
     return (
       <View className="items-center px-4 py-10">
-        <Text className="text-base text-gray-500">Zona no encontrada</Text>
+        <Text className="text-base text-gray-500">{tx("Zona no encontrada")}</Text>
       </View>
     );
 
@@ -350,7 +351,7 @@ export function GestionZonaReservasView({
             <Text
               className={`rounded-full px-3 py-1 text-xs ${zona.activa ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
             >
-              {zona.activa ? "Activa" : "Inactiva"}
+              {zona.activa ? "Activa" : tx("Inactiva")}
             </Text>
             <Text className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-900">
               🕐 {zona.horarioApertura} - {zona.horarioCierre}
@@ -364,28 +365,28 @@ export function GestionZonaReservasView({
               variant={filter === "todas" ? "primary" : "secondary"}
               onPress={() => setFilter("todas")}
             >
-              Todas
+              {tx("Todas")}
             </Button>
             <Button
               size="sm"
               variant={filter === "futuras" ? "primary" : "secondary"}
               onPress={() => setFilter("futuras")}
             >
-              Futuras
+              {tx("Futuras")}
             </Button>
             <Button
               size="sm"
               variant={filter === "pasadas" ? "primary" : "secondary"}
               onPress={() => setFilter("pasadas")}
             >
-              Pasadas
+              {tx("Pasadas")}
             </Button>
             <Button
               size="sm"
               variant="ghost"
               onPress={() => setSortAsc((value) => !value)}
             >
-              {sortAsc ? "↑ Fecha" : "↓ Fecha"}
+              {sortAsc ? tx("↑ Fecha") : tx("↓ Fecha")}
             </Button>
           </View>
           <Button
@@ -396,14 +397,14 @@ export function GestionZonaReservasView({
               setCreateOpen(true);
             }}
           >
-            + Crear Reserva
+            {tx("+ Crear Reserva")}
           </Button>
         </View>
         <View className="gap-2.5 px-4">
           {cargaDeReservas.cargando || cargaDeReservas.fallo ? (
             <SegunLaCarga
               estado={cargaDeReservas}
-              texto="las reservas"
+              texto={tx("las reservas")}
               forma="tarjetas"
               enLinea
             >
@@ -411,11 +412,9 @@ export function GestionZonaReservasView({
             </SegunLaCarga>
           ) : reservations.length === 0 ? (
             <Text className="px-4 py-10 text-center text-base text-gray-500">
-              No hay reservas
-              {filter !== "todas"
+              {tx`No hay reservas${filter !== "todas"
                 ? ` ${filter === "futuras" ? "futuras" : "pasadas"}`
-                : ""}{" "}
-              para esta zona.
+                : ""} para esta zona.`}
             </Text>
           ) : (
             reservations.map((reservation) => {
@@ -439,12 +438,12 @@ export function GestionZonaReservasView({
                       <Text className="text-base font-semibold text-gray-900">
                         {reservation.solicitante ||
                           reservation.depto ||
-                          "Reserva"}
+                          tx("Reserva")}
                       </Text>
                       <Text className="mt-0.5 text-sm text-gray-500">
                         {reservation.depto}{" "}
                         {reservation.reservaNum
-                          ? `· N° ${reservation.reservaNum}`
+                          ? tx`· N° ${reservation.reservaNum}`
                           : ""}
                       </Text>
                     </View>
@@ -501,7 +500,7 @@ export function GestionZonaReservasView({
                               void updateEstado(reservation.uuid ?? "", "Aprobado")
                             }
                           >
-                            Aprobar
+                            {tx("Aprobar")}
                           </Button>
                         </View>
                         <View className="min-w-[45%] flex-1">
@@ -515,7 +514,7 @@ export function GestionZonaReservasView({
                               setRechazando(reservation);
                             }}
                           >
-                            Rechazar
+                            {tx("Rechazar")}
                           </Button>
                         </View>
                       </>
@@ -527,7 +526,7 @@ export function GestionZonaReservasView({
                         fullWidth
                         onPress={() => setDetail(reservation)}
                       >
-                        Detalle
+                        {tx("Detalle")}
                       </Button>
                     </View>
                     <View className="min-w-[45%] flex-1">
@@ -537,7 +536,7 @@ export function GestionZonaReservasView({
                         fullWidth
                         onPress={() => setMasDe(reservation)}
                       >
-                        Más…
+                        {tx("Más…")}
                       </Button>
                     </View>
                   </View>
@@ -551,19 +550,19 @@ export function GestionZonaReservasView({
       <Modal
         visible={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Nueva Reserva"
+        title={tx("Nueva Reserva")}
       >
         <View className="gap-4">
           <Select
-            label="¿Para qué departamento es la reserva? *"
+            label={tx("¿Para qué departamento es la reserva? *")}
             value={department}
             options={codigosDe()}
             onChange={(value) => {
               setDepartment(String(value));
               setFaltaDepartamento(false);
             }}
-            placeholder="Elige el departamento"
-            error={faltaDepartamento ? "Elige el departamento" : undefined}
+            placeholder={tx("Elige el departamento")}
+            error={faltaDepartamento ? tx("Elige el departamento") : undefined}
           />
           <Button
             fullWidth
@@ -576,7 +575,7 @@ export function GestionZonaReservasView({
               onCreate(department);
             }}
           >
-            Continuar
+            {tx("Continuar")}
           </Button>
         </View>
       </Modal>
@@ -586,7 +585,7 @@ export function GestionZonaReservasView({
           setEditing(null);
           setFormError("");
         }}
-        title="Editar Reserva"
+        title={tx("Editar Reserva")}
       >
         <View className="gap-4">
           <ReservaDeQuien
@@ -605,10 +604,10 @@ export function GestionZonaReservasView({
             render={({ field, fieldState }) => (
               <CampoFecha
                 enLinea
-                label="Fecha *"
+                label={tx("Fecha *")}
                 value={field.value ?? ""}
                 onChange={field.onChange}
-                placeholder="Seleccionar fecha"
+                placeholder={tx("Seleccionar fecha")}
                 error={fieldState.error?.message}
               />
             )}
@@ -621,10 +620,10 @@ export function GestionZonaReservasView({
                 <View className="flex-1">
                   <CampoHora
                     enLinea
-                    label="Hora inicio *"
+                    label={tx("Hora inicio *")}
                     value={field.value ?? ""}
                     onChange={field.onChange}
-                    placeholder="Seleccionar hora"
+                    placeholder={tx("Seleccionar hora")}
                   />
                 </View>
               )}
@@ -636,12 +635,12 @@ export function GestionZonaReservasView({
                 <View className="flex-1">
                   <CampoHora
                     enLinea
-                    label="Hora fin *"
+                    label={tx("Hora fin *")}
                     value={field.value ?? ""}
                     onChange={field.onChange}
                     /* No deja elegir un fin anterior al inicio. */
                     minima={watch("horaInicio") || undefined}
-                    placeholder="Seleccionar hora"
+                    placeholder={tx("Seleccionar hora")}
                   />
                 </View>
               )}
@@ -652,10 +651,10 @@ export function GestionZonaReservasView({
             name="comentarios"
             render={({ field, fieldState }) => (
               <Input
-                label="Observaciones (opcional)"
+                label={tx("Observaciones (opcional)")}
                 value={field.value}
                 onChangeText={field.onChange}
-                placeholder="Opcional"
+                placeholder={tx("Opcional")}
                 multiline
                 rows={3}
               error={fieldState.error?.message}
@@ -672,23 +671,23 @@ export function GestionZonaReservasView({
             loading={guardando}
             onPress={() => void handleSubmit(saveEdit)()}
           >
-            Guardar Cambios
+            {tx("Guardar Cambios")}
           </Button>
         </View>
       </Modal>
       <Modal
         visible={!!detail}
         onClose={() => setDetail(null)}
-        title="Detalle de Reserva"
+        title={tx("Detalle de Reserva")}
       >
         {detail && (
           <View className="gap-3">
-            <InfoRow label="N° Reserva" value={detail.reservaNum} />
+            <InfoRow label={tx("N° Reserva")} value={detail.reservaNum} />
             <InfoRow label="Residente" value={detail.solicitante ?? "—"} />
-            <InfoRow label="Apartamento" value={detail.depto} />
-            <InfoRow label="Fecha" value={formatFecha(detail.fechaISO)} />
+            <InfoRow label={tx("Apartamento")} value={detail.depto} />
+            <InfoRow label={tx("Fecha")} value={formatFecha(detail.fechaISO)} />
             <InfoRow
-              label="Horario"
+              label={tx("Horario")}
               value={
                 detail.horaInicio
                   ? `${detail.horaInicio} - ${detail.horaFin}`
@@ -696,7 +695,7 @@ export function GestionZonaReservasView({
               }
             />
             <View className="flex-row items-center justify-between gap-4">
-              <Text className="text-sm text-gray-500">Estado</Text>
+              <Text className="text-sm text-gray-500">{tx("Estado")}</Text>
               <Text
                 className="rounded-full px-2.5 py-1 text-xs font-semibold"
                 style={
@@ -709,7 +708,7 @@ export function GestionZonaReservasView({
             {Boolean(detail.comentarios) && (
               <View>
                 <Text className="mb-1 text-sm text-gray-500">
-                  Observaciones
+                  {tx("Observaciones")}
                 </Text>
                 <Text className="text-sm leading-5 text-gray-900">
                   {detail.comentarios}
@@ -733,7 +732,7 @@ export function GestionZonaReservasView({
             <View>
               {/* No siempre es un comprobante de pago (18/11/2026). */}
               <Text className="mb-1 text-sm text-gray-500">
-                Documento adjunto
+                {tx("Documento adjunto")}
               </Text>
               {detail.comprobante ? (
                 <Button
@@ -741,12 +740,11 @@ export function GestionZonaReservasView({
                   variant="secondary"
                   onPress={() => void verComprobante(detail.comprobante!)}
                 >
-                  Ver documento adjunto
+                  {tx("Ver documento adjunto")}
                 </Button>
               ) : (
                 <Text className="text-sm leading-5 text-gray-500">
-                  Todavía no lo envió. El pago se hace fuera de la aplicación y
-                  se aprueba a mano.
+                  {tx("Todavía no lo envió. El pago se hace fuera de la aplicación y se aprueba a mano.")}
                 </Text>
               )}
             </View>
@@ -756,7 +754,7 @@ export function GestionZonaReservasView({
       </Modal>
       <BottomSheet visible={Boolean(masDe)} onClose={() => setMasDe(null)}>
         <BottomSheetOption
-          label="Editar"
+          label={tx("Editar")}
           onPress={() => {
             const r = masDe;
             setMasDe(null);
@@ -764,7 +762,7 @@ export function GestionZonaReservasView({
           }}
         />
         <BottomSheetOption
-          label="Cancelar la reserva"
+          label={tx("Cancelar la reserva")}
           onPress={() => {
             const r = masDe;
             setMasDe(null);
@@ -772,7 +770,7 @@ export function GestionZonaReservasView({
           }}
         />
         <BottomSheetOption
-          label="Eliminar"
+          label={tx("Eliminar")}
           variant="danger"
           onPress={() => {
             const r = masDe;
@@ -784,24 +782,24 @@ export function GestionZonaReservasView({
       <Modal
         visible={!!canceling}
         onClose={() => setCanceling(null)}
-        title="Cancelar Reserva"
+        title={tx("Cancelar Reserva")}
       >
         <View className="gap-4">
           <Text className="text-center text-base leading-6 text-gray-900">
-            ¿Deseas cancelar esta reserva?
+            {tx("¿Deseas cancelar esta reserva?")}
           </Text>
           {canceling && (
             <View className="gap-1 rounded-xl bg-gray-100 p-3">
               <Text className="text-sm text-gray-900">
-                <Text className="font-bold">Residente:</Text>{" "}
+                <Text className="font-bold">{tx("Residente:")}</Text>{" "}
                 {canceling.solicitante || canceling.depto}
               </Text>
               <Text className="text-sm text-gray-900">
-                <Text className="font-bold">Fecha:</Text>{" "}
+                <Text className="font-bold">{tx("Fecha:")}</Text>{" "}
                 {formatFecha(canceling.fechaISO)}
               </Text>
               <Text className="text-sm text-gray-900">
-                <Text className="font-bold">Horario:</Text>{" "}
+                <Text className="font-bold">{tx("Horario:")}</Text>{" "}
                 {canceling.horaInicio} - {canceling.horaFin}
               </Text>
             </View>
@@ -813,7 +811,7 @@ export function GestionZonaReservasView({
                 fullWidth
                 onPress={() => setCanceling(null)}
               >
-                Volver
+                {tx("Volver")}
               </Button>
             </View>
             <View className="flex-1">
@@ -828,7 +826,7 @@ export function GestionZonaReservasView({
                   );
                 }}
               >
-                Cancelar Reserva
+                {tx("Cancelar Reserva")}
               </Button>
             </View>
           </View>
@@ -842,20 +840,20 @@ export function GestionZonaReservasView({
       <Modal
         visible={!!rechazando}
         onClose={() => setRechazando(null)}
-        title="Rechazar reserva"
+        title={tx("Rechazar reserva")}
       >
         <View className="gap-4">
           <Text className="text-sm leading-5 text-gray-700">
-            Dile al vecino por qué no se puede. Lo verá en «Mis reservas».
+            {tx("Dile al vecino por qué no se puede. Lo verá en «Mis reservas».")}
           </Text>
           <Input
-            label="Motivo *"
+            label={tx("Motivo *")}
             value={motivoRechazo}
             onChangeText={(texto) => {
               setMotivoRechazo(texto);
               setErrorMotivo("");
             }}
-            placeholder="Ej.: ese día la zona está en mantenimiento"
+            placeholder={tx("Ej.: ese día la zona está en mantenimiento")}
             multiline
             showEditIcon={false}
             error={errorMotivo || undefined}
@@ -867,7 +865,7 @@ export function GestionZonaReservasView({
                 fullWidth
                 onPress={() => setRechazando(null)}
               >
-                Volver
+                {tx("Volver")}
               </Button>
             </View>
             <View className="flex-1">
@@ -878,7 +876,7 @@ export function GestionZonaReservasView({
                 onPress={() => {
                   const motivo = motivoRechazo.trim();
                   if (!motivo) {
-                    setErrorMotivo("Escribe el motivo del rechazo.");
+                    setErrorMotivo(tx("Escribe el motivo del rechazo."));
                     return;
                   }
                   if (!rechazando) return;
@@ -887,7 +885,7 @@ export function GestionZonaReservasView({
                   );
                 }}
               >
-                Rechazar
+                {tx("Rechazar")}
               </Button>
             </View>
           </View>
@@ -896,14 +894,14 @@ export function GestionZonaReservasView({
       <Modal
         visible={!!deleting}
         onClose={() => setDeleting(null)}
-        title="Eliminar Reserva"
+        title={tx("Eliminar Reserva")}
       >
         <View className="gap-4">
           <Text className="text-center text-base leading-6 text-gray-900">
-            ¿Deseas eliminar permanentemente esta reserva?
+            {tx("¿Deseas eliminar permanentemente esta reserva?")}
           </Text>
           <Text className="text-center text-sm text-gray-500">
-            Esta acción no puede deshacerse.
+            {tx("Esta acción no puede deshacerse.")}
           </Text>
           <View className="flex-row gap-2.5">
             <View className="flex-1">
@@ -912,7 +910,7 @@ export function GestionZonaReservasView({
                 fullWidth
                 onPress={() => setDeleting(null)}
               >
-                Cancelar
+                {tx("Cancelar")}
               </Button>
             </View>
             <View className="flex-1">
@@ -927,7 +925,7 @@ export function GestionZonaReservasView({
                   );
                 }}
               >
-                Eliminar
+                {tx("Eliminar")}
               </Button>
             </View>
           </View>

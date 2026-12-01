@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -24,8 +25,8 @@ import { useStaffPlataforma } from "../hooks/usePlataforma";
  */
 
 const ROLES = [
-  { label: "Soporte: atiende las PQRS de la app", value: "soporte" },
-  { label: "Dueño: todo, y reparte este rol", value: "dueno" },
+  { label: tx("Soporte: atiende las PQRS de la app"), value: "soporte" },
+  { label: tx("Dueño: todo, y reparte este rol"), value: "dueno" },
 ];
 
 export function PlataformaEquipoScreen() {
@@ -55,14 +56,14 @@ export function PlataformaEquipoScreen() {
       const resultado = await buscar.mutateAsync(correo.trim());
       if (!resultado) {
         addToast(
-          "No hay ninguna cuenta con ese correo. Que se registre primero.",
+          tx("No hay ninguna cuenta con ese correo. Que se registre primero."),
           "error",
         );
         return;
       }
       setEncontrada(resultado);
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo buscar la cuenta"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo buscar la cuenta")), "error");
     }
   };
 
@@ -70,17 +71,17 @@ export function PlataformaEquipoScreen() {
     if (!encontrada) return;
     try {
       await dar.mutateAsync({ usuarioId: encontrada.usuarioId, rol: rol as "dueno" | "soporte" });
-      addToast(`${encontrada.nombre} ya opera la plataforma`, "success");
+      addToast(tx`${encontrada.nombre} ya opera la plataforma`, "success");
       setEncontrada(null);
       setCorreo("");
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo dar el rol"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo dar el rol")), "error");
     }
   };
 
   if (cargando) {
     return (
-      <Cargando texto="el equipo" />
+      <Cargando texto={tx("el equipo")} />
     );
   }
 
@@ -92,14 +93,14 @@ export function PlataformaEquipoScreen() {
       {error ? (
         <Card className="p-4">
           <Text className="text-sm text-danger">
-            {mensajeDeError(error, "No se pudo cargar el equipo")}
+            {mensajeDeError(error, tx("No se pudo cargar el equipo"))}
           </Text>
         </Card>
       ) : null}
 
       <Card className="p-0">
         <Text className="p-4 text-base font-semibold text-gray-900">
-          Quién opera Veciyo
+          {tx("Quién opera Veciyo")}
         </Text>
         {staff.map((m) => (
           <View key={m.usuarioId} className="border-t border-gray-100 p-4">
@@ -109,13 +110,13 @@ export function PlataformaEquipoScreen() {
                   {m.nombre}
                 </Text>
                 <Text className="text-xs text-gray-500">
-                  {ROLES_PLATAFORMA[m.rol]} · desde {m.creadoEn}
+                  {tx`${ROLES_PLATAFORMA[m.rol]} · desde ${m.creadoEn}`}
                 </Text>
                 {m.nota ? (
                   <Text className="mt-1 text-xs text-gray-400">{m.nota}</Text>
                 ) : null}
               </View>
-              {m.activo ? null : <Badge status="Cancelado">Retirado</Badge>}
+              {m.activo ? null : <Badge status="Cancelado">{tx("Retirado")}</Badge>}
             </View>
 
             {/*
@@ -136,10 +137,10 @@ export function PlataformaEquipoScreen() {
                   try {
                     await quitar.mutateAsync(m.usuarioId);
                     setPorQuitar(null);
-                    addToast(`${m.nombre} ya no opera la plataforma`, "success");
+                    addToast(tx`${m.nombre} ya no opera la plataforma`, "success");
                   } catch (e) {
                     addToast(
-                      mensajeDeError(e, "No se pudo quitar el rol"),
+                      mensajeDeError(e, tx("No se pudo quitar el rol")),
                       "error",
                     );
                   }
@@ -150,15 +151,14 @@ export function PlataformaEquipoScreen() {
                 style={{ marginTop: 12, alignSelf: "flex-start" }}
               >
                 {porQuitar === m.usuarioId
-                  ? `Confirmar: quitarle el rol a ${m.nombre}`
-                  : "Quitarle el rol"}
+                  ? tx`Confirmar: quitarle el rol a ${m.nombre}`
+                  : tx("Quitarle el rol")}
               </Button>
             ) : null}
 
             {m.usuarioId === usuarioId ? (
               <Text className="mt-2 text-xs text-gray-400">
-                Eres tú. Tu propio rol no te lo puedes cambiar: tiene que
-                hacerlo otro dueño.
+                {tx("Eres tú. Tu propio rol no te lo puedes cambiar: tiene que hacerlo otro dueño.")}
               </Text>
             ) : null}
           </View>
@@ -168,15 +168,14 @@ export function PlataformaEquipoScreen() {
       {esDueno ? (
         <Card className="gap-4 p-4">
           <Text className="text-base font-semibold text-gray-900">
-            Añadir a alguien
+            {tx("Añadir a alguien")}
           </Text>
           <Text className="text-xs leading-5 text-gray-500">
-            Tiene que tener ya una cuenta en Veciyo. Primero se busca, para que
-            veas de quién es antes de darle nada.
+            {tx("Tiene que tener ya una cuenta en Veciyo. Primero se busca, para que veas de quién es antes de darle nada.")}
           </Text>
 
           <Input
-            label="Correo de la cuenta *"
+            label={tx("Correo de la cuenta *")}
             value={correo}
             onChangeText={(texto) => {
               setCorreo(texto);
@@ -186,8 +185,8 @@ export function PlataformaEquipoScreen() {
               setEncontrada(null);
             }}
             type="email"
-            placeholder="alguien@correo.com"
-            error={faltaCorreo ? "Escribe el correo de la cuenta" : undefined}
+            placeholder={tx("alguien@correo.com")}
+            error={faltaCorreo ? tx("Escribe el correo de la cuenta") : undefined}
           />
           <Button
             variant="secondary"
@@ -195,7 +194,7 @@ export function PlataformaEquipoScreen() {
             fullWidth
             loading={buscar.isPending}
           >
-            Buscar la cuenta
+            {tx("Buscar la cuenta")}
           </Button>
 
           {encontrada ? (
@@ -207,18 +206,18 @@ export function PlataformaEquipoScreen() {
                 <Text className="text-xs text-gray-500">{correo}</Text>
                 {encontrada.yaEsStaff ? (
                   <Text className="mt-1 text-xs text-warning">
-                    Ya estaba en el equipo. Al guardar se le cambia el rol.
+                    {tx("Ya estaba en el equipo. Al guardar se le cambia el rol.")}
                   </Text>
                 ) : null}
               </View>
               <Select
-                label="Con qué alcance *"
+                label={tx("Con qué alcance *")}
                 value={rol}
                 options={ROLES}
                 onChange={(valor) => setRol(String(valor))}
               />
               <Button onPress={darElRol} fullWidth loading={dar.isPending}>
-                Darle el rol
+                {tx("Darle el rol")}
               </Button>
             </View>
           ) : null}
@@ -226,7 +225,7 @@ export function PlataformaEquipoScreen() {
       ) : (
         <Card className="p-4">
           <Text className="text-xs leading-5 text-gray-500">
-            Repartir este rol es solo del dueño de la plataforma.
+            {tx("Repartir este rol es solo del dueño de la plataforma.")}
           </Text>
         </Card>
       )}

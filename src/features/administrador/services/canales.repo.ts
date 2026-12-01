@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Database } from "@/shared/types/database.types";
 
@@ -24,23 +25,23 @@ type RolCondominio = Database["public"]["Enums"]["rol_condominio"];
 
 /** Los roles que se pueden marcar, con su nombre en la pantalla. */
 export const ROLES_DE_VIVIENDA: { clave: RolUnidad; etiqueta: string }[] = [
-  { clave: "propietario", etiqueta: "Propietarios" },
-  { clave: "inquilino_lider", etiqueta: "Inquilinos líderes" },
-  { clave: "residente", etiqueta: "Residentes" },
-  { clave: "corresidente", etiqueta: "Corresidentes" },
-  { clave: "coadministrador", etiqueta: "Coadministradores de vivienda" },
+  { clave: "propietario", etiqueta: tx("Propietarios") },
+  { clave: "inquilino_lider", etiqueta: tx("Inquilinos líderes") },
+  { clave: "residente", etiqueta: tx("Residentes") },
+  { clave: "corresidente", etiqueta: tx("Corresidentes") },
+  { clave: "coadministrador", etiqueta: tx("Coadministradores de vivienda") },
   /*
     El huésped temporal se puede marcar, y por defecto no lo está: antes la
     función lo excluía a mano --`m.rol <> 'huesped_temporal'`, porque está de
     paso-- y ahora es, sencillamente, un rol que no viene en la lista del canal.
     Que un edificio quiera meterlo en un canal de avisos es asunto suyo.
   */
-  { clave: "huesped_temporal", etiqueta: "Huéspedes temporales" },
+  { clave: "huesped_temporal", etiqueta: tx("Huéspedes temporales") },
 ];
 
 export const ROLES_DE_EDIFICIO: { clave: RolCondominio; etiqueta: string }[] = [
   { clave: "administrador", etiqueta: "Administración" },
-  { clave: "coadministrador", etiqueta: "Coadministración" },
+  { clave: "coadministrador", etiqueta: tx("Coadministración") },
   { clave: "guardia", etiqueta: "Portería" },
 ];
 

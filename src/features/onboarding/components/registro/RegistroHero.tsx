@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, Text, Image } from "react-native";
 
 const fondoOnboarding = require("@/assets/branding/fondo-onboarding-3.jpg");
@@ -11,7 +12,7 @@ export function RegistroHero() {
         resizeMode="cover"
       />
       <Text className="text-base font-semibold text-gray-900 text-center p-4">
-        Escribe tus datos para crear tu cuenta
+        {tx("Escribe tus datos para crear tu cuenta")}
       </Text>
     </View>
   );

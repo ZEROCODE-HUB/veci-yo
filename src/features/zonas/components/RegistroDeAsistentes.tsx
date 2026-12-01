@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -19,8 +20,8 @@ const TIPOS = ["Residente", "Visitante", "Huésped Temporal"];
 
 const PASOS: { etiqueta: string; valor: PersonaReserva["llego"]; color: string }[] = [
   { etiqueta: "Reservado", valor: false, color: theme.colors.secondary },
-  { etiqueta: "Llegó", valor: true, color: theme.colors.success },
-  { etiqueta: "Salió", valor: "salio", color: theme.colors.textSecondary },
+  { etiqueta: tx("Llegó"), valor: true, color: theme.colors.success },
+  { etiqueta: tx("Salió"), valor: "salio", color: theme.colors.textSecondary },
 ];
 
 const fondoDe = (llego: PersonaReserva["llego"]) =>
@@ -71,22 +72,21 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
           {reserva.solicitante ? `${reserva.depto} · ${reserva.solicitante}` : reserva.depto}
         </Text>
         <Text className="text-sm text-gray-500">
-          {reserva.reservaNum ? `Reserva N°:${reserva.reservaNum} · ` : ""}
+          {reserva.reservaNum ? tx`Reserva N°:${reserva.reservaNum} · ` : ""}
           {reserva.horario}
         </Text>
         <Text className="text-sm text-gray-500">
-          {`Total personas: ${filas.length}`}
+          {tx`Total personas: ${filas.length}`}
         </Text>
       </View>
 
       <Text className="text-sm font-semibold text-gray-900">
-        Registro de asistentes
+        {tx("Registro de asistentes")}
       </Text>
 
       {filas.length === 0 ? (
         <Text className="text-sm text-gray-600">
-          Esta reserva no tiene personas anotadas: quien reservó no añadió
-          acompañantes.
+          {tx("Esta reserva no tiene personas anotadas: quien reservó no añadió acompañantes.")}
         </Text>
       ) : null}
 
@@ -102,7 +102,7 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
                 value={fila.nombre}
                 onChangeText={(nombre) => cambiar(indice, { nombre })}
                 placeholder={
-                  indice === 0 ? "Nombre del titular" : `Nombre del asistente ${indice + 1}`
+                  indice === 0 ? tx("Nombre del titular") : tx`Nombre del asistente ${indice + 1}`
                 }
                 showEditIcon={false}
               />
@@ -119,7 +119,7 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
           <View className="flex-row flex-wrap items-center justify-between gap-2">
             <View className="flex-row items-center gap-1.5">
               <Text className="text-xs text-gray-500">
-                {indice === 0 ? "Titular" : `Asistente ${indice + 1}`}
+                {indice === 0 ? tx("Titular") : tx`Asistente ${indice + 1}`}
               </Text>
               {fila.reemplazo ? (
                 <Text
@@ -129,7 +129,7 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
                     color: theme.colors.secondaryDark,
                   }}
                 >
-                  Reemplazo
+                  {tx("Reemplazo")}
                 </Text>
               ) : null}
             </View>
@@ -172,7 +172,7 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
                   onChangeText={(texto) =>
                     setReemplazos((actual) => ({ ...actual, [indice]: texto }))
                   }
-                  placeholder="Nombre del reemplazo"
+                  placeholder={tx("Nombre del reemplazo")}
                   showEditIcon={false}
                 />
               </View>
@@ -195,7 +195,7 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
                       : theme.colors.textMuted,
                   }}
                 >
-                  + Reemplazar
+                  {tx("+ Reemplazar")}
                 </Text>
               </Pressable>
             </View>
@@ -211,11 +211,11 @@ export function RegistroDeAsistentes({ reserva, guardando, onGuardar }: Props) {
         onPress={() => {
           setError("");
           onGuardar(filas).catch((fallo) =>
-            setError(mensajeDeError(fallo, "No se pudo guardar la asistencia.")),
+            setError(mensajeDeError(fallo, tx("No se pudo guardar la asistencia."))),
           );
         }}
       >
-        Guardar
+        {tx("Guardar")}
       </Button>
     </View>
   );

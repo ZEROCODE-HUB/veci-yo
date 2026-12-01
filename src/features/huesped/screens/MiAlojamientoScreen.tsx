@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { ScrollView, Text, View } from "react-native";
 import { AlojamientoHero, AlojamientoInfoChips } from "../components/alojamiento";
 import {
@@ -47,15 +48,14 @@ export function MiAlojamientoScreen() {
       */}
       {!acceso && accesoCargado ? (
         <View className="gap-1 rounded-xl bg-white p-4">
-          <Text className="text-sm font-bold text-gray-900">Tu QR de entrada</Text>
+          <Text className="text-sm font-bold text-gray-900">{tx("Tu QR de entrada")}</Text>
           <Text className="text-xs leading-5 text-gray-600">
-            Aparece aquí cuando el preregistro de tu reserva esté completo, y se
-            quita cuando la estancia termina.
+            {tx("Aparece aquí cuando el preregistro de tu reserva esté completo, y se quita cuando la estancia termina.")}
           </Text>
         </View>
       ) : null}
       {!acceso && falloElAcceso ? (
-        <ErrorAlCargar texto="tu QR de entrada" reintentar={reintentarAcceso} enLinea />
+        <ErrorAlCargar texto={tx("tu QR de entrada")} reintentar={reintentarAcceso} enLinea />
       ) : null}
 
       {/* Sin suscripcion de renta corta no hay ficha; antes se mostraba una
@@ -67,8 +67,7 @@ export function MiAlojamientoScreen() {
       {!cargando && (falloLaFicha || falloElLibro) ? (
         <View className="gap-2.5 rounded-xl bg-amber-100 p-3">
           <Text className="text-sm leading-5 text-amber-800">
-            No pudimos leer los datos de tu alojamiento. Revisa tu conexión y
-            vuelve a intentarlo.
+            {tx("No pudimos leer los datos de tu alojamiento. Revisa tu conexión y vuelve a intentarlo.")}
           </Text>
           <Button
             variant="secondary"
@@ -76,18 +75,18 @@ export function MiAlojamientoScreen() {
             loading={Boolean(reintentando)}
             onPress={reintentar}
           >
-            Reintentar
+            {tx("Reintentar")}
           </Button>
         </View>
       ) : null}
 
       {cargando ? (
-        <Cargando variante="enLinea" texto="tu alojamiento" />
+        <Cargando variante="enLinea" texto={tx("tu alojamiento")} />
       ) : falloLaFicha ? null : config ? (
         <AlojamientoInfoChips config={config} tipologia={tipologia} />
       ) : (
         <Text className="text-sm text-gray-500">
-          Esta vivienda todavía no tiene ficha de alojamiento.
+          {tx("Esta vivienda todavía no tiene ficha de alojamiento.")}
         </Text>
       )}
 

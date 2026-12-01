@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { estadoDe, juntarCargas } from "@/shared/components";
@@ -102,7 +103,7 @@ export function useCuotas() {
     mutationFn: (datos: { unidadId: string; pagado: boolean }) =>
       marcarPago({ cuotaId, ...datos }),
     onSuccess: invalidar,
-    onError: avisar("No se pudo registrar el pago"),
+    onError: avisar(tx("No se pudo registrar el pago")),
   });
 
   const masivo = useMutation({
@@ -112,12 +113,12 @@ export function useCuotas() {
       // Se dice lo que se registró, no lo que traía el archivo.
       addToast(
         resultado.noEncontradas.length === 0
-          ? `${resultado.marcadas} vivienda(s) marcadas como pagadas`
-          : `${resultado.marcadas} marcadas. No se encontraron: ${resultado.noEncontradas.join(", ")}`,
+          ? tx`${resultado.marcadas} vivienda(s) marcadas como pagadas`
+          : tx`${resultado.marcadas} marcadas. No se encontraron: ${resultado.noEncontradas.join(", ")}`,
         resultado.noEncontradas.length === 0 ? "success" : "info",
       );
     },
-    onError: avisar("No se pudo cargar el archivo"),
+    onError: avisar(tx("No se pudo cargar el archivo")),
   });
 
   const importeDelMes = useMutation({
@@ -126,9 +127,9 @@ export function useCuotas() {
     onSuccess: () => {
       invalidar();
       void queryClient.invalidateQueries({ queryKey: ["cuotas", "importes"] });
-      addToast("Importe guardado", "success");
+      addToast(tx("Importe guardado"), "success");
     },
-    onError: avisar("No se pudo guardar el importe"),
+    onError: avisar(tx("No se pudo guardar el importe")),
   });
 
   const abonar = useMutation({
@@ -142,7 +143,7 @@ export function useCuotas() {
       const moneda = (periodos.data ?? []).find((p) => p.id === cuotaId)?.moneda ?? "";
       addToast(textoDeReparticion(reparticion, moneda), "success");
     },
-    onError: avisar("No se pudo registrar el pago"),
+    onError: avisar(tx("No se pudo registrar el pago")),
   });
 
   // Deshacer un pago marcado por error (13/11/2026).
@@ -150,9 +151,9 @@ export function useCuotas() {
     mutationFn: (unidadId: string) => anularPagoDeCuota({ cuotaId, unidadId }),
     onSuccess: () => {
       invalidar();
-      addToast("Pago deshecho: la vivienda vuelve a «No pagado»", "success");
+      addToast(tx("Pago deshecho: la vivienda vuelve a «No pagado»"), "success");
     },
-    onError: avisar("No se pudo deshacer el pago"),
+    onError: avisar(tx("No se pudo deshacer el pago")),
   });
 
   const abonosMasivos = useMutation({
@@ -163,12 +164,12 @@ export function useCuotas() {
       const mal = resultado.filter((f) => !f.registrado);
       addToast(
         mal.length === 0
-          ? `${bien} pago(s) registrados`
-          : `${bien} registrados. Sin registrar: ${mal.map((f) => `${f.codigo} (${f.mensaje ?? "error"})`).join("; ")}`,
+          ? tx`${bien} pago(s) registrados`
+          : tx`${bien} registrados. Sin registrar: ${mal.map((f) => `${f.codigo} (${f.mensaje ?? "error"})`).join("; ")}`,
         mal.length === 0 ? "success" : "info",
       );
     },
-    onError: avisar("No se pudo cargar el archivo"),
+    onError: avisar(tx("No se pudo cargar el archivo")),
   });
 
   const crearMes = useMutation({
@@ -176,9 +177,9 @@ export function useCuotas() {
     onSuccess: (id) => {
       setCuotaId(id);
       void queryClient.invalidateQueries({ queryKey: ["cuotas", "periodos"] });
-      addToast("Mes de cuota listo", "success");
+      addToast(tx("Mes de cuota listo"), "success");
     },
-    onError: avisar("No se pudo crear el mes"),
+    onError: avisar(tx("No se pudo crear el mes")),
   });
 
   const importeDeUnidad = useMutation({
@@ -186,9 +187,9 @@ export function useCuotas() {
       guardarCuotaDeUnidad(datos.unidadId, datos.monto),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["cuotas", "importes"] });
-      addToast("Importe guardado", "success");
+      addToast(tx("Importe guardado"), "success");
     },
-    onError: avisar("No se pudo guardar el importe"),
+    onError: avisar(tx("No se pudo guardar el importe")),
   });
 
   const cambiarComite = useMutation({
@@ -196,7 +197,7 @@ export function useCuotas() {
       ponerEnComite(datos.unidadId, datos.enComite),
     onSuccess: () =>
       void queryClient.invalidateQueries({ queryKey: ["cuotas", "comite"] }),
-    onError: avisar("No se pudo cambiar el comité"),
+    onError: avisar(tx("No se pudo cambiar el comité")),
   });
 
   const pagadas = new Set(

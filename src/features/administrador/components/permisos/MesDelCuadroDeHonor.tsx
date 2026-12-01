@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Text, View } from "react-native";
 import { SegunLaCarga, Toggle, estadoDe } from "@/shared/components";
@@ -28,7 +29,7 @@ export function MesDelCuadroDeHonor({ condominioId }: { condominioId: string }) 
   const guardar = useMutation({
     mutationFn: (valor: boolean) => guardarCuadroHonorMesEnCurso(condominioId, valor),
     onSuccess: () => {
-      addToast("Guardado", "success");
+      addToast(tx("Guardado"), "success");
       cliente.invalidateQueries({ queryKey: ["cuadro-honor-mes-en-curso", condominioId] });
       cliente.invalidateQueries({ queryKey: ["cuadro-honor"] });
     },
@@ -37,19 +38,19 @@ export function MesDelCuadroDeHonor({ condominioId }: { condominioId: string }) 
 
   return (
     // Apagado mientras cargaba se leía como «solo meses vencidos» (13/11/2026).
-    <SegunLaCarga estado={estadoDe(consulta)} texto="el Cuadro de Honor" enLinea>
+    <SegunLaCarga estado={estadoDe(consulta)} texto={tx("el Cuadro de Honor")} enLinea>
     <View className="gap-2">
       <Toggle
         value={Boolean(cuenta)}
         disabled={cuenta === undefined}
         cargando={guardar.isPending}
         onChange={(valor) => guardar.mutate(valor)}
-        labelRight="El Cuadro de Honor cuenta el mes en curso"
+        labelRight={tx("El Cuadro de Honor cuenta el mes en curso")}
       />
       <Text className="text-xs leading-5 text-gray-500">
         {cuenta
-          ? "Cuenta también el mes que corre: al empezar el mes saldrá casi vacío hasta que se marquen pagos."
-          : "Cuenta solo los meses ya vencidos: quien pagó a tiempo no desaparece al empezar el mes."}
+          ? tx("Cuenta también el mes que corre: al empezar el mes saldrá casi vacío hasta que se marquen pagos.")
+          : tx("Cuenta solo los meses ya vencidos: quien pagó a tiempo no desaparece al empezar el mes.")}
       </Text>
     </View>
     </SegunLaCarga>

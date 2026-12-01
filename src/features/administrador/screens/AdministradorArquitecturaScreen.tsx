@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { useParametros } from "@/shared/hooks";
 import { ScrollView, View } from "react-native";
@@ -145,7 +146,7 @@ export function AdministradorArquitecturaScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title="Arquitectura" />
+      <PageHeader title={tx("Arquitectura")} />
       <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
         <Tabs
           tabs={TABS}
@@ -158,7 +159,7 @@ export function AdministradorArquitecturaScreen() {
           mientras cargaba, y en blanco para siempre si fallaba (13/11/2026).
         */}
         {tab === "Torres" && (
-          <SegunLaCarga estado={estado} texto="las torres" forma="tarjetas" enLinea>
+          <SegunLaCarga estado={estado} texto={tx("las torres")} forma="tarjetas" enLinea>
           <TorresTab
             towers={torres}
             unidades={unidades}
@@ -171,7 +172,7 @@ export function AdministradorArquitecturaScreen() {
           </SegunLaCarga>
         )}
         {tab === "Estacionamientos" && (
-          <SegunLaCarga estado={estado} texto="los niveles" forma="filas" enLinea>
+          <SegunLaCarga estado={estado} texto={tx("los niveles")} forma="filas" enLinea>
           <EstacionamientosTab
             niveles={niveles}
             estacionamientos={estacionamientos}
@@ -183,7 +184,7 @@ export function AdministradorArquitecturaScreen() {
           </SegunLaCarga>
         )}
         {tab === "Porterías" && (
-          <SegunLaCarga estado={estado} texto="las porterías" forma="filas" enLinea>
+          <SegunLaCarga estado={estado} texto={tx("las porterías")} forma="filas" enLinea>
           <PorteriasTab
             items={porterias}
             torres={torres}

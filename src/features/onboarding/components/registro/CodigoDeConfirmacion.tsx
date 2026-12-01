@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
@@ -50,8 +51,8 @@ export function CodigoDeConfirmacion({
       const motivo = mensajeDeError(e, "");
       addToast(
         /expired|invalid|token/i.test(motivo)
-          ? "Ese código no sirve o ya caducó. Revísalo, o pide otro."
-          : mensajeDeError(e, "No pudimos confirmar tu correo"),
+          ? tx("Ese código no sirve o ya caducó. Revísalo, o pide otro.")
+          : mensajeDeError(e, tx("No pudimos confirmar tu correo")),
         "error",
       );
     },
@@ -61,21 +62,21 @@ export function CodigoDeConfirmacion({
     mutationFn: () => reenviarCodigoDeConfirmacion(correo),
     onSuccess: () => {
       setEspera(ESPERA_REENVIO);
-      addToast("Te enviamos otro código", "success");
+      addToast(tx("Te enviamos otro código"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No pudimos enviar otro código"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No pudimos enviar otro código")), "error"),
   });
 
   const completo = codigo.replace(/\D/g, "").length === CIFRAS;
 
   return (
     <View className="gap-3 rounded-2xl p-4" style={{ backgroundColor: theme.colors.successLight }}>
-      <Text className="text-base font-bold text-gray-900">Revisa tu correo</Text>
+      <Text className="text-base font-bold text-gray-900">{tx("Revisa tu correo")}</Text>
       <Text className="text-sm text-gray-700">
-        {`Te enviamos un código de ${CIFRAS} cifras a ${correo}. Escríbelo aquí para entrar.`}
+        {tx`Te enviamos un código de ${CIFRAS} cifras a ${correo}. Escríbelo aquí para entrar.`}
       </Text>
       <Input
-        label="Código *"
+        label={tx("Código *")}
         value={codigo}
         onChangeText={(texto) => setCodigo(texto.replace(/\D/g, "").slice(0, CIFRAS))}
         placeholder="123456"
@@ -92,7 +93,7 @@ export function CodigoDeConfirmacion({
         loading={confirmar.isPending}
         onPress={() => confirmar.mutate()}
       >
-        Entrar
+        {tx("Entrar")}
       </Button>
       <Button
         variant="secondary"
@@ -101,13 +102,13 @@ export function CodigoDeConfirmacion({
         loading={reenviar.isPending}
         onPress={() => reenviar.mutate()}
       >
-        {espera > 0 ? `Reenviar el código (${espera} s)` : "Reenviar el código"}
+        {espera > 0 ? tx`Reenviar el código (${espera} s)` : tx("Reenviar el código")}
       </Button>
       <Text className="text-xs text-gray-500">
-        Si no llega en unos minutos, mira en la carpeta de correo no deseado.
+        {tx("Si no llega en unos minutos, mira en la carpeta de correo no deseado.")}
       </Text>
       <Button variant="ghost" fullWidth disabled={confirmar.isPending} onPress={onCambiarDeCorreo}>
-        Usar otro correo
+        {tx("Usar otro correo")}
       </Button>
     </View>
   );

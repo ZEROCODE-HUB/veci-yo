@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import { nombreDeVecino } from "@/shared/services/nombreDeVecino";
@@ -41,7 +42,7 @@ export function AnuncioResultadosFinales({
       }}
     >
       <Text className="text-lg font-bold text-gray-900 text-center mb-3.5">
-        {enCurso ? "Resultados hasta ahora" : "Resultados finales"}
+        {enCurso ? tx("Resultados hasta ahora") : tx("Resultados finales")}
       </Text>
       {/*
         La participacion se mide contra algo: contra el umbral si el anuncio lo
@@ -101,7 +102,7 @@ export function AnuncioResultadosFinales({
       ))}
       {noVotaron.length > 0 && (
         <Votos
-          title={`No votaron (${noVotaron.length})`}
+          title={tx`No votaron (${noVotaron.length})`}
           valores={noVotaron}
           color={theme.colors.textMuted}
           background={theme.colors.borderLight}
@@ -163,7 +164,7 @@ function medirParticipacion(
 
   if (anuncio.umbral && anuncio.progreso !== undefined) {
     return {
-      leyenda: `Participación de las viviendas · meta ${anuncio.umbral}%`,
+      leyenda: tx`Participación de las viviendas · meta ${anuncio.umbral}%`,
       porcentaje: anuncio.progreso,
     };
   }
@@ -172,7 +173,7 @@ function medirParticipacion(
   if (censo === 0) return undefined;
 
   return {
-    leyenda: `Participación: ${votos} de ${censo}`,
+    leyenda: tx`Participación: ${votos} de ${censo}`,
     porcentaje: Math.round((votos / censo) * 100),
   };
 }

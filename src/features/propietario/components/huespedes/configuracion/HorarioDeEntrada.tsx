@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -19,13 +20,13 @@ export function HorarioDeEntrada({ renta: r }: { renta: RentaCorta }) {
   const recorte = limiteDeEntrada ? horarioRecortado(checkin, limiteDeEntrada) : null;
   return (
     <SeccionDeConfiguracion
-      titulo="Horario de entrada"
-      subtitulo="A qué horas puede llegar un huésped a tu vivienda. Lo ve él antes de viajar, y la portería al recibirlo."
+      titulo={tx("Horario de entrada")}
+      subtitulo={tx("A qué horas puede llegar un huésped a tu vivienda. Lo ve él antes de viajar, y la portería al recibirlo.")}
     >
       <Toggle
         value={checkin.todoElDia}
         onChange={(valor) => setCheckin((previo) => ({ ...previo, todoElDia: valor }))}
-        labelRight="Puede entrar a cualquier hora"
+        labelRight={tx("Puede entrar a cualquier hora")}
       />
 
       {/*
@@ -36,7 +37,7 @@ export function HorarioDeEntrada({ renta: r }: { renta: RentaCorta }) {
         <View className="mt-4 flex-row gap-2.5">
           <View className="flex-1">
             <CampoHora
-              label="Desde (opcional)"
+              label={tx("Desde (opcional)")}
               value={checkin.desde}
               onChange={(hora) => setCheckin((previo) => ({ ...previo, desde: hora }))}
               placeholder="15:00"
@@ -44,7 +45,7 @@ export function HorarioDeEntrada({ renta: r }: { renta: RentaCorta }) {
           </View>
           <View className="flex-1">
             <CampoHora
-              label="Hasta (opcional)"
+              label={tx("Hasta (opcional)")}
               value={checkin.hasta}
               onChange={(hora) => setCheckin((previo) => ({ ...previo, hasta: hora }))}
               /* La base rechaza una franja que termina antes de empezar. */

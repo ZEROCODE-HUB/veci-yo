@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 import { Cargando } from "@/shared/components";
@@ -43,11 +44,11 @@ export function FotoDeVisita({ ruta, tamano = 56 }: { ruta: string; tamano?: num
         style={{ height: tamano, width: tamano }}
       >
         {fallo ? (
-          <Text className="text-2xs text-gray-500" accessibilityLabel="No se pudo cargar la foto">
-            Sin foto
+          <Text className="text-2xs text-gray-500" accessibilityLabel={tx("No se pudo cargar la foto")}>
+            {tx("Sin foto")}
           </Text>
         ) : (
-          <Cargando variante="control" texto="la foto" />
+          <Cargando variante="control" texto={tx("la foto")} />
         )}
       </View>
     );

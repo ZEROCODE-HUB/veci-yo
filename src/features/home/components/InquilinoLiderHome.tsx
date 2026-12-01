@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { HoyDeMisViviendas } from "./HoyDeMisViviendas";
 import { theme } from "@/config";
 import React, { useState } from "react";
@@ -130,7 +131,7 @@ export function InquilinoLiderHome() {
       {/* Con su título (09/11/2026, Correcciones fila 19). */}
       {esGuardia ? (
         <View className="gap-2">
-          <Text className="text-base font-semibold text-gray-900">Búsqueda rápida</Text>
+          <Text className="text-base font-semibold text-gray-900">{tx("Búsqueda rápida")}</Text>
           <BuscarEnPorteria />
         </View>
       ) : null}
@@ -146,7 +147,7 @@ export function InquilinoLiderHome() {
         >
           <Pressable onPress={() => navigateToRoute(navigation, "Reputacion")}>
             <Text className="text-base font-semibold text-gray-900 underline">
-              Reputación
+              {tx("Reputación")}
             </Text>
           </Pressable>
           <View
@@ -175,7 +176,7 @@ export function InquilinoLiderHome() {
             */}
           </View>
           {/* Mientras llegan, la fila de insignias salía vacía (13/11/2026). */}
-          <SegunLaCarga estado={cargaInsignias} texto="tus insignias" forma="lineas" cuantos={1} enLinea>
+          <SegunLaCarga estado={cargaInsignias} texto={tx("tus insignias")} forma="lineas" cuantos={1} enLinea>
             <View className="flex-row justify-between w-full mt-1">
               {reputacionInsignias.map((ins) => (
                 <View key={ins.key} className="items-center gap-1.5 flex-1">
@@ -209,7 +210,7 @@ export function InquilinoLiderHome() {
         (13/11/2026).
       */}
       {esResidente && !esHuesped && (
-        <SegunLaCarga estado={cargaGratitud} texto="tu reconocimiento" enLinea>
+        <SegunLaCarga estado={cargaGratitud} texto={tx("tu reconocimiento")} enLinea>
           {diasParaGratitud !== undefined ? (
             <GratitudCard
               imagen={imagenGratitud}
@@ -245,7 +246,7 @@ export function InquilinoLiderHome() {
           className="bg-white rounded-xl p-5"
           style={{ boxShadow: theme.shadows.card }}
         >
-          <Text className="text-xl font-bold text-gray-900 mb-1">Hoy</Text>
+          <Text className="text-xl font-bold text-gray-900 mb-1">{tx("Hoy")}</Text>
           <HoyDeMisViviendas />
         </View>
       )}
@@ -257,7 +258,7 @@ export function InquilinoLiderHome() {
           style={{ boxShadow: theme.shadows.card }}
         >
           <Text className="text-xl font-bold text-gray-900">
-            Notificaciones
+            {tx("Notificaciones")}
           </Text>
           {/*
             Aquí había tres líneas escritas a fuego --«No hay anuncios
@@ -269,14 +270,14 @@ export function InquilinoLiderHome() {
             fullWidth
             onPress={() => navigateToRoute(navigation, "Notificaciones")}
           >
-            Ver todas las notificaciones
+            {tx("Ver todas las notificaciones")}
           </Button>
           <Button
             variant="secondary"
             fullWidth
             onPress={() => navigateToRoute(navigation, "CuadroHonor")}
           >
-            Ver Ranking →
+            {tx("Ver Ranking →")}
           </Button>
         </View>
       )}
@@ -289,7 +290,7 @@ export function InquilinoLiderHome() {
             style={{ boxShadow: theme.shadows.card }}
           >
             <Text className="text-xl font-bold text-gray-900">
-              Tráfico de Ingresos y Salidas
+              {tx("Tráfico de Ingresos y Salidas")}
             </Text>
 
             <View className="flex-row gap-1.5 justify-center">
@@ -350,7 +351,7 @@ export function InquilinoLiderHome() {
                       : theme.colors.textSecondary,
                   }}
                 >
-                  Ingresos
+                  {tx("Ingresos")}
                 </Text>
               </Pressable>
               <Pressable
@@ -379,13 +380,13 @@ export function InquilinoLiderHome() {
                       : theme.colors.textSecondary,
                   }}
                 >
-                  Salidas
+                  {tx("Salidas")}
                 </Text>
               </Pressable>
             </View>
 
             {/* Bar chart — dual side-by-side bars per hour (matching web) */}
-            <SegunLaCarga estado={cargaTrafico} texto="el gráfico de tráfico" forma="lineas" enLinea>
+            <SegunLaCarga estado={cargaTrafico} texto={tx("el gráfico de tráfico")} forma="lineas" enLinea>
               <View
                 className="flex-row items-end gap-1"
                 style={{ height: 130, paddingHorizontal: 2 }}
@@ -471,7 +472,7 @@ export function InquilinoLiderHome() {
                   }}
                 />
                 <Text className="text-2xs text-gray-400">
-                  Familiares y Amigos
+                  {tx("Familiares y Amigos")}
                 </Text>
               </View>
               <View className="flex-row items-center gap-1">
@@ -484,7 +485,7 @@ export function InquilinoLiderHome() {
                   }}
                 />
                 <Text className="text-2xs text-gray-400">
-                  Huéspedes Temporales
+                  {tx("Huéspedes Temporales")}
                 </Text>
               </View>
             </View>
@@ -501,7 +502,7 @@ export function InquilinoLiderHome() {
               className="w-full py-3 rounded-full bg-primary"
             >
               <Text className="text-sm font-semibold text-gray-900 text-center">
-                Gestión y Renta Corta
+                {tx("Gestión y Renta Corta")}
               </Text>
             </Pressable>
           )}
@@ -528,10 +529,10 @@ export function InquilinoLiderHome() {
                 <Text style={{ fontSize: 20 }}>📮</Text>
                 <View className="flex-1">
                   <Text className="text-base font-semibold text-gray-900">
-                    Correspondencia
+                    {tx("Correspondencia")}
                   </Text>
                   <Text className="text-xs text-gray-500">
-                    Registrar la paquetería que llega y entregarla
+                    {tx("Registrar la paquetería que llega y entregarla")}
                   </Text>
                 </View>
               </View>
@@ -540,7 +541,7 @@ export function InquilinoLiderHome() {
                 onPress={() => navigateToRoute(navigation, "Correspondencia")}
                 className="px-3.5 py-1.5 rounded-full bg-primary"
               >
-                <Text className="text-xs font-semibold text-white">Ver</Text>
+                <Text className="text-xs font-semibold text-white">{tx("Ver")}</Text>
               </Pressable>
             </View>
           )}
@@ -554,11 +555,10 @@ export function InquilinoLiderHome() {
               <Text style={{ fontSize: 20 }}>🏢</Text>
               <View className="flex-1">
                 <Text className="text-base font-semibold text-gray-900">
-                  Directorio de Propiedades
+                  {tx("Directorio de Propiedades")}
                 </Text>
                 <Text className="text-xs text-gray-500">
-                  Buscar por torre, ver deptos, estacionamientos y depósitos
-                  asociados
+                  {tx("Buscar por torre, ver deptos, estacionamientos y depósitos asociados")}
                 </Text>
               </View>
             </View>
@@ -569,7 +569,7 @@ export function InquilinoLiderHome() {
               }
               className="px-3.5 py-1.5 rounded-full bg-primary"
             >
-              <Text className="text-xs font-semibold text-white">Ver</Text>
+              <Text className="text-xs font-semibold text-white">{tx("Ver")}</Text>
             </Pressable>
           </View>
 
@@ -586,22 +586,21 @@ export function InquilinoLiderHome() {
                 <Text style={{ fontSize: 20 }}>🅿️</Text>
                 <View className="flex-1">
                   <Text className="text-base font-semibold text-gray-900">
-                    Estacionamientos de visita
+                    {tx("Estacionamientos de visita")}
                   </Text>
                   {cargandoEstacionamientos ? (
                     <View
                       accessibilityRole="progressbar"
                       aria-busy
                       role="status"
-                      accessibilityLabel="Cargando los estacionamientos"
+                      accessibilityLabel={tx("Cargando los estacionamientos")}
                       className="pt-1"
                     >
                       <Bloque ancho="45%" alto={12} />
                     </View>
                   ) : (
                     <Text className="text-xs text-gray-500">
-                      {estacionamientos.total - estacionamientos.ocupados} de{" "}
-                      {estacionamientos.total} disponibles
+                      {tx`${estacionamientos.total - estacionamientos.ocupados} de ${estacionamientos.total} disponibles`}
                     </Text>
                   )}
                 </View>
@@ -612,7 +611,7 @@ export function InquilinoLiderHome() {
                 className="px-3.5 py-1.5 rounded-full bg-primary"
               >
                 <Text className="text-xs font-semibold text-white">
-                  Administrar
+                  {tx("Administrar")}
                 </Text>
               </Pressable>
             </View>
@@ -628,11 +627,10 @@ export function InquilinoLiderHome() {
                 <Text style={{ fontSize: 20 }}>👮</Text>
                 <View className="flex-1">
                   <Text className="text-base font-semibold text-gray-900">
-                    Asignación de guardias de seguridad
+                    {tx("Asignación de guardias de seguridad")}
                   </Text>
                   <Text className="text-xs text-gray-500">
-                    Alta/baja de turnos, horarios recurrentes, rotaciones,
-                    ajuste manual
+                    {tx("Alta/baja de turnos, horarios recurrentes, rotaciones, ajuste manual")}
                   </Text>
                 </View>
               </View>
@@ -644,7 +642,7 @@ export function InquilinoLiderHome() {
                 className="px-3.5 py-1.5 rounded-full bg-primary"
               >
                 <Text className="text-xs font-semibold text-white">
-                  Gestionar
+                  {tx("Gestionar")}
                 </Text>
               </Pressable>
             </View>
@@ -663,7 +661,7 @@ export function InquilinoLiderHome() {
             */}
             <View className="flex-row flex-wrap items-center justify-between gap-2">
               <Text className="text-lg font-bold text-gray-900">
-                Ingresos, salidas y reservas
+                {tx("Ingresos, salidas y reservas")}
               </Text>
               <View className="flex-row gap-2">
                 <Pressable
@@ -672,7 +670,7 @@ export function InquilinoLiderHome() {
                   className="px-3.5 py-1.5 rounded-full bg-primary"
                 >
                   <Text className="text-xs font-semibold text-white">
-                    Ver detalle
+                    {tx("Ver detalle")}
                   </Text>
                 </Pressable>
                 {/*
@@ -685,7 +683,7 @@ export function InquilinoLiderHome() {
                   className="px-3.5 py-1.5 rounded-full bg-secondary"
                 >
                   <Text className="text-xs font-semibold text-white">
-                    Registrar
+                    {tx("Registrar")}
                   </Text>
                 </Pressable>
                 {/* Las reservas de zonas, a mano de la portería (29/10/2026). */}
@@ -696,7 +694,7 @@ export function InquilinoLiderHome() {
                     className="px-3.5 py-1.5 rounded-full border border-primary"
                   >
                     <Text className="text-xs font-semibold text-primary">
-                      {puedeAprobarReservas ? "Aprobaciones" : "Reservas"}
+                      {puedeAprobarReservas ? tx("Aprobaciones") : tx("Reservas")}
                     </Text>
                   </Pressable>
                 ) : null}
@@ -706,7 +704,7 @@ export function InquilinoLiderHome() {
             {/* Sin esto, mientras cargaba se leía «Hoy no hay ingresos…» (13/11/2026). */}
             <SegunLaCarga
               estado={juntarCargas(cargaIngresos, estadoDe(consultaReservas))}
-              texto="los ingresos y salidas"
+              texto={tx("los ingresos y salidas")}
               forma="filas"
               cuantos={3}
               enLinea
@@ -715,7 +713,7 @@ export function InquilinoLiderHome() {
                 data={[...sourceData, ...reservasDeHoy].sort((a, b) =>
                   (a.horaIngreso ?? "").localeCompare(b.horaIngreso ?? ""),
                 )}
-                vacio="Hoy no hay ingresos, salidas ni reservas"
+                vacio={tx("Hoy no hay ingresos, salidas ni reservas")}
               />
             </SegunLaCarga>
           </View>
@@ -728,7 +726,7 @@ export function InquilinoLiderHome() {
           className="bg-white rounded-xl p-5"
           style={{ boxShadow: theme.shadows.card }}
         >
-          <Text className="text-xl font-bold text-gray-900 mb-1">Hoy</Text>
+          <Text className="text-xl font-bold text-gray-900 mb-1">{tx("Hoy")}</Text>
 
           {!esHuesped ? (
             <Pressable
@@ -748,7 +746,7 @@ export function InquilinoLiderHome() {
               {/* Hasta saberlo, un bloque gris y no un «Puedes dar…» de relleno. */}
               {diasParaGratitud === undefined && cargaGratitud.fallo ? (
                 <Text className="flex-1 text-base text-gray-500">
-                  No se pudo saber si puedes dar tu reconocimiento
+                  {tx("No se pudo saber si puedes dar tu reconocimiento")}
                 </Text>
               ) : diasParaGratitud === undefined ? (
                 <View
@@ -756,17 +754,17 @@ export function InquilinoLiderHome() {
                   accessibilityRole="progressbar"
                   aria-busy={cargaGratitud.cargando}
                   role="status"
-                  accessibilityLabel="Cargando tu reconocimiento"
+                  accessibilityLabel={tx("Cargando tu reconocimiento")}
                 >
                   <Bloque ancho="70%" alto={16} />
                 </View>
               ) : (
                 <Text className="text-base text-gray-900">
                   {diasParaGratitud === 0
-                    ? "Puedes dar tu reconocimiento"
+                    ? tx("Puedes dar tu reconocimiento")
                     : diasParaGratitud === 1
-                      ? "Mañana podrás dar un nuevo reconocimiento"
-                      : `En ${diasParaGratitud} días podrás dar un nuevo reconocimiento`}
+                      ? tx("Mañana podrás dar un nuevo reconocimiento")
+                      : tx`En ${diasParaGratitud} días podrás dar un nuevo reconocimiento`}
                 </Text>
               )}
               <View
@@ -828,13 +826,10 @@ export function InquilinoLiderHome() {
         {barraPopup && (
           <View className="gap-3.5 py-2">
             <Text className="text-base font-semibold text-gray-900 text-center">
-              Total {barraPopup.tipo === "ingresos" ? "ingresos" : "salidas"}:{" "}
-              {barraPopup.total}
+              {tx`Total ${barraPopup.tipo === "ingresos" ? tx("ingresos") : tx("salidas")}: ${barraPopup.total}`}
             </Text>
             <Text className="text-sm text-gray-500 text-center">
-              🚗 {barraPopup.vehiculos}{" "}
-              {barraPopup.tipo === "ingresos" ? "ingresos" : "salidas"} con
-              vehículo
+              {tx`🚗 ${barraPopup.vehiculos} ${barraPopup.tipo === "ingresos" ? tx("ingresos") : tx("salidas")} con vehículo`}
             </Text>
             <View className="flex-row justify-center gap-4">
               <View className="flex-row items-center gap-1">
@@ -847,7 +842,7 @@ export function InquilinoLiderHome() {
                   }}
                 />
                 <Text className="text-sm text-gray-500">
-                  Familiares: {barraPopup.familiar}
+                  {tx`Familiares: ${barraPopup.familiar}`}
                 </Text>
               </View>
               <View className="flex-row items-center gap-1">
@@ -860,7 +855,7 @@ export function InquilinoLiderHome() {
                   }}
                 />
                 <Text className="text-sm text-gray-500">
-                  Huéspedes: {barraPopup.temporal}
+                  {tx`Huéspedes: ${barraPopup.temporal}`}
                 </Text>
               </View>
             </View>

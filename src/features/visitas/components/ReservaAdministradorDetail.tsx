@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -9,12 +10,12 @@ interface Props {
 }
 
 const PASOS = [
-  { key: "preregistroEnviado", label: "Link de preregistro enviado", icon: "🔗" },
-  { key: "documentacionCompleta", label: "Documentación completada", icon: "📄" },
-  { key: "terminosAceptados", label: "Términos y Condiciones aceptados", icon: "📝" },
-  { key: "verificacionPasada", label: "Verificación superada", icon: "🛡️" },
-  { key: "trasideEntrada", label: "Ingreso al edificio (TRA/SIRE entrada)", icon: "🟢" },
-  { key: "trasideSalida", label: "Salida del edificio (TRA/SIRE salida)", icon: "🔴" },
+  { key: "preregistroEnviado", label: tx("Link de preregistro enviado"), icon: "🔗" },
+  { key: "documentacionCompleta", label: tx("Documentación completada"), icon: "📄" },
+  { key: "terminosAceptados", label: tx("Términos y Condiciones aceptados"), icon: "📝" },
+  { key: "verificacionPasada", label: tx("Verificación superada"), icon: "🛡️" },
+  { key: "trasideEntrada", label: tx("Ingreso al edificio (TRA/SIRE entrada)"), icon: "🟢" },
+  { key: "trasideSalida", label: tx("Salida del edificio (TRA/SIRE salida)"), icon: "🔴" },
 ] as const;
 
 function estadoPaso(guest: VisitaItem["invitados"][number], key: string) {
@@ -79,8 +80,8 @@ function DetalleHuesped({ guest }: { guest: VisitaItem["invitados"][number] }) {
             <Text className="text-sm">{paso.icon}</Text>
             <Text className="text-xs text-gray-900 flex-1" numberOfLines={3}>
               {paso.label}
-              {estado === "aprobado-manual" && <Text className="text-yellow-700"> (aprobado por anfitrión)</Text>}
-              {estado === "aprobada" && <Text className="text-green-600"> (aprobada)</Text>}
+              {estado === "aprobado-manual" && <Text className="text-yellow-700">{tx(" (aprobado por anfitrión)")}</Text>}
+              {estado === "aprobada" && <Text className="text-green-600">{tx(" (aprobada)")}</Text>}
             </Text>
           </View>
         );
@@ -88,7 +89,7 @@ function DetalleHuesped({ guest }: { guest: VisitaItem["invitados"][number] }) {
       <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
         <View className="px-2 py-1 rounded-full bg-amber-100">
           <Text className="text-2xs font-semibold text-amber-800">
-            {guest.traSireReported ? "TRA/SIRE reportado" : "TRA/SIRE pendiente"}
+            {guest.traSireReported ? tx("TRA/SIRE reportado") : tx("TRA/SIRE pendiente")}
           </Text>
         </View>
       </View>
@@ -106,7 +107,7 @@ export function ReservaAdministradorDetail({ item, onBack }: Props) {
       showsVerticalScrollIndicator
     >
       <Pressable onPress={onBack} className="py-2 self-start">
-        <Text className="text-sm font-semibold text-primary">← Volver a visitas</Text>
+        <Text className="text-sm font-semibold text-primary">{tx("← Volver a visitas")}</Text>
       </Pressable>
       <View className="gap-3">
         {guests.map((guest, index) => (
@@ -119,7 +120,7 @@ export function ReservaAdministradorDetail({ item, onBack }: Props) {
               <Text className="text-base font-semibold text-gray-900">{guest.nombre}</Text>
               {guest.esMenor && (
                 <View className="px-2 py-0.5 rounded-full bg-amber-100">
-                  <Text className="text-2xs font-bold text-amber-800">👶 Menor</Text>
+                  <Text className="text-2xs font-bold text-amber-800">{tx("👶 Menor")}</Text>
                 </View>
               )}
             </View>

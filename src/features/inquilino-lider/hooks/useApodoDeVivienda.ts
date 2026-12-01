@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore, useUIStore } from "@/stores";
@@ -27,12 +28,12 @@ export function useApodoDeVivienda() {
     onSuccess: async (valor) => {
       setEditando(null);
       await sincronizar();
-      addToast(valor ? "Listo, ya se llama así" : "Nombre quitado", "success");
+      addToast(valor ? tx("Listo, ya se llama así") : tx("Nombre quitado"), "success");
     },
     onError: () => {
       // Que el fallo llegue a la pantalla: una pantalla que anuncia lo que no
       // intentó es el defecto más caro de este proyecto.
-      addToast("No se pudo guardar el nombre", "error");
+      addToast(tx("No se pudo guardar el nombre"), "error");
     },
   });
 

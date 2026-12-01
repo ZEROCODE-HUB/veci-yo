@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { ahora, formatDateInput } from "@/shared/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -79,8 +80,8 @@ const ROLES_SOLO_DEL_DUENO: RolUnidad[] = ["coadministrador", "inquilino_lider"]
 /** Una línea bajo el desplegable que dice qué es el rol elegido. */
 export const AYUDA_DEL_ROL: Partial<Record<RolUnidad, string>> = {
   coadministrador:
-    "Quien atiende la renta corta por ti, por ejemplo una empresa de Airbnb o un familiar. Puede haber varios.",
-  propietario: "Otro dueño de esta vivienda: verá y gestionará lo mismo que tú.",
+    tx("Quien atiende la renta corta por ti, por ejemplo una empresa de Airbnb o un familiar. Puede haber varios."),
+  propietario: tx("Otro dueño de esta vivienda: verá y gestionará lo mismo que tú."),
 };
 
 /*
@@ -220,26 +221,26 @@ export function useInvitarAUnidad(alAgregar?: () => void) {
    */
   const falta = useMemo((): { campo: CampoDeInvitacion; mensaje: string } | null => {
     const en = (campo: CampoDeInvitacion, mensaje: string) => ({ campo, mensaje });
-    if (!form.nombre.trim()) return en("nombre", "Falta el nombre de la persona");
+    if (!form.nombre.trim()) return en("nombre", tx("Falta el nombre de la persona"));
     if (sinApp) {
       const numero = form.documento.trim();
       if (!numero) return null;
-      if (!form.tipoDocumento) return en("tipoDocumento", "Elige el tipo de documento");
+      if (!form.tipoDocumento) return en("tipoDocumento", tx("Elige el tipo de documento"));
       // La misma regla y el mismo aviso que el registro (23/11/2026).
       const mensaje = errorDeDocumento(numero, documentos.reglaDe(form.tipoDocumento));
       return mensaje ? en("documento", mensaje) : null;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.correo.trim()))
-      return en("correo", form.correo.trim() ? "El correo no parece válido" : "Escribe su correo");
+      return en("correo", form.correo.trim() ? tx("El correo no parece válido") : tx("Escribe su correo"));
     if (esHuesped) {
       if (!ES_FECHA.test(form.vigenteHasta))
-        return en("vigenteHasta", "Un huésped temporal necesita la fecha de fin de la estancia");
+        return en("vigenteHasta", tx("Un huésped temporal necesita la fecha de fin de la estancia"));
       if (form.vigenteDesde && !ES_FECHA.test(form.vigenteDesde))
-        return en("vigenteDesde", "La fecha de inicio tiene que ser aaaa-mm-dd");
+        return en("vigenteDesde", tx("La fecha de inicio tiene que ser aaaa-mm-dd"));
       if (form.vigenteDesde && form.vigenteDesde > form.vigenteHasta)
-        return en("vigenteHasta", "La estancia termina antes de empezar");
+        return en("vigenteHasta", tx("La estancia termina antes de empezar"));
       const hoy = formatDateInput(ahora());
-      if (form.vigenteHasta < hoy) return en("vigenteHasta", "Esa estancia ya terminó");
+      if (form.vigenteHasta < hoy) return en("vigenteHasta", tx("Esa estancia ya terminó"));
     }
     return null;
   }, [form, esHuesped, sinApp, documentos]);
@@ -248,7 +249,7 @@ export function useInvitarAUnidad(alAgregar?: () => void) {
   const invitar = useMutation({
     mutationFn: async () => {
       // Un menor nunca recibe invitación: se anota sin cuenta (17/11/2026).
-      if (form.esMenor) throw new Error("Un menor de edad no puede tener cuenta en la app");
+      if (form.esMenor) throw new Error(tx("Un menor de edad no puede tener cuenta en la app"));
       return invitarAUnidad({
         condominioId,
         unidadId,
@@ -269,12 +270,12 @@ export function useInvitarAUnidad(alAgregar?: () => void) {
       queryClient.invalidateQueries({ queryKey: ["unidad", "invitaciones"] });
       addToast(
         resultado.correoEnviado
-          ? "Invitación enviada por correo"
-          : "Invitación creada. Copia el enlace y pásaselo.",
+          ? tx("Invitación enviada por correo")
+          : tx("Invitación creada. Copia el enlace y pásaselo."),
         "success",
       );
     },
-    onError: (e: Error) => addToast(e?.message ?? "No se pudo invitar", "error"),
+    onError: (e: Error) => addToast(e?.message ?? tx("No se pudo invitar"), "error"),
   });
 
   /**
@@ -296,19 +297,19 @@ export function useInvitarAUnidad(alAgregar?: () => void) {
       setForm(VACIO);
       queryClient.invalidateQueries({ queryKey: ["unidad", "personas"] });
       queryClient.invalidateQueries({ queryKey: RESIDENTES_UNIDAD_KEY });
-      addToast("Agregado a la vivienda", "success");
+      addToast(tx("Agregado a la vivienda"), "success");
       alAgregar?.();
     },
-    onError: (e: Error) => addToast(e?.message ?? "No se pudo agregar", "error"),
+    onError: (e: Error) => addToast(e?.message ?? tx("No se pudo agregar"), "error"),
   });
 
   const revocar = useMutation({
     mutationFn: revocarInvitacion,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["unidad", "invitaciones"] });
-      addToast("Invitación revocada", "success");
+      addToast(tx("Invitación revocada"), "success");
     },
-    onError: (e: Error) => addToast(e?.message ?? "No se pudo revocar", "error"),
+    onError: (e: Error) => addToast(e?.message ?? tx("No se pudo revocar"), "error"),
   });
 
   return {

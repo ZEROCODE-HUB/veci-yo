@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores";
@@ -68,13 +69,13 @@ export function useReglaDetalle(tipo?: string) {
       const archivo = await elegirDocumento(formatoDelReglamento.tiposMime);
       if (archivo) setElegido(archivo);
     } catch (error) {
-      avisar(error, "No se pudo abrir el selector de archivos");
+      avisar(error, tx("No se pudo abrir el selector de archivos"));
     }
   };
 
   const subir = useMutation({
     mutationFn: () => {
-      if (!elegido) throw new Error("Elige un archivo primero.");
+      if (!elegido) throw new Error(tx("Elige un archivo primero."));
       return subirReglamento(condominioId, tipoRegla, elegido);
     },
     /*
@@ -84,11 +85,11 @@ export function useReglaDetalle(tipo?: string) {
     */
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: ["reglamento", condominioId] });
-      addToast("Reglamento actualizado", "success");
+      addToast(tx("Reglamento actualizado"), "success");
       setElegido(null);
       setUploadOpen(false);
     },
-    onError: (error) => avisar(error, "No se pudo subir el reglamento"),
+    onError: (error) => avisar(error, tx("No se pudo subir el reglamento")),
   });
 
   /**
@@ -97,11 +98,11 @@ export function useReglaDetalle(tipo?: string) {
    */
   const descargar = useMutation({
     mutationFn: async () => {
-      if (!data?.file) throw new Error("Este reglamento no tiene archivo.");
+      if (!data?.file) throw new Error(tx("Este reglamento no tiene archivo."));
       const url = await urlDelReglamento(data.file);
       await abrirArchivoDelReglamento({ url, ruta: data.file, nombre: data.fileName });
     },
-    onError: (error) => avisar(error, "No se pudo abrir el reglamento"),
+    onError: (error) => avisar(error, tx("No se pudo abrir el reglamento")),
   });
 
   const cerrarCarga = () => {

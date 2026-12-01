@@ -129,7 +129,8 @@
     "cors": "node scripts/buscar-funciones-sin-cors.mjs",
     "e2e:exportar": "expo export --platform web --output-dir dist-e2e",
     "test:e2e": "playwright test",
-    "verificar": "npm run typecheck && npm test && npm run test:componentes && npm run e2e:exportar && npm run test:e2e"
+    "verificar": "npm run typecheck && npm test && npm run test:componentes && npm run e2e:exportar && npm run test:e2e",
+    "idiomas": "node scripts/idiomas/revisar.mjs"
   },
   "private": true
 }

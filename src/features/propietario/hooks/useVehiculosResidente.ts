@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { ahora, haciaLaBase } from "@/shared/utils/reloj.util";
@@ -87,17 +88,17 @@ export function useVehiculosResidente(unidadId: string) {
       if (error) {
         // El indice unico sobre la placa es la regla: una placa, una vivienda.
         if (error.code === "23505") {
-          throw new Error("Esa placa ya está registrada en el condominio.");
+          throw new Error(tx("Esa placa ya está registrada en el condominio."));
         }
         throw error;
       }
     },
     onSuccess: () => {
-      addToast("Vehículo agregado", "success");
+      addToast(tx("Vehículo agregado"), "success");
       queryClient.invalidateQueries({ queryKey: clave });
     },
     onError: (error: Error) =>
-      addToast(mensajeDeError(error, "No se pudo guardar el vehículo"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo guardar el vehículo")), "error"),
   });
 
   const quitar = useMutation({
@@ -110,11 +111,11 @@ export function useVehiculosResidente(unidadId: string) {
       if (error) throw error;
     },
     onSuccess: () => {
-      addToast("Vehículo eliminado", "success");
+      addToast(tx("Vehículo eliminado"), "success");
       queryClient.invalidateQueries({ queryKey: clave });
     },
     onError: (error: Error) =>
-      addToast(mensajeDeError(error, "No se pudo guardar el vehículo"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo guardar el vehículo")), "error"),
   });
 
   return {

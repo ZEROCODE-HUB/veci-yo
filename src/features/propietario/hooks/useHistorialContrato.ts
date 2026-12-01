@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores/auth-store";
@@ -77,10 +78,10 @@ export function useHistorialContrato() {
       crearContrato({ ...datos, unidadId }, usuarioId),
     onSuccess: () => {
       refrescar();
-      addToast("Contrato registrado", "success");
+      addToast(tx("Contrato registrado"), "success");
       setAltaAbierta(false);
     },
-    onError: (error) => avisar(error, "No se pudo registrar el contrato"),
+    onError: (error) => avisar(error, tx("No se pudo registrar el contrato")),
   });
 
   const cerrar = useMutation({
@@ -93,9 +94,9 @@ export function useHistorialContrato() {
     }) => cerrarContrato(contratoId, estado),
     onSuccess: () => {
       refrescar();
-      addToast("Contrato actualizado", "success");
+      addToast(tx("Contrato actualizado"), "success");
     },
-    onError: (error) => avisar(error, "No se pudo cerrar el contrato"),
+    onError: (error) => avisar(error, tx("No se pudo cerrar el contrato")),
   });
 
   return {

@@ -6,10 +6,14 @@
  * pasa por `conTopeDeLetra` y después por NativeWind, igual que antes.
  */
 import * as base from "react-native-css-interop/jsx-runtime";
+import { conTextosPintados } from "../textosPintados";
 import { conTopeDeLetra, esTextoDeReactNative } from "../topeDeLetra";
 
+const envolver = <F>(jsx: F): F =>
+  conTextosPintados(conTopeDeLetra(jsx, esTextoDeReactNative), esTextoDeReactNative);
+
 export { Fragment, createElement } from "react-native-css-interop/jsx-runtime";
-export const jsx = conTopeDeLetra(base.jsx, esTextoDeReactNative);
-export const jsxs = conTopeDeLetra(base.jsxs, esTextoDeReactNative);
-export const jsxDEV = conTopeDeLetra(base.jsxDEV, esTextoDeReactNative);
-export const createInteropElement = conTopeDeLetra(base.createInteropElement, esTextoDeReactNative);
+export const jsx = envolver(base.jsx);
+export const jsxs = envolver(base.jsxs);
+export const jsxDEV = envolver(base.jsxDEV);
+export const createInteropElement = envolver(base.createInteropElement);

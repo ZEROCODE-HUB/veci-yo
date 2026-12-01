@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore, useUIStore } from "@/stores";
@@ -29,7 +30,7 @@ export function ChatNuevoScreen() {
     () =>
       unidades.map((u) => ({
         valor: `${areaPropia}:${u.unidadId}`,
-        etiqueta: `${u.torre} · Dpto ${u.codigo}`,
+        etiqueta: tx`${u.torre} · Dpto ${u.codigo}`,
       })),
     [areaPropia, unidades],
   );
@@ -77,7 +78,7 @@ export function ChatNuevoScreen() {
     onSuccess: (conversacionId) =>
       navigation.replace("ChatConversacion", { conversationId: conversacionId }),
     onError: (error: Error) =>
-      addToast(mensajeDeError(error, "No se pudo abrir el chat"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo abrir el chat")), "error"),
   });
 
   if (!esPersonal) {
@@ -85,7 +86,7 @@ export function ChatNuevoScreen() {
       <ElegirAQuienEscribir
         viviendas={unidadesPropias.map((u) => ({
           unidadId: u.unidadId,
-          etiqueta: `Dpto ${u.codigo}`,
+          etiqueta: tx`Dpto ${u.codigo}`,
         }))}
         viviendaId={viviendaId}
         onVivienda={setViviendaElegida}
@@ -101,13 +102,13 @@ export function ChatNuevoScreen() {
 
   return (
     <ChatNewForm
-      titulo="¿Con qué vivienda?"
+      titulo={tx("¿Con qué vivienda?")}
       destinos={destinos}
       destino={destino}
       onDestinoChange={setDestino}
       onStartChat={() => abrir.mutate()}
       abriendo={abrir.isPending}
-      aviso="La conversación queda asociada a la vivienda: la atiende quien esté de turno."
+      aviso={tx("La conversación queda asociada a la vivienda: la atiende quien esté de turno.")}
     />
   );
 }

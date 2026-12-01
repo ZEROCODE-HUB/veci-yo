@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Input } from "@/shared/components/ui";
@@ -62,11 +63,11 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
   const problemaDeLlegada = (f: Date): string | undefined => {
     const hoy = ahora();
     hoy.setHours(0, 0, 0, 0);
-    if (f < hoy) return "Ese día ya pasó";
+    if (f < hoy) return tx("Ese día ya pasó");
     const noche = new Date(f);
     for (let i = 0; i < Math.max(1, minNoches); i += 1) {
       if (ocupados?.has(clave(noche))) {
-        return i === 0 ? "Ese día ya está reservado" : `No caben ${minNoches} noches antes de otra reserva`;
+        return i === 0 ? tx("Ese día ya está reservado") : tx`No caben ${minNoches} noches antes de otra reserva`;
       }
       noche.setDate(noche.getDate() + 1);
     }
@@ -75,12 +76,12 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
 
   const problemaDeSalida = (desde: Date, hasta: Date): string | undefined => {
     const n = noches(desde, hasta);
-    if (n < 1) return "La salida es al menos el día siguiente a la llegada";
-    if (n < minNoches) return `Mínimo ${minNoches} noches`;
-    if (maxNoches != null && n > maxNoches) return `Máximo ${maxNoches} noches`;
+    if (n < 1) return tx("La salida es al menos el día siguiente a la llegada");
+    if (n < minNoches) return tx`Mínimo ${minNoches} noches`;
+    if (maxNoches != null && n > maxNoches) return tx`Máximo ${maxNoches} noches`;
     const noche = new Date(desde);
     while (noche < hasta) {
-      if (ocupados?.has(clave(noche))) return "Hay otra reserva en medio de esas fechas";
+      if (ocupados?.has(clave(noche))) return tx("Hay otra reserva en medio de esas fechas");
       noche.setDate(noche.getDate() + 1);
     }
     return undefined;
@@ -92,7 +93,7 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
     setErrorLlegada(undefined);
     if (valor.length < 10) return;
     const f = leerFecha(valor);
-    const problema = f ? problemaDeLlegada(f) : "Esa fecha no existe";
+    const problema = f ? problemaDeLlegada(f) : tx("Esa fecha no existe");
     if (!f || problema) {
       setErrorLlegada(problema);
       return;
@@ -109,10 +110,10 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
     const s = leerFecha(valor);
     const desde = leerFecha(llegada);
     if (!desde) {
-      setErrorSalida("Escribe primero la llegada");
+      setErrorSalida(tx("Escribe primero la llegada"));
       return;
     }
-    const problema = s ? problemaDeSalida(desde, s) : "Esa fecha no existe";
+    const problema = s ? problemaDeSalida(desde, s) : tx("Esa fecha no existe");
     if (!s || problema) {
       setErrorSalida(problema);
       return;
@@ -124,7 +125,7 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
     <View className="flex-row gap-3">
       <View className="flex-1">
         <Input
-          label="Llegada *"
+          label={tx("Llegada *")}
           value={llegada}
           onChangeText={alEscribirLlegada}
           placeholder="dd/mm/aaaa"
@@ -134,7 +135,7 @@ export function FechasEscritas({ entrada, salida, onRango, minNoches, maxNoches,
       </View>
       <View className="flex-1">
         <Input
-          label="Salida *"
+          label={tx("Salida *")}
           value={vuelta}
           onChangeText={alEscribirSalida}
           placeholder="dd/mm/aaaa"

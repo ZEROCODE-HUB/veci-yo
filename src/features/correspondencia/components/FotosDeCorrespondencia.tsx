@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Image } from "react-native";
@@ -24,13 +25,13 @@ export function FotosDeCorrespondencia({ rutas }: { rutas: string[] }) {
 
   // Mientras se firman, la silueta; si fallan, se dice (13/11/2026).
   return (
-    <SegunLaCarga estado={estadoDe(consulta)} texto="las fotos" forma="lineas" cuantos={1} enLinea>
+    <SegunLaCarga estado={estadoDe(consulta)} texto={tx("las fotos")} forma="lineas" cuantos={1} enLinea>
       <View className="flex-row flex-wrap gap-2 mt-1">
         {urls.map((url) => (
           <Image
             key={url}
             source={{ uri: url }}
-            accessibilityLabel="Foto del envío"
+            accessibilityLabel={tx("Foto del envío")}
             // El tamaño va en `style`: en web una clase no dimensiona un <Image>.
             style={{
               width: 64,

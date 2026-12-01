@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Lo que una visita nueva no puede llevar, dicho con palabras.
  *
@@ -24,7 +25,7 @@ export function errorDeCorreo(correo: string): string {
   if (limpio === "") return "";
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpio)
     ? ""
-    : "Ese correo no parece válido.";
+    : tx("Ese correo no parece válido.");
 }
 
 /**
@@ -39,7 +40,7 @@ export function errorDeTelefono(
   const cifras = telefono.replace(/[^0-9]/g, "");
   return cifras.length >= largo.minimo && cifras.length <= largo.maximo
     ? ""
-    : `Revisa el teléfono: tiene que tener entre ${largo.minimo} y ${largo.maximo} cifras.`;
+    : tx`Revisa el teléfono: tiene que tener entre ${largo.minimo} y ${largo.maximo} cifras.`;
 }
 
 /** La placa como se compara: sin espacios ni guiones, en mayúsculas. */
@@ -60,7 +61,7 @@ export function errorDePlaca(
   const limpia = limpiarPlaca(placa);
   if (limpia === "") return "";
   if (!/^[A-Z0-9]+$/.test(limpia) || limpia.length < largo.minimo || limpia.length > largo.maximo) {
-    return `Revisa la placa: solo letras y números, entre ${largo.minimo} y ${largo.maximo}.`;
+    return tx`Revisa la placa: solo letras y números, entre ${largo.minimo} y ${largo.maximo}.`;
   }
   return "";
 }
@@ -78,12 +79,12 @@ export function errorDeVehiculos(
 ): string {
   const limpias = placas.map(limpiarPlaca);
   if (limpias.some((p) => p === "")) {
-    return "Escribe la placa de cada vehículo, o indica que no trae.";
+    return tx("Escribe la placa de cada vehículo, o indica que no trae.");
   }
   const mala = placas.map((p) => errorDePlaca(p, largo)).find(Boolean);
   if (mala) return mala;
   if (new Set(limpias).size !== limpias.length) {
-    return "Hay una placa repetida.";
+    return tx("Hay una placa repetida.");
   }
   return "";
 }

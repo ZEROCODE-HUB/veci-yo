@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { obtenerSuscripcion } from "@/features/propietario/services/suscripcion.repo";
@@ -141,7 +142,7 @@ export function useViviendaResumen() {
         ).map((modulo) =>
           // El huesped no vota, asi que prometerle encuestas en la etiqueta es
           // prometer algo que la pantalla no le va a dar.
-          modulo.id === "anuncios" ? { ...modulo, label: "Anuncios" } : modulo,
+          modulo.id === "anuncios" ? { ...modulo, label: tx("Anuncios") } : modulo,
         ),
         GUESTBOOK_MODULE,
       ]

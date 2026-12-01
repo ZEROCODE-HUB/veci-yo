@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "react-native";
@@ -53,7 +54,7 @@ export function PlataformaEdificioNuevoScreen() {
 
   const guardar = async () => {
     const nuevos: Record<string, string> = {};
-    if (!nombre.trim()) nuevos.nombre = "¿Cómo se llama el edificio?";
+    if (!nombre.trim()) nuevos.nombre = tx("¿Cómo se llama el edificio?");
     /*
       Dos edificios con el mismo nombre en la misma ciudad casi siempre son el
       mismo, dado de alta otra vez porque el primero se quedó sin
@@ -67,21 +68,21 @@ export function PlataformaEdificioNuevoScreen() {
       edificios.some((e) => igual(e.nombre, nombre) && igual(e.ciudad, ciudad))
     ) {
       nuevos.nombre =
-        "Ya hay un edificio con ese nombre en esa ciudad. Si le falta administración, asígnala desde el resumen.";
+        tx("Ya hay un edificio con ese nombre en esa ciudad. Si le falta administración, asígnala desde el resumen.");
     }
-    if (!direccion.trim()) nuevos.direccion = "Hace falta la dirección";
+    if (!direccion.trim()) nuevos.direccion = tx("Hace falta la dirección");
     /*
       Si se da un correo, se pide el nombre: el correo que recibe esa persona
       empieza con él. Sin nombre llegaría «Hola,».
     */
     if (correoAdmin.trim() && !nombreAdmin.trim()) {
-      nuevos.nombreAdmin = "¿Cómo se llama quien lo administra?";
+      nuevos.nombreAdmin = tx("¿Cómo se llama quien lo administra?");
     }
     if (
       correoAdmin.trim() &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correoAdmin.trim())
     ) {
-      nuevos.correoAdmin = "Ese correo no parece válido";
+      nuevos.correoAdmin = tx("Ese correo no parece válido");
     }
     setErrores(nuevos);
     if (Object.keys(nuevos).length > 0) return;
@@ -100,7 +101,7 @@ export function PlataformaEdificioNuevoScreen() {
       setListo(resultado);
     } catch (error) {
       addToast(
-        mensajeDeError(error, "No se pudo dar de alta el edificio"),
+        mensajeDeError(error, tx("No se pudo dar de alta el edificio")),
         "error",
       );
     }
@@ -114,7 +115,7 @@ export function PlataformaEdificioNuevoScreen() {
       >
         <Card className="p-4">
           <Text className="text-base font-semibold text-gray-900">
-            {nombre} ya existe
+            {tx`${nombre} ya existe`}
           </Text>
           {listo.administracion ? (
             <>
@@ -124,27 +125,25 @@ export function PlataformaEdificioNuevoScreen() {
                 edificio sigue sin nadie.
               */}
               <Text className="mt-2 text-sm text-gray-900">
-                {`Invitamos a ${nombreAdmin.trim()} a administrar el edificio.`}
+                {tx`Invitamos a ${nombreAdmin.trim()} a administrar el edificio.`}
               </Text>
               {listo.administracion.correo.enviado ? (
                 <Text className="mt-2 text-sm text-gray-600">
-                  {`Le llegó un correo a ${correoAdmin.trim()}: al abrirlo, la app le dice si tiene que iniciar sesión o crear su cuenta, y acepta la invitación.`}
+                  {tx`Le llegó un correo a ${correoAdmin.trim()}: al abrirlo, la app le dice si tiene que iniciar sesión o crear su cuenta, y acepta la invitación.`}
                 </Text>
               ) : (
                 <Text selectable className="mt-2 text-sm text-danger">
-                  {`No salió el correo: ${listo.administracion.correo.motivo}. Pásale tú este enlace: ${listo.administracion.enlace ?? ""}`}
+                  {tx`No salió el correo: ${listo.administracion.correo.motivo}. Pásale tú este enlace: ${listo.administracion.enlace ?? ""}`}
                 </Text>
               )}
             </>
           ) : listo.fallo ? (
             <Text className="mt-2 text-sm text-danger">
-              {`No se pudo asignar la administración: ${listo.fallo}. Vuelve a intentarlo desde el resumen.`}
+              {tx`No se pudo asignar la administración: ${listo.fallo}. Vuelve a intentarlo desde el resumen.`}
             </Text>
           ) : (
             <Text className="mt-2 text-sm text-gray-600">
-              Todavía no tiene administración. Cuando sepas a quién dársela,
-              hazlo desde el resumen: junto al edificio sale «Asignar su
-              administración».
+              {tx("Todavía no tiene administración. Cuando sepas a quién dársela, hazlo desde el resumen: junto al edificio sale «Asignar su administración».")}
             </Text>
           )}
           <Button
@@ -153,7 +152,7 @@ export function PlataformaEdificioNuevoScreen() {
             fullWidth
             style={{ marginTop: 8 }}
           >
-            Volver al panel
+            {tx("Volver al panel")}
           </Button>
         </Card>
       </DesplazableConTeclado>
@@ -167,31 +166,31 @@ export function PlataformaEdificioNuevoScreen() {
     >
       <Card className="gap-4 p-4">
         <Text className="text-base font-semibold text-gray-900">
-          El edificio
+          {tx("El edificio")}
         </Text>
         <Input
-          label="Nombre *"
+          label={tx("Nombre *")}
           value={nombre}
           onChangeText={setNombre}
-          placeholder="Las Barranqueras 246"
+          placeholder={tx("Las Barranqueras 246")}
           error={errores.nombre}
         />
         <Input
-          label="Dirección *"
+          label={tx("Dirección *")}
           value={direccion}
           onChangeText={setDireccion}
-          placeholder="Carrera 5 #26-10"
+          placeholder={tx("Carrera 5 #26-10")}
           error={errores.direccion}
         />
         <Input
-          label="Ciudad (opcional)"
+          label={tx("Ciudad (opcional)")}
           value={ciudad}
           onChangeText={setCiudad}
-          placeholder="Bogotá"
+          placeholder={tx("Bogotá")}
         />
-        <SegunLaCarga estado={estadoDePaises} texto="los países" forma="lineas" cuantos={1} enLinea>
+        <SegunLaCarga estado={estadoDePaises} texto={tx("los países")} forma="lineas" cuantos={1} enLinea>
           <Select
-            label="País *"
+            label={tx("País *")}
             value={pais}
             options={paises.map((p) => ({ label: p.nombre, value: p.codigo }))}
             onChange={(valor) => setPais(String(valor))}
@@ -201,32 +200,30 @@ export function PlataformaEdificioNuevoScreen() {
 
       <Card className="gap-4 p-4">
         <Text className="text-base font-semibold text-gray-900">
-          Su administración
+          {tx("Su administración")}
         </Text>
         <Text className="text-xs leading-5 text-gray-500">
-          Queda de administración en el acto y le avisamos por correo; si no
-          tiene cuenta, se la creamos. A partir de ahí el edificio es suyo: las torres, las viviendas y la gente los da de alta
-          ella, no la plataforma.
+          {tx("Queda de administración en el acto y le avisamos por correo; si no tiene cuenta, se la creamos. A partir de ahí el edificio es suyo: las torres, las viviendas y la gente los da de alta ella, no la plataforma.")}
         </Text>
         <Input
-          label="Correo (opcional)"
+          label={tx("Correo (opcional)")}
           value={correoAdmin}
           onChangeText={setCorreoAdmin}
           type="email"
-          placeholder="administracion@eledificio.com"
+          placeholder={tx("administracion@eledificio.com")}
           error={errores.correoAdmin}
         />
         <Input
-          label={correoAdmin.trim() ? "A nombre de *" : "A nombre de (opcional)"}
+          label={correoAdmin.trim() ? tx("A nombre de *") : tx("A nombre de (opcional)")}
           value={nombreAdmin}
           onChangeText={setNombreAdmin}
-          placeholder="Nombre de quien va a administrar"
+          placeholder={tx("Nombre de quien va a administrar")}
           error={errores.nombreAdmin}
         />
       </Card>
 
       <Button onPress={guardar} fullWidth loading={crear.isPending} disabled={sinPaises}>
-        Dar de alta el edificio
+        {tx("Dar de alta el edificio")}
       </Button>
     </DesplazableConTeclado>
   );

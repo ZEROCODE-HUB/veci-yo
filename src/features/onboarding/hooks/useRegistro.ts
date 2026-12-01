@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
@@ -43,18 +44,18 @@ function mensajeDeRegistro(fallo: unknown, contrasenaMin: number): string {
       : "";
   if (/ya hay una cuenta/i.test(crudo)) return crudo;
   if (/already registered|already been registered/i.test(crudo)) {
-    return "Ya hay una cuenta con ese correo. Inicia sesión o recupera tu contraseña.";
+    return tx("Ya hay una cuenta con ese correo. Inicia sesión o recupera tu contraseña.");
   }
   if (/rate limit/i.test(crudo)) {
-    return "Se enviaron demasiados correos seguidos. Inténtalo dentro de unos minutos.";
+    return tx("Se enviaron demasiados correos seguidos. Inténtalo dentro de unos minutos.");
   }
   if (/password/i.test(crudo)) {
-    return `La contraseña no sirve: usa al menos ${contrasenaMin} caracteres.`;
+    return tx`La contraseña no sirve: usa al menos ${contrasenaMin} caracteres.`;
   }
   if (/invalid/i.test(crudo) && /email/i.test(crudo)) {
-    return "Ese correo no es válido.";
+    return tx("Ese correo no es válido.");
   }
-  return "No se pudo crear la cuenta. Inténtalo de nuevo en unos minutos.";
+  return tx("No se pudo crear la cuenta. Inténtalo de nuevo en unos minutos.");
 }
 
 export function useRegistro() {

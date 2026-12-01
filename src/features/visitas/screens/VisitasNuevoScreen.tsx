@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -98,7 +99,7 @@ export function VisitasNuevoScreen() {
         estado={nacenDentro ? "Ingresado" : "Pendiente"}
         siguientePaso={
           esGuardia && !nacenDentro
-            ? "Abre la visita, verifica su documento y registra la entrada."
+            ? tx("Abre la visita, verifica su documento y registra la entrada.")
             : undefined
         }
         visitaUuid={visitaCreadaId}
@@ -153,7 +154,7 @@ export function VisitasNuevoScreen() {
               <Text className="text-xs text-gray-500 leading-5">
                 {TIPO_EXPLICACION[tipoSeleccionado]}
                 {tipoSeleccionado === "permanente"
-                  ? " Se registra de uno en uno: para otro, crea una visita nueva."
+                  ? ` ${tx("Se registra de uno en uno: para otro, crea una visita nueva.")}`
                   : ""}
               </Text>
             </View>
@@ -218,7 +219,7 @@ export function VisitasNuevoScreen() {
               className="flex-row items-center justify-between rounded-2xl p-4"
               style={{ backgroundColor: theme.colors.bgMuted, boxShadow: theme.shadows.card }}
             >
-              <Text className="shrink text-sm text-gray-900">¿Tu huésped trae mascota?</Text>
+              <Text className="shrink text-sm text-gray-900">{tx("¿Tu huésped trae mascota?")}</Text>
               <Toggle
                 value={alta.traeMascota}
                 onChange={alta.setTraeMascota}
@@ -253,7 +254,7 @@ export function VisitasNuevoScreen() {
               accessibilityRole="alert"
             >
               <Text className="text-sm font-semibold" style={{ color: theme.colors.badgeAmberText }}>
-                ⚠️ Aviso del edificio
+                {tx("⚠️ Aviso del edificio")}
               </Text>
               {alta.avisosDelEdificio.map((aviso) => (
                 <Text key={aviso} className="text-xs" style={{ color: theme.colors.badgeAmberText, lineHeight: 18 }}>
@@ -261,14 +262,14 @@ export function VisitasNuevoScreen() {
                 </Text>
               ))}
               <Text className="text-xs" style={{ color: theme.colors.badgeAmberText, lineHeight: 18 }}>
-                Puedes guardarla igual; la administración puede pedirte que lo ajustes.
+                {tx("Puedes guardarla igual; la administración puede pedirte que lo ajustes.")}
               </Text>
             </View>
           ) : null}
           {/* Submit */}
           {/* Bloqueado y «cargando» mientras se crea: un segundo clic creaba otra visita. */}
           <Button onPress={handleGuardar} loading={creando} disabled={creando || cargandoReglas}>
-            Aceptar
+            {tx("Aceptar")}
           </Button>
 
           <View className="h-4" />

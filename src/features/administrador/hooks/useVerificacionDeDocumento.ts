@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
 import { useUIStore } from "@/stores";
@@ -43,10 +44,10 @@ export function useVerificacionDeDocumento() {
       void client.invalidateQueries({
         queryKey: verificacionDocumentoQueryKey,
       });
-      addToast("Regla de documento actualizada", "success");
+      addToast(tx("Regla de documento actualizada"), "success");
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No se pudo guardar"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo guardar")), "error"),
   });
 
   return {

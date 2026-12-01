@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Image, Pressable, Text, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
@@ -43,7 +44,7 @@ export function FotosDelEnvio({
           backgroundColor: theme.colors.bgCard,
         }}
       >
-        <Text className="text-base font-medium text-gray-900">Sube una o varias fotos</Text>
+        <Text className="text-base font-medium text-gray-900">{tx("Sube una o varias fotos")}</Text>
       </Pressable>
 
       {fotos.length > 0 ? (
@@ -56,7 +57,7 @@ export function FotosDelEnvio({
                 resizeMode="cover"
               />
               <Pressable
-                accessibilityLabel="Quitar esta foto"
+                accessibilityLabel={tx("Quitar esta foto")}
                 onPress={() => onCambiar((prev) => prev.filter((_, j) => j !== i))}
                 style={{
                   position: "absolute",
@@ -78,12 +79,12 @@ export function FotosDelEnvio({
           ))}
         </View>
       ) : (
-        <Text className="text-xs text-gray-500 text-right mt-1.5">Ningún archivo seleccionado</Text>
+        <Text className="text-xs text-gray-500 text-right mt-1.5">{tx("Ningún archivo seleccionado")}</Text>
       )}
 
       <BottomSheet visible={elegirOrigen} onClose={() => setElegirOrigen(false)}>
-        <BottomSheetOption label="Galería" onPress={() => subir(false)} />
-        <BottomSheetOption label="Cámara" onPress={() => subir(true)} />
+        <BottomSheetOption label={tx("Galería")} onPress={() => subir(false)} />
+        <BottomSheetOption label={tx("Cámara")} onPress={() => subir(true)} />
       </BottomSheet>
     </View>
   );

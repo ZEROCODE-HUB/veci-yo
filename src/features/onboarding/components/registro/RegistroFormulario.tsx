@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useRef } from "react";
 import { View, Text, Pressable, type TextInput } from "react-native";
 import { Controller } from "react-hook-form";
@@ -69,11 +70,11 @@ export function RegistroFormulario({
         name="nombre"
         render={({ field: { onChange, value } }) => (
           <Input
-            label="Nombre/s *"
+            label={tx("Nombre/s *")}
             soloLetras
             value={value}
             onChangeText={onChange}
-            placeholder="Ej: María José"
+            placeholder={tx("Ej: María José")}
             error={errors.nombre?.message}
             returnKeyType="next"
             onSubmitEditing={() => apellidoRef.current?.focus()}
@@ -86,11 +87,11 @@ export function RegistroFormulario({
         name="apellido"
         render={({ field: { onChange, value } }) => (
           <Input
-            label="Apellido/s *"
+            label={tx("Apellido/s *")}
             soloLetras
             value={value}
             onChangeText={onChange}
-            placeholder="Ej: Rodríguez Paz"
+            placeholder={tx("Ej: Rodríguez Paz")}
             error={errors.apellido?.message}
             ref={apellidoRef}
             returnKeyType="next"
@@ -104,10 +105,10 @@ export function RegistroFormulario({
         name="correo"
         render={({ field: { onChange, value } }) => (
           <Input
-            label="Correo *"
+            label={tx("Correo *")}
             value={value}
             onChangeText={onChange}
-            placeholder="tu@correo.com"
+            placeholder={tx("tu@correo.com")}
             type="email"
             error={errors.correo?.message}
             ref={correoRef}
@@ -119,7 +120,7 @@ export function RegistroFormulario({
       />
 
       <CampoTelefono
-        label="Número de teléfono *"
+        label={tx("Número de teléfono *")}
         codigoPais={watch("codigoPais")}
         onCodigoPaisChange={(codigo) =>
           setValue("codigoPais", codigo, { shouldValidate: true })
@@ -137,7 +138,7 @@ export function RegistroFormulario({
 
       <View className="flex-row gap-2.5 items-start">
         <View className="flex-1">
-          <EtiquetaDelCampo label="Tipo *" />
+          <EtiquetaDelCampo label={tx("Tipo *")} />
           <Controller
             control={control}
             name="tipoDocumento"
@@ -146,7 +147,7 @@ export function RegistroFormulario({
                 value={value}
                 options={tiposDocumento}
                 onChange={onChange}
-                placeholder="Seleccionar"
+                placeholder={tx("Seleccionar")}
               />
             )}
           />
@@ -162,10 +163,10 @@ export function RegistroFormulario({
             name="identificacion"
             render={({ field: { onChange, value } }) => (
               <Input
-                label="Identificación *"
+                label={tx("Identificación *")}
                 value={value}
                 onChangeText={onChange}
-                placeholder="N° de documento"
+                placeholder={tx("N° de documento")}
                 error={errors.identificacion?.message}
                 ref={identificacionRef}
                 returnKeyType="next"
@@ -191,10 +192,10 @@ export function RegistroFormulario({
         name="password"
         render={({ field: { onChange, value } }) => (
           <Input
-            label="Contraseña *"
+            label={tx("Contraseña *")}
             value={value}
             onChangeText={onChange}
-            placeholder={contrasenaMin ? `Mínimo ${contrasenaMin} caracteres` : ""}
+            placeholder={contrasenaMin ? tx`Mínimo ${contrasenaMin} caracteres` : ""}
             type="password"
             error={errors.password?.message}
             ref={passwordRef}
@@ -209,10 +210,10 @@ export function RegistroFormulario({
         name="confirmPassword"
         render={({ field: { onChange, value } }) => (
           <Input
-            label="Repetir contraseña *"
+            label={tx("Repetir contraseña *")}
             value={value}
             onChangeText={onChange}
-            placeholder="Repite tu contraseña"
+            placeholder={tx("Repite tu contraseña")}
             type="password"
             error={errors.confirmPassword?.message}
             ref={confirmRef}
@@ -233,18 +234,18 @@ export function RegistroFormulario({
               setTerminosAceptados(value);
               setTerminosError(false);
             }}
-            label="Acepto los "
+            label={`${tx("Acepto los")} `}
             error={terminosError}
           />
           <Pressable onPress={onAbrirTerminos}>
             <Text className="text-sm text-secondary underline">
-              términos y condiciones
+              {tx("términos y condiciones")}
             </Text>
           </Pressable>
         </View>
         {terminosError && (
           <Text className="text-xs text-danger mt-1.5 font-medium">
-            Tienes que aceptar los términos para continuar
+            {tx("Tienes que aceptar los términos para continuar")}
           </Text>
         )}
       </View>
@@ -254,7 +255,7 @@ export function RegistroFormulario({
         disabled={!terminosAceptados}
         loading={registrando}
       >
-        Registrarse
+        {tx("Registrarse")}
       </Button>
     </View>
   );

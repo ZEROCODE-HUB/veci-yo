@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { Component, ErrorInfo, ReactNode } from "react";
 import { Text, View } from "react-native";
 import { anotarEnLaBase, describirError } from "@/shared/services/erroresDeLaApp";
@@ -51,12 +52,12 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <View className="flex-1 items-center justify-center gap-3 bg-white p-8">
         <Text className="text-lg font-semibold text-gray-900 text-center">
-          Algo falló en esta pantalla
+          {tx("Algo falló en esta pantalla")}
         </Text>
         <Text className="text-sm text-gray-500 text-center">
-          Ya quedó anotado para revisarlo. Puedes volver a intentarlo.
+          {tx("Ya quedó anotado para revisarlo. Puedes volver a intentarlo.")}
         </Text>
-        <Button onPress={this.reintentar}>Volver a intentarlo</Button>
+        <Button onPress={this.reintentar}>{tx("Volver a intentarlo")}</Button>
       </View>
     );
   }

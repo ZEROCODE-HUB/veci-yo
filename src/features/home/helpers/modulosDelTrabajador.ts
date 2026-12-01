@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Los módulos que ve el profesional permanente en «Viviendas» (20/11/2026,
  * pedido del cliente: el mismo menú que los demás roles, con solo lo suyo).
@@ -14,5 +15,5 @@ export function modulosDelTrabajador<M extends { id: string; label: string }>(
 ): M[] {
   return modulos
     .filter((m) => m.id === "anuncios" || (m.id === "visitas" && puedeCrearVisitas))
-    .map((m) => (m.id === "anuncios" ? { ...m, label: "Anuncios" } : m));
+    .map((m) => (m.id === "anuncios" ? { ...m, label: tx("Anuncios") } : m));
 }

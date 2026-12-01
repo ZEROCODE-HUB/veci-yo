@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -48,7 +49,7 @@ export function CopiarFila({ label, value, mono }: CopiarFilaProps) {
         }}
       >
         <Text className="text-xs font-semibold text-white">
-          {copiado ? "✓ Copiado" : "Copiar"}
+          {copiado ? tx("✓ Copiado") : tx("Copiar")}
         </Text>
       </Pressable>
     </View>

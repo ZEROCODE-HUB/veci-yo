@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -92,18 +93,18 @@ export function ErrorAlCargar({
     >
       <Ionicons name="cloud-offline-outline" size={enLinea ? 22 : 36} color={theme.colors.textMuted} />
       <Text className="text-center text-sm" style={{ color: theme.colors.textSecondary }}>
-        {texto ? `No se pudo cargar ${texto}.` : "No se pudo cargar."} Revisa tu conexión.
+        {tx`${texto ? tx`No se pudo cargar ${texto}.` : tx("No se pudo cargar.")} Revisa tu conexión.`}
       </Text>
       {reintentar ? (
         <Pressable
           onPress={() => void reintentar()}
           accessibilityRole="button"
-          accessibilityLabel="Reintentar"
+          accessibilityLabel={tx("Reintentar")}
           className="rounded-full px-5 py-2"
           style={{ backgroundColor: theme.colors.primaryLight }}
         >
           <Text className="text-sm font-semibold" style={{ color: theme.colors.primaryDark }}>
-            Reintentar
+            {tx("Reintentar")}
           </Text>
         </Pressable>
       ) : null}

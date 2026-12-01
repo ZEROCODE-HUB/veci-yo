@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View } from "react-native";
 import type { Tipologia } from "@/stores/admin-store";
 import type { AlojamientoConfig } from "../../types";
@@ -24,25 +25,25 @@ export function AlojamientoInfoChips({
     <View className="flex-row flex-wrap gap-2">
       <AlojamientoInfoChip
         icon="🛏️"
-        label="Habitaciones"
+        label={tx("Habitaciones")}
         value={config.numHabitaciones}
       />
       <AlojamientoInfoChip
         icon="👥"
-        label="Huéspedes"
+        label={tx("Huéspedes")}
         // Sin capacidad puesta se dice, igual que en el formulario del anfitrión.
         value={config.maxHuespedes ? `Hasta ${config.maxHuespedes}` : "Sin fijar"}
       />
-      <AlojamientoInfoChip icon="🏷️" label="Tipología" value={tipologia?.nombre} />
+      <AlojamientoInfoChip icon="🏷️" label={tx("Tipología")} value={tipologia?.nombre} />
       <AlojamientoInfoChip
         icon={config.permiteMascotas ? "🐾" : "🚫🐾"}
-        label="Mascotas"
+        label={tx("Mascotas")}
         value={config.permiteMascotas ? "Permitidas" : "No permitidas"}
       />
       {typeof config.aptoNinos === "boolean" && (
         <AlojamientoInfoChip
           icon="👶"
-          label="Niños"
+          label={tx("Niños")}
           value={config.aptoNinos ? "Apto" : "No apto"}
         />
       )}
@@ -52,7 +53,7 @@ export function AlojamientoInfoChips({
         value={config.estacionamientos ?? "Sin indicar"}
       />
       {checkin ? (
-        <AlojamientoInfoChip icon="🕒" label="Check-in" value={checkin} />
+        <AlojamientoInfoChip icon="🕒" label={tx("Check-in")} value={checkin} />
       ) : null}
     </View>
   );

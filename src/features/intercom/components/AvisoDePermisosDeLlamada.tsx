@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import * as SecureStore from "expo-secure-store";
@@ -48,15 +49,14 @@ export function AvisoDePermisosDeLlamada() {
   if (!preferencias?.recibeLlamadasApp) return null;
 
   return (
-    <Modal visible onClose={cerrar} title="📞 Para que te lleguen las llamadas">
+    <Modal visible onClose={cerrar} title={tx("📞 Para que te lleguen las llamadas")}>
       <View className="gap-4">
         <Text className="text-sm text-gray-700" style={{ lineHeight: 20 }}>
-          Con la app cerrada, las llamadas de la portería, la administración o tu
-          vivienda suenan como una llamada normal. Para eso este celular necesita:
+          {tx("Con la app cerrada, las llamadas de la portería, la administración o tu vivienda suenan como una llamada normal. Para eso este celular necesita:")}
         </Text>
         <PermisosDeLlamada permisos={permisos} />
         <Button variant="secondary" fullWidth onPress={cerrar}>
-          Ahora no
+          {tx("Ahora no")}
         </Button>
       </View>
     </Modal>

@@ -7,6 +7,7 @@
  * `empresas_de_mensajeria` de la base (29/10/2026), y lo que se guarda sigue
  * siendo texto libre: con «Otro» se escribe la que no este.
  */
+import { tx } from "@/shared/idioma";
 import {
   CATEGORIA_CORRESPONDENCIA,
   ESTADO_ENCOMIENDA,
@@ -17,8 +18,8 @@ export const CATEGORIAS = etiquetasDe(CATEGORIA_CORRESPONDENCIA);
 export const ESTADOS_ENCOMIENDA = etiquetasDe(ESTADO_ENCOMIENDA);
 
 export const FILTROS_ESTADO = [
-  { value: 'No Recibido', label: 'No recibido', color: '#111827' },
-  { value: 'En Portería', label: 'En portería', color: '#CA8A04' },
+  { value: 'No Recibido', label: tx("No recibido"), color: '#111827' },
+  { value: 'En Portería', label: tx("En portería"), color: '#CA8A04' },
   { value: 'Entregado', label: 'Entregado', color: '#6B7280' },
 ] as const;
 

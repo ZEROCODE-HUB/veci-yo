@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { CorrespondenciaItem } from "@/shared/types";
 
 /**
@@ -120,28 +121,28 @@ export function opcionesDeCorrespondencia(
 ): OpcionDeCorrespondencia[] {
   const opciones: OpcionDeCorrespondencia[] = [];
   if (estado === "No Recibido") {
-    opciones.push({ accion: "recibir", etiqueta: "Ya llegó a portería" });
+    opciones.push({ accion: "recibir", etiqueta: tx("Ya llegó a portería") });
   }
   if (estado === "En Portería") {
     // Encima de «Marcar como entregado» (Para Claude 198, 30/10/2026).
     if (!yaNotificado) {
-      opciones.push({ accion: "notificar", etiqueta: "Notificado por otro medio" });
+      opciones.push({ accion: "notificar", etiqueta: tx("Notificado por otro medio") });
     }
-    opciones.push({ accion: "entregar", etiqueta: "Marcar como entregado" });
+    opciones.push({ accion: "entregar", etiqueta: tx("Marcar como entregado") });
   }
   if (estado === "Entregado") {
     opciones.push({
       accion: "devolver",
-      etiqueta: "No se entregó, sigue en portería",
+      etiqueta: tx("No se entregó, sigue en portería"),
     });
   }
   opciones.push({
     accion: "informar",
-    etiqueta: "Reportar un problema con este envío",
+    etiqueta: tx("Reportar un problema con este envío"),
   });
   opciones.push({
     accion: "eliminar",
-    etiqueta: "Eliminar este registro",
+    etiqueta: tx("Eliminar este registro"),
     peligrosa: true,
   });
   return opciones;

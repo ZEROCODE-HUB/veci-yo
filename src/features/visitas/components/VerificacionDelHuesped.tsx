@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Linking, Text, View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
@@ -30,8 +31,7 @@ interface Props {
  * plataforma, y el huésped tiene que enterarse cuanto antes.
  */
 const QUE_HACER_AL_NO_AUTORIZAR =
-  "Contacta a tu plataforma de reservas (Airbnb, Booking…) para sustentar la " +
-  "cancelación de la reserva, y que tu huésped sea notificado cuanto antes.";
+  tx("Contacta a tu plataforma de reservas (Airbnb, Booking…) para sustentar la cancelación de la reserva, y que tu huésped sea notificado cuanto antes.");
 
 export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, onReintentar }: Props) {
   const { addToast } = useUIStore();
@@ -50,7 +50,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
     try {
       await Linking.openURL(await onAbrirInforme());
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo abrir el informe"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo abrir el informe")), "error");
     } finally {
       setAbriendo(false);
     }
@@ -66,12 +66,12 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
     try {
       // Lo que diga la consulta nueva, no un «lanzada» que puede ser mentira.
       const r = await onReintentar();
-      if (r.estado === "aprobada") addToast("Se volvió a consultar: sin hallazgos.", "success");
+      if (r.estado === "aprobada") addToast(tx("Se volvió a consultar: sin hallazgos."), "success");
       else if (r.estado === "rechazada")
-        addToast("Se volvió a consultar y trae hallazgos. Revisa el informe y decide.", "info");
+        addToast(tx("Se volvió a consultar y trae hallazgos. Revisa el informe y decide."), "info");
       else if (r.estado === "error_proveedor")
-        addToast(`Tampoco se pudo esta vez${r.motivo ? `: ${r.motivo}` : "."}`, "error");
-      else addToast("Consulta en curso. Tarda alrededor de un minuto.", "info");
+        addToast(tx`Tampoco se pudo esta vez${r.motivo ? `: ${r.motivo}` : "."}`, "error");
+      else addToast(tx("Consulta en curso. Tarda alrededor de un minuto."), "info");
     } catch {
       // El motivo (por ejemplo, «la verificación está desactivada») lo avisa el hook.
     } finally {
@@ -81,7 +81,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
 
   const decidir = async (aprobar: boolean) => {
     if (!aprobar && !motivo.trim()) {
-      setErrorMotivo("Escribe por qué no la autorizas.");
+      setErrorMotivo(tx("Escribe por qué no la autorizas."));
       return;
     }
     setEnviando(true);
@@ -89,7 +89,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       await onResolver(aprobar, aprobar ? undefined : motivo.trim());
       setConfirmando(false);
       setRechazando(false);
-      addToast(aprobar ? "Aprobada bajo tu responsabilidad" : "No autorizada", "success");
+      addToast(aprobar ? tx("Aprobada bajo tu responsabilidad") : tx("No autorizada"), "success");
     } catch {
       // El aviso del fallo lo da el hook.
     } finally {
@@ -104,11 +104,11 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
   const botonInforme = invitado.tieneInforme ? (
     <View className="gap-1">
       <Button variant="secondary" size="sm" loading={abriendo} onPress={verInforme}>
-        Ver informe
+        {tx("Ver informe")}
       </Button>
       {abriendo ? (
         <Text className="text-2xs text-gray-500">
-          Preparando el informe… puede tardar hasta un minuto.
+          {tx("Preparando el informe… puede tardar hasta un minuto.")}
         </Text>
       ) : null}
     </View>
@@ -118,22 +118,22 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
     <View className="ml-6 gap-2">
       {estado === "sin_iniciar" ? (
         <Text className="text-2xs text-gray-500">
-          Se consulta sola al cerrar el preregistro.
+          {tx("Se consulta sola al cerrar el preregistro.")}
         </Text>
       ) : null}
       {estado === "en_curso" ? (
         <Text className="text-2xs text-gray-500">
-          Consulta en curso. Tarda alrededor de un minuto.
+          {tx("Consulta en curso. Tarda alrededor de un minuto.")}
         </Text>
       ) : null}
       {estado === "aprobada" ? (
-        <Text className="text-2xs text-gray-500">Sin hallazgos.</Text>
+        <Text className="text-2xs text-gray-500">{tx("Sin hallazgos.")}</Text>
       ) : null}
 
       {estado === "revision" ? (
         <View className="gap-2 rounded-xl bg-amber-100 p-3">
           <Text className="text-xs font-bold text-amber-900">
-            Requiere tu aprobación
+            {tx("Requiere tu aprobación")}
           </Text>
           <Text className="text-xs text-amber-900">
             {invitado.motivoRevision ? TEXTO_DEL_MOTIVO[invitado.motivoRevision] : ""}
@@ -142,11 +142,11 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
             {botonInforme}
             {invitado.motivoRevision === "sin_consulta" ? (
               <Button variant="secondary" size="sm" loading={reintentando} onPress={reintentar}>
-                Volver a consultar
+                {tx("Volver a consultar")}
               </Button>
             ) : null}
             <Button size="sm" onPress={() => setConfirmando(true)}>
-              Aprobar
+              {tx("Aprobar")}
             </Button>
             <Button
               variant="danger"
@@ -157,7 +157,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
                 setRechazando(true);
               }}
             >
-              No autorizar
+              {tx("No autorizar")}
             </Button>
           </View>
         </View>
@@ -166,7 +166,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       {estado === "aprobada_manual" ? (
         <View className="flex-row flex-wrap items-center gap-2">
           <Text className="text-2xs text-gray-500">
-            La aprobaste tú, bajo tu responsabilidad.
+            {tx("La aprobaste tú, bajo tu responsabilidad.")}
           </Text>
           {botonInforme}
         </View>
@@ -174,12 +174,12 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
 
       {estado === "rechazada" ? (
         <View className="gap-1 rounded-xl bg-red-50 p-3">
-          <Text className="text-xs font-bold text-red-700">No autorizada</Text>
+          <Text className="text-xs font-bold text-red-700">{tx("No autorizada")}</Text>
           {invitado.revisionNota ? (
-            <Text className="text-xs text-red-700">Motivo: {invitado.revisionNota}</Text>
+            <Text className="text-xs text-red-700">{tx`Motivo: ${invitado.revisionNota}`}</Text>
           ) : null}
           <Text className="text-2xs text-gray-700">
-            La portería no le dejará entrar.
+            {tx("La portería no le dejará entrar.")}
           </Text>
           <Text className="text-2xs text-gray-700">{QUE_HACER_AL_NO_AUTORIZAR}</Text>
         </View>
@@ -188,22 +188,21 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       <Modal
         visible={confirmando}
         onClose={() => setConfirmando(false)}
-        title="Aprobar a esta persona"
+        title={tx("Aprobar a esta persona")}
       >
         <View className="gap-4">
           <Text className="text-sm leading-5 text-gray-700">
-            Al aprobar a {invitado.nombre} asumes la responsabilidad de su
-            estancia. Queda anotado que lo decidiste tú y cuándo.
+            {tx`Al aprobar a ${invitado.nombre} asumes la responsabilidad de su estancia. Queda anotado que lo decidiste tú y cuándo.`}
           </Text>
           <View className="flex-row gap-2.5">
             <View className="flex-1">
               <Button variant="secondary" fullWidth onPress={() => setConfirmando(false)}>
-                Volver
+                {tx("Volver")}
               </Button>
             </View>
             <View className="flex-1">
               <Button fullWidth loading={enviando} onPress={() => decidir(true)}>
-                Aprobar
+                {tx("Aprobar")}
               </Button>
             </View>
           </View>
@@ -213,24 +212,23 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       <Modal
         visible={rechazando}
         onClose={() => setRechazando(false)}
-        title="No autorizar"
+        title={tx("No autorizar")}
       >
         <View className="gap-4">
           <Text className="text-sm leading-5 text-gray-700">
-            {invitado.nombre} no podrá entrar al edificio: la portería verá que
-            no autorizaste su ingreso.
+            {tx`${invitado.nombre} no podrá entrar al edificio: la portería verá que no autorizaste su ingreso.`}
           </Text>
           <Text className="text-sm leading-5 text-gray-700">
             {QUE_HACER_AL_NO_AUTORIZAR}
           </Text>
           <Input
-            label="Motivo *"
+            label={tx("Motivo *")}
             value={motivo}
             onChangeText={(texto) => {
               setMotivo(texto);
               setErrorMotivo("");
             }}
-            placeholder="Ej.: el informe trae antecedentes"
+            placeholder={tx("Ej.: el informe trae antecedentes")}
             multiline
             showEditIcon={false}
             error={errorMotivo || undefined}
@@ -238,7 +236,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
           <View className="flex-row gap-2.5">
             <View className="flex-1">
               <Button variant="secondary" fullWidth onPress={() => setRechazando(false)}>
-                Volver
+                {tx("Volver")}
               </Button>
             </View>
             <View className="flex-1">
@@ -248,7 +246,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
                 loading={enviando}
                 onPress={() => decidir(false)}
               >
-                No autorizar
+                {tx("No autorizar")}
               </Button>
             </View>
           </View>

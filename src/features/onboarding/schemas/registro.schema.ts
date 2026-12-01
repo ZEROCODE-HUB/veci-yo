@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 import { errorDeDocumento } from "@/shared/utils/documento.util";
 import type { ReglaDeDocumento } from "@/shared/services/documentos.repo";
@@ -41,19 +42,19 @@ export function crearEsquemaRegistro({
       correo: z
         .string()
         .trim()
-        .min(1, "Escribe tu correo")
-        .email("Ese correo no parece válido"),
+        .min(1, tx("Escribe tu correo"))
+        .email(tx("Ese correo no parece válido")),
       // El mínimo de `contrasena_largo_minimo` (el inicio de sesión no pide
       // largo: solo que no esté vacía), que tiene que coincidir con lo que
       // exige el servidor de cuentas: con
       // menos decía que valía y después la rechazaba.
       password: z
         .string()
-        .min(contrasenaMin, `Mínimo ${contrasenaMin} caracteres`),
+        .min(contrasenaMin, tx`Mínimo ${contrasenaMin} caracteres`),
       confirmPassword: z.string(),
     })
     .refine((data) => data.password === data.confirmPassword, {
-      message: "Las contraseñas no coinciden",
+      message: tx("Las contraseñas no coinciden"),
       path: ["confirmPassword"],
     })
     // La regla de cada tipo de documento, de la base (`documento_del_pais`):
@@ -77,12 +78,12 @@ function camposPersonales({
   const nombre = z
     .string()
     .trim()
-    .min(nombreMin, `Mínimo ${nombreMin} caracteres`)
-    .max(nombreMax, `Máximo ${nombreMax} caracteres`);
+    .min(nombreMin, tx`Mínimo ${nombreMin} caracteres`)
+    .max(nombreMax, tx`Máximo ${nombreMax} caracteres`);
   return {
     nombre,
     apellido: nombre,
-    codigoPais: z.string().min(2, "Elige el país del número"),
+    codigoPais: z.string().min(2, tx("Elige el país del número")),
     telefono: z
       .string()
       .refine(
@@ -90,10 +91,10 @@ function camposPersonales({
           const cifras = v.replace(/\D/g, "");
           return cifras.length >= telefonoMin && cifras.length <= telefonoMax;
         },
-        `Entre ${telefonoMin} y ${telefonoMax} cifras`,
+        tx`Entre ${telefonoMin} y ${telefonoMax} cifras`,
       ),
-    tipoDocumento: z.string().min(1, "Elige el tipo"),
-    identificacion: z.string().trim().min(1, "Escribe el número del documento"),
+    tipoDocumento: z.string().min(1, tx("Elige el tipo")),
+    identificacion: z.string().trim().min(1, tx("Escribe el número del documento")),
   };
 }
 

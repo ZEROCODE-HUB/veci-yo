@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { comprobarFormato, comprobarTamano, tipoDeArchivo } from "@/shared/services/archivos";
 import type { GestionZona, ZonaComunConfig } from "@/stores/zonas-store";
@@ -990,7 +991,7 @@ export async function actualizarReserva(
       const [dia, mes, anio] = datos.fecha.split("/");
       fecha = `${anio}-${mes}-${dia}`;
     } else {
-      throw new Error("La fecha de la reserva no es válida.");
+      throw new Error(tx("La fecha de la reserva no es válida."));
     }
   }
   const { data, error } = await supabase
@@ -1006,7 +1007,7 @@ export async function actualizarReserva(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar esa reserva.");
+    throw new Error(tx("No tienes permiso para cambiar esa reserva."));
   }
 }
 
@@ -1034,7 +1035,7 @@ export async function cancelarReserva(reservaUuid: string) {
   // Un `update` que la política no deja tocar responde éxito con cero filas:
   // se dice, en vez de dar por cancelada una reserva que sigue en pie.
   if (!data?.length) {
-    throw new Error("No se pudo cancelar la reserva. Pide ayuda a la administración.");
+    throw new Error(tx("No se pudo cancelar la reserva. Pide ayuda a la administración."));
   }
 }
 

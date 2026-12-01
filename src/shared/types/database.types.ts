@@ -3319,6 +3319,7 @@ export type Database = {
           fuente_aumentada: boolean
           id: string
           identificacion: string | null
+          idioma: string
           modo_daltonico: boolean
           modo_oscuro: boolean
           nombre: string
@@ -3344,6 +3345,7 @@ export type Database = {
           fuente_aumentada?: boolean
           id: string
           identificacion?: string | null
+          idioma?: string
           modo_daltonico?: boolean
           modo_oscuro?: boolean
           nombre: string
@@ -3369,6 +3371,7 @@ export type Database = {
           fuente_aumentada?: boolean
           id?: string
           identificacion?: string | null
+          idioma?: string
           modo_daltonico?: boolean
           modo_oscuro?: boolean
           nombre?: string

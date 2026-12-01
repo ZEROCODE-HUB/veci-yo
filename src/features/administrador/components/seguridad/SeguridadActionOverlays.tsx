@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { BottomSheet, BottomSheetOption, Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
 import type { Guardia } from "@/shared/types";
@@ -31,15 +32,15 @@ export function SeguridadActionOverlays({
     <>
       <BottomSheet visible={!!menuGuardia} onClose={onCloseMenu}>
         <BottomSheetOption
-          label="Editar"
+          label={tx("Editar")}
           onPress={() => menuGuardia && onEdit(menuGuardia)}
         />
         <BottomSheetOption
-          label="Gestionar turnos"
+          label={tx("Gestionar turnos")}
           onPress={() => menuGuardia && onManageShifts(menuGuardia)}
         />
         <BottomSheetOption
-          label="Eliminar"
+          label={tx("Eliminar")}
           variant="danger"
           onPress={() => menuGuardia && onRequestDelete(menuGuardia)}
         />
@@ -48,11 +49,11 @@ export function SeguridadActionOverlays({
       <Modal
         visible={!!deleteTarget}
         onClose={onCloseDelete}
-        title="Eliminar guardia"
+        title={tx("Eliminar guardia")}
       >
         <View className="gap-4">
           <Text className="text-base text-center text-gray-700">
-            ¿Seguro que deseas eliminar este guardia?
+            {tx("¿Seguro que deseas eliminar este guardia?")}
           </Text>
           {deleteTarget && (
             <View className="rounded-2xl border border-primary p-4 gap-2">
@@ -65,21 +66,20 @@ export function SeguridadActionOverlays({
                 </Text>
               ) : null}
               <Text className="text-sm text-gray-500">
-                Horario: {" "}
-                {deleteTarget.turnos
+                {tx`Horario:  ${deleteTarget.turnos
                   .map(
                     (turno) =>
                       `${turno.dia} ${formatRangoHoras(turno.horaInicio, turno.horaFin)}`,
                   )
-                  .join(" · ")}
+                  .join(" · ")}`}
               </Text>
             </View>
           )}
           <Button fullWidth onPress={onConfirmDelete} loading={borrando}>
-            Aceptar
+            {tx("Aceptar")}
           </Button>
           <Button fullWidth variant="ghost" onPress={onCloseDelete}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       </Modal>

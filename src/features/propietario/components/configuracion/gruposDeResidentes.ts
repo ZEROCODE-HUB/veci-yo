@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 
 export const ROL_COLORES: Record<string, { bg: string; color: string }> = {
@@ -16,7 +17,7 @@ export const ROL_COLORES: Record<string, { bg: string; color: string }> = {
   ni una tarjeta. Un rol sin grupo desaparece sin avisar.
 */
 export const GRUPOS_JERARQUIA = [
-  { titulo: "Residente Inquilino Lider", roles: ["Inquilino Lider"], indent: false },
+  { titulo: tx("Residente Inquilino Lider"), roles: ["Inquilino Lider"], indent: false },
   { titulo: "Residente", roles: ["Residente"], indent: true },
   // El `coadministrador` de la vivienda se llama «Anfitrión» desde el 17/11/2026.
   { titulo: "Anfitrión", roles: ["Anfitrión"], indent: false },

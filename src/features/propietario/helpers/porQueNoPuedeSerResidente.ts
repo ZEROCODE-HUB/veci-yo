@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Por qué el propietario no puede declararse residente ahora, o null si
  * puede. La base sujeta las dos reglas; la pantalla, en vez de ofrecer el
@@ -11,10 +12,10 @@
  *
  * Solo frena el paso a residente: quien ya lo es puede dejar de serlo.
  */
-export const MOTIVO_INQUILINO_LIDER = "Para volver a vivir aquí, primero quita al inquilino líder.";
+export const MOTIVO_INQUILINO_LIDER = tx("Para volver a vivir aquí, primero quita al inquilino líder.");
 
 export const MOTIVO_ALQUILER =
-  "Esta vivienda se alquila por noches (o le quedan reservas): no puedes ser residente. Da de baja la renta corta y, cuando terminen las reservas, podrás declararte residente.";
+  tx("Esta vivienda se alquila por noches (o le quedan reservas): no puedes ser residente. Da de baja la renta corta y, cuando terminen las reservas, podrás declararte residente.");
 
 export function porQueNoPuedeSerResidente(estado: {
   esResidente: boolean;

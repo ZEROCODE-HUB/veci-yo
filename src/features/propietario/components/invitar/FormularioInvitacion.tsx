@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
@@ -64,16 +65,16 @@ export function FormularioInvitacion({
     <View className="gap-3">
       {/* Sin título: la pantalla ya se llama «Invitar a alguien» (25/11/2026). */}
       <Input
-        label="Nombre y apellido *"
+        label={tx("Nombre y apellido *")}
         soloLetras
         value={form.nombre}
         onChangeText={(nombre) => set({ nombre })}
-        placeholder="Ej. Ana Restrepo"
+        placeholder={tx("Ej. Ana Restrepo")}
         error={errorDe("nombre")}
       />
 
       <Select
-        label="Rol en la vivienda *"
+        label={tx("Rol en la vivienda *")}
         value={form.rol}
         options={rolesInvitables}
         // «Es menor de edad» solo existe para un residente: al cambiar de rol
@@ -99,9 +100,7 @@ export function FormularioInvitacion({
           accessibilityRole="alert"
         >
           <Text className="text-xs leading-4" style={{ color: theme.colors.badgeAmberText }}>
-            Mientras haya inquilino líder, tú como propietario no verás la correspondencia, las visitas ni las
-            reservas de zonas comunes de esta vivienda, ni te llegarán sus avisos. Sigues viendo anuncios, cuadro
-            de honor, la gestión de la vivienda y los chats.
+            {tx("Mientras haya inquilino líder, tú como propietario no verás la correspondencia, las visitas ni las reservas de zonas comunes de esta vivienda, ni te llegarán sus avisos. Sigues viendo anuncios, cuadro de honor, la gestión de la vivienda y los chats.")}
           </Text>
         </View>
       ) : null}
@@ -121,17 +120,17 @@ export function FormularioInvitacion({
         <Checkbox
           checked={form.esMenor}
           onChange={(esMenor) => set({ esMenor, tipoDocumento: "" })}
-          label="Es menor de edad"
+          label={tx("Es menor de edad")}
         />
       ) : null}
 
       {form.rol === "residente" && !form.esMenor ? (
         <View className="gap-1.5">
-          <Text className="text-sm font-semibold text-gray-900">¿Usará la app?</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx("¿Usará la app?")}</Text>
           <Tabs
             tabs={[
-              { value: "si", label: "Sí" },
-              { value: "no", label: "No" },
+              { value: "si", label: tx("Sí") },
+              { value: "no", label: tx("No") },
             ]}
             active={form.usaApp ? "si" : "no"}
             allowDeselect={false}
@@ -143,14 +142,14 @@ export function FormularioInvitacion({
       {sinApp ? (
         <View className="gap-3">
           <Select
-            label="Tipo de documento (opcional)"
+            label={tx("Tipo de documento (opcional)")}
             value={form.tipoDocumento}
             options={documentosOfrecidos}
             onChange={(tipoDocumento) => set({ tipoDocumento: String(tipoDocumento) })}
             error={errorDe("tipoDocumento")}
           />
           <Input
-            label="Número de documento (opcional)"
+            label={tx("Número de documento (opcional)")}
             value={form.documento}
             onChangeText={(documento) => set({ documento })}
             placeholder={pistaDelDocumento || undefined}
@@ -158,18 +157,18 @@ export function FormularioInvitacion({
           />
           <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
             {form.esMenor
-              ? "Un menor de edad no tiene cuenta en la app: se anota en la vivienda, sin correo ni invitación, para que la portería sepa que vive aquí."
-              : "No recibe invitación ni tiene cuenta. Si más adelante quiere usar la app, puedes darle acceso desde su nombre en la lista."}
+              ? tx("Un menor de edad no tiene cuenta en la app: se anota en la vivienda, sin correo ni invitación, para que la portería sepa que vive aquí.")
+              : tx("No recibe invitación ni tiene cuenta. Si más adelante quiere usar la app, puedes darle acceso desde su nombre en la lista.")}
           </Text>
         </View>
       ) : (
         <Input
-          label="Correo *"
-          explicacion="Le llega ahí la invitación para crear su cuenta y entrar a la vivienda."
+          label={tx("Correo *")}
+          explicacion={tx("Le llega ahí la invitación para crear su cuenta y entrar a la vivienda.")}
           type="email"
           value={form.correo}
           onChangeText={(correo) => set({ correo })}
-          placeholder="ana@correo.com"
+          placeholder={tx("ana@correo.com")}
           error={errorDe("correo")}
         />
       )}
@@ -179,22 +178,21 @@ export function FormularioInvitacion({
       {esHuesped && (
         <View className="gap-3">
           <CampoFecha
-            label="Llega el (opcional)"
+            label={tx("Llega el (opcional)")}
             value={form.vigenteDesde}
             onChange={(vigenteDesde) => set({ vigenteDesde })}
-            placeholder="Sin fecha de llegada"
+            placeholder={tx("Sin fecha de llegada")}
             error={errorDe("vigenteDesde")}
           />
           <CampoFecha
-            label="Se va el *"
+            label={tx("Se va el *")}
             value={form.vigenteHasta}
             onChange={(vigenteHasta) => set({ vigenteHasta })}
-            placeholder="Elegir el último día"
+            placeholder={tx("Elegir el último día")}
             error={errorDe("vigenteHasta")}
           />
           <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
-            Verá el alojamiento desde que acepte la invitación. El wifi y las
-            instrucciones de entrada, solo a partir del día de llegada.
+            {tx("Verá el alojamiento desde que acepte la invitación. El wifi y las instrucciones de entrada, solo a partir del día de llegada.")}
           </Text>
         </View>
       )}
@@ -211,7 +209,7 @@ export function FormularioInvitacion({
         loading={invitando}
         disabled={Boolean(error) || invitando}
       >
-        {sinApp ? "Agregar a la vivienda" : "Enviar invitación"}
+        {sinApp ? tx("Agregar a la vivienda") : tx("Enviar invitación")}
       </Button>
     </View>
   );

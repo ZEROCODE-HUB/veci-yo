@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
@@ -21,7 +22,7 @@ function nombreDelDia(dia: DiaDeAnfitrion): string {
 }
 const TIPOS: { valor: FiltroDeTipo; texto: string }[] = [
   { valor: "todos", texto: "Todos" },
-  { valor: "huespedes", texto: "Huéspedes" },
+  { valor: "huespedes", texto: tx("Huéspedes") },
   { valor: "visitas", texto: "Visitas" },
 ];
 
@@ -68,15 +69,15 @@ export function HoyDeMisViviendas() {
           />
         ))}
       </View>
-      <SearchBar value={busqueda} onChange={setBusqueda} placeholder="Buscar por nombre o vivienda" />
+      <SearchBar value={busqueda} onChange={setBusqueda} placeholder={tx("Buscar por nombre o vivienda")} />
       {/* Sin esto, mientras cargaba se leía «Hoy no entra nadie» (13/11/2026). */}
-      <SegunLaCarga estado={carga} texto="quién entra a tus viviendas" forma="filas" cuantos={3} enLinea>
+      <SegunLaCarga estado={carga} texto={tx("quién entra a tus viviendas")} forma="filas" cuantos={3} enLinea>
         <IngresosSalidasTable
           data={filas}
           vacio={
             dia <= 1
-              ? `${nombreDelDia(dia)} no entra nadie a tus viviendas`
-              : `El ${nombreDelDia(dia)} no entra nadie a tus viviendas`
+              ? tx`${nombreDelDia(dia)} no entra nadie a tus viviendas`
+              : tx`El ${nombreDelDia(dia)} no entra nadie a tus viviendas`
           }
         />
       </SegunLaCarga>

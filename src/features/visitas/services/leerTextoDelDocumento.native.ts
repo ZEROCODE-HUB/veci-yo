@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Platform } from "react-native";
 import { requireOptionalNativeModule } from "expo";
 import { anotarYEsperar } from "@/shared/services/erroresDeLaApp";
@@ -29,13 +30,13 @@ interface LectorNativo {
 export async function leerTextoDelDocumento(uri: string): Promise<string> {
   const lector = requireOptionalNativeModule<LectorNativo>("ExpoTextExtractor");
   if (!lector) {
-    await anotarYEsperar("escaneo: sin lector en este APK", "");
+    await anotarYEsperar(tx("escaneo: sin lector en este APK"), "");
     throw new Error(
-      "Este celular tiene una versión de la app sin el lector de documentos. Instala el APK nuevo; mientras, apruébalo a mano.",
+      tx("Este celular tiene una versión de la app sin el lector de documentos. Instala el APK nuevo; mientras, apruébalo a mano."),
     );
   }
   if (!lector.isSupported) {
-    throw new Error("Este celular no puede leer texto de una foto. Apruébalo a mano.");
+    throw new Error(tx("Este celular no puede leer texto de una foto. Apruébalo a mano."));
   }
   await anotarYEsperar("escaneo: lector cargado", "");
   const lineas = await lector.extractTextFromImage(rutaParaElLector(uri, Platform.OS));

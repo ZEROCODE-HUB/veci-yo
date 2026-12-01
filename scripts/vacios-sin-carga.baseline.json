@@ -1,5 +1,6 @@
 {
   "permitidos": {
-    "src/features/perfil/components/perfil/AvisosEnEsteCelular.tsx": "«Todavía no tiene permiso para mostrar avisos» es el estado del permiso del propio celular, que se lee al momento y sin red; no es una lista que llega."
+    "src/features/perfil/components/perfil/AvisosEnEsteCelular.tsx": "«Todavía no tiene permiso para mostrar avisos» es el estado del permiso del propio celular, que se lee al momento y sin red; no es una lista que llega.",
+    "src/features/administrador/components/arquitectura/TorreDetailView.tsx": "La torre llega ya cargada: la pantalla que la abre espera a la arquitectura antes de pintar esta vista."
   }
 }

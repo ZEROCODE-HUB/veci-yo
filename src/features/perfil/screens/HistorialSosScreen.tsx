@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -9,10 +10,10 @@ import { desdeLaBase, formatDateTime } from "@/shared/utils";
 import { historialSos, type AlarmaDelHistorial } from "../services/sos.repo";
 
 const ESTADO: Record<NonNullable<AlarmaDelHistorial["cierre"]> | "abierta", { texto: string; fondo: string; color: string }> = {
-  abierta: { texto: "Abierta", fondo: theme.colors.dangerLight, color: theme.colors.dangerDark },
-  atendida: { texto: "Atendida", fondo: theme.colors.successLight, color: theme.colors.success },
-  cancelada: { texto: "Cancelada", fondo: theme.colors.borderLight, color: theme.colors.textSecondary },
-  sin_respuesta: { texto: "Sin respuesta", fondo: theme.colors.warningLight, color: theme.colors.iconAmberDark },
+  abierta: { texto: tx("Abierta"), fondo: theme.colors.dangerLight, color: theme.colors.dangerDark },
+  atendida: { texto: tx("Atendida"), fondo: theme.colors.successLight, color: theme.colors.success },
+  cancelada: { texto: tx("Cancelada"), fondo: theme.colors.borderLight, color: theme.colors.textSecondary },
+  sin_respuesta: { texto: tx("Sin respuesta"), fondo: theme.colors.warningLight, color: theme.colors.iconAmberDark },
 };
 
 /**
@@ -35,7 +36,7 @@ export function HistorialSosScreen() {
   const carga = estadoDe(consulta);
   if (carga.cargando || carga.fallo) {
     return (
-      <SegunLaCarga estado={carga} texto="el historial">
+      <SegunLaCarga estado={carga} texto={tx("el historial")}>
         {null}
       </SegunLaCarga>
     );
@@ -45,7 +46,7 @@ export function HistorialSosScreen() {
     <ScrollView className="flex-1 bg-gray-50" contentContainerStyle={{ padding: 16, gap: 12 }}>
       {alarmas.length === 0 ? (
         <Text className="text-sm text-gray-500 text-center mt-8">
-          Todavía no hay ningún S.O.S. en tu historial.
+          {tx("Todavía no hay ningún S.O.S. en tu historial.")}
         </Text>
       ) : null}
       {alarmas.map((a) => {
@@ -68,7 +69,7 @@ export function HistorialSosScreen() {
                 .join(" · ")}
             </Text>
             {a.cerradaPor ? (
-              <Text className="text-xs text-gray-500">Lo cerró: {a.cerradaPor}</Text>
+              <Text className="text-xs text-gray-500">{tx`Lo cerró: ${a.cerradaPor}`}</Text>
             ) : null}
             {a.incidenciaId ? (
               <Pressable
@@ -76,7 +77,7 @@ export function HistorialSosScreen() {
                 onPress={() => navigateToRoute(navigation, "ReclamoDetalle", { id: a.incidenciaId })}
               >
                 <Text className="text-sm font-semibold" style={{ color: theme.colors.primary }}>
-                  Ver la incidencia ›
+                  {tx("Ver la incidencia ›")}
                 </Text>
               </Pressable>
             ) : null}

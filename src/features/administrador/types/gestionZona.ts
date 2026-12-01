@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { GestionZona } from "@/stores/zonas-store";
 
 export interface FechaEspecialFormValue {
@@ -39,9 +40,9 @@ export type GestionZonaFormValues = Omit<GestionZona, "fechasEspeciales" | "usaS
   valor guardado porque no estaba entre sus opciones.
 */
 export const TIPOS_ZONA = [
-  { value: "recreacion", label: "Recreación" },
-  { value: "servicios", label: "Servicios" },
-  { value: "eventos", label: "Eventos" },
+  { value: "recreacion", label: tx("Recreación") },
+  { value: "servicios", label: tx("Servicios") },
+  { value: "eventos", label: tx("Eventos") },
 ];
 
 export const ETIQUETA_TIPO_ZONA: Record<string, string> = Object.fromEntries(
@@ -55,8 +56,8 @@ export const DIAS_ZONA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", 
   porqué va en el motivo, que es texto.
 */
 export const TIPOS_FECHA_ESPECIAL = [
-  { value: "cerrada", label: "Cerrada ese día" },
-  { value: "horario_especial", label: "Horario especial" },
+  { value: "cerrada", label: tx("Cerrada ese día") },
+  { value: "horario_especial", label: tx("Horario especial") },
 ];
 /**
  * Con qué valores nace una zona nueva. Los decide el edificio

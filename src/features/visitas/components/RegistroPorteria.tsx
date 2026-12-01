@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -82,12 +83,12 @@ export function RegistroPorteria({
       style={{ borderTopWidth: 1, borderTopColor: theme.colors.borderLight }}
     >
       <Text className="text-xs font-semibold text-gray-400 pt-2 pb-1">
-        REGISTRO DE PORTERÍA
+        {tx("REGISTRO DE PORTERÍA")}
       </Text>
 
       {pideAnuncio && (
         <Fila
-          etiqueta="Anuncié al residente"
+          etiqueta={tx("Anuncié al residente")}
           /*
             Decia "Llamé / No lo anuncié", que son dos cosas contrarias en la
             misma etiqueta: no se sabia si marcarla significaba que habias
@@ -101,7 +102,7 @@ export function RegistroPorteria({
       )}
 
       <Fila
-        etiqueta="Registrar entrada"
+        etiqueta={tx("Registrar entrada")}
         estado={
           llego
             ? "Entró"
@@ -116,7 +117,7 @@ export function RegistroPorteria({
       />
 
       <Fila
-        etiqueta="Registrar salida"
+        etiqueta={tx("Registrar salida")}
         estado={horaSalida ? "Salió" : "Sin registrar"}
         activo={Boolean(horaSalida)}
         // Nadie sale de donde no entró: primero se registra la entrada.

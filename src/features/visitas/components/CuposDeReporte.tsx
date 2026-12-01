@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -22,13 +23,13 @@ export function CuposDeReporte({ unidadId }: { unidadId: string }) {
         return (
           <View key={c.tipo} className="mt-2.5 border-t border-gray-200 pt-2.5">
             <BarraDeVerificaciones
-              label={`${nombre} disponibles este mes`}
+              label={tx`${nombre} disponibles este mes`}
               disponibles={Math.max(0, c.incluidos - c.usados)}
               total={c.incluidos}
             />
             {c.extras > 0 ? (
               <BarraDeVerificaciones
-                label={`${nombre} extra (no vencen)`}
+                label={tx`${nombre} extra (no vencen)`}
                 disponibles={c.extras}
                 total={c.extras}
               />
@@ -39,7 +40,7 @@ export function CuposDeReporte({ unidadId }: { unidadId: string }) {
               loading={comprando === c.tipo}
               onPress={() => setPorComprar(c)}
             >
-              {`Comprar ${c.paquete} ${nombre} extra`}
+              {tx`Comprar ${c.paquete} ${nombre} extra`}
             </Button>
           </View>
         );
@@ -48,19 +49,19 @@ export function CuposDeReporte({ unidadId }: { unidadId: string }) {
       <Modal
         visible={Boolean(porComprar)}
         onClose={() => setPorComprar(null)}
-        title={porComprar ? `Comprar ${porComprar.tipo.toUpperCase()} extra` : ""}
+        title={porComprar ? tx`Comprar ${porComprar.tipo.toUpperCase()} extra` : ""}
       >
         {porComprar ? (
           <View className="gap-3">
             <Text className="text-sm text-gray-900">
-              {`Paquete de ${porComprar.paquete} ${porComprar.tipo.toUpperCase()}${
+              {tx`Paquete de ${porComprar.paquete} ${porComprar.tipo.toUpperCase()}${
                 porComprar.precio !== null && porComprar.moneda
                   ? ` por ${formatMoney(porComprar.precio, porComprar.moneda)}`
                   : ""
               }.`}
             </Text>
             <Text className="text-sm text-gray-500">
-              No vencen: se usan solo cuando se acaban las de tu mes, y las que sobren quedan para los siguientes.
+              {tx("No vencen: se usan solo cuando se acaban las de tu mes, y las que sobren quedan para los siguientes.")}
             </Text>
             <Button
               fullWidth
@@ -69,10 +70,10 @@ export function CuposDeReporte({ unidadId }: { unidadId: string }) {
                 setPorComprar(null);
               }}
             >
-              Comprar
+              {tx("Comprar")}
             </Button>
             <Button variant="secondary" fullWidth onPress={() => setPorComprar(null)}>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
         ) : null}

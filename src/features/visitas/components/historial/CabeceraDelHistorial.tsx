@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Tabs } from "@/shared/components";
@@ -47,7 +48,7 @@ export function CabeceraDelHistorial({
 
       {p.huespedSinPermisoDeVisitas ? (
         <Text className="text-sm text-gray-500">
-          Tu anfitrión no permite registrar visitas durante tu estancia.
+          {tx("Tu anfitrión no permite registrar visitas durante tu estancia.")}
         </Text>
       ) : null}
 
@@ -92,7 +93,7 @@ export function CabeceraDelHistorial({
       */}
       {p.esGuardia && (
         <Text className="text-xs text-gray-500">
-          La portería ve las visitas de hoy, las de mañana y a quien sigue dentro.
+          {tx("La portería ve las visitas de hoy, las de mañana y a quien sigue dentro.")}
         </Text>
       )}
 

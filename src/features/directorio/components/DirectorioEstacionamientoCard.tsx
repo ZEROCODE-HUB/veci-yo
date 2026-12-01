@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -31,13 +32,13 @@ export function DirectorioEstacionamientoCard({
         <View style={{ flex: 1 }}>
           <Text className="text-sm font-bold text-gray-900">
             {/* El nivel junto al código (16/11/2026): «S1-03 · Sótano 1». */}
-            {`Estacionamiento ${item.nivel ? `${item.codigo} · ${item.nivel}` : item.codigo} — Torre ${item.torreNumero}`}
+            {tx`Estacionamiento ${item.nivel ? `${item.codigo} · ${item.nivel}` : item.codigo} — Torre ${item.torreNumero}`}
           </Text>
           <Text className="text-xs text-gray-500">
-            Ubicación: {item.ubicacion} → Depto {item.unidad.codigo}
+            {tx`Ubicación: ${item.ubicacion} → Depto ${item.unidad.codigo}`}
           </Text>
           <Text className="text-xs text-gray-500">
-            Propietario: {item.contactos.propietario.nombre}
+            {tx`Propietario: ${item.contactos.propietario.nombre}`}
           </Text>
         </View>
         <Ionicons
@@ -47,9 +48,7 @@ export function DirectorioEstacionamientoCard({
         />
       </View>
       <Text className="text-xs text-gray-500" style={{ marginTop: 8 }}>
-        Propietario: {item.contactos.propietario.nombre} · Anfitrión primario:{" "}
-        {item.contactos.anfitrion.nombre} · Admin:{" "}
-        {item.contactos.administrador.nombre}
+        {tx`Propietario: ${item.contactos.propietario.nombre} · Anfitrión primario: ${item.contactos.anfitrion.nombre} · Admin: ${item.contactos.administrador.nombre}`}
       </Text>
     </Pressable>
   );

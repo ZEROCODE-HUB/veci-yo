@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect } from "react";
 import { View, Text } from "react-native";
@@ -71,7 +72,7 @@ export function VehiculosVisita({
       >
         <View className="flex-row items-center justify-between">
           <Text className="shrink text-sm text-gray-900">
-            {paraHuesped ? "¿Tu huésped trae vehículo?" : "¿Trae vehículo?"}
+            {paraHuesped ? tx("¿Tu huésped trae vehículo?") : tx("¿Trae vehículo?")}
           </Text>
           <Toggle
             value={tieneVehiculo}
@@ -90,8 +91,8 @@ export function VehiculosVisita({
             />
             <Contador
               emoji="🚗"
-              label="Cantidad"
-              ayuda={ayudaDelAlojamiento ?? "Cada uno necesita su placa."}
+              label={tx("Cantidad")}
+              ayuda={ayudaDelAlojamiento ?? tx("Cada uno necesita su placa.")}
               valor={cantidadVehiculos}
               minimo={1}
               maximo={tope}
@@ -104,7 +105,7 @@ export function VehiculosVisita({
                 style={{ backgroundColor: theme.colors.borderLight }}
               >
                 <Text className="text-xs font-semibold text-gray-500">
-                  Vehículo {idx + 1}
+                  {tx`Vehículo ${idx + 1}`}
                 </Text>
                 {/*
                   En columna, y la placa primero.
@@ -119,7 +120,7 @@ export function VehiculosVisita({
                   puede dejar vacio para que la fila se guarde.
                 */}
                 <Input
-                  label="Placa *"
+                  label={tx("Placa *")}
                   value={v.placa}
                   onChangeText={(val) => {
                     const updated = [...vehiculos];
@@ -132,7 +133,7 @@ export function VehiculosVisita({
                   placeholder="ABC123"
                 />
                 <Select
-                  label="Tipo *"
+                  label={tx("Tipo *")}
                   value={v.tipo}
                   options={tipos}
                   onChange={(val) => {
@@ -150,24 +151,24 @@ export function VehiculosVisita({
                 */}
                 <FilaDeCampos gap={12}>
                   <Input
-                    label="Marca (opcional)"
+                    label={tx("Marca (opcional)")}
                     value={v.marca ?? ""}
                     onChangeText={(val) => {
                       const updated = [...vehiculos];
                       updated[idx] = { ...updated[idx], marca: val };
                       setVehiculos(updated);
                     }}
-                    placeholder="Mazda"
+                    placeholder={tx("Mazda")}
                   />
                   <Input
-                    label="Color (opcional)"
+                    label={tx("Color (opcional)")}
                     value={v.color ?? ""}
                     onChangeText={(val) => {
                       const updated = [...vehiculos];
                       updated[idx] = { ...updated[idx], color: val };
                       setVehiculos(updated);
                     }}
-                    placeholder="Gris"
+                    placeholder={tx("Gris")}
                   />
                 </FilaDeCampos>
               </View>

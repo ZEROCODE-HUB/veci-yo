@@ -12,6 +12,7 @@
  * La **forma** de la hoja --encabezados, valores, anchos-- esta en
  * `reporteAExcel`, que no depende de nada y si se puede probar.
  */
+import { tx } from "@/shared/idioma";
 import { Platform } from "react-native";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
@@ -101,7 +102,7 @@ export async function reporteAArchivo(
     await Sharing.shareAsync(destino, {
       mimeType:
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      dialogTitle: "Guardar o enviar el reporte",
+      dialogTitle: tx("Guardar o enviar el reporte"),
       UTI: "org.openxmlformats.spreadsheetml.sheet",
     });
     return { nombre, compartido: true };

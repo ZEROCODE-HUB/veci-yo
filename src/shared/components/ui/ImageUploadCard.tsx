@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import {
@@ -78,7 +79,7 @@ export function ImageUploadCard({
         const pesa = (asset.fileSize / 1024 / 1024).toFixed(1);
         // Con el peso real dentro: «no debe superar los 5MB» a secas obliga a
         // adivinar cuánto hay que recortar.
-        setLocalError(`Esa imagen pesa ${pesa} MB y el tope son ${tope} MB.`);
+        setLocalError(tx`Esa imagen pesa ${pesa} MB y el tope son ${tope} MB.`);
         return;
       }
 
@@ -89,8 +90,7 @@ export function ImageUploadCard({
       */
       if (tiposAceptados && asset.mimeType && !tiposAceptados.includes(asset.mimeType)) {
         setLocalError(
-          `Ese archivo es ${asset.mimeType.split("/")[1]?.toUpperCase() ?? "de otro tipo"}. ` +
-            `Hace falta ${tiposAceptados
+          tx`Ese archivo es ${asset.mimeType.split("/")[1]?.toUpperCase() ?? tx("de otro tipo")}. Hace falta ${tiposAceptados
               .map((t) => t.split("/")[1].toUpperCase())
               .join(", ")}.`,
         );
@@ -154,7 +154,7 @@ export function ImageUploadCard({
         {value ? (
           <Pressable onPress={openPicker}>
             <Text className="text-xs font-semibold text-secondary">
-              Reemplazar imagen
+              {tx("Reemplazar imagen")}
             </Text>
           </Pressable>
         ) : null}

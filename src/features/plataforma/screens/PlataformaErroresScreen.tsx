@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -9,8 +10,8 @@ import { DIAS_DE_ERRORES, useErroresDeLaApp, useVecesDeUnError } from "../hooks/
 import type { GrupoDeErrores, TipoDeAnotacion } from "../services/erroresDeLaApp.repo";
 
 const PESTANAS: { tipo: TipoDeAnotacion; titulo: string }[] = [
-  { tipo: "error", titulo: "Errores" },
-  { tipo: "rastro", titulo: "Rastros" },
+  { tipo: "error", titulo: tx("Errores") },
+  { tipo: "rastro", titulo: tx("Rastros") },
 ];
 
 /**
@@ -67,15 +68,15 @@ export function PlataformaErroresScreen() {
       </View>
 
       <Text className="text-xs text-gray-500">
-        {`Últimos ${DIAS_DE_ERRORES} días, agrupados por dónde pasaron. Sin datos de las personas: solo a cuántas cuentas les pasó. Desliza hacia abajo para refrescar.`}
+        {tx`Últimos ${DIAS_DE_ERRORES} días, agrupados por dónde pasaron. Sin datos de las personas: solo a cuántas cuentas les pasó. Desliza hacia abajo para refrescar.`}
       </Text>
 
-      {cargando ? <Cargando texto="los errores" variante="enLinea" /> : null}
+      {cargando ? <Cargando texto={tx("los errores")} variante="enLinea" /> : null}
 
       {error ? (
         <Card className="p-4">
           <Text className="text-sm text-danger">
-            {mensajeDeError(error, "No se pudieron cargar los errores")}
+            {mensajeDeError(error, tx("No se pudieron cargar los errores"))}
           </Text>
         </Card>
       ) : null}
@@ -84,8 +85,8 @@ export function PlataformaErroresScreen() {
         <Card className="p-4">
           <Text className="text-sm text-gray-500">
             {tipo === "error"
-              ? `Ningún error en los últimos ${DIAS_DE_ERRORES} días.`
-              : `Ningún rastro en los últimos ${DIAS_DE_ERRORES} días.`}
+              ? tx`Ningún error en los últimos ${DIAS_DE_ERRORES} días.`
+              : tx`Ningún rastro en los últimos ${DIAS_DE_ERRORES} días.`}
           </Text>
         </Card>
       ) : null}
@@ -131,7 +132,7 @@ function GrupoDeLaLista({
           </Text>
         </View>
         <Text className="text-xs text-gray-500">
-          {`${plural(grupo.cuentas, "cuenta")} · última vez ${grupo.ultimaVez}`}
+          {tx`${plural(grupo.cuentas, "cuenta")} · última vez ${grupo.ultimaVez}`}
         </Text>
         {grupo.ultimoMensaje ? (
           <Text className="text-xs text-gray-700" numberOfLines={abierto ? undefined : 2}>
@@ -142,7 +143,7 @@ function GrupoDeLaLista({
           {[...grupo.versiones, ...grupo.plataformas].join(" · ")}
         </Text>
         <Text className="text-xs font-semibold" style={{ color: theme.colors.secondary }}>
-          {abierto ? "Ocultar las últimas veces" : "Ver las últimas veces"}
+          {abierto ? tx("Ocultar las últimas veces") : tx("Ver las últimas veces")}
         </Text>
       </Pressable>
       {abierto ? <VecesDelGrupo donde={grupo.donde} tipo={tipo} /> : null}
@@ -152,11 +153,11 @@ function GrupoDeLaLista({
 
 function VecesDelGrupo({ donde, tipo }: { donde: string; tipo: TipoDeAnotacion }) {
   const { veces, cargando, error } = useVecesDeUnError(donde, tipo);
-  if (cargando) return <Cargando texto="las últimas veces" variante="enLinea" />;
+  if (cargando) return <Cargando texto={tx("las últimas veces")} variante="enLinea" />;
   if (error) {
     return (
       <Text className="px-4 pb-4 text-xs text-danger">
-        {mensajeDeError(error, "No se pudieron cargar")}
+        {mensajeDeError(error, tx("No se pudieron cargar"))}
       </Text>
     );
   }

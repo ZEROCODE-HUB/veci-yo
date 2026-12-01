@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, ScrollView } from "react-native";
 import { InsigniaRow } from "../components/reputacion";
@@ -14,8 +15,7 @@ export function ReputacionScreen() {
           className="text-base font-semibold text-gray-900"
           style={{ lineHeight: 22 }}
         >
-          Tus Insignias de vecino reconocen tu participación y buenas acciones
-          en la comunidad.
+          {tx("Tus Insignias de vecino reconocen tu participación y buenas acciones en la comunidad.")}
         </Text>
 
         <View
@@ -30,10 +30,10 @@ export function ReputacionScreen() {
         >
           <View className="flex-row items-center justify-between mb-1">
             <Text className="text-lg font-bold text-gray-900">
-              Insignias de vecino
+              {tx("Insignias de vecino")}
             </Text>
           </View>
-          <SegunLaCarga estado={carga} texto="tus insignias" forma="lineas" cuantos={4} enLinea>
+          <SegunLaCarga estado={carga} texto={tx("tus insignias")} forma="lineas" cuantos={4} enLinea>
             {insignias.map((insignia, index) => (
               <InsigniaRow
                 key={insignia.key}

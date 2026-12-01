@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * A quién puede llamar un vecino: la portería y la administración
  * (09/11/2026, Correcciones fila 9).
@@ -35,7 +36,7 @@ export function destinosDeLlamada(
   const deLaPorteria: DestinoDeLlamada[] = porterias.length
     ? porterias.map((p) => ({ clave: `porteria:${p.id}`, etiqueta: p.nombre, numero: p.numero }))
     : hayPorteria
-      ? [{ clave: PORTERIA_DEL_EDIFICIO, etiqueta: "Portería (guardia)", numero: "" }]
+      ? [{ clave: PORTERIA_DEL_EDIFICIO, etiqueta: tx("Portería (guardia)"), numero: "" }]
       : [];
   return [
     ...deLaPorteria,

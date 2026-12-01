@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, View } from "react-native";
@@ -55,15 +56,15 @@ export function HorariosVisita({
       }}
     >
       <CampoHora
-        label="Hora de ingreso *"
+        label={tx("Hora de ingreso *")}
         value={horaInicio}
         onChange={setHoraInicio}
-        placeholder="Seleccionar hora"
+        placeholder={tx("Seleccionar hora")}
         paso={5}
       />
       {error ? <Text className="-mt-2 text-xs text-red-600">{error}</Text> : null}
       <Text className="text-xs text-gray-400">
-        La salida se registra posteriormente desde el detalle del ingreso.
+        {tx("La salida se registra posteriormente desde el detalle del ingreso.")}
       </Text>
     </View>
   );

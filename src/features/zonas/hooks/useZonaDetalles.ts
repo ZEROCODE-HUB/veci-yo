@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useUIStore } from "@/stores/ui-store";
 import { useMemo, useState } from "react";
 import { horarioDelDia, hoyLocalISO } from "../helpers/horarioDelDia";
@@ -212,7 +213,7 @@ export function useZonaDetalles() {
       12): se dice antes de pedir el departamento.
     */
     if (esGuardia && zonaDePago) {
-      addToast("Esta zona es de pago: la reserva la hace la vivienda o la administración.", "info");
+      addToast(tx("Esta zona es de pago: la reserva la hace la vivienda o la administración."), "info");
       return;
     }
     if (esGuardiaAdmin) {

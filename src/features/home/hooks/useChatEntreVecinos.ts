@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
 import { useUIStore } from "@/stores";
@@ -31,9 +32,9 @@ export function useChatEntreVecinos() {
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: chatEntreVecinosQueryKey });
       void client.invalidateQueries({ queryKey: ["chat", "puede-escribir"] });
-      addToast("Ajuste del chat actualizado", "success");
+      addToast(tx("Ajuste del chat actualizado"), "success");
     },
-    onError: (error) => addToast(mensajeDeError(error, "No se pudo guardar"), "error"),
+    onError: (error) => addToast(mensajeDeError(error, tx("No se pudo guardar")), "error"),
   });
 
   return {

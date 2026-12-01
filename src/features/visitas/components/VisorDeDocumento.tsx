@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import {
   Image,
@@ -64,23 +65,23 @@ export function VisorDeDocumento({ urls, indice, onCerrar, onCambiar, marcaDeAgu
       <View className="flex-1" style={{ backgroundColor: theme.colors.bgVisorFoto }}>
         <View className="flex-row items-center justify-between px-4 pt-12 pb-2">
           <Text className="text-sm text-white">
-            {hayVarias ? `${indice + 1} de ${urls.length}` : "Documento"}
+            {hayVarias ? `${indice + 1} de ${urls.length}` : tx("Documento")}
           </Text>
           <View className="flex-row items-center gap-4">
             {marcaDeAgua ? null : (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Abrir en el navegador para ampliar"
+                accessibilityLabel={tx("Abrir en el navegador para ampliar")}
                 onPress={() => void Linking.openURL(url)}
                 className="flex-row items-center gap-1.5 py-1"
               >
                 <Ionicons name="expand" size={16} color="white" />
-                <Text className="text-sm text-white">Ampliar</Text>
+                <Text className="text-sm text-white">{tx("Ampliar")}</Text>
               </Pressable>
             )}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Cerrar"
+              accessibilityLabel={tx("Cerrar")}
               onPress={onCerrar}
               className="py-1 px-1"
             >
@@ -96,7 +97,7 @@ export function VisorDeDocumento({ urls, indice, onCerrar, onCambiar, marcaDeAgu
         */}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar la vista del documento"
+          accessibilityLabel={tx("Cerrar la vista del documento")}
           className="flex-1 items-center justify-center"
           onPress={onCerrar}
         >
@@ -110,7 +111,7 @@ export function VisorDeDocumento({ urls, indice, onCerrar, onCambiar, marcaDeAgu
             */
             style={{ width: width - 24, height: height * 0.7 }}
             resizeMode="contain"
-            accessibilityLabel={`Documento ${indice + 1}`}
+            accessibilityLabel={tx`Documento ${indice + 1}`}
           />
           {marcaDeAgua ? <MarcaDeAgua texto={marcaDeAgua} /> : null}
         </Pressable>
@@ -119,7 +120,7 @@ export function VisorDeDocumento({ urls, indice, onCerrar, onCambiar, marcaDeAgu
           <View className="flex-row items-center justify-center gap-6 pb-10">
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Anterior"
+              accessibilityLabel={tx("Anterior")}
               accessibilityState={{ disabled: indice === 0 }}
               disabled={indice === 0}
               onPress={() => onCambiar(indice - 1)}
@@ -130,7 +131,7 @@ export function VisorDeDocumento({ urls, indice, onCerrar, onCambiar, marcaDeAgu
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Siguiente"
+              accessibilityLabel={tx("Siguiente")}
               accessibilityState={{ disabled: indice === urls.length - 1 }}
               disabled={indice === urls.length - 1}
               onPress={() => onCambiar(indice + 1)}

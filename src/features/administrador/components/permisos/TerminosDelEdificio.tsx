@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -37,16 +38,16 @@ export function TerminosDelEdificio({ condominioId }: { condominioId: string }) 
   const publicar = useMutation({
     mutationFn: () => publicarTerminosDelEdificio(condominioId, titulo, contenido),
     onSuccess: (version) => {
-      addToast(`Términos publicados (versión ${version})`, "success");
+      addToast(tx`Términos publicados (versión ${version})`, "success");
       setAbierto(false);
       void cliente.invalidateQueries({ queryKey: ["condominio", "terminos"] });
     },
     onError: (fallo) =>
-      addToast(mensajeDeError(fallo, "No se pudieron publicar"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudieron publicar")), "error"),
   });
 
   const abrir = () => {
-    setTitulo(vigentes.data?.titulo ?? "Términos y condiciones del edificio");
+    setTitulo(vigentes.data?.titulo ?? tx("Términos y condiciones del edificio"));
     setContenido(vigentes.data?.contenido ?? "");
     setIntento(false);
     setAbierto(true);
@@ -55,15 +56,15 @@ export function TerminosDelEdificio({ condominioId }: { condominioId: string }) 
   return (
     <View className="gap-3">
       {/* «Todavía no hay términos» solo cuando se sabe (13/11/2026). */}
-      <SegunLaCarga estado={estadoDe(vigentes)} texto="los términos" enLinea>
+      <SegunLaCarga estado={estadoDe(vigentes)} texto={tx("los términos")} enLinea>
         <Text className="text-sm leading-5 text-gray-700">
           {vigentes.data
-            ? `«${vigentes.data.titulo}», versión ${vigentes.data.version}.`
-            : "Todavía no hay términos publicados."}
+            ? tx`«${vigentes.data.titulo}», versión ${vigentes.data.version}.`
+            : tx("Todavía no hay términos publicados.")}
         </Text>
       </SegunLaCarga>
       <Text className="text-xs leading-5 text-gray-500">
-        Los acepta cada huésped de renta corta al preregistrarse.
+        {tx("Los acepta cada huésped de renta corta al preregistrarse.")}
       </Text>
       <Button
         variant="secondary"
@@ -71,33 +72,32 @@ export function TerminosDelEdificio({ condominioId }: { condominioId: string }) 
         disabled={vigentes.isLoading || vigentes.isError}
         onPress={abrir}
       >
-        {vigentes.data ? "Editar términos" : "Escribir términos"}
+        {vigentes.data ? tx("Editar términos") : tx("Escribir términos")}
       </Button>
 
       <Modal
         visible={abierto}
         onClose={() => setAbierto(false)}
-        title="Términos del edificio"
+        title={tx("Términos del edificio")}
       >
         <View className="gap-3">
           <Input
-            label="Título *"
+            label={tx("Título *")}
             value={titulo}
             onChangeText={setTitulo}
             showEditIcon={false}
-            error={intento && !titulo.trim() ? "Escribe el título" : undefined}
+            error={intento && !titulo.trim() ? tx("Escribe el título") : undefined}
           />
           <Input
-            label="Texto *"
+            label={tx("Texto *")}
             value={contenido}
             onChangeText={setContenido}
             multiline
             showEditIcon={false}
-            error={intento && !contenido.trim() ? "Escribe el texto de los términos" : undefined}
+            error={intento && !contenido.trim() ? tx("Escribe el texto de los términos") : undefined}
           />
           <Text className="text-xs leading-5 text-gray-500">
-            Se publica como versión nueva. Los huéspedes que ya aceptaron la
-            anterior la conservan.
+            {tx("Se publica como versión nueva. Los huéspedes que ya aceptaron la anterior la conservan.")}
           </Text>
           <Button
             fullWidth
@@ -110,7 +110,7 @@ export function TerminosDelEdificio({ condominioId }: { condominioId: string }) 
               publicar.mutate();
             }}
           >
-            Publicar
+            {tx("Publicar")}
           </Button>
         </View>
       </Modal>

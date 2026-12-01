@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { useAuthStore } from "@/stores";
 import { ListaParaEmpezar } from "./ListaParaEmpezar";
@@ -42,13 +43,13 @@ function ConDescartes({ titulo, pasos, carga }: { titulo: string } & ReturnType<
 }
 
 function DelAdministrador() {
-  return <ConDescartes titulo="Tu edificio, paso a paso" {...usePasosDelAdministrador()} />;
+  return <ConDescartes titulo={tx("Tu edificio, paso a paso")} {...usePasosDelAdministrador()} />;
 }
 
 function DelPropietario() {
-  return <ConDescartes titulo="Tu vivienda, paso a paso" {...usePasosDelPropietario()} />;
+  return <ConDescartes titulo={tx("Tu vivienda, paso a paso")} {...usePasosDelPropietario()} />;
 }
 
 function DelGuardia() {
-  return <ConDescartes titulo="Tu puesto, paso a paso" {...usePasosDelGuardia()} />;
+  return <ConDescartes titulo={tx("Tu puesto, paso a paso")} {...usePasosDelGuardia()} />;
 }

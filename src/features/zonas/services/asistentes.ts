@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Cuánta gente va a la reserva, además de quien la pide.
  *
@@ -11,7 +12,7 @@
  * --veinte en la piscina-- contando **acompañantes**, así que veinte
  * acompañantes más el titular son veintiuno en una zona de veinte.
  */
-export const SOLO_YO = "Solo yo";
+export const SOLO_YO = tx("Solo yo");
 
 /**
  * Cuántos acompañantes se pueden ofrecer.
