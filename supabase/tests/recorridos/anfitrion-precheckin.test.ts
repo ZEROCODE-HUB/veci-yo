@@ -290,12 +290,8 @@ describe("el anfitrión recorre el precheckin", () => {
       .eq("referencia", "[prueba] recorrido")
       .single();
     expect(data!.cantidad).toBe(5);
-    // El paquete extra dura 180 días: «fondo de emergencia» del KT (2.3),
-    // decisión del cliente del 15/10/2026. Antes duraba 365.
-    const dias = Math.round(
-      (Date.parse(String(data!.vence_en)) - Date.parse(String(data!.comprado_en).slice(0, 10))) / 86400000,
-    );
-    expect(dias).toBe(180);
+    // Los extra no vencen (01/12/2026). Antes duraban 180 días.
+    expect(data!.vence_en).toBeNull();
     // Dinero con su moneda (regla 5): un importe sin moneda no dice nada.
     expect(Number(data!.monto)).toBeGreaterThan(0);
     expect(String(data!.moneda).trim()).toBeTruthy();

@@ -48,7 +48,6 @@ import { PreguntaDeTerminarEstancia } from "../components/TerminarEstancia";
 export function VisitasHistorialScreen() {
   const navigation = useNavegacion();
   const parametros = useParametrosDeLaBase();
-  const consumoVerificaciones = useConsumoVerificaciones();
   const visitas = useVisitas();
   const {
     items,
@@ -67,6 +66,8 @@ export function VisitasHistorialScreen() {
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   /** La vivienda sobre la que se compra el paquete. */
   const unidadDeLaVivienda = useUnidadActiva();
+  // El consumo es el de la vivienda con la que se entró, no la primera.
+  const consumoVerificaciones = useConsumoVerificaciones(unidadDeLaVivienda?.unidadId);
   // El anfitrion decide si su huesped registra visitas (15/10/2026).
   const huespedPuedeRegistrar = useHuespedPuedeRegistrar(
     rolActivo === "huesped-temporal",
