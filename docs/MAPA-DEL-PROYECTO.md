@@ -281,4 +281,4 @@ Detalle en `docs/archivo/CORRECCIONES-16.10.md`. Pantallas y piezas nuevas:
 - Todo sale en **español** para todos: no se mira el idioma del teléfono y **no hay selector** en ningún lugar (decisión del cliente).
 - El inglés está terminado por dentro y **apagado**: `src/shared/idioma` (`tx`, `tr`, `trValor`), catálogos en `src/shared/idioma/catalogos/`, glosario en `scripts/idiomas/GLOSARIO.en.md`. `npm run idiomas` (también en `pretest`) dice qué falta por traducir.
 - Para revisarlo en la web: `localStorage["veciyo.idioma"] = "en"` y recargar. Para encenderlo: descomentar `en` en `IDIOMAS` y volver a poner un selector.
-- Los avisos al celular salen en `perfil.idioma` (`enviar-push`). Pendiente para cuando se encienda: los correos (`enviar-correo`), el preregistro web (`veciyo-web`) y los reportes en Excel siguen solo en español.
+- Los avisos al celular salen en `perfil.idioma` (`enviar-push`). El preregistro web (`veciyo-web`, `src/lib/idioma`) tiene el mismo mecanismo, también apagado. Pendiente para cuando se encienda: los correos (`enviar-correo`) y los reportes en Excel siguen solo en español.
