@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 export const participantTypes = [
@@ -17,14 +18,14 @@ export const participantTypes = [
  */
 export const construirReservaZonaSchema = (pideNumero: boolean) =>
   z.object({
-  hora: z.string().min(1, "Elige una hora"),
+  hora: z.string().min(1, tx("Elige una hora")),
   /*
     Aqui estaba `duracion`. Su valor **no se usaba al guardar** --la hora de
     fin sale de partir el texto de la franja-- y el desplegable ya se quito de
     la pantalla.
   */
   numero: pideNumero
-    ? z.string().min(1, "Elige el número")
+    ? z.string().min(1, tx("Elige el número"))
     : z.string().optional(),
   fecha: z.date(),
   peopleCount: z.string().optional(),
@@ -35,7 +36,7 @@ export const construirReservaZonaSchema = (pideNumero: boolean) =>
     }),
   ),
   comments: z.string().optional(),
-  depto: z.string().min(1, "El departamento es requerido"),
+  depto: z.string().min(1, tx("El departamento es requerido")),
   /*
     Aqui estaba `chargeMaintenance`, el interruptor de «el costo se carga a su
     cuota de mantenimiento». No se leia en ningun sitio --ni en el guardado ni
@@ -44,7 +45,7 @@ export const construirReservaZonaSchema = (pideNumero: boolean) =>
   */
   acceptTerms: z
     .boolean()
-    .refine(Boolean, "Tienes que aceptar el reglamento de la zona"),
+    .refine(Boolean, tx("Tienes que aceptar el reglamento de la zona")),
   });
 
 /** La forma de los datos no cambia con `pideNumero`; solo su validación. */

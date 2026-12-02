@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
 import type { ArchivoElegido } from "./archivos";
@@ -43,7 +44,7 @@ export async function elegirDocumento(
 export async function elegirImagen(): Promise<ArchivoElegido | null> {
   const permiso = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permiso.granted) {
-    throw new Error("Necesitamos permiso para acceder a tus fotos.");
+    throw new Error(tx("Necesitamos permiso para acceder a tus fotos."));
   }
 
   const resultado = await ImagePicker.launchImageLibraryAsync({

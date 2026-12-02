@@ -441,3 +441,140 @@ describe("la confirmación del anfitrión antes de enviar", () => {
     expect(Number(data!.costo_estancia)).toBe(800000);
   });
 });
+
+/*
+  El cupo de TRA que trae la suscripción (01/12/2026). Se cuenta por persona
+  y por mes; el anfitrión no se lo puede subir.
+*/
+describe("el cupo de TRA de la suscripción", () => {
+  let cupoOriginal = 0;
+  let usados = 0;
+  let paqueteId = "";
+  const cupo = async (simulado = true) => {
+    const { data, error } = await servicio.rpc("cupo_de_reporte", {
+      p_visita_id: visitaId,
+      p_tipo: "tra",
+      p_invitados: [titularId, acompananteId],
+      p_simulado: simulado,
+    });
+    expect(error).toBeNull();
+    return data![0];
+  };
+  const ponerCupo = async (n: number) => {
+    const { error } = await servicio
+      .from("suscripcion_renta_corta")
+      .update({ tra_base: n })
+      .eq("unidad_id", U102);
+    expect(error).toBeNull();
+  };
+
+  beforeAll(async () => {
+    const { data } = await servicio
+      .from("suscripcion_renta_corta")
+      .select("tra_base")
+      .eq("unidad_id", U102)
+      .single();
+    cupoOriginal = data!.tra_base;
+    await servicio.from("reporte_legal").delete().in("invitado_id", [titularId, acompananteId]);
+    usados = (await cupo()).usados;
+  });
+  afterAll(async () => {
+    if (paqueteId) {
+      const { error } = await servicio.from("paquete_reportes").delete().eq("id", paqueteId);
+      if (error) throw new Error(`No se pudo retirar el paquete: ${error.message}`);
+    }
+    await ponerCupo(cupoOriginal);
+  });
+
+  it("sin cupo para todos, no reporta a nadie y dice cuántas quedan", async () => {
+    await ponerCupo(usados + 1);
+    await entrarComo(ANFITRIONA);
+    const { estado, cuerpo } = await reportar(visitaId);
+    expect(estado).toBe(409);
+    expect(cuerpo.error).toMatch(/Te queda 1 verificación de TRA.*hacen falta 2.*comprar más/);
+    const { data } = await servicio.from("reporte_legal").select("id").eq("invitado_id", titularId);
+    expect(data).toEqual([]);
+  });
+
+  it("pero a una persona sí, y repetirla no gasta otra", async () => {
+    await entrarComo(ANFITRIONA);
+    expect((await reportar(visitaId, titularId)).estado).toBe(200);
+    expect((await cupo()).usados).toBe(usados + 1);
+    expect((await reportar(visitaId, titularId)).estado).toBe(200);
+    expect((await cupo()).usados).toBe(usados + 1);
+
+    const otra = await reportar(visitaId, acompananteId);
+    expect(otra.estado).toBe(409);
+    expect(otra.cuerpo.error).toMatch(/No te quedan verificaciones de TRA/);
+  });
+
+  it("con un extra comprado, sale de los extra; y nadie ajeno los compra", async () => {
+    await entrarComo(AJENO);
+    const { error: ajeno } = await supabase.rpc("comprar_paquete_de_reportes", {
+      p_unidad_id: U102,
+      p_tipo: "tra",
+    });
+    expect(ajeno?.message).toMatch(/No puedes comprar verificaciones/);
+    const { data: loAjeno } = await supabase.rpc("mis_cupos_de_reporte", { p_unidad_id: U102 });
+    expect(loAjeno).toEqual([]);
+
+    await entrarComo(ANFITRIONA);
+    const { error: aMano } = await supabase
+      .from("paquete_reportes")
+      .insert({ unidad_id: U102, tipo: "tra", cantidad: 500 });
+    expect(aMano?.message).toMatch(/permission denied/);
+
+    const antes = await cupo();
+    const { data: paquete, error } = await supabase.rpc("comprar_paquete_de_reportes", {
+      p_unidad_id: U102,
+      p_tipo: "tra",
+    });
+    expect(error).toBeNull();
+    paqueteId = paquete!;
+    const conExtra = await cupo();
+    expect(conExtra.extras).toBeGreaterThan(antes.extras);
+
+    expect((await reportar(visitaId, acompananteId)).estado).toBe(200);
+    const despues = await cupo();
+    // El del mes no se mueve: el que baja es el extra.
+    expect(despues.usados).toBe(usados + 1);
+    expect(despues.extras_usados).toBe(antes.extras_usados + 1);
+
+    const { data: mios } = await supabase.rpc("mis_cupos_de_reporte", { p_unidad_id: U102 });
+    expect((mios ?? []).map((m: { tipo: string }) => m.tipo)).toEqual(["tra", "sire"]);
+    expect(mios![0].extras_usados).toBe(despues.extras_usados);
+  });
+
+  it("al mes siguiente vuelve el cupo, y los extra que sobraron siguen", async () => {
+    const haceDosMeses = new Date(Date.now() - 62 * 86_400_000).toISOString();
+    await servicio
+      .from("reporte_legal")
+      .update({ created_at: haceDosMeses })
+      .in("invitado_id", [titularId, acompananteId]);
+    const c = await cupo();
+    expect(c.usados).toBe(usados);
+    expect(c.extras - c.extras_usados).toBeGreaterThan(0);
+    // Con cupo del mes de sobra, el siguiente no toca los extra.
+    await servicio.from("reporte_legal").delete().eq("invitado_id", titularId);
+    await ponerCupo(usados + 5);
+    await entrarComo(ANFITRIONA);
+    expect((await reportar(visitaId, titularId)).estado).toBe(200);
+    const d = await cupo();
+    expect(d.usados).toBe(usados + 1);
+    expect(d.extras_usados).toBe(c.extras_usados);
+  });
+
+  it("lo simulado no gasta el cupo de los envíos reales", async () => {
+    expect((await cupo(false)).por_usar).toBe(2);
+    // Control: en simulación sí cuentan.
+    expect((await cupo(true)).por_usar).toBe(0);
+  });
+
+  it("y el anfitrión no se sube el cupo", async () => {
+    await entrarComo(ANFITRIONA);
+    for (const cambio of [{ tra_base: 999 }, { sire_base: 999 }]) {
+      const { error } = await supabase.from("suscripcion_renta_corta").update(cambio).eq("unidad_id", U102);
+      expect(error?.message).toMatch(/cuota de verificaciones no se cambia a mano/);
+    }
+  });
+});

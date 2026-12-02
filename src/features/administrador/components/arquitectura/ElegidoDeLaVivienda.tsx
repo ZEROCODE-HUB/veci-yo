@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
@@ -8,7 +9,7 @@ export type EstadoElegido = "asignado" | "al-guardar";
 
 const TEXTO_DEL_ESTADO: Record<EstadoElegido, string> = {
   asignado: "Asignado",
-  "al-guardar": "Se asignará al guardar",
+  "al-guardar": tx("Se asignará al guardar"),
 };
 
 /**
@@ -61,7 +62,7 @@ export function ElegidoDeLaVivienda({
       </View>
       {onQuitar ? (
         <Button size="sm" variant="ghost" loading={quitando} disabled={bloqueado} onPress={onQuitar}>
-          Quitar
+          {tx("Quitar")}
         </Button>
       ) : null}
     </View>

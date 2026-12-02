@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useLayoutEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { EvitarTeclado } from "@/shared/layouts/EvitarTeclado";
@@ -132,8 +133,8 @@ export function ChatConversacionScreen() {
               style={{ color: theme.colors.textMuted }}
             >
               {conversation.archivado
-                ? "Este canal está archivado. Se puede leer, no escribir."
-                : "En este canal solo escribe la administración del edificio."}
+                ? tx("Este canal está archivado. Se puede leer, no escribir.")
+                : tx("En este canal solo escribe la administración del edificio.")}
             </Text>
           </View>
         ) : (
@@ -147,7 +148,7 @@ export function ChatConversacionScreen() {
                 const elegido = await elegirDocumento();
                 if (elegido) setAdjunto(elegido);
               } catch (e) {
-                addToast(mensajeDeError(e, "No se pudo elegir el archivo"), "error");
+                addToast(mensajeDeError(e, tx("No se pudo elegir el archivo")), "error");
               }
             }}
             onQuitarAdjunto={() => setAdjunto(null)}

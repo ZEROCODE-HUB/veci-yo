@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Actualizacion } from "@/shared/types";
 import { crearInvitacion } from "@/shared/services/invitaciones";
@@ -149,7 +150,7 @@ export async function actualizarCoadministrador(
   if (error) throw error;
   // Sin permiso, RLS deja el `update` en cero filas y no se queja.
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar a este coadministrador.");
+    throw new Error(tx("No tienes permiso para cambiar a este coadministrador."));
   }
 }
 
@@ -165,7 +166,7 @@ export async function quitarCoadministrador(
       .eq("id", uuid)
       .select("id");
     if (error) throw error;
-    if (!data?.length) throw new Error("No se pudo revocar la invitación.");
+    if (!data?.length) throw new Error(tx("No se pudo revocar la invitación."));
     return;
   }
 
@@ -176,6 +177,6 @@ export async function quitarCoadministrador(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para dar de baja a este coadministrador.");
+    throw new Error(tx("No tienes permiso para dar de baja a este coadministrador."));
   }
 }

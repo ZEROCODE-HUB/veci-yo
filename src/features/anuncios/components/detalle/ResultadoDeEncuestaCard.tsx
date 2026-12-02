@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import {
@@ -10,11 +11,11 @@ import { BarrasPorOpcion } from "./BarrasPorOpcion";
 
 /** «Una vez por vivienda · según el índice · umbral del 70 %». */
 function reglasEnUnaLinea(r: ResultadoDeEncuesta): string {
-  const quien = r.quienVota === "residente" ? "Cada residente vota" : "Una vez por vivienda";
-  const como = r.quienVota === "vivienda" ? (r.comoSeCuenta === "indice" ? "según el índice" : "voto igual") : null;
+  const quien = r.quienVota === "residente" ? tx("Cada residente vota") : tx("Una vez por vivienda");
+  const como = r.quienVota === "vivienda" ? (r.comoSeCuenta === "indice" ? tx("según el índice") : "voto igual") : null;
   const cuando =
     r.regla === "umbral"
-      ? `se aprueba con el ${formatearCantidad(r.umbralPorcentaje ?? 0)} % del total`
+      ? tx`se aprueba con el ${formatearCantidad(r.umbralPorcentaje ?? 0)} % del total`
       : "mayoría simple";
   return [quien, como, cuando].filter(Boolean).join(" · ");
 }
@@ -48,7 +49,7 @@ export function ResultadoDeEncuestaCard({
     >
       <View className="gap-0.5">
         <Text className="text-lg font-bold text-gray-900">
-          {enCurso ? "Cómo va la votación" : "Resultado"}
+          {enCurso ? tx("Cómo va la votación") : tx("Resultado")}
         </Text>
         <Text className="text-xs text-gray-500">{reglasEnUnaLinea(resultado)}</Text>
       </View>
@@ -70,7 +71,7 @@ export function ResultadoDeEncuestaCard({
 
       {resultado.sinContar > 0 ? (
         <Text className="text-xs text-gray-400">
-          {`${resultado.sinContar} ${resultado.sinContar === 1 ? "voto" : "votos"} sin vivienda (portería o administración) no cuentan para aprobar.`}
+          {tx`${resultado.sinContar} ${resultado.sinContar === 1 ? tx("voto") : tx("votos")} sin vivienda (portería o administración) no cuentan para aprobar.`}
         </Text>
       ) : null}
     </View>

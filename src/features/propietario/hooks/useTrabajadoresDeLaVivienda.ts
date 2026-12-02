@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore, useUbicacionStore } from "@/stores";
 import { estadoDe } from "@/shared/components";
@@ -50,9 +51,9 @@ export function useTrabajadoresDeLaVivienda(unidadDeLaVisita?: string) {
     mutationFn: darDeBajaTrabajador,
     onSuccess: () => {
       refrescar();
-      addToast("Dado de baja", "success");
+      addToast(tx("Dado de baja"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo dar de baja"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo dar de baja")), "error"),
   });
 
   const cambiarPermisos = useMutation({
@@ -60,9 +61,9 @@ export function useTrabajadoresDeLaVivienda(unidadDeLaVisita?: string) {
       cambiarPermisosDeTrabajador(id, nuevos),
     onSuccess: () => {
       refrescar();
-      addToast("Permisos guardados", "success");
+      addToast(tx("Permisos guardados"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudieron guardar los permisos"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudieron guardar los permisos")), "error"),
   });
 
   // Otra vez la invitación, a quien todavía no la aceptó (23/11/2026).
@@ -70,9 +71,9 @@ export function useTrabajadoresDeLaVivienda(unidadDeLaVisita?: string) {
     mutationFn: (t: { id: string; correo: string; nombre: string }) => invitarTrabajador(t),
     onSuccess: (r) => {
       refrescar();
-      addToast(r.correoEnviado ? "Invitación reenviada a su correo" : "Invitación lista", "success");
+      addToast(r.correoEnviado ? tx("Invitación reenviada a su correo") : tx("Invitación lista"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo reenviar la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo reenviar la invitación")), "error"),
   });
 
   return {

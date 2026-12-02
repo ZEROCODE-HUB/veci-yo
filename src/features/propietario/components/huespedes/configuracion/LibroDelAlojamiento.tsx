@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import { Input } from "@/shared/components";
@@ -10,39 +11,39 @@ export function LibroDelAlojamiento({ renta: r }: { renta: RentaCorta }) {
   const campo = (clave: keyof typeof g) => (v: string) =>
     setGuestbook((p) => ({ ...p, [clave]: v }));
   return (
-    <SeccionDeConfiguracion titulo="Información del alojamiento — Guestbook">
+    <SeccionDeConfiguracion titulo={tx("Información del alojamiento — Guestbook")}>
       <View className="flex-col gap-3">
         <Input
-          label="Nombre del Wi-Fi (opcional)"
+          label={tx("Nombre del Wi-Fi (opcional)")}
           value={g.wifiName}
           onChangeText={campo("wifiName")}
-          placeholder="Nombre de red"
+          placeholder={tx("Nombre de red")}
         />
         <Input
-          label="Contraseña del Wi-Fi (opcional)"
+          label={tx("Contraseña del Wi-Fi (opcional)")}
           value={g.wifiPassword}
           onChangeText={campo("wifiPassword")}
-          placeholder="Contraseña"
+          placeholder={tx("Contraseña")}
         />
         <Input
-          label="Contraseña de la puerta (opcional)"
-          explicacion="El huésped la ve en «Mi alojamiento» solo mientras dura su estancia. Se guarda cifrada."
+          label={tx("Contraseña de la puerta (opcional)")}
+          explicacion={tx("El huésped la ve en «Mi alojamiento» solo mientras dura su estancia. Se guarda cifrada.")}
           value={g.doorPassword}
           onChangeText={campo("doorPassword")}
-          placeholder="Código / contraseña"
+          placeholder={tx("Código / contraseña")}
         />
         <Input
-          label="Instrucciones adicionales (opcional)"
+          label={tx("Instrucciones adicionales (opcional)")}
           value={g.instructions}
           onChangeText={campo("instructions")}
-          placeholder="Instrucciones de acceso..."
+          placeholder={tx("Instrucciones de acceso...")}
           multiline
         />
         <Input
-          label="Notas del alojamiento (opcional)"
+          label={tx("Notas del alojamiento (opcional)")}
           value={g.notes}
           onChangeText={campo("notes")}
-          placeholder="Notas adicionales..."
+          placeholder={tx("Notas adicionales...")}
           multiline
         />
       </View>

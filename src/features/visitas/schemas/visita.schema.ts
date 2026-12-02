@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from 'zod';
 
 export const visitaSchema = z.object({
@@ -50,7 +51,7 @@ export const visitaSchema = z.object({
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['nombre'],
-      message: 'Nombre requerido',
+      message: tx("Nombre requerido"),
     });
   }
 });

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { formatDateIso } from "@/shared/utils";
 
 /**
@@ -24,7 +25,7 @@ const fecha = (valor: string) =>
 export function mensajeDePreregistro(d: DatosDelMensaje & { enlace: string }): string {
   const saludo = d.nombre?.trim() ? `Hola, ${d.nombre.trim()}.` : "Hola.";
   const donde = [
-    d.vivienda ? `en el alojamiento ${d.vivienda}` : "",
+    d.vivienda ? tx`en el alojamiento ${d.vivienda}` : "",
     d.torre ? `torre ${d.torre}` : "",
     d.condominio ? `de ${d.condominio}` : "",
     d.ciudad ? `en ${d.ciudad}` : "",
@@ -33,15 +34,12 @@ export function mensajeDePreregistro(d: DatosDelMensaje & { enlace: string }): s
     .join(", ");
   const cuando =
     d.desde && d.hasta
-      ? `del ${fecha(d.desde)} al ${fecha(d.hasta)}`
+      ? tx`del ${fecha(d.desde)} al ${fecha(d.hasta)}`
       : d.desde
-        ? `desde el ${fecha(d.desde)}`
+        ? tx`desde el ${fecha(d.desde)}`
         : "";
   const reserva = ["Tu reserva", donde, cuando].filter(Boolean).join(" ");
   return (
-    `${saludo} ${reserva}. ` +
-    "El edificio requiere que completes un registro de seguridad en el siguiente enlace. " +
-    "Es necesario que lo completes en su totalidad, idealmente 48 horas antes de tu llegada, " +
-    `para agilizar tu ingreso: ${d.enlace}`
+    tx`${saludo} ${reserva}. El edificio requiere que completes un registro de seguridad en el siguiente enlace. Es necesario que lo completes en su totalidad, idealmente 48 horas antes de tu llegada, para agilizar tu ingreso: ${d.enlace}`
   );
 }

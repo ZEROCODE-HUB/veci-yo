@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -66,12 +67,12 @@ export function FiltrosDeLaZona({
               className="flex-1 rounded-xl px-3 py-2 border border-gray-200"
             >
               <Text className="text-[11px] text-gray-500">
-                Buscar por fechas
+                {tx("Buscar por fechas")}
               </Text>
               <Text className="text-sm text-gray-900">
                 {z.fechaDesde
                   ? `${formatDate(z.fechaDesde)} – ${z.fechaHasta ? formatDate(z.fechaHasta) : "…"}`
-                  : "Elegir desde y hasta"}
+                  : tx("Elegir desde y hasta")}
               </Text>
             </Pressable>
             {z.fechaDesde || z.fechaHasta ? (
@@ -83,7 +84,7 @@ export function FiltrosDeLaZona({
                   z.setDayFilter("hoy");
                 }}
               >
-                <Text className="text-xs text-gray-500 underline">Limpiar</Text>
+                <Text className="text-xs text-gray-500 underline">{tx("Limpiar")}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -114,9 +115,9 @@ export function FiltrosDeLaZona({
         <StatusTabs
           tabs={[
             { value: "Todos", label: "Todos" },
-            { value: "Aprobado", label: "Aprobada" },
+            { value: "Aprobado", label: tx("Aprobada") },
             { value: "Pendiente", label: "Pendiente" },
-            { value: "Cancelado", label: "Cancelada" },
+            { value: "Cancelado", label: tx("Cancelada") },
           ]}
           active={z.filtroEstado ?? "Todos"}
           onChange={(valor) =>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -46,15 +47,14 @@ function DetalleEstacionamiento({
   return (
     <>
       <Linea>
-        Estacionamiento <Text className="font-bold">{datos.codigo}</Text> (
-        {datos.ubicacion}) → Depto{" "}
-        <Text className="font-bold">{datos.unidad.codigo}</Text> → Propietario:{" "}
+        {tx("Estacionamiento")}{" "}<Text className="font-bold">{datos.codigo}</Text> (
+        {datos.ubicacion}{tx(") → Depto")}{" "}
+        <Text className="font-bold">{datos.unidad.codigo}</Text>{" "}{tx("→ Propietario:")}{" "}
         <Text className="font-bold">{contactos.propietario.nombre}</Text>
       </Linea>
       <Linea>
-        Torre {datos.torreNumero} · Anfitrión primario:{" "}
-        <Text className="font-bold">{contactos.anfitrion.nombre}</Text> ·
-        Administrador:{" "}
+        {tx("Torre")}{" "}{datos.torreNumero}{" "}{tx("· Anfitrión primario:")}{" "}
+        <Text className="font-bold">{contactos.anfitrion.nombre}</Text>{" "}{tx("· Administrador:")}{" "}
         <Text className="font-bold">{contactos.administrador.nombre}</Text>
       </Linea>
     </>
@@ -71,18 +71,17 @@ function DetalleDeposito({
   return (
     <>
       <Linea>
-        Depósito <Text className="font-bold">{datos.codigo}</Text> (
-        {datos.ubicacion}) → Depto{" "}
+        {tx("Depósito")}{" "}<Text className="font-bold">{datos.codigo}</Text> (
+        {datos.ubicacion}{tx(") → Depto")}{" "}
         <Text className="font-bold">
           {datos.unidad?.codigo || datos.departamentoCodigo}
         </Text>{" "}
-        → Propietario:{" "}
+        {tx("→ Propietario:")}{" "}
         <Text className="font-bold">{contactos.propietario.nombre}</Text>
       </Linea>
       <Linea>
-        Torre {datos.torreNumero} · Anfitrión primario:{" "}
-        <Text className="font-bold">{contactos.anfitrion.nombre}</Text> ·
-        Administrador:{" "}
+        {tx("Torre")}{" "}{datos.torreNumero}{" "}{tx("· Anfitrión primario:")}{" "}
+        <Text className="font-bold">{contactos.anfitrion.nombre}</Text>{" "}{tx("· Administrador:")}{" "}
         <Text className="font-bold">{contactos.administrador.nombre}</Text>
       </Linea>
     </>
@@ -127,30 +126,30 @@ function DetalleDepartamento({
   );
   return (
     <View className="gap-1.5 rounded-xl bg-gray-100 p-3">
-      <Dato icono="business-outline">{`Torre ${datos.torreNumero} · Piso ${datos.piso}`}</Dato>
+      <Dato icono="business-outline">{tx`Torre ${datos.torreNumero} · Piso ${datos.piso}`}</Dato>
       <Dato icono="person-circle-outline">
         {ESTADO_EN_EL_DIRECTORIO[datos.estado] ?? datos.estado}
       </Dato>
       <Dato icono="car-outline">
         {estac.length
-          ? `Estacionamiento: ${estac.join(", ")}${datos.ubicacionParking ? ` (${datos.ubicacionParking})` : ""}`
-          : "Sin estacionamiento"}
+          ? tx`Estacionamiento: ${estac.join(", ")}${datos.ubicacionParking ? ` (${datos.ubicacionParking})` : ""}`
+          : tx("Sin estacionamiento")}
       </Dato>
       <Dato icono="cube-outline">
         {depositos.length
           ? `${depositos.length === 1 ? "Depósito" : "Depósitos"}: ${depositos.join(", ")}`
-          : "Sin depósito"}
+          : tx("Sin depósito")}
       </Dato>
       <Dato icono="car-sport-outline">
         {vehiculos.length
-          ? `Vehículos: ${vehiculos
+          ? tx`Vehículos: ${vehiculos
               .map((v) =>
                 [v.placa, [v.marca, v.color].filter(Boolean).join(" "), v.de === "visita" ? "visita dentro" : ""]
                   .filter(Boolean)
                   .join(" · "),
               )
               .join("; ")}`
-          : "Sin vehículos registrados"}
+          : tx("Sin vehículos registrados")}
       </Dato>
     </View>
   );
@@ -166,8 +165,8 @@ function tituloDe(detalle: DirectorioDetalle): string {
   if (detalle.tipo === "estacionamiento") {
     return `Estacionamiento ${detalle.datos.codigo}`;
   }
-  if (detalle.tipo === "deposito") return `Depósito ${detalle.datos.codigo}`;
-  return `Depto ${detalle.datos.codigo} — Torre ${detalle.datos.torreNumero}`;
+  if (detalle.tipo === "deposito") return tx`Depósito ${detalle.datos.codigo}`;
+  return tx`Depto ${detalle.datos.codigo} — Torre ${detalle.datos.torreNumero}`;
 }
 
 export function DirectorioDetalleModal({
@@ -207,7 +206,7 @@ export function DirectorioDetalleModal({
         </View>
         {detalle.tipo === "departamento" && detalle.datos.uuid ? (
           <View className="gap-1.5 rounded-xl bg-gray-100 p-3">
-            <Text className="text-sm font-bold text-gray-900">Personal permanente</Text>
+            <Text className="text-sm font-bold text-gray-900">{tx("Personal permanente")}</Text>
             <PersonalPermanenteDeLaVivienda unidadId={detalle.datos.uuid} />
           </View>
         ) : null}
@@ -236,7 +235,7 @@ export function DirectorioDetalleModal({
                   onPress={() => onCall(contacto.telefono)}
                 >
                   <Text>
-                    📞 Llamar {papel}: {contacto.nombre}
+                    {tx`📞 Llamar ${papel}: ${contacto.nombre}`}
                   </Text>
                 </Button>
               ))}
@@ -246,7 +245,7 @@ export function DirectorioDetalleModal({
               detalle.contactos.propietario,
             ].some((contacto) => Boolean(contacto.telefono)) && (
               <Text className="text-sm text-center text-gray-500">
-                Esta vivienda no tiene un teléfono de contacto visible.
+                {tx("Esta vivienda no tiene un teléfono de contacto visible.")}
               </Text>
             )}
           </View>

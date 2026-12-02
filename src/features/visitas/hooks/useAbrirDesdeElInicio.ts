@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect } from "react";
 import { useRoute, type RouteProp } from "@react-navigation/native";
 import { useNavegacion } from "@/shared/hooks";
@@ -39,7 +40,7 @@ export function useAbrirDesdeElInicio({
         (26/10/2026: «escaneé un QR y no me llevó a la reserva»).
       */
       if (!cargando) {
-        addToast("Esa reserva no está en tu lista de hoy", "info");
+        addToast(tx("Esa reserva no está en tu lista de hoy"), "info");
         navigation.setParams({ abrir: undefined });
       }
       return;

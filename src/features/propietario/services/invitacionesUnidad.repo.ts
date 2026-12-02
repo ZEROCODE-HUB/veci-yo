@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { crearInvitacion, enlaceNuevoDeInvitacion, enviarInvitacion } from "@/shared/services/invitaciones";
 import { mensajeDeError } from "@/shared/utils/error.util";
@@ -143,7 +144,7 @@ export async function asignarPropietario(datos: { unidadId: string; nombre: stri
     el que nace la invitación no lo recibe nadie: se pide uno nuevo.
   */
   if (!(await invitacionesPorCorreo())) {
-    return { asignado, correoEnviado: false, motivo: "El envío de correos está apagado" };
+    return { asignado, correoEnviado: false, motivo: tx("El envío de correos está apagado") };
   }
   try {
     const { data: invitacion, error: errorInvitacion } = await supabase
@@ -165,7 +166,7 @@ export async function asignarPropietario(datos: { unidadId: string; nombre: stri
     return {
       asignado,
       correoEnviado: false,
-      motivo: (await motivoDeLaFuncion(fallo)) ?? mensajeDeError(fallo, "No se pudo enviar el correo"),
+      motivo: (await motivoDeLaFuncion(fallo)) ?? mensajeDeError(fallo, tx("No se pudo enviar el correo")),
     };
   }
 }
@@ -200,7 +201,7 @@ export async function quitarPropietario(membresiaId: string, unidadId: string): 
     .eq("id", membresiaId)
     .select("id");
   if (error) throw error;
-  if (!data?.length) throw new Error("No tienes permiso para quitar a ese propietario.");
+  if (!data?.length) throw new Error(tx("No tienes permiso para quitar a ese propietario."));
   const { count } = await supabase
     .from("membresia_unidad")
     .select("id", { count: "exact", head: true })

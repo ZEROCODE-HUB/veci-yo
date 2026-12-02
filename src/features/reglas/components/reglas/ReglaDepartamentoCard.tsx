@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Image, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -32,10 +33,10 @@ function ReglaEquipamientoChip({
   onPress: () => void;
 }) {
   const estado = !declarado
-    ? "no lo tiene"
+    ? tx("no lo tiene")
     : verificada
-      ? "comprobado por el edificio"
-      : "declarado por el anfitrión, sin comprobar";
+      ? tx("comprobado por el edificio")
+      : tx("declarado por el anfitrión, sin comprobar");
   const fondo = !declarado
     ? "bg-gray-100"
     : verificada
@@ -86,15 +87,15 @@ export function ReglaDepartamentoCard({
       <View className="flex-1">
         <Text className="text-base font-bold text-gray-900">
           {departamento.ocultarNumero
-            ? "Departamento (oculto)"
+            ? tx("Departamento (oculto)")
             : departamento.departamento}
         </Text>
         <Text className="text-xs leading-5 text-gray-500">
-          Anfitrión: {departamento.anfitrion}{" "}
+          {tx("Anfitrión:")}{" "}{departamento.anfitrion}{" "}
           <ReglaContactoMark complete={!!departamento.telAnfitrion} />
-          {`\n`}Administrador: {departamento.administrador}{" "}
+          {`\n`}{tx("Administrador:")}{" "}{departamento.administrador}{" "}
           <ReglaContactoMark complete={!!departamento.telAdmin} />
-          {`\n`}Propietario: {departamento.propietario}{" "}
+          {`\n`}{tx("Propietario:")}{" "}{departamento.propietario}{" "}
           <ReglaContactoMark complete={!!departamento.telPropietario} />
         </Text>
         <View className="mt-1.5 flex-row items-center gap-1.5">
@@ -120,14 +121,14 @@ export function ReglaDepartamentoCard({
           )}
           {departamento.mascotas && (
             <View className="rounded-full bg-green-50 px-2 py-1">
-              <Text className="text-2xs text-green-700">🐾 Mascotas</Text>
+              <Text className="text-2xs text-green-700">{tx("🐾 Mascotas")}</Text>
             </View>
           )}
         </View>
       </View>
       <Pressable
         hitSlop={10}
-        accessibilityLabel="Opciones de esta vivienda"
+        accessibilityLabel={tx("Opciones de esta vivienda")}
         onPress={onActions}
         className="h-8 w-8 items-center justify-center rounded-full bg-gray-100"
       >

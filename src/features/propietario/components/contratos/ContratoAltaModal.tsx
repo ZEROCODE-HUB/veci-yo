@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import {
@@ -71,38 +72,38 @@ export function ContratoAltaModal({
     Lo que falta, dicho bajo cada campo: el botón se apagaba sin explicar nada,
     y después el motivo salía al final, lejos del campo (23/11/2026).
   */
-  const errorFecha = !fechaInicio ? "Elige la fecha de inicio." : "";
+  const errorFecha = !fechaInicio ? tx("Elige la fecha de inicio.") : "";
   const errorDuracion =
     mesesMin !== null && mesesMax !== null && meses !== null && (meses < mesesMin || meses > mesesMax)
-      ? `La duración va de ${mesesMin} a ${mesesMax} meses, o vacía si no tiene fin.`
+      ? tx`La duración va de ${mesesMin} a ${mesesMax} meses, o vacía si no tiene fin.`
       : "";
   const errorMonto =
     montoNumero !== null && Number.isNaN(montoNumero)
-      ? "Revisa el monto: solo números, como 850.000."
+      ? tx("Revisa el monto: solo números, como 850.000.")
       : "";
   const motivo = errorFecha || errorDuracion || errorMonto;
   // Hasta tener el rango no se guarda; la base lo comprueba igual.
   const puedeGuardar = !motivo && !guardando && mesesMin !== null;
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Registrar contrato">
+    <Modal visible={visible} onClose={onClose} title={tx("Registrar contrato")}>
       <View className="flex-col gap-3">
         <Select
-          label="Inquilino (opcional)"
+          label={tx("Inquilino (opcional)")}
           value={membresiaId}
           options={[
-            { label: "Sin asignar", value: "" },
+            { label: tx("Sin asignar"), value: "" },
             ...candidatos.map((c) => ({
               label: `${c.nombre} · ${c.rol}`,
               value: c.id,
             })),
           ]}
           onChange={(valor) => setMembresiaId(String(valor))}
-          placeholder="¿Con quién es el contrato?"
+          placeholder={tx("¿Con quién es el contrato?")}
         />
 
         <CampoFecha
-          label="Fecha de inicio *"
+          label={tx("Fecha de inicio *")}
           enLinea
           value={fechaInicio}
           onChange={setFechaInicio}
@@ -110,8 +111,8 @@ export function ContratoAltaModal({
         />
 
         <Input
-          label="Duración en meses (opcional)"
-          explicacion="Cuántos meses dura el contrato. Déjala vacía si no tiene fecha de fin."
+          label={tx("Duración en meses (opcional)")}
+          explicacion={tx("Cuántos meses dura el contrato. Déjala vacía si no tiene fecha de fin.")}
           value={duracion}
           onChangeText={(v) => setDuracion(v.replace(/\D/g, ""))}
           placeholder="12"
@@ -119,16 +120,16 @@ export function ContratoAltaModal({
         />
 
         <Input
-          label="Monto del alquiler (opcional)"
+          label={tx("Monto del alquiler (opcional)")}
           value={monto}
           onChangeText={setMonto}
-          placeholder="Sin monto"
+          placeholder={tx("Sin monto")}
           type="numeric"
           error={errorMonto}
         />
 
         <View className="flex-row items-center justify-between">
-          <Text className="shrink text-sm text-gray-900">Monitorear el pago</Text>
+          <Text className="shrink text-sm text-gray-900">{tx("Monitorear el pago")}</Text>
           <Toggle value={monitorea} onChange={() => setMonitorea(!monitorea)} />
         </View>
 
@@ -147,7 +148,7 @@ export function ContratoAltaModal({
             })
           }
         >
-          Registrar contrato
+          {tx("Registrar contrato")}
         </Button>
       </View>
     </Modal>

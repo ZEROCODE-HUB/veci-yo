@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useRef } from "react";
 import { Animated, Image, Pressable, Text, View } from "react-native";
@@ -39,8 +40,8 @@ export function GratitudCard({ imagen, diasParaGratitud, onPress }: Props) {
       accessibilityRole="button"
       accessibilityLabel={
         puedeDar
-          ? "Gratitud: puedes dar tu reconocimiento"
-          : `Gratitud: ya diste tu reconocimiento, vuelve en ${diasParaGratitud} días`
+          ? tx("Gratitud: puedes dar tu reconocimiento")
+          : tx`Gratitud: ya diste tu reconocimiento, vuelve en ${diasParaGratitud} días`
       }
       className="rounded-xl overflow-hidden"
       style={{ minHeight: 120, boxShadow: theme.shadows.card }}
@@ -59,11 +60,11 @@ export function GratitudCard({ imagen, diasParaGratitud, onPress }: Props) {
           <Text style={{ fontSize: 34, opacity: puedeDar ? 1 : 0.5 }}>🎁</Text>
         </Animated.View>
         <View className="flex-1 gap-1">
-          <Text className="text-xl font-bold text-white">Gratitud</Text>
+          <Text className="text-xl font-bold text-white">{tx("Gratitud")}</Text>
           <Text className="text-xs text-white/90">
             {puedeDar
-              ? "Reconoce a tu comunidad con regalos y colaboración."
-              : `Ya diste tu reconocimiento. Vuelve en ${diasParaGratitud} ${diasParaGratitud === 1 ? "día" : "días"}.`}
+              ? tx("Reconoce a tu comunidad con regalos y colaboración.")
+              : tx`Ya diste tu reconocimiento. Vuelve en ${diasParaGratitud} ${diasParaGratitud === 1 ? tx("día") : tx("días")}.`}
           </Text>
         </View>
       </View>

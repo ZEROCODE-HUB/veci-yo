@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -7,7 +8,7 @@ import {
   fechaComparable,
 } from "../../helpers/visitas.helpers";
 import { Ionicons } from "@expo/vector-icons";
-import { ahora, formatDateIso, formatMonthYear } from "@/shared/utils";
+import { ahora, DIAS_CORTOS, formatDateIso, formatMonthYear } from "@/shared/utils";
 
 interface CalendarioVisitasProps {
   items: VisitaItem[];
@@ -31,7 +32,7 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
   const monthIndex = month.getMonth();
   const firstDay = new Date(year, monthIndex, 1).getDay();
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-  const weekDays = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const weekDays = DIAS_CORTOS;
   const monthLabel = formatMonthYear(month);
 
   const cambiarMes = (delta: number) => {
@@ -56,7 +57,7 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
         <Pressable
           onPress={() => cambiarMes(-1)}
           className="w-11 h-11 items-center justify-center"
-          accessibilityLabel="Mes anterior"
+          accessibilityLabel={tx("Mes anterior")}
         >
           <Ionicons name="chevron-back" size={22} color={theme.colors.text} />
         </Pressable>
@@ -66,7 +67,7 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
         <Pressable
           onPress={() => cambiarMes(1)}
           className="w-11 h-11 items-center justify-center"
-          accessibilityLabel="Mes siguiente"
+          accessibilityLabel={tx("Mes siguiente")}
         >
           <Ionicons
             name="chevron-forward"
@@ -104,8 +105,8 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
                 accessibilityRole="button"
                 accessibilityLabel={
                   cuantas === 0
-                    ? `Día ${day}, sin visitas`
-                    : `Día ${day}, ${cuantas} ${cuantas === 1 ? "visita" : "visitas"}`
+                    ? tx`Día ${day}, sin visitas`
+                    : tx`Día ${day}, ${cuantas} ${cuantas === 1 ? tx("visita") : tx("visitas")}`
                 }
                 accessibilityState={{ selected: elegido }}
                 aria-selected={elegido}
@@ -135,14 +136,14 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
       <View className="px-3.5 pb-3.5 gap-2" style={{ borderTopWidth: 1, borderTopColor: theme.colors.borderLight }}>
         {diaElegido === null ? (
           <Text className="pt-3 text-sm text-gray-500">
-            Toca un día para ver sus visitas.
+            {tx("Toca un día para ver sus visitas.")}
           </Text>
         ) : (
           <>
             <Text className="pt-3 text-sm font-semibold text-gray-900">
               {visitasDelDia.length === 0
-                ? `Sin visitas el ${formatDateIso(diaElegido)}`
-                : `Visitas del ${formatDateIso(diaElegido)}`}
+                ? tx`Sin visitas el ${formatDateIso(diaElegido)}`
+                : tx`Visitas del ${formatDateIso(diaElegido)}`}
             </Text>
             {visitasDelDia.map((item) => (
               <Pressable

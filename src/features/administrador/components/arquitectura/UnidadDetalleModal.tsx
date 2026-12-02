@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -54,17 +55,17 @@ export function UnidadDetalleModal({
     onSuccess: () => {
       setPorQuitar(null);
       refrescar();
-      addToast("Propietario quitado de la vivienda", "success");
+      addToast(tx("Propietario quitado de la vivienda"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo quitar al propietario"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo quitar al propietario")), "error"),
   });
   const cancelarAsignacion = useMutation({
     mutationFn: (invitacionId: string) => revocarInvitacion(invitacionId),
     onSuccess: () => {
       refrescar();
-      addToast("Asignación cancelada", "success");
+      addToast(tx("Asignación cancelada"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo cancelar la asignación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo cancelar la asignación")), "error"),
   });
 
   const personas = useQuery({
@@ -87,21 +88,21 @@ export function UnidadDetalleModal({
   const otros = (personas.data ?? []).filter((p) => p.rol !== "propietario");
 
   return (
-    <Modal visible onClose={onClose} title={`Departamento ${unit.codigo}`}>
+    <Modal visible onClose={onClose} title={tx`Departamento ${unit.codigo}`}>
       <View className="gap-4">
         <View className="flex-row items-center gap-2">
-          <Text className="text-sm text-gray-500">Estado:</Text>
+          <Text className="text-sm text-gray-500">{tx("Estado:")}</Text>
           <Badge status={ESTADO_UNIDAD[unit.estado]}>{ESTADO_UNIDAD[unit.estado]}</Badge>
         </View>
 
-        <Seccion titulo="Información general">
-          <Dato etiqueta="Torre" valor={tower.nombre || `Torre ${tower.numero}`} />
-          <Dato etiqueta="Piso" valor={String(unit.piso)} />
+        <Seccion titulo={tx("Información general")}>
+          <Dato etiqueta={tx("Torre")} valor={tower.nombre || `Torre ${tower.numero}`} />
+          <Dato etiqueta={tx("Piso")} valor={String(unit.piso)} />
           <Dato
-            etiqueta="Tipología"
+            etiqueta={tx("Tipología")}
             valor={
               tipologia
-                ? `${tipologia.nombre} · ${tipologia.habitaciones} hab. · ${tipologia.banos} baños · ${tipologia.metrosCuadrados} m²`
+                ? tx`${tipologia.nombre} · ${tipologia.habitaciones} hab. · ${tipologia.banos} baños · ${tipologia.metrosCuadrados} m²`
                 : "Sin tipología"
             }
           />
@@ -114,28 +115,28 @@ export function UnidadDetalleModal({
             para siempre si fallaba (13/11/2026).
           */}
           {cargaDelPropietario.cargando || cargaDelPropietario.fallo ? (
-            <SegunLaCarga estado={cargaDelPropietario} texto="el propietario" enLinea>
+            <SegunLaCarga estado={cargaDelPropietario} texto={tx("el propietario")} enLinea>
               {null}
             </SegunLaCarga>
           ) : propietarios.length > 0 ? (
             propietarios.map((p) => (
               <View key={p.membresiaId} className="flex-row items-center gap-2">
                 <View className="flex-1">
-                  <Dato etiqueta={p.esAnfitrionPrimario ? "Anfitrión primario" : "Propietario"} valor={p.nombre} />
+                  <Dato etiqueta={p.esAnfitrionPrimario ? tx("Anfitrión primario") : "Propietario"} valor={p.nombre} />
                 </View>
                 <Button
                   size="sm"
                   variant="ghost"
                   onPress={() => setPorQuitar({ membresiaId: p.membresiaId, nombre: p.nombre })}
                 >
-                  Quitar
+                  {tx("Quitar")}
                 </Button>
               </View>
             ))
           ) : pendiente.data ? (
             <View className="gap-2">
               <Text className="text-sm text-gray-900">
-                {`${pendiente.data.nombre} (${pendiente.data.correo}): asignado el ${formatDate(desdeLaBase(pendiente.data.desde))}, todavía no creó su cuenta.`}
+                {tx`${pendiente.data.nombre} (${pendiente.data.correo}): asignado el ${formatDate(desdeLaBase(pendiente.data.desde))}, todavía no creó su cuenta.`}
               </Text>
               <Button
                 size="sm"
@@ -143,27 +144,27 @@ export function UnidadDetalleModal({
                 loading={cancelarAsignacion.isPending}
                 onPress={() => pendiente.data && cancelarAsignacion.mutate(pendiente.data.id)}
               >
-                Cancelar la asignación
+                {tx("Cancelar la asignación")}
               </Button>
             </View>
           ) : (
-            <Text className="text-sm text-gray-500">Sin propietario asignado.</Text>
+            <Text className="text-sm text-gray-500">{tx("Sin propietario asignado.")}</Text>
           )}
         </Seccion>
 
         {otros.length > 0 ? (
-          <Seccion titulo="Personas registradas">
+          <Seccion titulo={tx("Personas registradas")}>
             {otros.map((p) => (
               <Dato
                 key={p.membresiaId}
                 etiqueta={PAPEL_EN_LA_VIVIENDA[p.rol] ?? p.rol}
-                valor={p.tieneCuenta ? p.nombre : `${p.nombre} · Sin app`}
+                valor={p.tieneCuenta ? p.nombre : tx`${p.nombre} · Sin app`}
               />
             ))}
           </Seccion>
         ) : null}
 
-        <Seccion titulo="Estacionamientos y depósitos">
+        <Seccion titulo={tx("Estacionamientos y depósitos")}>
           <Dato
             etiqueta="Estacionamientos"
             valor={suyos.length ? suyos.map((p) => codigoConNivel(p.codigo, p.nivel)).join(", ") : "Ninguno"}
@@ -175,14 +176,14 @@ export function UnidadDetalleModal({
         </Seccion>
 
         {/* Quien trabaja ahí de forma fija, con sus datos (16/11/2026). */}
-        <Seccion titulo="Personal permanente">
+        <Seccion titulo={tx("Personal permanente")}>
           <PersonalPermanenteDeLaVivienda unidadId={unidadId} />
         </Seccion>
       </View>
-      <Modal visible={Boolean(porQuitar)} onClose={() => setPorQuitar(null)} title="Quitar propietario">
+      <Modal visible={Boolean(porQuitar)} onClose={() => setPorQuitar(null)} title={tx("Quitar propietario")}>
         <View className="gap-4">
           <Text className="text-base text-center text-gray-900">
-            {`¿Quitar a ${porQuitar?.nombre ?? ""} como propietario del departamento ${unit.codigo}? Deja de ver la vivienda en la app.`}
+            {tx`¿Quitar a ${porQuitar?.nombre ?? ""} como propietario del departamento ${unit.codigo}? Deja de ver la vivienda en la app.`}
           </Text>
           <Button
             variant="danger"
@@ -190,10 +191,10 @@ export function UnidadDetalleModal({
             loading={quitar.isPending}
             onPress={() => porQuitar && quitar.mutate(porQuitar.membresiaId)}
           >
-            <Text>Quitar</Text>
+            <Text>{tx("Quitar")}</Text>
           </Button>
           <Button variant="ghost" fullWidth onPress={() => setPorQuitar(null)}>
-            <Text>Cancelar</Text>
+            <Text>{tx("Cancelar")}</Text>
           </Button>
         </View>
       </Modal>

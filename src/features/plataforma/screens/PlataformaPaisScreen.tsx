@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text } from "react-native";
 import { useRoute, type RouteProp } from "@react-navigation/native";
@@ -21,13 +22,13 @@ export function PlataformaPaisScreen() {
   const { paises, monedas, cargando, estado, esDueno, cambiar, cambiarDocumento } = usePaisesDeLaApp();
   const pais = paises.find((p) => p.codigo === params.codigo);
 
-  if (cargando || estado.cargando) return <Cargando texto="el país" forma="formulario" />;
+  if (cargando || estado.cargando) return <Cargando texto={tx("el país")} forma="formulario" />;
   // Sin esto, una red caída se leía «Ese país no existe» (13/11/2026).
-  if (estado.fallo) return <ErrorAlCargar texto="el país" reintentar={estado.reintentar} />;
+  if (estado.fallo) return <ErrorAlCargar texto={tx("el país")} reintentar={estado.reintentar} />;
   if (!pais) {
     return (
       <Card className="m-4 p-4">
-        <Text className="text-sm text-gray-700">Ese país no existe.</Text>
+        <Text className="text-sm text-gray-700">{tx("Ese país no existe.")}</Text>
       </Card>
     );
   }
@@ -45,10 +46,9 @@ export function PlataformaPaisScreen() {
       />
 
       <Card className="p-0">
-        <Text className="px-4 pt-4 text-base font-semibold text-gray-900">Documentos que se piden</Text>
+        <Text className="px-4 pt-4 text-base font-semibold text-gray-900">{tx("Documentos que se piden")}</Text>
         <Text className="px-4 pb-2 pt-1 text-xs text-gray-500">
-          Los que se ofrecen al registrarse, al anunciar una visita y en el preregistro de los huéspedes de
-          los edificios de este país.
+          {tx("Los que se ofrecen al registrarse, al anunciar una visita y en el preregistro de los huéspedes de los edificios de este país.")}
         </Text>
         {pais.documentos.map((d, i) => (
           <DocumentoDelPaisCard

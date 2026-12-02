@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import type { ReactNode } from "react";
@@ -23,7 +24,7 @@ export function ReglaContenidoCard({
     >
       {acciones}
       <Text className="text-lg font-bold text-gray-900 text-center underline">
-        Reglamento
+        {tx("Reglamento")}
       </Text>
       {content.sections.map((section) => (
         <View key={section.title || section.items[0]} className="gap-2">

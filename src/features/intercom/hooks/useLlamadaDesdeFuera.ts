@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useRef } from "react";
 import * as Linking from "expo-linking";
 import { supabase } from "@/shared/services/supabase";
@@ -45,7 +46,7 @@ export function useLlamadaDesdeFuera(
       const id = typeof queryParams?.id === "string" ? queryParams.id : "";
       if (!id || yaAtendidos.has(url)) return;
       yaAtendidos.add(url);
-      void anotarEnLaBase("rastro", "enlace de llamada", url);
+      void anotarEnLaBase("rastro", tx("enlace de llamada"), url);
       if (queryParams?.accion === "contestar") ultimas.current.contestar(id);
       else ultimas.current.ver();
     };
@@ -62,7 +63,7 @@ export function useLlamadaDesdeFuera(
         .rpc("apuntar_dispositivo_voip", { p_token: token, p_entorno: __DEV__ ? "desarrollo" : "produccion" })
         .then(({ error }) => {
           // Sin el token el iPhone recibe la llamada como aviso: no es para cortar nada.
-          if (error) console.warn("No se pudo guardar el token de llamadas", error.message);
+          if (error) console.warn(tx("No se pudo guardar el token de llamadas"), error.message);
         });
     };
     const atender = (e: EventoNativo) => {

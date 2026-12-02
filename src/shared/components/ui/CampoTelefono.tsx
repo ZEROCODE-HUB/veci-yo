@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useRef, useState } from "react";
 import { Pressable, Text, View, type ReturnKeyTypeOptions, type TextInput } from "react-native";
 import { paisPorDefecto, paisPorCodigo } from "@/shared/constants";
@@ -80,7 +81,7 @@ export function CampoTelefono({
   telefono,
   onTelefonoChange,
   onTelefonoBlur,
-  placeholder = "Número de teléfono",
+  placeholder = tx("Número de teléfono"),
   error,
   ayuda,
   ref,
@@ -112,7 +113,7 @@ export function CampoTelefono({
         <Pressable
           onPress={abrir}
           accessibilityRole="button"
-          accessibilityLabel={`País del teléfono: ${elegido?.nombre ?? "sin elegir"}`}
+          accessibilityLabel={tx`País del teléfono: ${elegido?.nombre ?? tx("sin elegir")}`}
           className="flex-row items-center gap-1 rounded-xl border border-gray-200 bg-white px-3 py-3 active:opacity-70"
         >
           <Bandera codigo={elegido?.codigo} ancho={20} />
@@ -148,7 +149,7 @@ export function CampoTelefono({
         visible={abierto}
         ancla={ancla}
         codigo={elegido?.codigo ?? paisPorDefecto()}
-        titulo="¿De qué país es el número?"
+        titulo={tx("¿De qué país es el número?")}
         conPrefijo
         onElegir={onCodigoPaisChange}
         onClose={() => setAbierto(false)}

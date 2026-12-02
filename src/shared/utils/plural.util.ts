@@ -1,3 +1,5 @@
+import { tr } from "@/shared/idioma";
+
 /**
  * «1 vivienda» y «4 viviendas».
  *
@@ -16,5 +18,5 @@ export function plural(
 ): string {
   const palabra =
     cantidad === 1 ? singular : (enPlural ?? `${singular}s`);
-  return `${cantidad} ${palabra}`;
+  return `${cantidad} ${tr(palabra)}`;
 }

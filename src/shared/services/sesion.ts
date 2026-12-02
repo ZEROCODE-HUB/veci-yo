@@ -1,6 +1,9 @@
+import { idiomaActual } from "@/shared/idioma";
+import { guardarMiIdioma } from "./miIdioma";
 // Se importa por el alias `@/`, como el resto del codigo, y no con ruta
 // relativa: las pruebas de recorrido sustituyen ese modulo por un cliente
 // sin React Native, y un `./supabase` se les escapa.
+import { tx } from "@/shared/idioma";
 import { ahora, formatDateInput, haciaLaBase } from "@/shared/utils";
 import { supabase } from "@/shared/services/supabase";
 import type { RolActivo, Ubicacion, Usuario } from "@/shared/types";
@@ -232,7 +235,7 @@ export async function cargarContextoUsuario(): Promise<ContextoUsuario | null> {
   const [perfilRes, condominiosRes, unidadesRes, plataformaRes, trabajadorRes] = await Promise.all([
     supabase
       .from("perfil")
-      .select("nombre, apellido, telefono, tipo_documento, identificacion, verificado, alias")
+      .select("nombre, apellido, telefono, tipo_documento, identificacion, verificado, alias, idioma")
       .eq("id", user.id)
       .maybeSingle(),
 
@@ -287,6 +290,10 @@ export async function cargarContextoUsuario(): Promise<ContextoUsuario | null> {
   const filasDeTrabajador = trabajadorRes.error ? [] : (trabajadorRes.data ?? []);
 
   const perfil = perfilRes.data;
+  // Los avisos y los correos le llegan en el idioma en que usa la app.
+  if (perfil && perfil.idioma !== idiomaActual()) {
+    void guardarMiIdioma(user.id, idiomaActual()).catch(() => {});
+  }
 
   const usuario: Usuario = {
     nombre: perfil?.nombre ?? "",
@@ -497,8 +504,7 @@ export async function iniciarSesionConGoogle() {
   */
   if (!globalThis.location?.origin) {
     throw new Error(
-      "Entrar con Google funciona por ahora solo en la versión web. " +
-        "En la aplicación del teléfono, usá tu correo y contraseña.",
+      tx("Entrar con Google funciona por ahora solo en la versión web. En la aplicación del teléfono, usá tu correo y contraseña."),
     );
   }
 
@@ -584,7 +590,7 @@ export async function registrarConCorreo(params: {
   */
   if (data.user && !data.session && data.user.identities?.length === 0) {
     throw new Error(
-      "Ya hay una cuenta con ese correo. Inicia sesión, o recupera tu contraseña si no la recuerdas.",
+      tx("Ya hay una cuenta con ese correo. Inicia sesión, o recupera tu contraseña si no la recuerdas."),
     );
   }
 
@@ -630,7 +636,7 @@ export async function completarMisDatos(datos: {
 }): Promise<void> {
   const { data: sesion } = await supabase.auth.getUser();
   const id = sesion.user?.id;
-  if (!id) throw new Error("Tu sesión se cerró. Vuelve a entrar.");
+  if (!id) throw new Error(tx("Tu sesión se cerró. Vuelve a entrar."));
   const tipo = TIPOS_DE_DOCUMENTO.find((t) => t === datos.tipoDocumento) ?? null;
   const { data, error } = await supabase
     .from("perfil")
@@ -646,7 +652,7 @@ export async function completarMisDatos(datos: {
     .select("id");
   if (error) throw error;
   // Un update de cero filas no es un error: se dice (AGENTS.md).
-  if (!data?.length) throw new Error("No se pudieron guardar tus datos.");
+  if (!data?.length) throw new Error(tx("No se pudieron guardar tus datos."));
   const { error: errorTerminos } = await supabase.auth.updateUser({
     data: { terminos_aceptados_en: haciaLaBase(ahora()) },
   });
@@ -664,7 +670,7 @@ export async function confirmarCorreoConCodigo(correo: string, codigo: string): 
     type: "signup",
   });
   if (error) throw error;
-  if (!data.session) throw new Error("No se pudo abrir la sesión. Vuelve a intentarlo.");
+  if (!data.session) throw new Error(tx("No se pudo abrir la sesión. Vuelve a intentarlo."));
 }
 
 /** Manda otra vez el código de confirmación. */

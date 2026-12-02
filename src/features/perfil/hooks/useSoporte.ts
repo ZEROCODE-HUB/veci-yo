@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
 import { estadoDe, juntarCargas } from "@/shared/components";
@@ -41,7 +42,7 @@ export function usePreguntasFrecuentes() {
       void cliente.invalidateQueries({ queryKey: ["soporte", "faq"] });
     },
     onError: (fallo: unknown) =>
-      addToast(mensajeDeError(fallo, "No se pudo guardar"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudo guardar")), "error"),
   });
 
   const guardar = useMutation({

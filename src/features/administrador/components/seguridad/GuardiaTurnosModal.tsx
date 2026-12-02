@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -118,7 +119,7 @@ export function GuardiaTurnosModal({
     );
     if (repetido) {
       setAviso(
-        `Ya tiene un turno el ${repetido.dia} a las ${repetido.horaInicio}.`,
+        tx`Ya tiene un turno el ${repetido.dia} a las ${repetido.horaInicio}.`,
       );
       return;
     }
@@ -140,11 +141,11 @@ export function GuardiaTurnosModal({
     if (!guardia || !editando) return;
     const { indice, horaInicio, horaFin } = editando;
     if (!horaInicio || !horaFin) {
-      setAvisoEdicion("Elige la hora de inicio y la de fin.");
+      setAvisoEdicion(tx("Elige la hora de inicio y la de fin."));
       return;
     }
     if (horaInicio === horaFin) {
-      setAvisoEdicion("La hora de fin tiene que ser distinta de la de inicio.");
+      setAvisoEdicion(tx("La hora de fin tiene que ser distinta de la de inicio."));
       return;
     }
     const dia = guardia.turnos[indice]?.dia;
@@ -152,7 +153,7 @@ export function GuardiaTurnosModal({
       (t, i) => i !== indice && t.dia === dia && t.horaInicio === horaInicio,
     );
     if (choca) {
-      setAvisoEdicion(`Ya tiene otro turno el ${dia} a las ${horaInicio}.`);
+      setAvisoEdicion(tx`Ya tiene otro turno el ${dia} a las ${horaInicio}.`);
       return;
     }
     setAvisoEdicion("");
@@ -192,15 +193,15 @@ export function GuardiaTurnosModal({
       <Modal
         visible={!!guardia}
         onClose={onClose}
-        title={`Turnos: ${guardia?.nombre || ""}`}
+        title={tx`Turnos: ${guardia?.nombre || ""}`}
       >
         <View className="gap-4">
           <View className="rounded-2xl bg-gray-50 p-3 gap-2">
             <Text className="text-sm font-semibold text-gray-900">
-              Turnos actuales
+              {tx("Turnos actuales")}
             </Text>
             {guardia?.turnos.length === 0 && (
-              <Text className="text-sm text-gray-500">Todavía no tiene.</Text>
+              <Text className="text-sm text-gray-500">{tx("Todavía no tiene.")}</Text>
             )}
             {guardia?.turnos.map((turno, index) =>
               editando?.indice === index ? (
@@ -212,7 +213,7 @@ export function GuardiaTurnosModal({
                   <View className="flex-row gap-2">
                     <View className="flex-1">
                       <Select
-                        label="Hora inicio *"
+                        label={tx("Hora inicio *")}
                         value={editando.horaInicio}
                         options={HORAS_DEL_DIA}
                         onChange={(valor) => setEditando({ ...editando, horaInicio: String(valor) })}
@@ -220,7 +221,7 @@ export function GuardiaTurnosModal({
                     </View>
                     <View className="flex-1">
                       <Select
-                        label="Hora fin *"
+                        label={tx("Hora fin *")}
                         value={editando.horaFin}
                         options={HORAS_DEL_DIA}
                         onChange={(valor) => setEditando({ ...editando, horaFin: String(valor) })}
@@ -239,7 +240,7 @@ export function GuardiaTurnosModal({
                         disabled={Boolean(enCurso)}
                         onPress={() => void guardarEdicion()}
                       >
-                        Guardar
+                        {tx("Guardar")}
                       </Button>
                     </View>
                     <View className="flex-1">
@@ -252,7 +253,7 @@ export function GuardiaTurnosModal({
                           setAvisoEdicion("");
                         }}
                       >
-                        Cancelar
+                        {tx("Cancelar")}
                       </Button>
                     </View>
                   </View>
@@ -279,7 +280,7 @@ export function GuardiaTurnosModal({
                       });
                     }}
                   >
-                    <Text>Editar</Text>
+                    <Text>{tx("Editar")}</Text>
                   </Button>
                   <Button
                     size="sm"
@@ -288,7 +289,7 @@ export function GuardiaTurnosModal({
                     disabled={Boolean(enCurso)}
                     onPress={() => quitarTurno(index)}
                   >
-                    <Text>Quitar</Text>
+                    <Text>{tx("Quitar")}</Text>
                   </Button>
                 </View>
               ),
@@ -297,7 +298,7 @@ export function GuardiaTurnosModal({
           {Boolean(guardia?.overrides?.length) && (
             <View className="rounded-2xl bg-gray-50 p-3 gap-2">
               <Text className="text-sm font-semibold text-gray-900">
-                Ajustes de días concretos
+                {tx("Ajustes de días concretos")}
               </Text>
               {guardia?.overrides?.map((ajuste) => (
                 <View
@@ -308,7 +309,7 @@ export function GuardiaTurnosModal({
                     {ajuste.fecha} ·{" "}
                     {ajuste.horaInicio
                       ? formatRangoHoras(ajuste.horaInicio, ajuste.horaFin)
-                      : "No trabaja"}
+                      : tx("No trabaja")}
                   </Text>
                   {ajuste.uuid ? (
                     <Button
@@ -322,7 +323,7 @@ export function GuardiaTurnosModal({
                         )
                       }
                     >
-                      <Text>Quitar</Text>
+                      <Text>{tx("Quitar")}</Text>
                     </Button>
                   ) : null}
                 </View>
@@ -331,13 +332,13 @@ export function GuardiaTurnosModal({
           )}
           <View className="flex-row items-center justify-between">
             <Text className="shrink text-sm text-gray-700">
-              Configurar horario recurrente
+              {tx("Configurar horario recurrente")}
             </Text>
             <Toggle value={recurring} onChange={setRecurring} />
           </View>
           {recurring && (
             <View className="rounded-2xl bg-gray-50 p-3 gap-3">
-              <EtiquetaDelCampo label="Días de la semana *" />
+              <EtiquetaDelCampo label={tx("Días de la semana *")} />
               <View className="flex-row flex-wrap gap-2">
                 {weekDays.map((day) => (
                   <Button
@@ -359,16 +360,16 @@ export function GuardiaTurnosModal({
                 ))}
               </View>
               <Select
-                label="Hora inicio *"
-                placeholder="Inicio"
+                label={tx("Hora inicio *")}
+                placeholder={tx("Inicio")}
                 value={recurrenceStart}
                 options={HORAS_DEL_DIA}
                 onChange={(value) => recurringForm.setValue("horaInicio", String(value), { shouldValidate: recurringForm.formState.isSubmitted })}
                 error={recurringForm.formState.errors.horaInicio?.message}
               />
               <Select
-                label="Hora fin *"
-                placeholder="Fin"
+                label={tx("Hora fin *")}
+                placeholder={tx("Fin")}
                 value={recurrenceEnd}
                 options={HORAS_DEL_DIA}
                 onChange={(value) => recurringForm.setValue("horaFin", String(value), { shouldValidate: recurringForm.formState.isSubmitted })}
@@ -381,13 +382,13 @@ export function GuardiaTurnosModal({
                 disabled={Boolean(enCurso)}
                 onPress={() => {
                   if (!recurrenceDays.length) {
-                    setAviso("Elige al menos un día.");
+                    setAviso(tx("Elige al menos un día."));
                     return;
                   }
                   void recurringForm.handleSubmit(addRecurringSchedule)();
                 }}
               >
-                Guardar horario recurrente
+                {tx("Guardar horario recurrente")}
               </Button>
             </View>
           )}
@@ -401,25 +402,24 @@ export function GuardiaTurnosModal({
             fullWidth
             onPress={() => setOverrideOpen(true)}
           >
-            Modificar turno puntual
+            {tx("Modificar turno puntual")}
           </Button>
           <Button variant="ghost" fullWidth onPress={onClose}>
-            Cerrar
+            {tx("Cerrar")}
           </Button>
         </View>
       </Modal>
       <Modal
         visible={overrideOpen}
         onClose={() => setOverrideOpen(false)}
-        title="Modificar turno puntual"
+        title={tx("Modificar turno puntual")}
       >
         <View className="gap-4">
           <Text className="text-sm text-center text-gray-500">
-            Cambia el horario de un día concreto. Sin horas, ese día no
-            trabaja.
+            {tx("Cambia el horario de un día concreto. Sin horas, ese día no trabaja.")}
           </Text>
           <CampoFecha
-            label="Fecha *"
+            label={tx("Fecha *")}
             enLinea
             error={overrideForm.formState.errors.fecha?.message}
             minima={ahora()}
@@ -431,8 +431,8 @@ export function GuardiaTurnosModal({
           <View className="flex-row gap-2">
             <View className="flex-1">
               <Select
-                label="Hora inicio (opcional)"
-                placeholder="No trabaja"
+                label={tx("Hora inicio (opcional)")}
+                placeholder={tx("No trabaja")}
                 value={overrideForm.watch("horaInicio")}
                 options={HORAS_DEL_DIA}
                 onChange={(valor) =>
@@ -442,8 +442,8 @@ export function GuardiaTurnosModal({
             </View>
             <View className="flex-1">
               <Select
-                label="Hora fin (opcional)"
-                placeholder="No trabaja"
+                label={tx("Hora fin (opcional)")}
+                placeholder={tx("No trabaja")}
                 value={overrideForm.watch("horaFin")}
                 options={HORAS_DEL_DIA}
                 onChange={(valor) =>
@@ -463,7 +463,7 @@ export function GuardiaTurnosModal({
             disabled={Boolean(enCurso)}
             onPress={() => void overrideForm.handleSubmit(saveOverride)()}
           >
-            Guardar modificación
+            {tx("Guardar modificación")}
           </Button>
         </View>
       </Modal>

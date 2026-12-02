@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -389,12 +390,12 @@ export function useZonaReservaForm({
     // La reserva se ata a una unidad real por FK. `depto` era texto libre.
     const unidad = resolverUnidad(undefined, data.depto);
     if (!unidad) {
-      addToast("No pudimos identificar el departamento de la reserva", "error");
+      addToast(tx("No pudimos identificar el departamento de la reserva"), "error");
       return;
     }
 
     if (guardiaNoPuede) {
-      addToast("Esta zona es de pago: la reserva la hace la vivienda o la administración.", "error");
+      addToast(tx("Esta zona es de pago: la reserva la hace la vivienda o la administración."), "error");
       return;
     }
     /*
@@ -403,11 +404,11 @@ export function useZonaReservaForm({
       dentro del plazo de la zona.
     */
     if (tramo && puestosSinSaber) {
-      addToast("Todavía no sabemos qué puestos quedan libres. Espera un momento o reintenta.", "error");
+      addToast(tx("Todavía no sabemos qué puestos quedan libres. Espera un momento o reintenta."), "error");
       return;
     }
     if (asignaNumeroSolo && numbers.length === 0) {
-      addToast("A esa hora ya no queda sitio en esta zona. Elige otra hora.", "error");
+      addToast(tx("A esa hora ya no queda sitio en esta zona. Elige otra hora."), "error");
       return;
     }
 
@@ -465,8 +466,8 @@ export function useZonaReservaForm({
             }
           } catch (e) {
             addToast(
-              `La reserva se creó, pero ${
-                (e as { message?: string } | null)?.message ?? "no se pudo adjuntar el comprobante"
+              tx`La reserva se creó, pero ${
+                (e as { message?: string } | null)?.message ?? tx("no se pudo adjuntar el comprobante")
               }. Adjúntalo desde Reservas.`,
               "error",
             );
@@ -506,11 +507,11 @@ export function useZonaReservaForm({
     /** Qué está haciendo mientras espera, para decirlo en el botón. */
     queHace:
       terminando === "comprobante"
-        ? "Subiendo el comprobante…"
+        ? tx("Subiendo el comprobante…")
         : terminando === "aprobando"
-          ? "Aprobando la reserva…"
+          ? tx("Aprobando la reserva…")
           : creandoReserva
-            ? "Guardando la reserva…"
+            ? tx("Guardando la reserva…")
             : null,
     zonaConfig,
     maxDuracionMin,

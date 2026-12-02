@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { VisitaItem } from "@/shared/types";
 
 /**
@@ -49,7 +50,7 @@ export function estanciasPorRecordar(
 /** El texto que el anfitrión pega en Airbnb o WhatsApp. */
 export function mensajeDeRecordatorio(nombre: string, dias: number, enlace: string): string {
   const cuando =
-    dias <= 0 ? "hoy" : dias === 1 ? "mañana" : `en ${dias} días`;
+    dias <= 0 ? "hoy" : dias === 1 ? "mañana" : tx`en ${dias} días`;
   const saludo = nombre.trim() ? `Hola, ${nombre.trim()}.` : "Hola.";
-  return `${saludo} Llegas ${cuando}. Recuerda hacer tu preregistro antes de llegar: ${enlace}. Tarda unos minutos y así la portería te recibe sin esperas.`;
+  return tx`${saludo} Llegas ${cuando}. Recuerda hacer tu preregistro antes de llegar: ${enlace}. Tarda unos minutos y así la portería te recibe sin esperas.`;
 }

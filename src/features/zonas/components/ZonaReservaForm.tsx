@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { elegirDocumento } from "@/shared/services/elegir-archivo";
 import React from "react";
@@ -39,7 +40,7 @@ interface Props {
 */
 export function ZonaReservaForm(props: Props) {
   const { listo } = useParametrosDeLaBase();
-  if (!listo) return <Cargando variante="enLinea" texto="el formulario" />;
+  if (!listo) return <Cargando variante="enLinea" texto={tx("el formulario")} />;
   return <FormularioDeReserva {...props} />;
 }
 
@@ -133,13 +134,13 @@ function FormularioDeReserva({
   */
   const importes = [
     zonaConfig.costoReserva
-      ? `Costo de reserva: ${formatAmount(zonaConfig.costoReserva)} ${moneda}`
+      ? tx`Costo de reserva: ${formatAmount(zonaConfig.costoReserva)} ${moneda}`
       : null,
     zonaConfig.costoLimpieza
-      ? `Costo de limpieza: ${formatAmount(zonaConfig.costoLimpieza)} ${moneda}`
+      ? tx`Costo de limpieza: ${formatAmount(zonaConfig.costoLimpieza)} ${moneda}`
       : null,
     zonaConfig.montoGarantia
-      ? `Monto de garantía: ${formatAmount(zonaConfig.montoGarantia)} ${moneda}`
+      ? tx`Monto de garantía: ${formatAmount(zonaConfig.montoGarantia)} ${moneda}`
       : null,
   ].filter((texto): texto is string => !!texto);
 
@@ -201,7 +202,7 @@ function FormularioDeReserva({
                 color={theme.colors.textSecondary}
               />
               <Text className="text-sm font-semibold text-gray-900">
-                {horaConDuracion || hora || "Sin hora"}
+                {horaConDuracion || hora || tx("Sin hora")}
               </Text>
             </View>
           </View>
@@ -210,14 +211,14 @@ function FormularioDeReserva({
       {guardiaNoPuede ? (
         <View className="rounded-xl px-3 py-2.5" style={{ backgroundColor: theme.colors.warningLight }}>
           <Text className="text-sm text-amber-800">
-            Esta zona es de pago: la portería no puede reservarla. La reserva la hace la vivienda o la administración.
+            {tx("Esta zona es de pago: la portería no puede reservarla. La reserva la hace la vivienda o la administración.")}
           </Text>
         </View>
       ) : null}
       {/* Cuánto tiempo (pedido del cliente, 29/10/2026). */}
       {opcionesDuracion.length > 1 ? (
         <Select
-          label="¿Cuánto tiempo? *"
+          label={tx("¿Cuánto tiempo? *")}
           value={duracion}
           options={opcionesDuracion}
           onChange={(valor) => elegirDuracion(Number(valor))}
@@ -225,11 +226,11 @@ function FormularioDeReserva({
       ) : null}
       {fields.numero && (
         // Sin la ocupación del día no se sabe qué puesto queda libre.
-        <SegunLaCarga estado={estadoPuestos} texto="los puestos libres" forma="lineas" cuantos={1} enLinea>
+        <SegunLaCarga estado={estadoPuestos} texto={tx("los puestos libres")} forma="lineas" cuantos={1} enLinea>
           <SelectField
             control={control}
             name="numero"
-            label={`Elige el N° de ${zona.nombre}`}
+            label={tx`Elige el N° de ${zona.nombre}`}
             options={numbers}
           />
         </SegunLaCarga>
@@ -245,7 +246,7 @@ function FormularioDeReserva({
             en blanco. La etiqueta llego a explicarlo entre parentesis, que es
             la señal de que faltaba una opcion, no una aclaracion.
           */
-          label="¿Cuántas personas van contigo?"
+          label={tx("¿Cuántas personas van contigo?")}
           options={cantidadPersonas}
         />
       )}
@@ -255,7 +256,7 @@ function FormularioDeReserva({
       */}
       {fields.personas && nombresDeMiVivienda.length > 0 ? (
         <View className="gap-1.5">
-          <Text className="text-sm text-gray-500">Suma a quien vive contigo</Text>
+          <Text className="text-sm text-gray-500">{tx("Suma a quien vive contigo")}</Text>
           <View className="flex-row flex-wrap gap-2">
             {nombresDeMiVivienda.map((nombre) => {
               const puesto = asistentes.some((a) => a.nombre === nombre);
@@ -265,7 +266,7 @@ function FormularioDeReserva({
                   onPress={() => sumarAsistente(nombre)}
                   disabled={puesto}
                   accessibilityRole="button"
-                  accessibilityLabel={puesto ? `${nombre}, ya va` : `Sumar a ${nombre}`}
+                  accessibilityLabel={puesto ? tx`${nombre}, ya va` : tx`Sumar a ${nombre}`}
                   aria-disabled={puesto}
                   className="rounded-full px-3 py-1.5"
                   style={{
@@ -284,8 +285,7 @@ function FormularioDeReserva({
       {asistentes.length > 0 && (
         <View className="gap-2">
           <Text className="text-sm text-gray-500">
-            Nombres de los asistentes (opcional - puedes agregarlos ahora o
-            después editando la reserva)
+            {tx("Nombres de los asistentes (opcional - puedes agregarlos ahora o después editando la reserva)")}
           </Text>
           {asistentes.map((_, index) => (
             <View
@@ -311,7 +311,7 @@ function FormularioDeReserva({
                         value={value}
                         options={genteDeMiEstancia}
                         onChange={(nombre) => onChange(String(nombre))}
-                        placeholder={`Asistente ${index + 1}: elige de tu reserva`}
+                        placeholder={tx`Asistente ${index + 1}: elige de tu reserva`}
                         error={fieldState.error?.message}
                       />
                     ) : (
@@ -319,7 +319,7 @@ function FormularioDeReserva({
                         soloLetras
                         value={value}
                         onChangeText={onChange}
-                        placeholder={`Nombre del asistente ${index + 1}${index === 0 ? " (Titular)" : ""}`}
+                        placeholder={tx`Nombre del asistente ${index + 1}${index === 0 ? ` ${tx("(Titular)")}` : ""}`}
                         error={fieldState.error?.message}
                       />
                     )
@@ -351,10 +351,10 @@ function FormularioDeReserva({
         name="comments"
         render={({ field: { value, onChange }, fieldState }) => (
           <Input
-            label={esGuardia ? "Anotaciones (opcional)" : "Comentarios u observaciones (opcional)"}
+            label={esGuardia ? tx("Anotaciones (opcional)") : tx("Comentarios u observaciones (opcional)")}
             value={value || ""}
             onChangeText={onChange}
-            placeholder="Escribe aquí tus comentarios…"
+            placeholder={tx("Escribe aquí tus comentarios…")}
             multiline
             rows={3}
           error={fieldState.error?.message}
@@ -385,9 +385,7 @@ function FormularioDeReserva({
             verificacion automatica contra el banco.
           */}
           <Text className="text-sm leading-5 text-gray-500">
-            El pago se hace fuera de la aplicación. Envía el comprobante por el
-            chat con administración y ellos aprueban la reserva. La garantía se
-            devuelve después del uso, si no hubo daños.
+            {tx("El pago se hace fuera de la aplicación. Envía el comprobante por el chat con administración y ellos aprueban la reserva. La garantía se devuelve después del uso, si no hubo daños.")}
           </Text>
         </View>
       )}
@@ -398,11 +396,11 @@ function FormularioDeReserva({
       */}
       {pideComprobante ? (
         <View className="gap-2 rounded-xl border border-gray-200 p-3">
-          <Text className="text-sm font-bold text-gray-900">Comprobante de pago (opcional)</Text>
+          <Text className="text-sm font-bold text-gray-900">{tx("Comprobante de pago (opcional)")}</Text>
           <Text className="text-xs leading-4 text-gray-500">
             {plazoAdjuntoMinutos > 0
-              ? `Puedes reservar ahora y adjuntarlo después desde «Mis reservas». Tienes ${textoDelPlazo(plazoAdjuntoMinutos)}; si no llega, la reserva se cancela sola.`
-              : "Puedes reservar ahora y adjuntarlo después desde «Mis reservas»."}
+              ? tx`Puedes reservar ahora y adjuntarlo después desde «Mis reservas». Tienes ${textoDelPlazo(plazoAdjuntoMinutos)}; si no llega, la reserva se cancela sola.`
+              : tx("Puedes reservar ahora y adjuntarlo después desde «Mis reservas».")}
           </Text>
           <Button
             size="sm"
@@ -413,7 +411,7 @@ function FormularioDeReserva({
               })
             }
           >
-            {comprobante ? `Cambiar (${comprobante.nombre || "archivo elegido"})` : "Adjuntar comprobante"}
+            {comprobante ? tx`Cambiar (${comprobante.nombre || "archivo elegido"})` : tx("Adjuntar comprobante")}
           </Button>
         </View>
       ) : null}
@@ -444,7 +442,7 @@ function FormularioDeReserva({
               color={theme.colors.textSecondary}
             />
             <Text className="text-sm text-gray-900">
-              Departamento {value}
+              {tx`Departamento ${value}`}
             </Text>
           </View>
         )}
@@ -475,7 +473,7 @@ function FormularioDeReserva({
             <Checkbox
               checked={Boolean(value)}
               onChange={onChange}
-              label="El vecino acepta el reglamento de la zona"
+              label={tx("El vecino acepta el reglamento de la zona")}
             />
           )}
         />
@@ -487,7 +485,7 @@ function FormularioDeReserva({
         }}
       >
         <Text className="text-xs underline" style={{ color: theme.colors.primary }}>
-          Leer el reglamento de {zona.nombre}
+          {tx`Leer el reglamento de ${zona.nombre}`}
         </Text>
       </Pressable>
 
@@ -505,26 +503,26 @@ function FormularioDeReserva({
           style={{ backgroundColor: theme.colors.warningLight }}
         >
           <Text className="text-xs font-bold text-gray-900">
-            Esta reserva la tiene que aprobar la administración
+            {tx("Esta reserva la tiene que aprobar la administración")}
           </Text>
           <Text className="mt-1 text-xs leading-5 text-gray-700">
             {zonaConfig.condicionesAprobacion?.trim()
               ? zonaConfig.condicionesAprobacion
-              : "La administración no ha publicado qué condiciones hay que cumplir. Quedará pendiente hasta que la revisen."}
+              : tx("La administración no ha publicado qué condiciones hay que cumplir. Quedará pendiente hasta que la revisen.")}
           </Text>
         </View>
       )}
       <Modal
         visible={reglamentoAbierto}
         onClose={() => setReglamentoAbierto(false)}
-        title={`Reglamento de ${zona.nombre}`}
+        title={tx`Reglamento de ${zona.nombre}`}
       >
         <View className="gap-3">
           {zonaConfig.reglas?.trim() || !zonaConfig.reglamentoArchivo ? (
             <Text className="text-sm text-gray-700" style={{ lineHeight: 20 }}>
               {zonaConfig.reglas?.trim()
                 ? zonaConfig.reglas
-                : "La administración todavía no ha publicado el reglamento de esta zona."}
+                : tx("La administración todavía no ha publicado el reglamento de esta zona.")}
             </Text>
           ) : null}
           {/* El documento, si lo subió la administración (Para Claude 201). */}
@@ -540,7 +538,7 @@ function FormularioDeReserva({
             <View className="flex-row gap-2">
               <View className="flex-1">
                 <Button variant="secondary" fullWidth onPress={() => setReglamentoAbierto(false)}>
-                  Rechazar
+                  {tx("Rechazar")}
                 </Button>
               </View>
               <View className="flex-1">
@@ -552,7 +550,7 @@ function FormularioDeReserva({
                     submit();
                   }}
                 >
-                  Aceptar y reservar
+                  {tx("Aceptar y reservar")}
                 </Button>
               </View>
             </View>
@@ -572,7 +570,7 @@ function FormularioDeReserva({
         disabled={Boolean(falta) || guardiaNoPuede}
         loading={creandoReserva}
       >
-        Aceptar
+        {tx("Aceptar")}
       </Button>
       {queHace ? (
         <Text className="text-center text-xs text-gray-500">{queHace}</Text>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import type { LibroHuesped } from "../../types";
@@ -18,7 +19,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
     <>
       <View className="p-4 gap-3" style={cardStyle}>
         <Text className="text-base font-bold text-gray-900">
-          📶 Conexión Wi-Fi
+          {tx("📶 Conexión Wi-Fi")}
         </Text>
         {!libro.wifiName && !libro.wifiPassword ? (
           <View
@@ -26,16 +27,16 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             style={{ backgroundColor: theme.colors.bgMuted }}
           >
             <Text className="text-sm text-gray-400">
-              Información de Wi-Fi no disponible por el momento
+              {tx("Información de Wi-Fi no disponible por el momento")}
             </Text>
           </View>
         ) : (
           <View className="gap-2.5">
             {libro.wifiName ? (
-              <CopiarFila label="Nombre de la red" value={libro.wifiName} />
+              <CopiarFila label={tx("Nombre de la red")} value={libro.wifiName} />
             ) : null}
             {libro.wifiPassword ? (
-              <CopiarFila label="Contraseña" value={libro.wifiPassword} mono />
+              <CopiarFila label={tx("Contraseña")} value={libro.wifiPassword} mono />
             ) : null}
             {/* Decia "Red abierta -- no requiere contrasena" siempre que
                 faltara la clave. Pero la clave del wifi se guarda cifrada en
@@ -48,7 +49,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
                 style={{ backgroundColor: theme.colors.bgMuted }}
               >
                 <Text className="text-xs text-gray-400">
-                  La contraseña te la comparte el anfitrión
+                  {tx("La contraseña te la comparte el anfitrión")}
                 </Text>
               </View>
             )}
@@ -58,7 +59,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
 
       <View className="p-4 gap-3" style={cardStyle}>
         <Text className="text-base font-bold text-gray-900">
-          🔑 Acceso al alojamiento
+          {tx("🔑 Acceso al alojamiento")}
         </Text>
         {!libro.doorPassword ? (
           <View
@@ -66,13 +67,12 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             style={{ backgroundColor: theme.colors.bgMuted }}
           >
             <Text className="text-sm text-gray-400">
-              El código de acceso será compartido directamente por el
-              propietario
+              {tx("El código de acceso será compartido directamente por el propietario")}
             </Text>
           </View>
         ) : (
           <CopiarFila
-            label="Código / contraseña de la puerta"
+            label={tx("Código / contraseña de la puerta")}
             value={libro.doorPassword}
             mono
           />
@@ -86,15 +86,14 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             className="text-xs leading-5"
             style={{ color: theme.colors.secondaryDark }}
           >
-            Guarda este código en un lugar seguro. Si tienes dificultades,
-            escríbele al personal de seguridad desde el chat.
+            {tx("Guarda este código en un lugar seguro. Si tienes dificultades, escríbele al personal de seguridad desde el chat.")}
           </Text>
         </View>
       </View>
 
       <View className="p-4 gap-3" style={cardStyle}>
         <Text className="text-base font-bold text-gray-900">
-          📋 Instrucciones del anfitrión
+          {tx("📋 Instrucciones del anfitrión")}
         </Text>
         {!libro.instructions ? (
           <View
@@ -102,7 +101,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             style={{ backgroundColor: theme.colors.bgMuted }}
           >
             <Text className="text-sm text-gray-400">
-              Sin instrucciones adicionales
+              {tx("Sin instrucciones adicionales")}
             </Text>
           </View>
         ) : (
@@ -123,14 +122,14 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
 
       <View className="p-4 gap-3" style={cardStyle}>
         <Text className="text-base font-bold text-gray-900">
-          💛 Notas y recomendaciones
+          {tx("💛 Notas y recomendaciones")}
         </Text>
         {!libro.notes ? (
           <View
             className="items-center p-3 rounded-xl"
             style={{ backgroundColor: theme.colors.bgMuted }}
           >
-            <Text className="text-sm text-gray-400">Sin notas adicionales</Text>
+            <Text className="text-sm text-gray-400">{tx("Sin notas adicionales")}</Text>
           </View>
         ) : (
           <View
@@ -152,7 +151,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
         <View className="flex-row gap-2 items-center justify-center mt-2.5">
           <Text style={{ fontSize: 14 }}>🏡</Text>
           <Text className="text-xs text-gray-400">
-            Esperamos que disfrutes tu estadía — ¡haz de este espacio tu hogar!
+            {tx("Esperamos que disfrutes tu estadía — ¡haz de este espacio tu hogar!")}
           </Text>
         </View>
       </View>
@@ -164,11 +163,10 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
         <Text style={{ fontSize: 18 }}>🆘</Text>
         <View className="flex-1">
           <Text className="text-sm font-semibold text-gray-900">
-            ¿Necesitas ayuda durante tu estadía?
+            {tx("¿Necesitas ayuda durante tu estadía?")}
           </Text>
           <Text className="text-xs text-gray-500 mt-0.5 leading-5">
-            Escríbele al personal de seguridad o a la administración desde el
-            botón de chat. Estamos aquí para que todo sea cálido y sencillo.
+            {tx("Escríbele al personal de seguridad o a la administración desde el botón de chat. Estamos aquí para que todo sea cálido y sencillo.")}
           </Text>
         </View>
       </View>

@@ -55,7 +55,14 @@ function archivos(directorio, acumulado = []) {
   return acumulado;
 }
 
-const revisados = [...MIRAR.flatMap((d) => archivos(d)), ...SUELTOS];
+/*
+  Los catálogos de idiomas (01/12/2026): sus claves son el texto de la base
+  copiado letra por letra --así se encuentra la traducción--, y los textos
+  legales guardados allí dicen «VeciYo». Si se corrigen en la base, la clave se
+  corrige sola al volver a sacarlas.
+*/
+const CATALOGO = /[\\/]idioma[\\/](catalogos[\\/])?(claves|en)\.[a-z]+\.json$/;
+const revisados = [...MIRAR.flatMap((d) => archivos(d)), ...SUELTOS].filter((r) => !CATALOGO.test(r));
 const otros = [];
 
 for (const ruta of revisados) {

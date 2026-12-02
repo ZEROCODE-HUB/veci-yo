@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -45,42 +46,42 @@ export function EditarMiReserva({ reserva, tope, onClose }: Props) {
       }),
     onSuccess: () => {
       void cliente.invalidateQueries({ queryKey: ["zonas"] });
-      addToast("Reserva actualizada", "success");
+      addToast(tx("Reserva actualizada"), "success");
       onClose();
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo cambiar la reserva"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo cambiar la reserva")), "error"),
   });
 
   const maximo = tope > 0 ? tope : Math.max(personas, 10);
   const opciones = Array.from({ length: maximo }, (_, i) => ({
     value: i + 1,
-    label: i === 0 ? "Solo yo" : `${i + 1} personas, contigo`,
+    label: i === 0 ? tx("Solo yo") : tx`${i + 1} personas, contigo`,
   }));
   const horarioMal = !desde || !hasta || desde >= hasta;
 
   return (
-    <Modal visible={Boolean(reserva)} onClose={onClose} title="Editar mi reserva">
+    <Modal visible={Boolean(reserva)} onClose={onClose} title={tx("Editar mi reserva")}>
       <View className="gap-3">
         <Text className="text-sm text-gray-600">
           {reserva?.nombre} · {reserva?.fecha}
         </Text>
         <View className="flex-row gap-2.5">
           <View className="flex-1">
-            <CampoHora label="Desde *" paso={30} value={desde} onChange={setDesde} />
+            <CampoHora label={tx("Desde *")} paso={30} value={desde} onChange={setDesde} />
           </View>
           <View className="flex-1">
-            <CampoHora label="Hasta *" paso={30} value={hasta} onChange={setHasta} />
+            <CampoHora label={tx("Hasta *")} paso={30} value={hasta} onChange={setHasta} />
           </View>
         </View>
         <Select
-          label="¿Cuántas personas van? *"
+          label={tx("¿Cuántas personas van? *")}
           value={personas}
           options={opciones}
           onChange={(v) => setPersonas(Number(v))}
         />
-        {horarioMal ? <Text className="text-xs text-danger">La hora de fin tiene que ser después de la de inicio.</Text> : null}
+        {horarioMal ? <Text className="text-xs text-danger">{tx("La hora de fin tiene que ser después de la de inicio.")}</Text> : null}
         <Button fullWidth loading={guardar.isPending} disabled={horarioMal || guardar.isPending} onPress={() => guardar.mutate()}>
-          Guardar cambios
+          {tx("Guardar cambios")}
         </Button>
       </View>
     </Modal>

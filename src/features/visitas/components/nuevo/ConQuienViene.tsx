@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { EtiquetaDelCampo } from "@/shared/components/ui/EtiquetaDelCampo";
@@ -34,25 +35,25 @@ export function ConQuienViene({
 }) {
   return (
     <View className="gap-1.5">
-      <EtiquetaDelCampo label="¿Con quién viene? *" />
+      <EtiquetaDelCampo label={tx("¿Con quién viene? *")} />
       <View className="flex-row flex-wrap gap-1.5">
         {adultos.map((adulto) => (
           <Opcion
             key={adulto.valor}
             nombre={adulto.nombre}
-            etiqueta={`Viene con ${adulto.nombre}`}
+            etiqueta={tx`Viene con ${adulto.nombre}`}
             marcado={adulto.valor === elegido}
             onPress={() => onElegir(adulto.valor)}
           />
         ))}
       </View>
-      <EtiquetaDelCampo label="Y es su… *" />
+      <EtiquetaDelCampo label={tx("Y es su… *")} />
       <View className="flex-row flex-wrap gap-1.5">
         {PARENTESCOS.map((p) => (
           <Opcion
             key={p.valor}
             nombre={p.nombre}
-            etiqueta={`Es su ${p.nombre.toLowerCase()}`}
+            etiqueta={tx`Es su ${p.nombre.toLowerCase()}`}
             marcado={p.valor === parentesco}
             onPress={() => onParentesco(p.valor)}
           />

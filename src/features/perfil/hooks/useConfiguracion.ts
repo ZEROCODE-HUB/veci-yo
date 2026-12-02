@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores/ui-store";
@@ -18,7 +19,7 @@ import {
  * avisa. Una caja que guarda al salir del campo, no.
  */
 const ETIQUETAS: Record<string, string> = {
-  codigoPais: "Código del país",
+  codigoPais: tx("Código del país"),
   telefono: "Teléfono",
   telefonoAlt: "Teléfono alternativo",
   correoAlt: "Correo alternativo",
@@ -93,10 +94,10 @@ export function useConfiguracion() {
       }
       addToast(
         /correo_alt_valido/.test(e?.message ?? "")
-          ? "El correo alternativo no parece válido"
+          ? tx("El correo alternativo no parece válido")
           : /contacto_alt_completo/.test(e?.message ?? "")
-            ? "Indica un teléfono o un correo alternativo"
-            : mensajeDeError(e, "No se pudo guardar la preferencia"),
+            ? tx("Indica un teléfono o un correo alternativo")
+            : mensajeDeError(e, tx("No se pudo guardar la preferencia")),
         "error",
       );
     },
@@ -107,15 +108,15 @@ export function useConfiguracion() {
     mutationFn: (cambios: Partial<Preferencias>) => guardarPreferencias(cambios),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["preferencias"] });
-      addToast("Información de contacto guardada", "success");
+      addToast(tx("Información de contacto guardada"), "success");
     },
     onError: (e: Error) =>
       addToast(
         /correo_alt_valido/.test(e?.message ?? "")
-          ? "El correo alternativo no parece válido"
+          ? tx("El correo alternativo no parece válido")
           : /contacto_alt_completo/.test(e?.message ?? "")
-            ? "Indica un teléfono o un correo alternativo"
-            : mensajeDeError(e, "No se pudo guardar"),
+            ? tx("Indica un teléfono o un correo alternativo")
+            : mensajeDeError(e, tx("No se pudo guardar")),
         "error",
       ),
   });
@@ -167,26 +168,26 @@ export function useConfiguracion() {
   const errorDe = (campo: keyof Preferencias, valor: string): string => {
     const limpio = valor.trim();
     // El teléfono propio lo pide el registro: no se puede dejar vacío.
-    if (limpio === "") return campo === "telefono" ? "Escribe tu número de teléfono." : "";
+    if (limpio === "") return campo === "telefono" ? tx("Escribe tu número de teléfono.") : "";
     if (campo === "telefono" || campo === "telefonoAlt") {
       /*
         Sin los largos de la base no hay contra qué comprobarlo, y guardar sin
         comprobar es lo que este chequeo vino a evitar: se pide repetir.
       */
       if (!parametros.listo) {
-        return "Todavía no se puede comprobar el teléfono. Inténtalo en un momento.";
+        return tx("Todavía no se puede comprobar el teléfono. Inténtalo en un momento.");
       }
       const min = parametros.numero("telefono_largo_minimo");
       const max = parametros.numero("telefono_largo_maximo");
       const cifras = limpio.replace(/\D/g, "");
       return cifras.length >= min && cifras.length <= max
         ? ""
-        : `Revisa el teléfono: tiene que tener entre ${min} y ${max} cifras.`;
+        : tx`Revisa el teléfono: tiene que tener entre ${min} y ${max} cifras.`;
     }
     if (campo === "correoAlt") {
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpio)
         ? ""
-        : "El correo alternativo no parece válido.";
+        : tx("El correo alternativo no parece válido.");
     }
     return "";
   };
@@ -269,8 +270,8 @@ export function useConfiguracion() {
       }
       if (form.usarContactoAlt && !data.usarContactoAlt) {
         if (!form.telefonoAlt.trim() && !form.correoAlt.trim()) {
-          setErrores({ telefonoAlt: "Indica un teléfono o un correo alternativo." });
-          addToast("Indica un teléfono o un correo alternativo", "error");
+          setErrores({ telefonoAlt: tx("Indica un teléfono o un correo alternativo.") });
+          addToast(tx("Indica un teléfono o un correo alternativo"), "error");
           return;
         }
         cambios.usarContactoAlt = true;

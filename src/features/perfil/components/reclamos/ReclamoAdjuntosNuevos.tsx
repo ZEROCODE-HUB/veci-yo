@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
@@ -32,7 +33,7 @@ export function ReclamoAdjuntosNuevos({
   return (
     <View className="gap-2">
       <Text className="text-sm font-semibold text-gray-900">
-        Adjuntos (opcional)
+        {tx("Adjuntos (opcional)")}
       </Text>
 
       <View className="flex-row gap-2">
@@ -43,7 +44,7 @@ export function ReclamoAdjuntosNuevos({
             disabled={deshabilitado}
             onPress={onAgregarDocumento}
           >
-            Documento
+            {tx("Documento")}
           </Button>
         </View>
         <View className="flex-1">
@@ -53,7 +54,7 @@ export function ReclamoAdjuntosNuevos({
             disabled={deshabilitado}
             onPress={onAgregarImagen}
           >
-            Imagen
+            {tx("Imagen")}
           </Button>
         </View>
       </View>
@@ -70,7 +71,7 @@ export function ReclamoAdjuntosNuevos({
             {archivo.nombre}
           </Text>
           <Pressable
-            accessibilityLabel="Quitar este adjunto"
+            accessibilityLabel={tx("Quitar este adjunto")}
             onPress={() => onQuitar(indice)}
             disabled={deshabilitado}
             hitSlop={8}

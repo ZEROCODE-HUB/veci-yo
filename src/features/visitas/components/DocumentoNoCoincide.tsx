@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
@@ -43,7 +44,7 @@ export function DocumentoNoCoincide({ nombre, motivo, onVolverAEscanear, onAprob
   return (
     <View className="gap-3 rounded-xl p-3" style={{ backgroundColor: theme.colors.badgeRedBg }}>
       <Text className="text-sm font-bold" style={{ color: theme.colors.badgeRedText }}>
-        El documento no coincide
+        {tx("El documento no coincide")}
       </Text>
       <Text className="text-xs" style={{ color: theme.colors.badgeRedText }}>
         {motivo}
@@ -57,16 +58,16 @@ export function DocumentoNoCoincide({ nombre, motivo, onVolverAEscanear, onAprob
       {confirmando ? (
         <View key="confirmar" className="gap-2">
           <Text className="text-xs font-semibold" style={{ color: theme.colors.badgeRedText }}>
-            {`⚠️ Vas a dejar entrar a ${nombre} sin que su documento coincida con lo que registró. Quedará anotado que lo aprobaste tú, con la fecha, la hora y el motivo.`}
+            {tx`⚠️ Vas a dejar entrar a ${nombre} sin que su documento coincida con lo que registró. Quedará anotado que lo aprobaste tú, con la fecha, la hora y el motivo.`}
           </Text>
           <Input
-            label="Motivo *"
+            label={tx("Motivo *")}
             value={razon}
             onChangeText={setRazon}
-            placeholder="Por ejemplo: el documento está gastado y no se lee"
+            placeholder={tx("Por ejemplo: el documento está gastado y no se lee")}
             multiline
             rows={2}
-            error={razon.length > 0 && !razonValida ? "Escribe el motivo" : undefined}
+            error={razon.length > 0 && !razonValida ? tx("Escribe el motivo") : undefined}
           />
           <Button
             variant="danger"
@@ -75,20 +76,20 @@ export function DocumentoNoCoincide({ nombre, motivo, onVolverAEscanear, onAprob
             loading={aprobando}
             disabled={!razonValida}
           >
-            Sí, aprobar a mano
+            {tx("Sí, aprobar a mano")}
           </Button>
           <Button variant="secondary" fullWidth onPress={() => setConfirmando(false)}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       ) : (
         <View key="opciones" className="gap-2">
           <Button fullWidth onPress={onVolverAEscanear}>
-            Volver a escanear
+            {tx("Volver a escanear")}
           </Button>
           {onAprobarAMano ? (
             <Button variant="secondary" fullWidth onPress={() => setConfirmando(true)}>
-              Aprobar a mano
+              {tx("Aprobar a mano")}
             </Button>
           ) : null}
         </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Columnas } from "@/shared/types";
 import { desdeLaBase, formatDate } from "@/shared/utils";
@@ -274,7 +275,7 @@ export async function cambiarPermisoDeVisitas(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar eso de esta persona.");
+    throw new Error(tx("No tienes permiso para cambiar eso de esta persona."));
   }
 }
 
@@ -298,7 +299,7 @@ export async function cambiarVisibilidad(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar lo que se ve de esa persona.");
+    throw new Error(tx("No tienes permiso para cambiar lo que se ve de esa persona."));
   }
 }
 
@@ -324,7 +325,7 @@ export async function quitarDeLaVivienda(membresiaId: string): Promise<void> {
     de baja» y la persona seguía ahí (13/10/2026).
   */
   if (!data?.length) {
-    throw new Error("No tienes permiso para dar de baja a esa persona.");
+    throw new Error(tx("No tienes permiso para dar de baja a esa persona."));
   }
 }
 
@@ -352,7 +353,7 @@ export async function guardarContactoDeEmergencia(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar el contacto de esa persona.");
+    throw new Error(tx("No tienes permiso para cambiar el contacto de esa persona."));
   }
 }
 

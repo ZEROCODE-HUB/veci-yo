@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -45,12 +46,10 @@ export function AdministradorCanalesScreen() {
       <ScrollView contentContainerClassName="p-4 gap-3">
         <View>
           <Text className="text-lg font-bold text-gray-900">
-            Canales del chat
+            {tx("Canales del chat")}
           </Text>
           <Text className="mt-1 text-xs leading-5 text-gray-500">
-            Quién entra en cada canal lo decide el rol. No hay que añadir a
-            nadie: quien llega al edificio con ese rol aparece, y quien se va
-            deja de aparecer.
+            {tx("Quién entra en cada canal lo decide el rol. No hay que añadir a nadie: quien llega al edificio con ese rol aparece, y quien se va deja de aparecer.")}
           </Text>
         </View>
 
@@ -60,20 +59,18 @@ export function AdministradorCanalesScreen() {
         */}
         {chatEntreVecinos.fallo ? (
           <ErrorAlCargar
-            texto="el ajuste del chat entre vecinos"
+            texto={tx("el ajuste del chat entre vecinos")}
             reintentar={chatEntreVecinos.reintentar}
             enLinea
           />
         ) : (
           <PermisoConInterruptor
             seccion="Chat entre vecinos"
-            etiqueta="Los vecinos pueden escribir en los canales"
+            etiqueta={tx("Los vecinos pueden escribir en los canales")}
             ayuda={{
-              titulo: "Chat entre vecinos",
+              titulo: tx("Chat entre vecinos"),
               descripcion:
-                "Si está desactivado, en los canales solo escribe la administración y los vecinos " +
-                "leen. Viene desactivado. El chat de cada vivienda con la portería y con la " +
-                "administración funciona igual.",
+                tx("Si está desactivado, en los canales solo escribe la administración y los vecinos leen. Viene desactivado. El chat de cada vivienda con la portería y con la administración funciona igual."),
             }}
             valor={chatEntreVecinos.activo}
             onCambiar={chatEntreVecinos.setActivo}
@@ -82,16 +79,16 @@ export function AdministradorCanalesScreen() {
         )}
 
         <Button variant="primary" fullWidth onPress={() => abrir(null)}>
-          + Nuevo canal
+          {tx("+ Nuevo canal")}
         </Button>
 
         {cargando ? (
-          <Cargando variante="enLinea" texto="los canales" />
+          <Cargando variante="enLinea" texto={tx("los canales")} />
         ) : estado.fallo ? (
-          <ErrorAlCargar texto="los canales" reintentar={estado.reintentar} enLinea />
+          <ErrorAlCargar texto={tx("los canales")} reintentar={estado.reintentar} enLinea />
         ) : canales.length === 0 ? (
           <Text className="py-6 text-center text-sm text-gray-500">
-            Este edificio no tiene canales todavía.
+            {tx("Este edificio no tiene canales todavía.")}
           </Text>
         ) : (
           canales.map((canal) => (
@@ -114,14 +111,14 @@ export function AdministradorCanalesScreen() {
                     style={{ backgroundColor: theme.colors.borderLight }}
                   >
                     <Text className="text-2xs font-semibold text-gray-500">
-                      Archivado
+                      {tx("Archivado")}
                     </Text>
                   </View>
                 )}
               </View>
 
               <Text className="text-xs text-gray-500">
-                {nombresDeRoles(canal) || "Sin roles"}
+                {nombresDeRoles(canal) || tx("Sin roles")}
               </Text>
 
               <Text className="text-xs text-gray-400">
@@ -130,29 +127,29 @@ export function AdministradorCanalesScreen() {
                   ciegas: «corresidente» puede ser una persona o ciento.
                 */}
                 {canal.personas === 1
-                  ? "1 persona"
+                  ? tx("1 persona")
                   : `${canal.personas} personas`}
               </Text>
 
               <View className="flex-row justify-end gap-3">
                 {!canal.archivado && (
                   <Pressable
-                    accessibilityLabel={`Editar ${canal.nombre}`}
+                    accessibilityLabel={tx`Editar ${canal.nombre}`}
                     onPress={() => abrir(canal)}
                   >
                     <Text
                       className="text-xs font-semibold"
                       style={{ color: theme.colors.primary }}
                     >
-                      Editar
+                      {tx("Editar")}
                     </Text>
                   </Pressable>
                 )}
                 <Pressable
                   accessibilityLabel={
                     canal.archivado
-                      ? `Recuperar ${canal.nombre}`
-                      : `Archivar ${canal.nombre}`
+                      ? tx`Recuperar ${canal.nombre}`
+                      : tx`Archivar ${canal.nombre}`
                   }
                   // Un segundo toque mientras se guarda lo deshacía (13/11/2026).
                   disabled={archivando === canal.id}
@@ -162,7 +159,7 @@ export function AdministradorCanalesScreen() {
                   className="flex-row items-center gap-1"
                 >
                   {archivando === canal.id ? (
-                    <Cargando variante="control" texto="el canal" />
+                    <Cargando variante="control" texto={tx("el canal")} />
                   ) : null}
                   <Text
                     className="text-xs font-semibold"
@@ -172,7 +169,7 @@ export function AdministradorCanalesScreen() {
                         : theme.colors.danger,
                     }}
                   >
-                    {canal.archivado ? "Recuperar" : "Archivar"}
+                    {canal.archivado ? tx("Recuperar") : tx("Archivar")}
                   </Text>
                 </Pressable>
               </View>
@@ -184,7 +181,7 @@ export function AdministradorCanalesScreen() {
       <Modal
         visible={abierto}
         onClose={() => setAbierto(false)}
-        title={editando ? "Editar canal" : "Nuevo canal"}
+        title={editando ? tx("Editar canal") : tx("Nuevo canal")}
       >
         <CanalForm
           editando={editando}

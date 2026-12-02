@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/shared/services/supabase";
@@ -50,7 +51,7 @@ export function useMonedas(actual?: string | null) {
       monedas: ofrecidas,
       opciones: ofrecidas.map((m) => ({
         value: m.codigo,
-        label: `${m.codigo} · ${m.nombre}${m.activa ? "" : " (ya no se ofrece)"}`,
+        label: `${m.codigo} · ${m.nombre}${m.activa ? "" : tx(" (ya no se ofrece)")}`,
       })),
     };
   }, [data, actual]);

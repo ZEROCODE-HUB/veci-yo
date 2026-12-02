@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, Text, Pressable } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
 import { theme } from "@/config";
@@ -77,10 +78,10 @@ export function CuadroHonorScreen() {
             administración (17/11/2026). A los demás no se les pinta ni el
             hueco: lo decide la base, que tampoco se la daría.
           */}
-          <SegunLaCarga estado={cargaPermisoRecaudacion} texto="la recaudación" forma="tarjetas" cuantos={1} enLinea>
+          <SegunLaCarga estado={cargaPermisoRecaudacion} texto={tx("la recaudación")} forma="tarjetas" cuantos={1} enLinea>
             {puedeVerRecaudacion ? (
               <>
-                <SegunLaCarga estado={cargaCarrusel} texto="las cuotas" forma="tarjetas" cuantos={1} enLinea>
+                <SegunLaCarga estado={cargaCarrusel} texto={tx("las cuotas")} forma="tarjetas" cuantos={1} enLinea>
                   <CarruselCuotas historial={cuotas} />
                 </SegunLaCarga>
                 {/*
@@ -88,7 +89,7 @@ export function CuadroHonorScreen() {
                   lista saltaba de «solo el porcentaje» a lo publicado
                   (13/11/2026).
                 */}
-                <SegunLaCarga estado={cargaEstadoCuotas} texto="el estado de las cuotas" forma="lineas" enLinea>
+                <SegunLaCarga estado={cargaEstadoCuotas} texto={tx("el estado de las cuotas")} forma="lineas" enLinea>
                   <EstadoDeCuotas
                     miCuota={miCuota}
                     detalle={detalleCuotas}
@@ -105,13 +106,13 @@ export function CuadroHonorScreen() {
               accessibilityRole="progressbar"
               aria-busy
               role="status"
-              accessibilityLabel="Cargando tu reconocimiento"
+              accessibilityLabel={tx("Cargando tu reconocimiento")}
             >
               <Bloque ancho="100%" alto={48} redondo={24} />
             </View>
           ) : null}
           {puedeParticipar && cargaGratitud.fallo ? (
-            <ErrorAlCargar texto="tu reconocimiento" reintentar={cargaGratitud.reintentar} enLinea />
+            <ErrorAlCargar texto={tx("tu reconocimiento")} reintentar={cargaGratitud.reintentar} enLinea />
           ) : null}
 
           {puedeParticipar && gratitudSabida && yaDioEsteMes && (
@@ -122,8 +123,8 @@ export function CuadroHonorScreen() {
               {/* En gris, con la cuenta atrás (16/10/2026). */}
               <Text className="text-sm font-semibold text-gray-500 text-center">
                 {diasParaGratitud === 1
-                  ? "Mañana podrás dar un nuevo reconocimiento"
-                  : `En ${diasParaGratitud} días podrás dar un nuevo reconocimiento`}
+                  ? tx("Mañana podrás dar un nuevo reconocimiento")
+                  : tx`En ${diasParaGratitud} días podrás dar un nuevo reconocimiento`}
               </Text>
             </View>
           )}
@@ -135,7 +136,7 @@ export function CuadroHonorScreen() {
             >
               <Text style={{ fontSize: 18 }}>🎁</Text>
               <Text className="text-base font-semibold text-white">
-                Gratitud
+                {tx("Gratitud")}
               </Text>
             </Pressable>
           )}
@@ -154,7 +155,7 @@ export function CuadroHonorScreen() {
           </View>
 
           {/* La lista se quedaba en blanco mientras cargaba (13/11/2026). */}
-          <SegunLaCarga estado={carga} texto="el cuadro de honor" forma="lista" enLinea>
+          <SegunLaCarga estado={carga} texto={tx("el cuadro de honor")} forma="lista" enLinea>
             {filtered.map((departamento) => (
               <DepartamentoHonorCard
                 key={departamento.id}
@@ -173,8 +174,8 @@ export function CuadroHonorScreen() {
           {/* El huésped llega aquí solo por un enlace viejo (17/11/2026). */}
           <Text className="text-base text-gray-500 text-center">
             {esHuesped
-              ? "El Cuadro de Honor es solo para los vecinos del edificio."
-              : "El Guardia de Seguridad no tiene acceso al Cuadro de Honor."}
+              ? tx("El Cuadro de Honor es solo para los vecinos del edificio.")
+              : tx("El Guardia de Seguridad no tiene acceso al Cuadro de Honor.")}
           </Text>
         </View>
       )}

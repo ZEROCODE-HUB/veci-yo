@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useRef, useState } from "react";
 import { Text, View } from "react-native";
@@ -40,10 +41,10 @@ const POCO_TEXTO = 40;
 const LADOS = 2;
 
 const QUE_COINCIDIO: Record<FormaDeEscaneo, string> = {
-  codigo: "el código de barras del documento trae el número registrado",
-  mrz: "la zona de lectura del documento trae el número registrado",
-  numero: "el número del documento coincide con el registrado",
-  nombre: "el nombre del documento coincide con el registrado",
+  codigo: tx("el código de barras del documento trae el número registrado"),
+  mrz: tx("la zona de lectura del documento trae el número registrado"),
+  numero: tx("el número del documento coincide con el registrado"),
+  nombre: tx("el nombre del documento coincide con el registrado"),
 };
 
 /**
@@ -113,10 +114,10 @@ export function ConfirmarIdentidad({
         setPaso("listo");
         return;
       }
-      setMotivoDelFallo("La base no lo dio por validado. Vuelve a escanear o apruébalo a mano.");
+      setMotivoDelFallo(tx("La base no lo dio por validado. Vuelve a escanear o apruébalo a mano."));
     } catch (e) {
-      anotarError("escaneo: anotar la verificación", e);
-      setMotivoDelFallo(mensajeDeError(e, "No se pudo anotar. Vuelve a intentarlo."));
+      anotarError(tx("escaneo: anotar la verificación"), e);
+      setMotivoDelFallo(mensajeDeError(e, tx("No se pudo anotar. Vuelve a intentarlo.")));
     }
     setPendiente(null);
     setResultado("sin_coincidencia");
@@ -140,12 +141,12 @@ export function ConfirmarIdentidad({
     codigosVistos.current.add(data);
     const comparado = compararCodigo(tipo, data, ficha);
     // Sin el contenido: es un documento de identidad.
-    anotarEnLaBase("rastro", `escaneo: código ${comparado}`, `${tipo}, ${data.length} caracteres`);
+    anotarEnLaBase("rastro", tx`escaneo: código ${comparado}`, `${tipo}, ${data.length} caracteres`);
     if (comparado === "coincide") {
       void validar("codigo");
     } else if (comparado === "otro_numero") {
       setAviso(
-        `El código del reverso trae otro número: no es el documento que registró ${nombre}. Compruébalo antes de dejarle entrar.`,
+        tx`El código del reverso trae otro número: no es el documento que registró ${nombre}. Compruébalo antes de dejarle entrar.`,
       );
     }
   };
@@ -160,7 +161,7 @@ export function ConfirmarIdentidad({
         leerTextoDelDocumento(uri),
         new Promise<string>((_, rechazar) =>
           setTimeout(
-            () => rechazar(new Error("La lectura tardó demasiado. Vuelve a escanear o apruébalo a mano.")),
+            () => rechazar(new Error(tx("La lectura tardó demasiado. Vuelve a escanear o apruébalo a mano."))),
             20_000,
           ),
         ),
@@ -189,16 +190,16 @@ export function ConfirmarIdentidad({
       );
       setMotivoDelFallo(
         largo === 0
-          ? "No se leyó ningún texto en la foto. Pon el documento dentro del marco, de cerca y con buena luz."
+          ? tx("No se leyó ningún texto en la foto. Pon el documento dentro del marco, de cerca y con buena luz.")
           : largo < POCO_TEXTO
-          ? "Se leyó muy poco texto: el documento estaba lejos, oscuro o movido. Acércalo hasta que llene el marco, enciende la linterna si hace falta y evita los reflejos."
+          ? tx("Se leyó muy poco texto: el documento estaba lejos, oscuro o movido. Acércalo hasta que llene el marco, enciende la linterna si hace falta y evita los reflejos.")
           : "",
       );
       setResultado("sin_coincidencia");
     } catch (e) {
-      anotarError("escaneo: leer el documento", e);
+      anotarError(tx("escaneo: leer el documento"), e);
       // Con sus salidas --volver a escanear, aprobar a mano--, no solo un aviso.
-      setMotivoDelFallo(mensajeDeError(e, "No se pudo leer el documento."));
+      setMotivoDelFallo(mensajeDeError(e, tx("No se pudo leer el documento.")));
       setResultado("sin_coincidencia");
     } finally {
       // La foto de un documento ajeno no se queda en el teléfono de la portería.
@@ -211,10 +212,10 @@ export function ConfirmarIdentidad({
     return (
       <View className="gap-3 rounded-xl p-3" style={{ backgroundColor: theme.colors.badgeRedBg }}>
         <Text className="text-sm font-bold" style={{ color: theme.colors.badgeRedText }}>
-          No es la misma persona: no la dejes entrar.
+          {tx("No es la misma persona: no la dejes entrar.")}
         </Text>
         <Button variant="secondary" fullWidth onPress={empezarDeNuevo}>
-          Volver a empezar
+          {tx("Volver a empezar")}
         </Button>
       </View>
     );
@@ -224,8 +225,8 @@ export function ConfirmarIdentidad({
     return (
       <Text className="text-xs font-semibold text-green-700">
         {aprobadoAMano || resultado === null || resultado === "sin_coincidencia"
-          ? "✓ Aprobado a mano. Quedó anotado que lo aprobaste tú, y por qué."
-          : `✓ Misma persona, y ${QUE_COINCIDIO[resultado]}. Validado.`}
+          ? tx("✓ Aprobado a mano. Quedó anotado que lo aprobaste tú, y por qué.")
+          : tx`✓ Misma persona, y ${QUE_COINCIDIO[resultado]}. Validado.`}
       </Text>
     );
   }
@@ -237,32 +238,31 @@ export function ConfirmarIdentidad({
       {paso === "persona" || paso === "guardando" ? (
         <View className="gap-2">
           <Text className="text-xs font-semibold text-gray-500">
-            2. ¿LA PERSONA QUE TIENES EN FRENTE ES LA MISMA DEL DOCUMENTO?
+            {tx("2. ¿LA PERSONA QUE TIENES EN FRENTE ES LA MISMA DEL DOCUMENTO?")}
           </Text>
           <Text className="text-sm text-gray-700">
             {pendiente?.tipo === "a_mano"
-              ? `Vas a aprobar a mano a ${nombre}. Mira el documento que tiene en la mano y su cara.`
-              : `El documento coincide con lo que registró ${nombre}. Mira ahora su cara y la del documento.`}
+              ? tx`Vas a aprobar a mano a ${nombre}. Mira el documento que tiene en la mano y su cara.`
+              : tx`El documento coincide con lo que registró ${nombre}. Mira ahora su cara y la del documento.`}
           </Text>
           <View className="flex-row gap-2">
             <View className="flex-1">
               <Button fullWidth loading={paso === "guardando"} onPress={() => void confirmar()}>
-                Sí, es la misma
+                {tx("Sí, es la misma")}
               </Button>
             </View>
             <View className="flex-1">
               <Button variant="danger" fullWidth disabled={paso === "guardando"} onPress={() => setPaso("no_es")}>
-                No es
+                {tx("No es")}
               </Button>
             </View>
           </View>
         </View>
       ) : (
         <View className="gap-2">
-          <Text className="text-xs font-semibold text-gray-500">1. ESCANEA SU DOCUMENTO</Text>
+          <Text className="text-xs font-semibold text-gray-500">{tx("1. ESCANEA SU DOCUMENTO")}</Text>
           <Text className="text-sm text-gray-700">
-            Empieza por el reverso: si tiene código de barras, se lee solo. Si no, pon el documento
-            dentro del marco y pulsa Escanear. La foto no se guarda ni se sube.
+            {tx("Empieza por el reverso: si tiene código de barras, se lee solo. Si no, pon el documento dentro del marco y pulsa Escanear. La foto no se guarda ni se sube.")}
           </Text>
           {/*
             Sin miniatura de lo escaneado: no se guarda, y dibujar la foto
@@ -270,17 +270,17 @@ export function ConfirmarIdentidad({
           */}
           <Text className="text-xs text-gray-500">
             {veces === 0
-              ? "Todavía no has escaneado."
+              ? tx("Todavía no has escaneado.")
               : veces === 1
-                ? "Escaneaste un lado."
+                ? tx("Escaneaste un lado.")
                 : veces === LADOS
-                  ? "Escaneaste los dos lados."
-                  : `Escaneaste ${veces} veces: se comparan las dos últimas.`}
+                  ? tx("Escaneaste los dos lados.")
+                  : tx`Escaneaste ${veces} veces: se comparan las dos últimas.`}
           </Text>
           {resultado === "sin_coincidencia" && !leyendo ? (
             <DocumentoNoCoincide
               nombre={nombre}
-              motivo={motivoDelFallo || `En lo escaneado no está el número ni el nombre que registró ${nombre}.`}
+              motivo={motivoDelFallo || tx`En lo escaneado no está el número ni el nombre que registró ${nombre}.`}
               onVolverAEscanear={() => {
                 setMotivoDelFallo("");
                 setResultado(null);
@@ -300,10 +300,10 @@ export function ConfirmarIdentidad({
               alFallar={(reintentar) => (
                 <View className="gap-2">
                   <Text className="text-xs text-red-600 text-center">
-                    La cámara falló. Ya quedó anotado para revisarlo.
+                    {tx("La cámara falló. Ya quedó anotado para revisarlo.")}
                   </Text>
                   <Button variant="secondary" fullWidth onPress={reintentar}>
-                    Volver a intentarlo
+                    {tx("Volver a intentarlo")}
                   </Button>
                 </View>
               )}
@@ -311,10 +311,10 @@ export function ConfirmarIdentidad({
               <CamaraDelDocumento
                 etiqueta={
                   veces === 0
-                    ? "📷 Escanear el documento"
+                    ? tx("📷 Escanear el documento")
                     : veces === 1
-                      ? "📷 Escanear el otro lado"
-                      : "📷 Escanear otra vez"
+                      ? tx("📷 Escanear el otro lado")
+                      : tx("📷 Escanear otra vez")
                 }
                 ocupado={leyendo}
                 onFoto={leerFoto}
@@ -324,7 +324,7 @@ export function ConfirmarIdentidad({
             </ErrorBoundary>
           )}
           {leyendo ? (
-            <Text className="text-xs text-gray-500 text-center">Leyendo el documento…</Text>
+            <Text className="text-xs text-gray-500 text-center">{tx("Leyendo el documento…")}</Text>
           ) : null}
         </View>
       )}

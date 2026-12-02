@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { ESTADO_UNIDAD } from "@/shared/constants";
 import { Controller, useForm } from "react-hook-form";
@@ -118,7 +119,7 @@ export function UnidadFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? "Editar departamento" : "Agregar departamento"}
+      title={editing ? tx("Editar departamento") : tx("Agregar departamento")}
     >
       <View className="gap-3">
         <Controller
@@ -126,7 +127,7 @@ export function UnidadFormModal({
           name="codigo"
           render={({ field, fieldState }) => (
             <Input
-              label="Código *"
+              label={tx("Código *")}
               value={field.value}
               onChangeText={field.onChange}
             error={fieldState.error?.message}
@@ -138,7 +139,7 @@ export function UnidadFormModal({
           name="piso"
           render={({ field, fieldState }) => (
             <Input
-              label="Piso *"
+              label={tx("Piso *")}
               value={field.value}
               onChangeText={field.onChange}
               soloCifras
@@ -151,7 +152,7 @@ export function UnidadFormModal({
           name="estado"
           render={({ field }) => (
             <Select
-              label="Estado (opcional)"
+              label={tx("Estado (opcional)")}
               value={field.value}
               options={UNIT_STATES}
               onChange={field.onChange}
@@ -163,12 +164,12 @@ export function UnidadFormModal({
           name="tipologiaId"
           render={({ field }) => (
             <Select
-              label="Tipología (opcional)"
+              label={tx("Tipología (opcional)")}
               value={field.value}
-              placeholder="Sin tipología"
-              textoSinOpciones="Créalas en Arquitectura › Condominio"
+              placeholder={tx("Sin tipología")}
+              textoSinOpciones={tx("Créalas en Arquitectura › Condominio")}
               options={[
-                { value: "", label: "Sin tipología" },
+                { value: "", label: tx("Sin tipología") },
                 ...tipologias
                   .filter((t) => Boolean(t.uuid))
                   .map((t) => ({ value: t.uuid ?? "", label: t.nombre })),
@@ -194,15 +195,15 @@ export function UnidadFormModal({
             return (
               <View className="gap-1">
                 <Input
-                  label="Índice de votación, en % (opcional)"
-                  explicacion="Qué parte del edificio vale su voto en las encuestas que se cuentan según el índice. Entre todos los departamentos tienen que sumar 100 %."
+                  label={tx("Índice de votación, en % (opcional)")}
+                  explicacion={tx("Qué parte del edificio vale su voto en las encuestas que se cuentan según el índice. Entre todos los departamentos tienen que sumar 100 %.")}
                   value={field.value}
                   onChangeText={(texto) => field.onChange(texto.replace(/[^0-9.,]/g, ""))}
-                  placeholder="Ej. 2,5"
+                  placeholder={tx("Ej. 2,5")}
                   error={fieldState.error?.message}
                 />
                 <Text className="text-xs leading-4 text-gray-500">
-                  Déjalo vacío si todavía no lo sabes.
+                  {tx("Déjalo vacío si todavía no lo sabes.")}
                 </Text>
                 <Text className={cuenta.pasa ? "text-xs leading-4 text-danger" : "text-xs leading-4 text-gray-700"}>
                   {cuenta.texto}
@@ -245,40 +246,40 @@ export function UnidadFormModal({
             />
             <View className="gap-2 rounded-xl border border-gray-200 p-3">
               <View className="gap-0.5">
-                <Text className="text-sm font-bold text-gray-900">Propietario (opcional)</Text>
+                <Text className="text-sm font-bold text-gray-900">{tx("Propietario (opcional)")}</Text>
                 {/*
                   Decía «Queda asignado al guardar, sin tener que aceptar», y
                   desde el 30/10/2026 no es así: al guardar se le manda la
                   invitación y queda propietario cuando la acepta (17/11/2026).
                 */}
                 <Text className="text-xs text-gray-500">
-                  Al guardar el departamento, el propietario recibe un correo con su invitación para aceptar la vivienda.
+                  {tx("Al guardar el departamento, el propietario recibe un correo con su invitación para aceptar la vivienda.")}
                 </Text>
               </View>
               <Input
-                label="Nombre y apellido (opcional)"
+                label={tx("Nombre y apellido (opcional)")}
                 soloLetras
                 value={duenoNombre}
                 onChangeText={setDuenoNombre}
-                placeholder="Ej. Ana Restrepo"
-                error={intento && faltaNombreDelDueno ? "Escribe también el nombre del propietario" : ""}
+                placeholder={tx("Ej. Ana Restrepo")}
+                error={intento && faltaNombreDelDueno ? tx("Escribe también el nombre del propietario") : ""}
               />
               <Input
-                label="Correo (opcional)"
+                label={tx("Correo (opcional)")}
                 type="email"
                 value={duenoCorreo}
                 onChangeText={setDuenoCorreo}
-                placeholder="ana@correo.com"
+                placeholder={tx("ana@correo.com")}
                 error={
                   intento && faltaCorreoDelDueno
-                    ? "Escribe también el correo del propietario"
+                    ? tx("Escribe también el correo del propietario")
                     : correoDelDuenoMalo
-                      ? "Escribe un correo válido, como nombre@dominio.com"
+                      ? tx("Escribe un correo válido, como nombre@dominio.com")
                       : ""
                 }
               />
               <Text className="text-xs text-gray-500">
-                Entra a la app con este correo (o crea su cuenta con él) y acepta. Los estacionamientos y depósitos de arriba van con la invitación.
+                {tx("Entra a la app con este correo (o crea su cuenta con él) y acepta. Los estacionamientos y depósitos de arriba van con la invitación.")}
               </Text>
             </View>
           </>
@@ -308,10 +309,10 @@ export function UnidadFormModal({
           }}
         >
           {editing
-            ? "Guardar cambios"
+            ? tx("Guardar cambios")
             : duenoNombre.trim() && duenoCorreo.trim()
-              ? "Guardar y enviar la invitación"
-              : "Guardar departamento"}
+              ? tx("Guardar y enviar la invitación")
+              : tx("Guardar departamento")}
         </Button>
       </View>
     </Modal>

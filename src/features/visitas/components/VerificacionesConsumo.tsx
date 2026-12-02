@@ -1,14 +1,13 @@
-import React from "react";
-import { View, Text, Pressable } from "react-native";
-import { theme } from "@/config";
+import { tx } from "@/shared/idioma";
+import React, { useState } from "react";
+import { View, Text } from "react-native";
 import { useParametrosDeLaBase } from "@/shared/hooks";
-import { SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
+import { Button, Modal, SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
 
 interface Verificaciones {
   incluidas?: number;
   suscritasUsadas?: number;
   suplementarias?: number;
-  vencimientoSuplementarias?: string;
 }
 
 interface VerificacionesConsumoProps {
@@ -24,7 +23,7 @@ interface VerificacionesConsumoProps {
   comprando?: boolean;
 }
 
-function Barra({
+export function BarraDeVerificaciones({
   label,
   disponibles,
   total,
@@ -42,7 +41,7 @@ function Barra({
           {label}
         </Text>
         <Text className="text-xs font-semibold text-gray-500 ml-2 shrink-0 text-right">
-          {disponibles} disponibles
+          {tx`${disponibles} disponibles`}
         </Text>
       </View>
       <View className="h-2 rounded-full bg-gray-200 overflow-hidden">
@@ -63,19 +62,20 @@ export function VerificacionesConsumo({
   comprando = false,
 }: VerificacionesConsumoProps) {
   const parametros = useParametrosDeLaBase();
+  const [porComprar, setPorComprar] = useState(false);
 
   if (!verificaciones) {
     return (
       <View className="mt-2.5 pt-2.5 border-t border-gray-200">
         <SegunLaCarga
           estado={estado ?? { cargando: false }}
-          texto="las verificaciones"
+          texto={tx("las verificaciones")}
           forma="lineas"
           cuantos={2}
           enLinea
         >
           <Text className="text-xs text-gray-400">
-            Sin información de verificaciones para esta propiedad.
+            {tx("Sin información de verificaciones para esta propiedad.")}
           </Text>
         </SegunLaCarga>
       </View>
@@ -92,58 +92,62 @@ export function VerificacionesConsumo({
   const baseDisponibles =
     incluidas === undefined ? null : Math.max(0, incluidas - usadas);
   const adicional = verificaciones.suplementarias ?? 0;
-  const vencimiento = verificaciones.vencimientoSuplementarias;
+  const tamano = parametros.listo ? parametros.numero("verificaciones_paquete_tamano") : 0;
 
   return (
     <View className="mt-2.5 pt-2.5 border-t border-gray-200">
       {!suscripcionActiva && (
         <Text className="text-2xs text-gray-400 mb-2">
-          Sin suscripción activa
+          {tx("Sin suscripción activa")}
         </Text>
       )}
       {incluidas !== undefined && baseDisponibles !== null && (
-        <Barra
-          label="Verificaciones disponibles · Paquete base"
+        <BarraDeVerificaciones
+          label={tx("Verificaciones disponibles este mes")}
           disponibles={baseDisponibles}
           total={incluidas}
         />
       )}
       {adicional > 0 && (
-        <Barra
-          label={`Verificaciones disponibles · Paquete adicional${vencimiento ? ` (vence ${vencimiento})` : ""}`}
+        <BarraDeVerificaciones
+          label={tx("Verificaciones extra (no vencen)")}
           disponibles={adicional}
           total={Math.max(adicional, 1)}
         />
       )}
 
       {/*
-          Se ofrece cuando quedan pocas, que es cuando hace falta. Antes la
-          barra decía cuántas quedaban y no había forma de conseguir más.
-          Cuántas son «pocas» (`verificaciones_aviso_quedan`) y de cuántas es
-          el paquete (`verificaciones_paquete_tamano`) son parámetros.
+          Se ofrece siempre (01/12/2026): el cupo se renueva el día 1 y los
+          extra no vencen, así que comprar antes de quedarse sin ninguna no
+          pierde nada. De cuántas es el paquete lo dice
+          `verificaciones_paquete_tamano`.
       */}
-      {onComprarPaquete &&
-        suscripcionActiva &&
-        parametros.listo &&
-        baseDisponibles !== null &&
-        baseDisponibles <= parametros.numero("verificaciones_aviso_quedan") && (
-        <Pressable
-          onPress={() =>
-            onComprarPaquete(parametros.numero("verificaciones_paquete_tamano"))
-          }
-          disabled={comprando}
-          className="mt-1 items-center rounded-lg border border-dashed border-gray-300 px-3 py-2"
-        >
-          <Text
-            className="text-xs font-semibold"
-            style={{ color: theme.colors.primary }}
-          >
-            {comprando
-              ? "Comprando…"
-              : `Comprar paquete de ${parametros.numero("verificaciones_paquete_tamano")} verificaciones`}
+      {onComprarPaquete && suscripcionActiva && tamano > 0 ? (
+        <Button variant="secondary" size="sm" loading={comprando} onPress={() => setPorComprar(true)}>
+          {tx`Comprar ${tamano} verificaciones extra`}
+        </Button>
+      ) : null}
+
+      <Modal visible={porComprar} onClose={() => setPorComprar(false)} title={tx("Comprar verificaciones extra")}>
+        <View className="gap-3">
+          <Text className="text-sm text-gray-900">{tx`Paquete de ${tamano} verificaciones de antecedentes.`}</Text>
+          <Text className="text-sm text-gray-500">
+            {tx("No vencen: se usan solo cuando se acaban las de tu mes, y las que sobren quedan para los siguientes.")}
           </Text>
-        </Pressable>
-      )}
+          <Button
+            fullWidth
+            onPress={() => {
+              onComprarPaquete?.(tamano);
+              setPorComprar(false);
+            }}
+          >
+            {tx("Comprar")}
+          </Button>
+          <Button variant="secondary" fullWidth onPress={() => setPorComprar(false)}>
+            {tx("Cancelar")}
+          </Button>
+        </View>
+      </Modal>
     </View>
   );
 }

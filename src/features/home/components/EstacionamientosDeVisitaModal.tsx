@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
@@ -62,8 +63,8 @@ export function EstacionamientosDeVisitaModal({
       .join(" · ");
     const placas = (visita.vehiculos ?? []).map((v) => v.placa).filter(Boolean);
     const ingreso = visita.horaIngreso
-      ? `Ingresó ${visita.fechaIngreso ? `el ${visita.fechaIngreso} ` : ""}a las ${visita.horaIngreso}`
-      : "Todavía no ingresa";
+      ? tx`Ingresó ${visita.fechaIngreso ? `el ${visita.fechaIngreso} ` : ""}a las ${visita.horaIngreso}`
+      : tx("Todavía no ingresa");
     const segunda = [ingreso, placas.length ? `🚗 ${placas.join(", ")}` : null]
       .filter(Boolean)
       .join(" · ");
@@ -74,24 +75,24 @@ export function EstacionamientosDeVisitaModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title="Estacionamientos de visita"
+      title={tx("Estacionamientos de visita")}
     >
       <View className="gap-3.5">
         <Text className="text-sm text-center text-gray-500">
-          Elige la visita que ocupa cada estacionamiento
+          {tx("Elige la visita que ocupa cada estacionamiento")}
         </Text>
 
         {/* Mientras llegan los cupos no se veía nada (13/11/2026). */}
         <SegunLaCarga
           estado={estado}
-          texto="los estacionamientos"
+          texto={tx("los estacionamientos")}
           enLinea
           forma="filas"
           cuantos={3}
         >
           {cupos.length === 0 ? (
             <Text className="text-sm text-gray-400 text-center py-4">
-              Este condominio no tiene estacionamientos de visita registrados.
+              {tx("Este condominio no tiene estacionamientos de visita registrados.")}
             </Text>
           ) : null}
 
@@ -118,7 +119,7 @@ export function EstacionamientosDeVisitaModal({
                         numberOfLines={1}
                         className="text-sm font-semibold text-gray-900"
                       >
-                        {visitaDe(cupo.visitaId)?.nombre || "Ocupado"}
+                        {visitaDe(cupo.visitaId)?.nombre || tx("Ocupado")}
                       </Text>
                       {detalleDe(visitaDe(cupo.visitaId)).map((linea) => (
                         <Text key={linea} className="text-xs text-gray-600">
@@ -130,15 +131,15 @@ export function EstacionamientosDeVisitaModal({
                       onPress={() => liberar(cupo.uuid)}
                       disabled={liberando}
                       accessibilityRole="button"
-                      accessibilityLabel={`Liberar el estacionamiento ${cupo.codigo}`}
+                      accessibilityLabel={tx`Liberar el estacionamiento ${cupo.codigo}`}
                       className="rounded-full px-2.5 py-1"
                       style={{ backgroundColor: theme.colors.warningLight }}
                     >
                       {liberandoUuid === cupo.uuid ? (
-                        <Cargando variante="control" texto="la liberación" />
+                        <Cargando variante="control" texto={tx("la liberación")} />
                       ) : (
                         <Text className="text-2xs font-semibold text-amber-800">
-                          Liberar
+                          {tx("Liberar")}
                         </Text>
                       )}
                     </Pressable>
@@ -148,8 +149,8 @@ export function EstacionamientosDeVisitaModal({
                     <Select
                       value=""
                       options={opciones}
-                      placeholder="— Libre —"
-                      textoSinOpciones="Hoy no hay visitas registradas"
+                      placeholder={tx("— Libre —")}
+                      textoSinOpciones={tx("Hoy no hay visitas registradas")}
                       onChange={(visitaId) => {
                         if (!asignando) asignar(cupo.uuid, String(visitaId));
                       }}
@@ -162,7 +163,7 @@ export function EstacionamientosDeVisitaModal({
         </SegunLaCarga>
 
         <Button fullWidth onPress={onClose}>
-          Cerrar
+          {tx("Cerrar")}
         </Button>
       </View>
     </Modal>

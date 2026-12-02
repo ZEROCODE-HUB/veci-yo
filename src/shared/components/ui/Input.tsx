@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, TextInput, Text, Pressable, type ReturnKeyTypeOptions } from "react-native";
@@ -156,7 +157,7 @@ export function Input({
             onPress={() => setShowPassword(!showPassword)}
             accessibilityRole="button"
             accessibilityLabel={
-              showPassword ? "Ocultar la contraseña" : "Mostrar la contraseña"
+              showPassword ? tx("Ocultar la contraseña") : tx("Mostrar la contraseña")
             }
             className="absolute right-3.5 top-1/2 -translate-y-1/2"
           >

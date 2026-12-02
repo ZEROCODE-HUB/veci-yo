@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 export type UbicacionFormValues = {
   nombre: string;
   direccion: string;
@@ -36,8 +37,8 @@ export type UbicacionFormValues = {
 };
 
 export const defaultUbicacion: UbicacionFormValues = {
-  nombre: "Condominio Las Barranqueras",
-  direccion: "Av. Las Barranqueras 246",
+  nombre: tx("Condominio Las Barranqueras"),
+  direccion: tx("Av. Las Barranqueras 246"),
   ciudad: "Lima",
   pais: "PE",
   ruc: "20123456789",

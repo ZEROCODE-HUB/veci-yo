@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState, useEffect } from "react";
 import { View, Text } from "react-native";
@@ -71,9 +72,9 @@ export function ReclamoDetalleScreen() {
   if (!reclamo) {
     return (
       <View className="flex-1 bg-gray-50">
-        <SegunLaCarga estado={estadoDe(consulta)} texto="la PQRS" forma="ficha">
+        <SegunLaCarga estado={estadoDe(consulta)} texto={tx("la PQRS")} forma="ficha">
           <View className="flex-1 items-center justify-center p-4">
-            <Text className="text-base text-gray-500">No se encontró la PQRS.</Text>
+            <Text className="text-base text-gray-500">{tx("No se encontró la PQRS.")}</Text>
           </View>
         </SegunLaCarga>
       </View>
@@ -94,7 +95,7 @@ export function ReclamoDetalleScreen() {
       {
         onError: (fallo) =>
           addToast(
-            mensajeDeError(fallo, "No se pudo cambiar el estado"),
+            mensajeDeError(fallo, tx("No se pudo cambiar el estado")),
             "error",
           ),
       },
@@ -116,10 +117,10 @@ export function ReclamoDetalleScreen() {
       .then(() => {
         setResolucionOpen(false);
         setMensajeResolucion("");
-        addToast("PQRS resuelta", "success");
+        addToast(tx("PQRS resuelta"), "success");
       })
       .catch((fallo) =>
-        addToast(mensajeDeError(fallo, "No se pudo resolver la PQRS"), "error"),
+        addToast(mensajeDeError(fallo, tx("No se pudo resolver la PQRS")), "error"),
       );
   };
 
@@ -149,7 +150,7 @@ export function ReclamoDetalleScreen() {
           enseñaba en ningun sitio: ponia «PQRS» a secas. Tampoco decia de que
           area era, que es lo que determina quien lo atiende.
         */}
-        <Text className="text-sm text-gray-500 mb-1">PQRS #{reclamo.numero}</Text>
+        <Text className="text-sm text-gray-500 mb-1">{tx`PQRS #${reclamo.numero}`}</Text>
         <Text className="text-sm text-gray-500 mb-2.5">
           {[areas.etiquetaDe(reclamo.area), tipos.etiquetaDe(reclamo.tipo)]
             .filter(Boolean)
@@ -157,12 +158,12 @@ export function ReclamoDetalleScreen() {
         </Text>
 
         <Text className="text-sm font-bold text-gray-900 underline mb-1.5">
-          Título
+          {tx("Título")}
         </Text>
         <Text className="text-base text-gray-900 mb-4">{reclamo.titulo}</Text>
 
         <Text className="text-sm font-bold text-gray-900 underline mb-1.5">
-          Descripción:
+          {tx("Descripción:")}
         </Text>
         <Text className="text-base text-gray-900">{reclamo.descripcion}</Text>
 
@@ -170,8 +171,8 @@ export function ReclamoDetalleScreen() {
           <>
             <Text className="text-sm font-bold text-gray-900 underline mt-4 mb-1.5">
               {reclamo.estado === "Resuelto"
-                ? "Resolución:"
-                : "Respuesta de la administración:"}
+                ? tx("Resolución:")
+                : tx("Respuesta de la administración:")}
             </Text>
             <View
               className="p-3 rounded-lg"
@@ -189,7 +190,7 @@ export function ReclamoDetalleScreen() {
       <View className="gap-2 items-center">
         {esAdmin ? (
           <Select
-            label="Estado de la PQRS"
+            label={tx("Estado de la PQRS")}
             value={reclamo.estado}
             /*
               Sin «Pendiente»: abrirla ya la pasa a «En curso», así que
@@ -197,16 +198,16 @@ export function ReclamoDetalleScreen() {
             */
             options={ESTADOS_ADMIN.filter((e) => e !== "Pendiente")}
             onChange={(estado) => handleEstadoChange(String(estado))}
-            placeholder="Seleccionar estado"
+            placeholder={tx("Seleccionar estado")}
           />
         ) : null}
         {esAdmin && cambiarEstado.isPending ? (
-          <Cargando variante="control" texto="el cambio de estado" />
+          <Cargando variante="control" texto={tx("el cambio de estado")} />
         ) : null}
         {esAdmin ? null : (
           <View className="items-center gap-2">
             <Text className="text-sm font-bold text-gray-900 underline">
-              ESTADO
+              {tx("ESTADO")}
             </Text>
             <View
               className="px-6 py-2 rounded-full"
@@ -244,11 +245,11 @@ export function ReclamoDetalleScreen() {
       */}
       <View className="flex-row justify-between px-2">
         <Text className="text-sm text-gray-500">
-          Enviado el {reclamo.fechaCreacion}
+          {tx`Enviado el ${reclamo.fechaCreacion}`}
         </Text>
         {Boolean(reclamo.fechaRevision) && (
           <Text className="text-sm text-gray-500">
-            Resuelto el {reclamo.fechaRevision}
+            {tx`Resuelto el ${reclamo.fechaRevision}`}
           </Text>
         )}
       </View>
@@ -256,14 +257,14 @@ export function ReclamoDetalleScreen() {
       <Modal
         visible={resolucionOpen}
         onClose={() => setResolucionOpen(false)}
-        title="Resolver PQRS"
+        title={tx("Resolver PQRS")}
       >
         <View className="gap-4">
           <Input
-            label="Mensaje de resolución*"
+            label={tx("Mensaje de resolución*")}
             value={mensajeResolucion}
             onChangeText={setMensajeResolucion}
-            placeholder="Describe cómo se resolvió…"
+            placeholder={tx("Describe cómo se resolvió…")}
             multiline
           />
           <Button
@@ -273,7 +274,7 @@ export function ReclamoDetalleScreen() {
             loading={resolver.isPending}
             onPress={handleResolver}
           >
-            Marcar como resuelta
+            {tx("Marcar como resuelta")}
           </Button>
         </View>
       </Modal>

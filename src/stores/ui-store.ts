@@ -1,8 +1,9 @@
+import { tr, tx } from "@/shared/idioma";
 import { create } from 'zustand';
 import { mensajeDeError } from '@/shared/utils/error.util';
 
 /** Lo que se lee cuando el fallo no trae una frase para personas. */
-const FALLO_SIN_MOTIVO = 'No se pudo completar la acción. Inténtalo de nuevo.';
+const FALLO_SIN_MOTIVO = tx("No se pudo completar la acción. Inténtalo de nuevo.");
 
 interface Toast {
   id: number;
@@ -30,7 +31,7 @@ export const useUIStore = create<UIState>((set) => ({
       acuerde.
     */
     const message =
-      type === 'error' ? mensajeDeError(crudo, FALLO_SIN_MOTIVO) : crudo;
+      type === 'error' ? mensajeDeError(crudo, FALLO_SIN_MOTIVO) : tr(crudo);
     set((state) => ({
       toasts: [...state.toasts, { id, message, type }],
     }));

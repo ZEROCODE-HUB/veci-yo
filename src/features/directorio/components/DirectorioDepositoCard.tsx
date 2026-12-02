@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -32,13 +33,13 @@ export function DirectorioDepositoCard({
       >
         <View style={{ flex: 1 }}>
           <Text className="text-sm font-bold text-gray-900">
-            Depósito {item.codigo} — Torre {item.torreNumero}
+            {tx`Depósito ${item.codigo} — Torre ${item.torreNumero}`}
           </Text>
           <Text className="text-xs text-gray-500">
-            Ubicación: {item.ubicacion} → Depto {depto}
+            {tx`Ubicación: ${item.ubicacion} → Depto ${depto}`}
           </Text>
           <Text className="text-xs text-gray-500">
-            Propietario: {contactos?.propietario.nombre}
+            {tx("Propietario:")}{" "}{contactos?.propietario.nombre}
           </Text>
         </View>
         <Ionicons
@@ -48,8 +49,8 @@ export function DirectorioDepositoCard({
         />
       </View>
       <Text className="text-xs text-gray-500" style={{ marginTop: 8 }}>
-        Propietario: {contactos?.propietario.nombre} · Anfitrión primario:{" "}
-        {contactos?.anfitrion.nombre} · Admin: {contactos?.administrador.nombre}
+        {tx("Propietario:")}{" "}{contactos?.propietario.nombre}{" "}{tx("· Anfitrión primario:")}{" "}
+        {contactos?.anfitrion.nombre}{" "}{tx("· Admin:")}{" "}{contactos?.administrador.nombre}
       </Text>
     </Pressable>
   );

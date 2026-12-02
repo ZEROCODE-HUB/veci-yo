@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -11,11 +12,11 @@ import type { RentaCorta } from "./tipos";
 export function CumplimientoLegal({ renta: r, esDueno }: { renta: RentaCorta; esDueno: boolean }) {
   const { legal, setLegal } = r;
   return (
-    <SeccionDeConfiguracion titulo="Cumplimiento legal">
+    <SeccionDeConfiguracion titulo={tx("Cumplimiento legal")}>
       <View>
         <EtiquetaDelCampo
-          label={esDueno ? "RNT, Registro Nacional de Turismo (opcional)" : "RNT, Registro Nacional de Turismo"}
-          explicacion="El número de registro que la ley pide para alquilar por días."
+          label={esDueno ? tx("RNT, Registro Nacional de Turismo (opcional)") : tx("RNT, Registro Nacional de Turismo")}
+          explicacion={tx("El número de registro que la ley pide para alquilar por días.")}
         />
         {/*
           Solo el dueño lo carga o lo cambia (KT 0.6 y 4.1; lo exige la base
@@ -26,23 +27,23 @@ export function CumplimientoLegal({ renta: r, esDueno }: { renta: RentaCorta; es
             <Input
               value={legal.rnt}
               onChangeText={(v) => setLegal((p) => ({ ...p, rnt: v }))}
-              placeholder="Ej: RNT-12345"
+              placeholder={tx("Ej: RNT-12345")}
             />
             <CampoFecha
-              label="Vence el (opcional)"
+              label={tx("Vence el (opcional)")}
               value={legal.venceEn}
               onChange={(fecha) => setLegal((p) => ({ ...p, venceEn: fecha }))}
-              placeholder="Sin fecha de vencimiento"
+              placeholder={tx("Sin fecha de vencimiento")}
             />
           </View>
         ) : (
           <View className="gap-1">
             <Text className="text-sm font-semibold text-gray-900">
-              {legal.rnt || "Sin cargar"}
-              {legal.venceEn ? ` · vence el ${formatDateIso(legal.venceEn)}` : ""}
+              {legal.rnt || tx("Sin cargar")}
+              {legal.venceEn ? tx` · vence el ${formatDateIso(legal.venceEn)}` : ""}
             </Text>
             <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
-              Solo el propietario de la vivienda puede cargarlo o cambiarlo.
+              {tx("Solo el propietario de la vivienda puede cargarlo o cambiarlo.")}
             </Text>
           </View>
         )}
@@ -58,7 +59,7 @@ export function CumplimientoLegal({ renta: r, esDueno }: { renta: RentaCorta; es
         Hasta que llega el estado de verdad, el de respaldo decía «SIN
         CONFIGURAR» y pedía el token a quien ya lo tenía puesto (13/11/2026).
       */}
-      <SegunLaCarga estado={r.cargaDeLaTra} texto="la conexión con la TRA" forma="formulario" cuantos={1} enLinea>
+      <SegunLaCarga estado={r.cargaDeLaTra} texto={tx("la conexión con la TRA")} forma="formulario" cuantos={1} enLinea>
         <ConexionTra
           estado={r.estadoTra}
           onGuardarToken={r.guardarTokenTra}

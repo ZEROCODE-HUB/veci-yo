@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -52,16 +53,16 @@ export function AcompanantesDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
               */}
               <Text className="text-sm font-semibold text-gray-900">
                 {acc.esMenor
-                  ? `👶 Menor ${numeroEntreIguales(acompanantes, idx)}`
-                  : `Adulto ${numeroEntreIguales(acompanantes, idx) + 1}`}
+                  ? tx`👶 Menor ${numeroEntreIguales(acompanantes, idx)}`
+                  : tx`Adulto ${numeroEntreIguales(acompanantes, idx) + 1}`}
               </Text>
               {/* Con su rótulo y el asterisco rojo de lo obligatorio, también en el menor (Para Claude 216). */}
               <Input
-                label="Nombre y apellido *"
+                label={tx("Nombre y apellido *")}
                 soloLetras
                 value={acc.nombre}
                 onChangeText={(x) => cambiar(idx, "nombre", x)}
-                placeholder="Nombre y Apellido"
+                placeholder={tx("Nombre y Apellido")}
               />
               {/*
                 Obligatoria en el profesional temporal, y en los adultos que
@@ -69,10 +70,10 @@ export function AcompanantesDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
                 portería (16/11/2026).
               */}
               <Input
-                label={identificacionObligatoria(acc.esMenor) ? "Identificación *" : "Identificación (opcional)"}
+                label={identificacionObligatoria(acc.esMenor) ? tx("Identificación *") : tx("Identificación (opcional)")}
                 value={acc.ci}
                 onChangeText={(x) => cambiar(idx, "ci", x)}
-                placeholder={identificacionObligatoria(acc.esMenor) ? "Obligatorio" : "Opcional"}
+                placeholder={identificacionObligatoria(acc.esMenor) ? tx("Obligatorio") : tx("Opcional")}
               />
               {acc.esMenor && preguntaConQuien ? (
                 <ConQuienViene
@@ -91,11 +92,7 @@ export function AcompanantesDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
       {acompanantes.some((a) => a.esMenor) && (
         <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.warningLight }}>
           <Text className="text-xs leading-5" style={{ color: theme.colors.iconAmberDark }}>
-            Advertencia legal: Si el invitado es menor de edad, debe ingresar con
-            su padre/madre/tutor legal con la documentación respectiva. Este
-            condominio está comprometido en proteger la integridad de los menores
-            de edad y prevenir la explotación comercial sexual de las niñas, niños
-            y adolescentes.
+            {tx("Advertencia legal: Si el invitado es menor de edad, debe ingresar con su padre/madre/tutor legal con la documentación respectiva. Este condominio está comprometido en proteger la integridad de los menores de edad y prevenir la explotación comercial sexual de las niñas, niños y adolescentes.")}
           </Text>
         </View>
       )}

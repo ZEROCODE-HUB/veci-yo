@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -33,15 +34,15 @@ export function DarAccesoALaApp({ persona, onClose }: Props) {
       queryClient.invalidateQueries({ queryKey: ["unidad"] });
       addToast(
         resultado.correoEnviado
-          ? "Invitación enviada por correo"
-          : "Invitación creada. Copia el enlace y pásaselo.",
+          ? tx("Invitación enviada por correo")
+          : tx("Invitación creada. Copia el enlace y pásaselo."),
         "success",
       );
       setEnlace(resultado.enlace);
       setCorreo("");
       onClose();
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo enviar la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo enviar la invitación")), "error"),
   });
 
   const correoValido = ES_CORREO.test(correo.trim());
@@ -51,19 +52,19 @@ export function DarAccesoALaApp({ persona, onClose }: Props) {
       <Modal
         visible={Boolean(persona)}
         onClose={() => (dar.isPending ? undefined : onClose())}
-        title="Darle acceso a la app"
+        title={tx("Darle acceso a la app")}
       >
         <View className="gap-3">
           <Text className="text-sm text-gray-500">
-            {`Le mandamos a ${persona?.nombre ?? ""} una invitación a su correo. Cuando la acepte, entra a la app como residente de esta vivienda.`}
+            {tx`Le mandamos a ${persona?.nombre ?? ""} una invitación a su correo. Cuando la acepte, entra a la app como residente de esta vivienda.`}
           </Text>
           <Input
-            label="Su correo *"
+            label={tx("Su correo *")}
             type="email"
             value={correo}
             onChangeText={setCorreo}
-            placeholder="ana@correo.com"
-            error={correo.trim() && !correoValido ? "El correo no parece válido" : undefined}
+            placeholder={tx("ana@correo.com")}
+            error={correo.trim() && !correoValido ? tx("El correo no parece válido") : undefined}
           />
           <Button
             variant="primary"
@@ -71,7 +72,7 @@ export function DarAccesoALaApp({ persona, onClose }: Props) {
             disabled={!correoValido || dar.isPending}
             onPress={() => dar.mutate()}
           >
-            Enviar invitación
+            {tx("Enviar invitación")}
           </Button>
         </View>
       </Modal>

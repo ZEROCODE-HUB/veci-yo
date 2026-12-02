@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -58,9 +59,9 @@ export function InvitacionDeHuesped() {
       await client.invalidateQueries({ queryKey: ["mis-invitaciones"] });
       // Entra solo al rol de huésped y se carga su reserva.
       await refrescarContexto();
-      addToast("¡Listo! Ya puedes ver tu reserva", "success");
+      addToast(tx("¡Listo! Ya puedes ver tu reserva"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo aceptar la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo aceptar la invitación")), "error"),
   });
 
   if (lista.length === 0) return null;
@@ -74,10 +75,10 @@ export function InvitacionDeHuesped() {
           style={{ backgroundColor: theme.colors.warningSoft }}
         >
           <Text className="flex-1 text-sm" style={{ color: theme.colors.badgeAmberText }}>
-            {`Tienes una invitación pendiente como huésped: Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
+            {tx`Tienes una invitación pendiente como huésped: Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`}
           </Text>
           <Button size="sm" onPress={() => setAbierta(inv.id)}>
-            Ver
+            {tx("Ver")}
           </Button>
         </View>
       ))}
@@ -85,12 +86,12 @@ export function InvitacionDeHuesped() {
       <Modal
         visible={Boolean(actual)}
         onClose={() => setAbierta(null)}
-        title="Tu invitación como huésped"
+        title={tx("Tu invitación como huésped")}
       >
         {actual ? (
           <View className="gap-3">
             <Text className="text-sm text-gray-500">
-              Revisa los datos de tu reserva y acepta la invitación para verla en la app.
+              {tx("Revisa los datos de tu reserva y acepta la invitación para verla en la app.")}
             </Text>
             <View
               className="gap-2.5 rounded-xl p-3"
@@ -111,7 +112,7 @@ export function InvitacionDeHuesped() {
               disabled={aceptar.isPending}
               onPress={() => aceptar.mutate(actual.id)}
             >
-              Aceptar invitación
+              {tx("Aceptar invitación")}
             </Button>
             <Button
               variant="secondary"
@@ -119,7 +120,7 @@ export function InvitacionDeHuesped() {
               disabled={aceptar.isPending}
               onPress={() => setAbierta(null)}
             >
-              Ahora no
+              {tx("Ahora no")}
             </Button>
           </View>
         ) : null}

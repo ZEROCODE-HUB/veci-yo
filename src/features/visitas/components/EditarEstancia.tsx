@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,7 +32,7 @@ export function limitesDeLasFechas(desde: string, hasta: string, hoy: Date) {
   const salidaMinima = llegada && llegada >= hoy0 ? diaSiguiente(llegada) : hoy0;
   const error =
     llegada && salida && salida <= llegada
-      ? "La salida tiene que ser al menos un día después de la llegada."
+      ? tx("La salida tiene que ser al menos un día después de la llegada.")
       : null;
   return { llegadaMinima: hoy0, salidaMinima, error };
 }
@@ -117,7 +118,7 @@ export function EditarEstancia({
             return;
           }
         } catch (e) {
-          addToast(mensajeDeError(e, "No se pudo comprobar si hay visitas en esas fechas"), "error");
+          addToast(mensajeDeError(e, tx("No se pudo comprobar si hay visitas en esas fechas")), "error");
           return;
         }
       }
@@ -158,16 +159,14 @@ export function EditarEstancia({
 
   return (
     <View className="rounded-2xl bg-white p-4 gap-4 shadow-sm">
-      <Text className="text-base font-bold text-gray-900">Editar la reserva</Text>
+      <Text className="text-base font-bold text-gray-900">{tx("Editar la reserva")}</Text>
 
       <View className="gap-1">
-        <Text className="text-sm font-semibold text-gray-900">Fechas</Text>
+        <Text className="text-sm font-semibold text-gray-900">{tx("Fechas")}</Text>
         <Text className="text-xs text-gray-600">
-          {alguienDentro
-            ? "Ya entraron: puedes extender o acortar la salida."
-            : "Puedes mover la llegada y la salida."}{" "}
-          Si la estancia pasa de corta a larga (o al revés), sus permisos en el
-          edificio se actualizan automáticamente.
+          {tx`${alguienDentro
+            ? tx("Ya entraron: puedes extender o acortar la salida.")
+            : tx("Puedes mover la llegada y la salida.")} Si la estancia pasa de corta a larga (o al revés), sus permisos en el edificio se actualizan automáticamente.`}
         </Text>
         <View className="flex-row">
           <Button
@@ -177,28 +176,28 @@ export function EditarEstancia({
               setFechas({ desde: aIso(visita.fechaDesde), hasta: aIso(visita.fechaHasta) })
             }
           >
-            Cambiar fechas
+            {tx("Cambiar fechas")}
           </Button>
         </View>
       </View>
 
       {cuantosVienen ? (
         <View className="gap-1">
-          <Text className="text-sm font-semibold text-gray-900">Personas</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx("Personas")}</Text>
           {cuantosVienen}
         </View>
       ) : null}
 
       <View className="gap-2">
-        <Text className="text-sm font-semibold text-gray-900">Vehículos</Text>
+        <Text className="text-sm font-semibold text-gray-900">{tx("Vehículos")}</Text>
         {parametros.listo ? (
           <Contador
             emoji="🚗"
-            label="Cuántos vehículos vienen"
+            label={tx("Cuántos vehículos vienen")}
             ayuda={[
               registrados > 0
-                ? `Tu huésped ya registró ${registrados}: no puede ser menos.`
-                : "Las placas las pone tu huésped en su preregistro.",
+                ? tx`Tu huésped ya registró ${registrados}: no puede ser menos.`
+                : tx("Las placas las pone tu huésped en su preregistro."),
               ayudaDelAlojamiento,
             ]
               .filter(Boolean)
@@ -231,7 +230,7 @@ export function EditarEstancia({
                 )
               }
             >
-              Guardar vehículos
+              {tx("Guardar vehículos")}
             </Button>
           </View>
         ) : null}
@@ -239,7 +238,7 @@ export function EditarEstancia({
 
       <View className="gap-2">
         <View className="flex-row items-center justify-between">
-          <Text className="shrink text-sm font-semibold text-gray-900">¿Trae mascota?</Text>
+          <Text className="shrink text-sm font-semibold text-gray-900">{tx("¿Trae mascota?")}</Text>
           <Toggle
             value={Boolean(visita.traeMascota)}
             cargando={enCurso === "mascota"}
@@ -248,7 +247,7 @@ export function EditarEstancia({
               void guardarExtra(
                 "mascota",
                 () => onCambiarExtras({ traeMascota: valor }),
-                valor ? "Se le pedirá registrar su mascota" : "Sin mascota",
+                valor ? tx("Se le pedirá registrar su mascota") : "Sin mascota",
               )
             }
             labelRight={visita.traeMascota ? "Sí" : "No"}
@@ -256,28 +255,27 @@ export function EditarEstancia({
         </View>
         {(visita.mascotas?.length ?? 0) > 0 ? (
           <Text className="text-xs text-gray-600">
-            Registró:{" "}
-            {visita.mascotas!.map((m) => `${m.nombre} (${NOMBRE_DE_MASCOTA[m.tipo] ?? m.tipo})`).join(", ")}
+            {tx`Registró: ${visita.mascotas!.map((m) => `${m.nombre} (${NOMBRE_DE_MASCOTA[m.tipo] ?? m.tipo})`).join(", ")}`}
           </Text>
         ) : visita.traeMascota ? (
           <Text className="text-xs text-gray-600">
-            Tu huésped la registra en su preregistro.
+            {tx("Tu huésped la registra en su preregistro.")}
           </Text>
         ) : null}
       </View>
 
-      <Modal visible={!!fechas} onClose={() => setFechas(null)} title="Cambiar fechas">
+      <Modal visible={!!fechas} onClose={() => setFechas(null)} title={tx("Cambiar fechas")}>
         <View className="gap-4">
           {!alguienDentro ? (
             <CampoFecha
-              label="Llegada *"
+              label={tx("Llegada *")}
               value={fechas?.desde ?? ""}
               minima={limites.llegadaMinima}
               onChange={(v) => setFechas((f) => (f ? { ...f, desde: v } : f))}
             />
           ) : null}
           <CampoFecha
-            label="Salida *"
+            label={tx("Salida *")}
             value={fechas?.hasta ?? ""}
             minima={limites.salidaMinima}
             error={limites.error ?? undefined}
@@ -291,7 +289,7 @@ export function EditarEstancia({
               if (fechas) void guardarFechas(fechas, true);
             }}
           >
-            Guardar
+            {tx("Guardar")}
           </Button>
         </View>
       </Modal>
@@ -308,9 +306,9 @@ export function EditarEstancia({
               setFechas(fechasPendientes);
               setFechasPendientes(null);
             }
-            addToast("Visita cancelada", "success");
+            addToast(tx("Visita cancelada"), "success");
           } catch (e) {
-            addToast(mensajeDeError(e, "No se pudo cancelar la visita"), "error");
+            addToast(mensajeDeError(e, tx("No se pudo cancelar la visita")), "error");
           }
         }}
         onGuardarIgual={() => {

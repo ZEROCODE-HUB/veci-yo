@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * En qué punto está la verificación de antecedentes de una persona.
  *
@@ -64,8 +65,8 @@ export function verificacionSuperada(estado: EstadoVerificacion): boolean {
 }
 
 export const TEXTO_DEL_MOTIVO: Record<MotivoDeRevision, string> = {
-  hallazgo: "El informe trae hallazgos de nivel alto.",
-  sin_consulta: "No se pudo hacer la consulta (fuentes caídas o la persona no la autoriza).",
-  incapacidad: "El titular declaró que esta persona no puede hacer su registro.",
-  menor: "En portería, el menor no se pareció a su documento.",
+  hallazgo: tx("El informe trae hallazgos de nivel alto."),
+  sin_consulta: tx("No se pudo hacer la consulta (fuentes caídas o la persona no la autoriza)."),
+  incapacidad: tx("El titular declaró que esta persona no puede hacer su registro."),
+  menor: tx("En portería, el menor no se pareció a su documento."),
 };

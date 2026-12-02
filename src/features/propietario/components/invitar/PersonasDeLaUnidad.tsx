@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 import { ahora, formatDateInput, formatDateIso } from "@/shared/utils";
@@ -12,14 +13,14 @@ const detalle = (persona: PersonaDeLaUnidad, hoy: string) => {
   // Un menor figura en la vivienda pero no tiene cuenta. Decirlo evita que
   // alguien se pregunte por que no le llego ninguna invitacion.
   const rol = persona.esMenor
-    ? `${etiquetaRol(persona.rol)} · menor de edad`
+    ? tx`${etiquetaRol(persona.rol)} · menor de edad`
     : etiquetaRol(persona.rol);
   if (!persona.vigenteHasta) return rol;
   if (persona.vigenteHasta < hoy)
-    return `${rol} · se fue el ${formatDateIso(persona.vigenteHasta)}`;
+    return tx`${rol} · se fue el ${formatDateIso(persona.vigenteHasta)}`;
   if (persona.vigenteDesde && persona.vigenteDesde > hoy)
-    return `${rol} · llega el ${formatDateIso(persona.vigenteDesde)}`;
-  return `${rol} · hasta el ${formatDateIso(persona.vigenteHasta)}`;
+    return tx`${rol} · llega el ${formatDateIso(persona.vigenteDesde)}`;
+  return tx`${rol} · hasta el ${formatDateIso(persona.vigenteHasta)}`;
 };
 
 /**
@@ -56,7 +57,7 @@ export function PersonasDeLaUnidad({
     >
       <View className="flex-1 pr-2">
         <Text className="text-sm font-bold text-gray-900">
-          {persona.nombre || "Sin nombre"}
+          {persona.nombre || tx("Sin nombre")}
         </Text>
         <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
           {detalle(persona, hoy)}
@@ -67,12 +68,12 @@ export function PersonasDeLaUnidad({
         {persona.sinApp && !persona.esMenor && onDarAcceso ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Darle acceso a la app a ${persona.nombre}`}
+            accessibilityLabel={tx`Darle acceso a la app a ${persona.nombre}`}
             onPress={() => onDarAcceso(persona)}
             hitSlop={8}
           >
             <Text className="text-xs font-semibold" style={{ color: theme.colors.primary }}>
-              Darle acceso a la app
+              {tx("Darle acceso a la app")}
             </Text>
           </Pressable>
         ) : null}
@@ -84,14 +85,14 @@ export function PersonasDeLaUnidad({
     <View className="gap-4">
       <View className="gap-2">
         <Text className="text-base font-bold text-gray-900">
-          En la vivienda
+          {tx("En la vivienda")}
         </Text>
         {presentes.length === 0 ? (
           <Text
             className="text-sm"
             style={{ color: theme.colors.textSecondary }}
           >
-            Todavía no hay nadie dado de alta.
+            {tx("Todavía no hay nadie dado de alta.")}
           </Text>
         ) : (
           presentes.map((persona) => fila(persona))
@@ -101,7 +102,7 @@ export function PersonasDeLaUnidad({
       {pasadas.length > 0 && (
         <View className="gap-2">
           <Text className="text-base font-bold text-gray-900">
-            Estancias terminadas
+            {tx("Estancias terminadas")}
           </Text>
           {pasadas.map((persona) => fila(persona, true))}
         </View>

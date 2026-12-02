@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -25,7 +26,7 @@ export function DiasDeTrabajo({ dias, onCambiar }: DiasDeTrabajoProps) {
   return (
     <View className="gap-2">
       <Text className="text-sm font-semibold text-gray-900">
-        Días en que viene
+        {tx("Días en que viene")}
       </Text>
       <View className="flex-row gap-1.5">
         {DIAS_DE_LA_SEMANA.map((dia) => {
@@ -65,8 +66,8 @@ export function DiasDeTrabajo({ dias, onCambiar }: DiasDeTrabajoProps) {
       </View>
       <Text className="text-xs leading-5 text-gray-500">
         {dias.length
-          ? `${textoDeDias(dias)}. La portería registra su entrada y su salida cada día.`
-          : "Elige al menos un día."}
+          ? tx`${textoDeDias(dias)}. La portería registra su entrada y su salida cada día.`
+          : tx("Elige al menos un día.")}
       </Text>
     </View>
   );

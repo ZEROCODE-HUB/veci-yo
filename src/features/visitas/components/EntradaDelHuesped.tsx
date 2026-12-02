@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import type { Invitado } from "@/shared/types";
@@ -62,7 +63,7 @@ export function EntradaDelHuesped({ persona, onCerrar, onVerificado }: Props) {
           invitadoUuid
             ? async (motivo) => {
                 await aprobar.mutateAsync({ invitadoUuid, motivo });
-                addToast(`${persona.nombre}: aprobado a mano. Quedó anotado que lo aprobaste tú.`, "success");
+                addToast(tx`${persona.nombre}: aprobado a mano. Quedó anotado que lo aprobaste tú.`, "success");
                 onVerificado?.();
                 onCerrar();
                 return true;

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { theme } from "@/config";
@@ -18,7 +19,7 @@ interface Props {
 /** «Mínimo 3 noches · máximo 10», o nada si no hay ningún límite. */
 export function limitesDeNoches(min = 1, max: number | null = null): string {
   const partes: string[] = [];
-  if (min > 1) partes.push(`mínimo ${min} noches`);
+  if (min > 1) partes.push(tx`mínimo ${min} noches`);
   if (max != null) partes.push(`máximo ${max} ${max === 1 ? "noche" : "noches"}`);
   const texto = partes.join(" · ");
   return texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : "";
@@ -62,10 +63,10 @@ export function ResumenDeEstancia({ entrada, salida, minNoches = 1, maxNoches = 
       {!entrada ? (
         <>
           <Text className="text-sm font-semibold text-gray-900">
-            1. Toca en el calendario el día en que llega
+            {tx("1. Toca en el calendario el día en que llega")}
           </Text>
           <Text className="text-xs text-gray-500 mt-0.5">
-            {`2. Después, el día en que se va.${limites ? ` ${limites}.` : ""} También puedes escribir las fechas.`}
+            {tx`2. Después, el día en que se va.${limites ? ` ${limites}.` : ""} También puedes escribir las fechas.`}
           </Text>
         </>
       ) : completo && salida ? (
@@ -81,29 +82,28 @@ export function ResumenDeEstancia({ entrada, salida, minNoches = 1, maxNoches = 
           */}
           {noches === 0 ? (
             <Text className="text-xs mt-0.5" style={{ color: theme.colors.danger }}>
-              Entra y sale el mismo día: una estancia es de al menos una noche.
-              Elige la salida en el calendario.
+              {tx("Entra y sale el mismo día: una estancia es de al menos una noche. Elige la salida en el calendario.")}
             </Text>
           ) : (
             <Text className="text-xs text-gray-500 mt-0.5">
               {`${noches} ${noches === 1 ? "noche" : "noches"}`}
-              {" · el acceso del huésped termina al día siguiente de la salida"}
+              {` ${tx("· el acceso del huésped termina al día siguiente de la salida")}`}
             </Text>
           )}
         </>
       ) : (
         <>
           <Text className="text-sm font-semibold text-gray-900">
-            {`Llega el ${formatDateShortMonth(entrada as Date)}`}
+            {tx`Llega el ${formatDateShortMonth(entrada as Date)}`}
           </Text>
           <Text className="text-xs text-gray-500 mt-0.5">
-            {`Ahora toca el día en que se va.${limites ? ` ${limites}.` : ""}`}
+            {tx`Ahora toca el día en que se va.${limites ? ` ${limites}.` : ""}`}
           </Text>
         </>
       )}
       {entrada && onBorrar ? (
         <Pressable onPress={onBorrar} accessibilityRole="button" className="mt-2 self-start">
-          <Text className="text-xs font-semibold text-primary">Cambiar las fechas</Text>
+          <Text className="text-xs font-semibold text-primary">{tx("Cambiar las fechas")}</Text>
         </Pressable>
       ) : null}
     </View>

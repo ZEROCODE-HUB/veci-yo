@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -43,11 +44,11 @@ export function LimitesDeRentaCorta({ condominioId }: { condominioId: string }) 
         capacidadMaxima: Number(aforo) || null,
       }),
     onSuccess: () => {
-      addToast("Límites de renta corta guardados", "success");
+      addToast(tx("Límites de renta corta guardados"), "success");
       void cliente.invalidateQueries({ queryKey: ["condominio", "limites-renta-corta"] });
     },
     onError: (fallo) =>
-      addToast(mensajeDeError(fallo, "No se pudo guardar"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudo guardar")), "error"),
   });
 
   const soloCifras = (texto: string) => texto.replace(/[^0-9]/g, "");
@@ -55,38 +56,37 @@ export function LimitesDeRentaCorta({ condominioId }: { condominioId: string }) 
   return (
     <View className="gap-3">
       <Text className="text-sm font-semibold text-gray-900">
-        Límites del edificio
+        {tx("Límites del edificio")}
       </Text>
       {/*
         Los campos esperan a lo guardado: vacíos mientras cargaba se leían como
         «sin límite», y si la lectura fallaba no se decía (13/11/2026).
       */}
-      <SegunLaCarga estado={estadoDe(guardados)} texto="los límites" forma="formulario" cuantos={2} enLinea>
+      <SegunLaCarga estado={estadoDe(guardados)} texto={tx("los límites")} forma="formulario" cuantos={2} enLinea>
       <View className="flex-row gap-2.5">
         <View className="flex-1">
           <Input
-            label="Noches mínimas (opcional)"
+            label={tx("Noches mínimas (opcional)")}
             value={noches}
             onChangeText={(texto) => setNoches(soloCifras(texto))}
-            placeholder="Sin mínimo"
+            placeholder={tx("Sin mínimo")}
             soloCifras
             showEditIcon={false}
           />
         </View>
         <View className="flex-1">
           <Input
-            label="Personas máximas (opcional)"
+            label={tx("Personas máximas (opcional)")}
             value={aforo}
             onChangeText={(texto) => setAforo(soloCifras(texto))}
-            placeholder="Sin máximo"
+            placeholder={tx("Sin máximo")}
             soloCifras
             showEditIcon={false}
           />
         </View>
       </View>
       <Text className="text-xs leading-5 text-gray-500">
-        Por vivienda. El anfitrión los ve como aviso al configurar su
-        alojamiento; vacío, el edificio no pide nada.
+        {tx("Por vivienda. El anfitrión los ve como aviso al configurar su alojamiento; vacío, el edificio no pide nada.")}
       </Text>
       <Button
         fullWidth
@@ -95,7 +95,7 @@ export function LimitesDeRentaCorta({ condominioId }: { condominioId: string }) 
         disabled={guardados.isLoading || guardados.isError}
         onPress={() => guardar.mutate()}
       >
-        Guardar límites
+        {tx("Guardar límites")}
       </Button>
       </SegunLaCarga>
     </View>

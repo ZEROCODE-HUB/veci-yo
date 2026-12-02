@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { formatMonthYear } from "@/shared/utils";
 import type { PuntualidadMes } from "../helpers/puntualidad";
@@ -143,7 +144,7 @@ export async function otorgarReconocimiento(params: {
       está escrito para que lo lea una persona. Tirarlo y poner otro es el
       defecto que costó el 409 del 02/10.
     */
-    throw new Error(error.message || "No se pudo dar el reconocimiento.");
+    throw new Error(error.message || tx("No se pudo dar el reconocimiento."));
   }
 }
 

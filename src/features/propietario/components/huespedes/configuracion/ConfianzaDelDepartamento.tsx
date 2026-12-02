@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -20,16 +21,14 @@ export function ConfianzaDelDepartamento({ renta: r }: { renta: RentaCorta }) {
   // casilla oculta conserva lo que tenía guardado.
   const equipamiento = useEquipamientoObligatorio();
   return (
-    <SeccionDeConfiguracion titulo="Confianza del departamento">
+    <SeccionDeConfiguracion titulo={tx("Confianza del departamento")}>
       {/*
         Dice qué significa marcarlas, porque hasta hoy no lo decía y lo que
         salía al otro lado era un icono verde indistinguible de una
         comprobación del edificio (REVISAR-A-OJO 174).
       */}
       <Text className="text-xs text-center mb-3" style={{ color: theme.colors.textSecondary }}>
-        Marca lo que tu departamento tiene. Se muestra en la lista de renta corta
-        como declarado por ti, hasta que la administración suba a comprobarlo.
-        Si cambias alguna después, la comprobación se borra y hay que repetirla.
+        {tx("Marca lo que tu departamento tiene. Se muestra en la lista de renta corta como declarado por ti, hasta que la administración suba a comprobarlo. Si cambias alguna después, la comprobación se borra y hay que repetirla.")}
       </Text>
       {equipamiento.map((op) => (
         <View

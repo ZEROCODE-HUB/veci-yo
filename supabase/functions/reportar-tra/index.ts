@@ -51,6 +51,7 @@ import {
 } from "../_compartido/tra.ts";
 import { parametro, type ClienteConRpc } from "../_compartido/parametros.ts";
 import { CORS, responderPreflight } from "../_compartido/cors.ts";
+import { sinCupo } from "../_compartido/cupo.ts";
 
 const json = (cuerpo: unknown, status: number) =>
   new Response(JSON.stringify(cuerpo), {
@@ -287,6 +288,22 @@ Deno.serve(async (req: Request) => {
     );
   }
 
+  // El cupo de TRA de la suscripción (01/12/2026), antes de salir a internet.
+  const agotado = await sinCupo(
+    admin as unknown as ClienteConRpc,
+    peticion.visitaId,
+    "tra",
+    (soloUno ? [soloUno] : filas).map((f) => f.invitado_id),
+    !envioReal || !titular.tiene_token,
+  );
+  if (agotado) return json({ error: agotado }, 409);
+
+  // Quién envía: la base no acepta un reporte «enviado» sin firma.
+  const { data: quien } = await comoLaPersona.auth.getUser(
+    autorizacion.replace(/^Bearer /i, ""),
+  );
+  const enviadoPor = quien.user?.id ?? null;
+
   const nombres = await leerNombresTra(admin);
   const cuerpoDelTitular = cuerpoPrincipal(persona(titular), estancia, nombres);
 
@@ -298,7 +315,7 @@ Deno.serve(async (req: Request) => {
     respuesta: unknown,
     error: string | null,
   ) => {
-    await admin.from("reporte_legal").upsert(
+    const { error: errorConstancia } = await admin.from("reporte_legal").upsert(
       {
         invitado_id: invitadoId,
         tipo: "tra",
@@ -308,10 +325,15 @@ Deno.serve(async (req: Request) => {
         enviado,
         respuesta,
         error_detalle: error,
+        enviado_por: estado === "enviado" ? enviadoPor : null,
         enviado_en: estado === "enviado" ? new Date().toISOString() : null,
       },
       { onConflict: "invitado_id,tipo,momento" },
     );
+    // Ya salió (o ya falló): no se deshace, pero que conste en el registro.
+    if (errorConstancia) {
+      console.error(`reporte_legal de ${invitadoId} (${estado}): ${errorConstancia.message}`);
+    }
   };
 
   /*

@@ -9,6 +9,7 @@
  * los tipos de documento salen de la base y los de vehiculo de la lista
  * `tipos_de_vehiculo` (`useLista`).
  */
+import { tx } from "@/shared/idioma";
 import { colors as paleta } from "@/config";
 
 export const TIPOS_VISITA = [
@@ -32,9 +33,9 @@ export const TIPO_LABELS: Record<string, string> = {
  */
 export const TIPO_EXPLICACION: Record<string, string> = {
   permanente:
-    "Viene siempre los mismos días de la semana, sin fecha de fin: la empleada de la casa, el chofer, la niñera, el profesor.",
+    tx("Viene siempre los mismos días de la semana, sin fecha de fin: la empleada de la casa, el chofer, la niñera, el profesor."),
   temporal:
-    "Viene un día concreto a hacer un trabajo: el electricista, el pintor, un domicilio. Se registra cada vez que viene.",
+    tx("Viene un día concreto a hacer un trabajo: el electricista, el pintor, un domicilio. Se registra cada vez que viene."),
 };
 
 export const TIPO_ICONS: Record<string, string> = {

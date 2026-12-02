@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
 export function AnuncioSuccessModal({
@@ -8,13 +9,13 @@ export function AnuncioSuccessModal({
   onClose: () => void;
 }) {
   return (
-    <Modal visible={visible} onClose={onClose} title="Crear anuncio">
+    <Modal visible={visible} onClose={onClose} title={tx("Crear anuncio")}>
       <View className="gap-4 items-center">
         <Text className="text-base font-semibold text-gray-900 text-center">
-          ¡Tu anuncio se publicó con éxito!
+          {tx("¡Tu anuncio se publicó con éxito!")}
         </Text>
         <Button variant="primary" fullWidth onPress={onClose}>
-          Aceptar
+          {tx("Aceptar")}
         </Button>
       </View>
     </Modal>

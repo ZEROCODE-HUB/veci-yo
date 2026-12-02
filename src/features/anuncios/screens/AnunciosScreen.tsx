@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useLayoutEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -44,7 +45,7 @@ export function AnunciosScreen() {
           />
           {esAdmin && (
             <Pressable
-              accessibilityLabel="Publicar un anuncio"
+              accessibilityLabel={tx("Publicar un anuncio")}
               onPress={() => setCrearOpen(true)}
               className="items-center justify-center"
               style={{
@@ -131,10 +132,10 @@ export function AnunciosScreen() {
         No tenía espera ni vacío: mientras cargaba, y si no había ninguno, la
         pantalla se quedaba en blanco debajo de los filtros (13/11/2026).
       */}
-      <SegunLaCarga estado={carga} texto="los anuncios" forma="tarjetas" enLinea>
+      <SegunLaCarga estado={carga} texto={tx("los anuncios")} forma="tarjetas" enLinea>
         {anuncios.length === 0 ? (
           <Text className="text-center text-sm text-gray-400 py-8">
-            No hay anuncios para mostrar.
+            {tx("No hay anuncios para mostrar.")}
           </Text>
         ) : (
           <AnunciosList

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * La franja de check-in, dicha como la leería quien va a llegar.
  *
@@ -25,10 +26,10 @@ export function franjaDeCheckin(
   // migracion futura podria guardar 24:00.
   const todoElDia =
     desde === "00:00" && (hasta === "23:59" || hasta === "24:00");
-  if (todoElDia) return "A cualquier hora";
+  if (todoElDia) return tx("A cualquier hora");
 
   // Una franja que empieza y acaba a la misma hora no es una franja.
   if (desde === hasta) return null;
 
-  return `De ${desde} a ${hasta}`;
+  return tx`De ${desde} a ${hasta}`;
 }

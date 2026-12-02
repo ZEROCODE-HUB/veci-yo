@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -54,7 +55,7 @@ export function DirectorioDepartamentoCard({
       onPress={onPress}
       className="active:opacity-80"
       accessibilityRole={seleccionando ? "checkbox" : "button"}
-      accessibilityLabel={`Torre ${item.torreNumero} · Depto ${item.codigo}`}
+      accessibilityLabel={tx`Torre ${item.torreNumero} · Depto ${item.codigo}`}
       accessibilityState={seleccionando ? { checked: marcada } : undefined}
       aria-checked={seleccionando ? marcada : undefined}
       style={{
@@ -75,14 +76,14 @@ export function DirectorioDepartamentoCard({
         ) : null}
         <View className="flex-1" style={{ gap: 2 }}>
           <Text className="text-base font-bold text-gray-900">
-            {`Torre ${item.torreNumero} · Depto ${item.codigo}`}
+            {tx`Torre ${item.torreNumero} · Depto ${item.codigo}`}
           </Text>
-          <Text className="text-xs text-gray-500">{`Piso ${item.piso}`}</Text>
+          <Text className="text-xs text-gray-500">{tx`Piso ${item.piso}`}</Text>
           {propietarios.length ? (
             <Text className="text-sm text-gray-900">
               {propietarios.length > 1
-                ? `Propietarios: ${propietarios.join(", ")}`
-                : `Propietario: ${propietarios[0]}`}
+                ? tx`Propietarios: ${propietarios.join(", ")}`
+                : tx`Propietario: ${propietarios[0]}`}
             </Text>
           ) : (
             /*
@@ -91,13 +92,13 @@ export function DirectorioDepartamentoCard({
               texto gris que un nombre.
             */
             <View className="flex-row items-center" style={{ gap: 6 }}>
-              <Text className="text-sm text-gray-900">Propietario:</Text>
+              <Text className="text-sm text-gray-900">{tx("Propietario:")}</Text>
               <View
                 className="rounded-full"
                 style={{ backgroundColor: theme.colors.dangerLight, paddingHorizontal: 8, paddingVertical: 2 }}
               >
                 <Text className="text-xs font-semibold" style={{ color: theme.colors.dangerDark }}>
-                  Sin asignar
+                  {tx("Sin asignar")}
                 </Text>
               </View>
             </View>
@@ -120,10 +121,10 @@ export function DirectorioDepartamentoCard({
             </Etiqueta>
           ) : null}
           {propios.length ? (
-            <Etiqueta icono="car-sport-outline">{`Vehículo de la vivienda: ${propios.join(", ")}`}</Etiqueta>
+            <Etiqueta icono="car-sport-outline">{tx`Vehículo de la vivienda: ${propios.join(", ")}`}</Etiqueta>
           ) : null}
           {deVisitas.length ? (
-            <Etiqueta icono="car-sport-outline">{`Vehículo de visita dentro: ${deVisitas.join(", ")}`}</Etiqueta>
+            <Etiqueta icono="car-sport-outline">{tx`Vehículo de visita dentro: ${deVisitas.join(", ")}`}</Etiqueta>
           ) : null}
         </View>
       ) : null}

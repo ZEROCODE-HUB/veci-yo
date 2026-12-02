@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, Pressable, Image } from "react-native";
 import { theme } from "@/config";
@@ -20,13 +21,13 @@ export function AdjuntosReclamo({ reclamoId, puedeEditar }: Props) {
   const acciones = [
     {
       key: "documento",
-      label: "Adjuntar Documento",
+      label: tx("Adjuntar Documento"),
       icon: iconAdjuntarDocumento,
       onPress: agregarDocumento,
     },
     {
       key: "imagen",
-      label: "Adjuntar Imagen",
+      label: tx("Adjuntar Imagen"),
       icon: iconAdjuntarImagen,
       onPress: agregarImagen,
     },
@@ -35,16 +36,16 @@ export function AdjuntosReclamo({ reclamoId, puedeEditar }: Props) {
   return (
     <View className="gap-3">
       <Text className="text-sm font-bold text-gray-900 underline">
-        Adjuntos
+        {tx("Adjuntos")}
       </Text>
 
       {/* «No hay archivos adjuntos» solo cuando la lista llegó. */}
-      <SegunLaCarga estado={carga} texto="los adjuntos" forma="filas" cuantos={2} enLinea>
+      <SegunLaCarga estado={carga} texto={tx("los adjuntos")} forma="filas" cuantos={2} enLinea>
         {adjuntos.length === 0 && (
           <Text className="text-sm text-gray-400">
             {puedeEditar
-              ? "Todavía no adjuntaste nada."
-              : "No hay archivos adjuntos."}
+              ? tx("Todavía no adjuntaste nada.")
+              : tx("No hay archivos adjuntos.")}
           </Text>
         )}
 
@@ -63,10 +64,10 @@ export function AdjuntosReclamo({ reclamoId, puedeEditar }: Props) {
               </Text>
             </Pressable>
             {puedeEditar && quitandoId === adjunto.id ? (
-              <Cargando variante="control" texto="quitando el adjunto" />
+              <Cargando variante="control" texto={tx("quitando el adjunto")} />
             ) : puedeEditar ? (
               <Pressable
-                accessibilityLabel="Quitar este adjunto"
+                accessibilityLabel={tx("Quitar este adjunto")}
                 onPress={() => quitar(adjunto)}
                 disabled={quitandoId !== undefined}
                 aria-disabled={quitandoId !== undefined}
@@ -95,7 +96,7 @@ export function AdjuntosReclamo({ reclamoId, puedeEditar }: Props) {
                 resizeMode="cover"
               />
               <Text className="text-sm text-gray-900 text-center">
-                {subiendo ? "Subiendo..." : accion.label}
+                {subiendo ? tx("Subiendo...") : accion.label}
               </Text>
             </Pressable>
           ))}

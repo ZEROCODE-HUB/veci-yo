@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -48,16 +49,16 @@ export function HistorialDeLaEstancia({
   return (
     <View className="rounded-2xl bg-white p-4 gap-2 shadow-sm">
       <Text className="text-base font-bold text-gray-900">
-        Historial de registros de esta reserva
+        {tx("Historial de registros de esta reserva")}
       </Text>
       {/*
         Si la consulta falla no se dice «Todavía no ha pasado nada»: se dice
         que no se pudo cargar, con Reintentar (13/11/2026).
       */}
-      <SegunLaCarga estado={estadoDe(consulta)} texto="el historial" forma="lineas" enLinea>
+      <SegunLaCarga estado={estadoDe(consulta)} texto={tx("el historial")} forma="lineas" enLinea>
         {data.length === 0 ? (
           <Text className="text-xs text-gray-500">
-            Todavía no ha pasado nada en la vivienda durante esta estancia.
+            {tx("Todavía no ha pasado nada en la vivienda durante esta estancia.")}
           </Text>
         ) : (
           data.map((m, i) => (
@@ -88,7 +89,7 @@ export function HistorialDeLaEstancia({
             })
           }
         >
-          Registrar PQRS de esta estancia
+          {tx("Registrar PQRS de esta estancia")}
         </Button>
       ) : null}
     </View>

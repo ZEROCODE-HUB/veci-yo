@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { BottomSheet, BottomSheetOption } from "@/shared/components";
 import type { VisitaItem } from "@/shared/types";
@@ -51,18 +52,18 @@ export function MenuDeVisita({
     <BottomSheet visible={!!item} onClose={onClose}>
       {item?.tipo === "huesped-temporal" ? (
         <>
-          <BottomSheetOption label="Abrir la reserva" onPress={y(onAbrirReserva)} />
+          <BottomSheetOption label={tx("Abrir la reserva")} onPress={y(onAbrirReserva)} />
           {puedeEliminar && item.estado === "Ingresado" ? (
-            <BottomSheetOption label="Terminar estancia" onPress={y(onTerminar)} />
+            <BottomSheetOption label={tx("Terminar estancia")} onPress={y(onTerminar)} />
           ) : null}
           {puedeEliminar && !yaEntroAlguien(item) ? (
-            <BottomSheetOption label="Eliminar" onPress={y(onEliminar)} variant="danger" />
+            <BottomSheetOption label={tx("Eliminar")} onPress={y(onEliminar)} variant="danger" />
           ) : null}
         </>
       ) : (
         <>
           <BottomSheetOption
-            label="Denunciar / Reportar"
+            label={tx("Denunciar / Reportar")}
             variant="primary"
             onPress={y(onDenunciar)}
           />
@@ -71,7 +72,7 @@ export function MenuDeVisita({
             edificio: el vecino no la borra desde aquí (12/10/2026).
           */}
           {puedeEliminar && (esAdmin || item?.estado === "Programada") && (
-            <BottomSheetOption label="Eliminar" onPress={y(onEliminar)} variant="danger" />
+            <BottomSheetOption label={tx("Eliminar")} onPress={y(onEliminar)} variant="danger" />
           )}
         </>
       )}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable, Image } from "react-native";
 import type { UnidadCuadroHonor } from "../../services/cuadroHonor.repo";
@@ -52,7 +53,7 @@ export function DepartamentoHonorCard({
             {departamento.departamento}
           </Text>
           <Text className="text-sm text-gray-500">
-            Responsable: {departamento.responsable}
+            {tx`Responsable: ${departamento.responsable}`}
           </Text>
         </View>
         {/* Solo si el edificio publica las cuotas (hueco 13). */}
@@ -65,7 +66,7 @@ export function DepartamentoHonorCard({
               className="text-2xs font-semibold"
               style={{ color: theme.colors.success }}
             >
-              Al día
+              {tx("Al día")}
             </Text>
           </View>
         ) : null}
@@ -94,7 +95,7 @@ export function DepartamentoHonorCard({
           ))
         ) : (
           <Text className="text-2xs" style={{ color: theme.colors.textMuted }}>
-            Aún sin reconocimientos
+            {tx("Aún sin reconocimientos")}
           </Text>
         )}
         {departamento.contador ? (
@@ -103,7 +104,7 @@ export function DepartamentoHonorCard({
             style={{ backgroundColor: theme.colors.borderLight }}
           >
             <Text className="text-2xs text-gray-500">
-              Cuotas {departamento.contador}
+              {tx`Cuotas ${departamento.contador}`}
             </Text>
           </View>
         ) : null}
@@ -112,7 +113,7 @@ export function DepartamentoHonorCard({
       <View className="flex-row justify-end">
         {reconocible && (
           <Pressable
-            accessibilityLabel="Reconocer a esta vivienda"
+            accessibilityLabel={tx("Reconocer a esta vivienda")}
             onPress={() =>
               onReconocer({
                 usuarioId: departamento.responsableUsuarioId,

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { webDeVeciyo } from "@/shared/services/ajustesDeLaApp";
 import type { LoginFormData } from "../schemas";
@@ -12,10 +13,10 @@ import type { LoginFormData } from "../schemas";
  */
 function enEspanol(mensaje: string): string {
   if (/rate limit/i.test(mensaje)) {
-    return "Se enviaron demasiados correos seguidos. Inténtalo dentro de una hora.";
+    return tx("Se enviaron demasiados correos seguidos. Inténtalo dentro de una hora.");
   }
   if (/invalid/i.test(mensaje) && /email/i.test(mensaje)) {
-    return "Ese correo no es válido para enviar el enlace.";
+    return tx("Ese correo no es válido para enviar el enlace.");
   }
   return mensaje;
 }

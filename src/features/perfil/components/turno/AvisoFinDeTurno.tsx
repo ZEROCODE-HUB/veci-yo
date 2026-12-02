@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -61,9 +62,9 @@ export function AvisoFinDeTurno() {
       setHasta("");
       setMotivo("");
       recargarProrroga();
-      addToast("Prórroga solicitada. Te avisamos cuando respondan.", "success");
+      addToast(tx("Prórroga solicitada. Te avisamos cuando respondan."), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo solicitar la prórroga"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo solicitar la prórroga")), "error"),
   });
 
   const aprobada = prorroga?.estado === "aceptada" && prorroga.hasta.getTime() > ahoraMs();
@@ -79,36 +80,36 @@ export function AvisoFinDeTurno() {
         <Ionicons name="checkmark-circle" size={28} color={theme.colors.success} />
         <View className="flex-1 gap-0.5">
           <Text className="text-sm font-bold" style={{ color: theme.colors.badgeGreenText }}>
-            Prórroga aprobada
+            {tx("Prórroga aprobada")}
           </Text>
           <Text className="text-xs" style={{ color: theme.colors.badgeGreenText }}>
             {minutosRestantes <= AVISAR_DESDE_MINUTOS
-              ? `Tu turno se extendió hasta las ${prorroga.hastaHora}. Quedan ${textoDeMinutos(minutosRestantes)}.`
-              : `Tu turno se extendió hasta las ${prorroga.hastaHora}.`}
+              ? tx`Tu turno se extendió hasta las ${prorroga.hastaHora}. Quedan ${textoDeMinutos(minutosRestantes)}.`
+              : tx`Tu turno se extendió hasta las ${prorroga.hastaHora}.`}
           </Text>
         </View>
         <Button size="sm" variant="secondary" onPress={() => setViendo(true)}>
-          Ver
+          {tx("Ver")}
         </Button>
 
-        <Modal visible={viendo} onClose={() => setViendo(false)} title="Prórroga aprobada">
+        <Modal visible={viendo} onClose={() => setViendo(false)} title={tx("Prórroga aprobada")}>
           <View className="gap-3">
             <View className="gap-1">
-              <Text className="text-xs font-semibold text-gray-500">Hora autorizada</Text>
-              <Text className="text-base font-bold text-gray-900">{`Hasta las ${prorroga.hastaHora}`}</Text>
+              <Text className="text-xs font-semibold text-gray-500">{tx("Hora autorizada")}</Text>
+              <Text className="text-base font-bold text-gray-900">{tx`Hasta las ${prorroga.hastaHora}`}</Text>
             </View>
             <View className="gap-1">
-              <Text className="text-xs font-semibold text-gray-500">Motivo</Text>
+              <Text className="text-xs font-semibold text-gray-500">{tx("Motivo")}</Text>
               <Text className="text-sm text-gray-900">{prorroga.motivo}</Text>
             </View>
             <View className="gap-1">
-              <Text className="text-xs font-semibold text-gray-500">Estado</Text>
+              <Text className="text-xs font-semibold text-gray-500">{tx("Estado")}</Text>
               <Text className="text-sm font-semibold" style={{ color: theme.colors.badgeGreenText }}>
-                Aprobada
+                {tx("Aprobada")}
               </Text>
             </View>
             <Button fullWidth onPress={() => setViendo(false)}>
-              Cerrar
+              {tx("Cerrar")}
             </Button>
           </View>
         </Modal>
@@ -130,42 +131,42 @@ export function AvisoFinDeTurno() {
         <Ionicons name="time-outline" size={28} color={theme.colors.badgeAmberText} />
         <View className="flex-1 gap-0.5">
           <Text className="text-sm font-bold" style={{ color: theme.colors.badgeAmberText }}>
-            {`Tu turno termina en ${textoDeMinutos(minutosRestantes)}`}
+            {tx`Tu turno termina en ${textoDeMinutos(minutosRestantes)}`}
           </Text>
           {pendiente ? (
             <Text className="text-xs" style={{ color: theme.colors.badgeAmberText }}>
-              {`Pediste seguir hasta las ${prorroga.hastaHora}. Esperando respuesta de la administración.`}
+              {tx`Pediste seguir hasta las ${prorroga.hastaHora}. Esperando respuesta de la administración.`}
             </Text>
           ) : rechazada ? (
             <Text className="text-xs" style={{ color: theme.colors.badgeRedText }}>
-              {`La administración rechazó tu prórroga hasta las ${prorroga.hastaHora}. Puedes pedir otra.`}
+              {tx`La administración rechazó tu prórroga hasta las ${prorroga.hastaHora}. Puedes pedir otra.`}
             </Text>
           ) : (
             <Text className="text-xs" style={{ color: theme.colors.badgeAmberText }}>
-              Si necesitas seguir, pide una prórroga a la administración.
+              {tx("Si necesitas seguir, pide una prórroga a la administración.")}
             </Text>
           )}
         </View>
       </View>
       {!pendiente ? (
         <Button size="sm" variant="secondary" fullWidth onPress={() => setAbierto(true)}>
-          Solicitar prórroga
+          {tx("Solicitar prórroga")}
         </Button>
       ) : null}
 
-      <Modal visible={abierto} onClose={() => setAbierto(false)} title="Solicitar prórroga">
+      <Modal visible={abierto} onClose={() => setAbierto(false)} title={tx("Solicitar prórroga")}>
         <View className="gap-3">
-          <EtiquetaDelCampo label="¿Hasta qué hora? *" />
+          <EtiquetaDelCampo label={tx("¿Hasta qué hora? *")} />
           {horaDelEdificio.isLoading ? (
-            <Cargando variante="enLinea" texto="las horas" />
+            <Cargando variante="enLinea" texto={tx("las horas")} />
           ) : (
             <ListaDeHoras value={hasta} onChange={setHasta} horas={opciones} />
           )}
-          <EtiquetaDelCampo label="Motivo *" />
+          <EtiquetaDelCampo label={tx("Motivo *")} />
           <TextInput
             value={motivo}
             onChangeText={setMotivo}
-            placeholder="Por qué necesitas seguir"
+            placeholder={tx("Por qué necesitas seguir")}
             multiline
             className="min-h-[64px] rounded-xl px-3 py-2 text-sm text-gray-900"
             style={{ borderWidth: 1, borderColor: theme.colors.border, textAlignVertical: "top" }}
@@ -174,12 +175,12 @@ export function AvisoFinDeTurno() {
           <View className="flex-row gap-2">
             <View className="flex-1">
               <Button variant="secondary" fullWidth onPress={() => setAbierto(false)} disabled={pedir.isPending}>
-                Cancelar
+                {tx("Cancelar")}
               </Button>
             </View>
             <View className="flex-1">
               <Button fullWidth onPress={() => pedir.mutate()} disabled={faltaAlgo || pedir.isPending}>
-                {pedir.isPending ? "Solicitando..." : "Solicitar"}
+                {pedir.isPending ? tx("Solicitando...") : tx("Solicitar")}
               </Button>
             </View>
           </View>

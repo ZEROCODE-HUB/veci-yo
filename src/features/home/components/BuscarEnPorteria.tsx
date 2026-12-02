@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useRef, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -77,7 +78,7 @@ export function BuscarEnPorteria() {
         aviso que se va solo: son fechas que hay que poder leer con calma.
       */
       if (!estancia) {
-        setAviso("Ese código no es de ninguna reserva de este edificio.");
+        setAviso(tx("Ese código no es de ninguna reserva de este edificio."));
         return;
       }
       const motivo = porQueNoSeAbre(estancia);
@@ -91,7 +92,7 @@ export function BuscarEnPorteria() {
       setTexto("");
       navigateToRoute(navigation, "Visitas", { abrir: estancia.visitaId });
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo leer el QR"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo leer el QR")), "error");
     } finally {
       setBuscando(false);
     }
@@ -106,7 +107,7 @@ export function BuscarEnPorteria() {
       <View className="flex-row items-center gap-2">
         <Ionicons name="search" size={18} color={theme.colors.textSecondary} />
         <TextInput
-          accessibilityLabel="Buscar una visita: nombre, depto, placa o código"
+          accessibilityLabel={tx("Buscar una visita: nombre, depto, placa o código")}
           value={texto}
           onChangeText={(t) => {
             setTexto(t);
@@ -114,13 +115,13 @@ export function BuscarEnPorteria() {
           }}
           onSubmitEditing={buscar}
           returnKeyType="search"
-          placeholder="Buscar visita: nombre, depto, placa o código"
+          placeholder={tx("Buscar visita: nombre, depto, placa o código")}
           placeholderTextColor={theme.colors.textMuted}
           className="flex-1 py-2 text-sm text-gray-900"
         />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Buscar"
+          accessibilityLabel={tx("Buscar")}
           // Mientras busca un código, gira y no acepta otro toque (13/11/2026).
           disabled={!texto.trim() || buscando}
           accessibilityState={{ disabled: !texto.trim() || buscando, busy: buscando }}
@@ -131,14 +132,14 @@ export function BuscarEnPorteria() {
           style={{ opacity: texto.trim() ? 1 : 0.4 }}
         >
           {buscando ? (
-            <Cargando variante="control" texto="la búsqueda" />
+            <Cargando variante="control" texto={tx("la búsqueda")} />
           ) : (
             <Ionicons name="arrow-forward" size={18} color={theme.colors.textInverse} />
           )}
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Escanear QR"
+          accessibilityLabel={tx("Escanear QR")}
           hitSlop={6}
           onPress={async () => {
             /*
@@ -169,7 +170,7 @@ export function BuscarEnPorteria() {
           setEscaneando(false);
           setAviso("");
         }}
-        title="QR del huésped"
+        title={tx("QR del huésped")}
       >
         <View className="gap-4">
           {permiso?.granted ? (
@@ -183,8 +184,7 @@ export function BuscarEnPorteria() {
             </View>
           ) : (
             <Text className="text-sm text-gray-600">
-              Sin permiso para la cámara. Puedes teclear el código que el
-              huésped tiene debajo de su QR.
+              {tx("Sin permiso para la cámara. Puedes teclear el código que el huésped tiene debajo de su QR.")}
             </Text>
           )}
           {aviso ? (
@@ -193,13 +193,13 @@ export function BuscarEnPorteria() {
             </Text>
           ) : null}
           <Input
-            label="O escribe el código"
+            label={tx("O escribe el código")}
             value={codigo}
             onChangeText={(t) => setCodigo(t.toUpperCase())}
             placeholder={
               largoMinimo === null
                 ? undefined
-                : `Al menos ${largoMinimo} letras y números`
+                : tx`Al menos ${largoMinimo} letras y números`
             }
             showEditIcon={false}
           />
@@ -209,7 +209,7 @@ export function BuscarEnPorteria() {
             disabled={largoMinimo === null || codigo.trim().length < largoMinimo}
             onPress={() => abrirPorCodigo(codigo)}
           >
-            Abrir estancia
+            {tx("Abrir estancia")}
           </Button>
         </View>
       </Modal>

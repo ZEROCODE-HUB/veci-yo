@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, View } from "react-native";
@@ -40,11 +41,11 @@ export function ReglaFiltros({
       <BarraBusqueda
         value={search}
         onChange={onSearch}
-        placeholder="Búsqueda de propiedad renta corta"
+        placeholder={tx("Búsqueda de propiedad renta corta")}
       />
       <View className="items-center">
         <Pressable
-          accessibilityLabel={open ? "Ocultar los filtros" : "Ver los filtros"}
+          accessibilityLabel={open ? tx("Ocultar los filtros") : tx("Ver los filtros")}
           onPress={onToggle}
           className="h-11 w-11 items-center justify-center rounded-full bg-gray-100"
         >
@@ -60,31 +61,31 @@ export function ReglaFiltros({
           <View className="flex-row gap-2">
             <View className="flex-1">
               <Selector
-                label="Torre"
+                label={tx("Torre")}
                 value={tower}
                 options={torres}
                 onChange={(value) => onTower(String(value))}
-                placeholder="Torre"
+                placeholder={tx("Torre")}
               />
             </View>
             <View className="flex-1">
               <Selector
-                label="Departamento"
+                label={tx("Departamento")}
                 value={department}
                 options={departamentos}
                 onChange={(value) => onDepartment(String(value))}
-                placeholder="Departamento"
+                placeholder={tx("Departamento")}
               />
             </View>
           </View>
           <View className="flex-row gap-2">
             <View className="flex-1">
               <Selector
-                label="Piso"
+                label={tx("Piso")}
                 value={floor}
                 options={pisos}
                 onChange={(value) => onFloor(String(value))}
-                placeholder="Piso"
+                placeholder={tx("Piso")}
               />
             </View>
             <View className="flex-1" />

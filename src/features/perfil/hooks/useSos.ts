@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useCondominioActivo, useUnidadActiva } from "@/shared/hooks";
@@ -28,7 +29,7 @@ export function useSos() {
     onSuccess: setAlarma,
     onError: () =>
       addToast(
-        "No se pudo avisar a la portería. Llama por teléfono.",
+        tx("No se pudo avisar a la portería. Llama por teléfono."),
         "error",
       ),
   });

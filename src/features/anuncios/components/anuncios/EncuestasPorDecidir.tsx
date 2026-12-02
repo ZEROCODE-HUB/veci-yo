@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -47,23 +48,23 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
   const publicar = useMutation({
     mutationFn: (id: string) => publicarResultados(id),
     onSuccess: () => {
-      addToast("Resultados publicados", "success");
+      addToast(tx("Resultados publicados"), "success");
       refrescar();
     },
     // El motivo viene de la base y está escrito para leerse. Cambiarlo por uno
     // propio es el defecto que costó el 409 del 02/10.
     onError: (e: Error) =>
-      addToast(mensajeDeError(e, "No se pudo guardar la decisión"), "error"),
+      addToast(mensajeDeError(e, tx("No se pudo guardar la decisión")), "error"),
   });
 
   const ocultar = useMutation({
     mutationFn: (id: string) => dejarResultadosEnBorrador(id),
     onSuccess: () => {
-      addToast("Quedan en borrador. Puedes publicarlos después, desde la encuesta.", "success");
+      addToast(tx("Quedan en borrador. Puedes publicarlos después, desde la encuesta."), "success");
       refrescar();
     },
     onError: (e: Error) =>
-      addToast(mensajeDeError(e, "No se pudo guardar la decisión"), "error"),
+      addToast(mensajeDeError(e, tx("No se pudo guardar la decisión")), "error"),
   });
 
   if (pendientes.length === 0) return null;
@@ -81,12 +82,11 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
     >
       <Text className="text-base font-bold text-gray-900">
         {pendientes.length === 1
-          ? "Una encuesta cerró y espera tu decisión"
-          : `${pendientes.length} encuestas cerraron y esperan tu decisión`}
+          ? tx("Una encuesta cerró y espera tu decisión")
+          : tx`${pendientes.length} encuestas cerraron y esperan tu decisión`}
       </Text>
       <Text className="mt-1 text-xs leading-5 text-gray-600">
-        Se crearon con los resultados ocultos. Mientras no los publiques, nadie
-        los ve.
+        {tx("Se crearon con los resultados ocultos. Mientras no los publiques, nadie los ve.")}
       </Text>
 
       {pendientes.map((encuesta) => (
@@ -98,14 +98,13 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
             {encuesta.titulo}
           </Text>
           <Text className="mt-0.5 text-xs text-gray-500">
-            Cerró el {formatDate(desdeLaBase(encuesta.cerro_en))} ·{" "}
-            {encuesta.votos === 1 ? "1 voto" : `${encuesta.votos} votos`}
+            {tx`Cerró el ${formatDate(desdeLaBase(encuesta.cerro_en))} · ${encuesta.votos === 1 ? tx("1 voto") : `${encuesta.votos} votos`}`}
           </Text>
 
           <View className="mt-3 flex-row gap-2">
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Publicar los resultados de ${encuesta.titulo}`}
+              accessibilityLabel={tx`Publicar los resultados de ${encuesta.titulo}`}
               accessibilityState={{ disabled: trabajando }}
               aria-disabled={trabajando}
               disabled={trabajando}
@@ -118,7 +117,7 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
               }}
             >
               <Text className="text-center text-xs font-bold text-white">
-                Publicar resultados
+                {tx("Publicar resultados")}
               </Text>
             </Pressable>
 
@@ -129,7 +128,7 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
             */}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Dejar en borrador los resultados de ${encuesta.titulo}`}
+              accessibilityLabel={tx`Dejar en borrador los resultados de ${encuesta.titulo}`}
               accessibilityState={{ disabled: trabajando }}
               aria-disabled={trabajando}
               disabled={trabajando}
@@ -138,7 +137,7 @@ export function EncuestasPorDecidir({ condominioId }: { condominioId: string }) 
               style={{ borderColor: theme.colors.borderLight }}
             >
               <Text className="text-center text-xs font-bold text-gray-700">
-                Dejar en borrador
+                {tx("Dejar en borrador")}
               </Text>
             </Pressable>
           </View>

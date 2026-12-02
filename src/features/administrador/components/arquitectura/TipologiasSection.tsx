@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -76,21 +77,21 @@ export function TipologiasSection() {
       else await crearTipologia(condominioId, datos);
     },
     onSuccess: () => {
-      addToast("Tipología guardada", "success");
+      addToast(tx("Tipología guardada"), "success");
       setAbierto(false);
       refrescar();
     },
-    onError: (fallo) => addToast(mensajeDeError(fallo, "No se pudo guardar"), "error"),
+    onError: (fallo) => addToast(mensajeDeError(fallo, tx("No se pudo guardar")), "error"),
   });
 
   const borrar = useMutation({
     mutationFn: (uuid: string) => eliminarTipologia(uuid),
     onSuccess: () => {
-      addToast("Tipología eliminada", "success");
+      addToast(tx("Tipología eliminada"), "success");
       setBorrando(null);
       refrescar();
     },
-    onError: (fallo) => addToast(mensajeDeError(fallo, "No se pudo eliminar"), "error"),
+    onError: (fallo) => addToast(mensajeDeError(fallo, tx("No se pudo eliminar")), "error"),
   });
 
   const abrir = (t?: Tipologia) => {
@@ -118,10 +119,9 @@ export function TipologiasSection() {
   );
 
   return (
-    <AdminSectionCard title="Tipologías de vivienda">
+    <AdminSectionCard title={tx("Tipologías de vivienda")}>
       <Text className="text-xs leading-5 text-gray-500">
-        Los modelos de departamento del edificio. Cada departamento elige el
-        suyo en Torres.
+        {tx("Los modelos de departamento del edificio. Cada departamento elige el suyo en Torres.")}
       </Text>
       {tipologias.map((t) => (
         <AdminRow
@@ -133,16 +133,16 @@ export function TipologiasSection() {
         />
       ))}
       <Button size="sm" variant="secondary" onPress={() => abrir()}>
-        + Nueva tipología
+        {tx("+ Nueva tipología")}
       </Button>
 
       <Modal
         visible={abierto}
         onClose={() => setAbierto(false)}
-        title={editando ? "Editar tipología" : "Nueva tipología"}
+        title={editando ? tx("Editar tipología") : tx("Nueva tipología")}
       >
         <View className="gap-3">
-          {campo("nombre", "Nombre de la tipología *", "Ej: Estándar, Dúplex, Suite")}
+          {campo("nombre", tx("Nombre de la tipología *"), tx("Ej: Estándar, Dúplex, Suite"))}
           <View className="flex-row gap-2.5">
             <View className="flex-1">{campo("habitaciones", "Habitaciones (opcional)", "2")}</View>
             <View className="flex-1">{campo("banos", "Baños (opcional)", "1")}</View>
@@ -153,13 +153,13 @@ export function TipologiasSection() {
             loading={guardar.isPending}
             onPress={() => {
               if (!form.nombre.trim()) {
-                setError("Escribe el nombre de la tipología.");
+                setError(tx("Escribe el nombre de la tipología."));
                 return;
               }
               guardar.mutate();
             }}
           >
-            Guardar
+            {tx("Guardar")}
           </Button>
         </View>
       </Modal>
@@ -167,12 +167,11 @@ export function TipologiasSection() {
       <Modal
         visible={!!borrando}
         onClose={() => setBorrando(null)}
-        title="Eliminar tipología"
+        title={tx("Eliminar tipología")}
       >
         <View className="gap-4">
           <Text className="text-base text-gray-900 text-center">
-            ¿Eliminar la tipología {borrando?.nombre}? Los departamentos que la
-            tenían se quedan sin tipología.
+            {tx("¿Eliminar la tipología")}{" "}{borrando?.nombre}{tx("? Los departamentos que la tenían se quedan sin tipología.")}
           </Text>
           <Button
             variant="danger"
@@ -180,7 +179,7 @@ export function TipologiasSection() {
             loading={borrar.isPending}
             onPress={() => borrando?.uuid && borrar.mutate(borrando.uuid)}
           >
-            Eliminar
+            {tx("Eliminar")}
           </Button>
         </View>
       </Modal>

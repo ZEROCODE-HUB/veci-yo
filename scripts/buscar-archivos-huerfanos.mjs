@@ -48,10 +48,11 @@ const contenidos = new Map(
 /** Cada `import ... from "X"` de un archivo, resuelto a una ruta real. */
 function importaciones(ruta, texto) {
   const destinos = [];
-  const patron = /from\s+["']([^"']+)["']|import\(["']([^"']+)["']\)/g;
+  // También el `import "./x"` sin nombres, que solo lo ejecuta (01/12/2026).
+  const patron = /from\s+["']([^"']+)["']|import\(["']([^"']+)["']\)|^\s*import\s+["']([^"']+)["']/gm;
   let coincide;
   while ((coincide = patron.exec(texto)) !== null) {
-    const especificador = coincide[1] ?? coincide[2];
+    const especificador = coincide[1] ?? coincide[2] ?? coincide[3];
     let base;
     if (especificador.startsWith("@/")) {
       base = join(FUENTE, especificador.slice(2));
@@ -91,6 +92,14 @@ function importaciones(ruta, texto) {
 const importados = new Set();
 for (const [ruta, texto] of contenidos) {
   for (const destino of importaciones(ruta, texto)) importados.add(destino);
+}
+/*
+  Y las entradas de la app, fuera de `src`: `index.ts` carga primero el idioma
+  (`src/shared/idioma/arranque.ts`) y `App.tsx` todo lo demás.
+*/
+for (const entrada of ["index.ts", "App.tsx"]) {
+  const ruta = join(RAIZ, entrada);
+  for (const destino of importaciones(ruta, readFileSync(ruta, "utf-8"))) importados.add(destino);
 }
 
 /*

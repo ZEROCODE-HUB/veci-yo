@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { theme } from "@/config";
@@ -90,7 +91,7 @@ export function PagoDeUnidadFila({
           </Text>
           {enComite ? (
             <View className="ml-1 rounded-full bg-blue-100 px-1.5 py-0.5">
-              <Text className="text-2xs font-semibold text-blue-800">Comité de Propietarios</Text>
+              <Text className="text-2xs font-semibold text-blue-800">{tx("Comité de Propietarios")}</Text>
             </View>
           ) : null}
         </View>
@@ -102,7 +103,7 @@ export function PagoDeUnidadFila({
       </View>
 
       <Text className="text-xs text-gray-500">
-        {resumen ? `${resumen}${importePropio ? " · importe propio" : ""}` : "Sin importe configurado"}
+        {resumen ? `${resumen}${importePropio ? " · importe propio" : ""}` : tx("Sin importe configurado")}
       </Text>
 
       <Checkbox
@@ -115,7 +116,7 @@ export function PagoDeUnidadFila({
           estado === "Pagado"
             ? "Pagado"
             : falta
-              ? `Pagado (pagó todo lo que falta: ${falta})`
+              ? tx`Pagado (pagó todo lo que falta: ${falta})`
               : "Pagado"
         }
       />
@@ -126,12 +127,12 @@ export function PagoDeUnidadFila({
             onPress={onRegistrarPago}
             disabled={sinMes || guardando}
             accessibilityRole="button"
-            accessibilityLabel={`Registrar pago de ${codigo}`}
+            accessibilityLabel={tx`Registrar pago de ${codigo}`}
             className="rounded-full bg-primary px-3 py-1 active:opacity-70"
             style={{ opacity: sinMes || guardando ? 0.5 : 1 }}
           >
             <Text className="text-xs font-semibold text-white">
-              {estado === "Pago parcial" ? "Registrar otro pago" : "Registrar pago"}
+              {estado === "Pago parcial" ? tx("Registrar otro pago") : tx("Registrar pago")}
             </Text>
           </Pressable>
         ) : null}
@@ -151,16 +152,16 @@ export function PagoDeUnidadFila({
             aria-busy={deshaciendo}
             accessibilityLabel={
               confirmandoDeshacer
-                ? `Confirmar: deshacer el pago de ${codigo}`
-                : `Deshacer el pago de ${codigo}`
+                ? tx`Confirmar: deshacer el pago de ${codigo}`
+                : tx`Deshacer el pago de ${codigo}`
             }
             className={`flex-row items-center gap-1.5 rounded-full border px-2.5 py-1 active:opacity-70 ${confirmandoDeshacer ? "border-red-300 bg-red-50" : "border-gray-200"}`}
             style={{ opacity: sinMes || guardando || deshaciendo ? 0.5 : 1 }}
           >
             {/* Mientras se deshace, gira: antes solo se apagaba (13/11/2026). */}
-            {deshaciendo ? <Cargando variante="control" texto="deshaciendo el pago" /> : null}
+            {deshaciendo ? <Cargando variante="control" texto={tx("deshaciendo el pago")} /> : null}
             <Text className={`text-xs ${confirmandoDeshacer ? "font-semibold text-red-700" : "text-gray-600"}`}>
-              {confirmandoDeshacer ? "Confirmar: volver a «No pagado»" : "Deshacer pago"}
+              {confirmandoDeshacer ? tx("Confirmar: volver a «No pagado»") : tx("Deshacer pago")}
             </Text>
           </Pressable>
         ) : null}
@@ -168,10 +169,10 @@ export function PagoDeUnidadFila({
           onPress={onCambiarImporte}
           disabled={sinMes}
           accessibilityRole="button"
-          accessibilityLabel={`Cambiar el importe de ${codigo}`}
+          accessibilityLabel={tx`Cambiar el importe de ${codigo}`}
           className="rounded-full border border-gray-200 px-2.5 py-1 active:opacity-70"
         >
-          <Text className="text-xs text-gray-600">Cambiar importe</Text>
+          <Text className="text-xs text-gray-600">{tx("Cambiar importe")}</Text>
         </Pressable>
       </View>
 
@@ -181,7 +182,7 @@ export function PagoDeUnidadFila({
           accessibilityRole="progressbar"
           aria-busy
           role="status"
-          accessibilityLabel="Cargando el comité"
+          accessibilityLabel={tx("Cargando el comité")}
         >
           <Bloque ancho="60%" alto={22} redondo={11} />
         </View>
@@ -195,14 +196,14 @@ export function PagoDeUnidadFila({
           className="w-full flex-row items-center justify-center gap-1.5 self-start rounded-full border border-gray-200 px-2.5 py-1 active:opacity-70"
           style={{ opacity: cambiandoComite ? 0.5 : 1 }}
         >
-          {cambiandoComite ? <Cargando variante="control" texto="el comité" /> : null}
+          {cambiandoComite ? <Cargando variante="control" texto={tx("el comité")} /> : null}
           <Text className="text-xs text-gray-600 text-center">
-            {enComite ? "Quitar de Comité" : "Marcar Comité de Propietarios"}
+            {enComite ? tx("Quitar de Comité") : tx("Marcar Comité de Propietarios")}
           </Text>
         </Pressable>
       ) : (
         <Text className="text-center text-[11px] leading-4 text-gray-400">
-          Para el comité, el propietario tiene que tener cuenta en Veciyo.
+          {tx("Para el comité, el propietario tiene que tener cuenta en Veciyo.")}
         </Text>
       )}
     </View>

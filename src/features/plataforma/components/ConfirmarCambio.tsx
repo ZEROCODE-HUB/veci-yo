@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/shared/components/ui";
@@ -27,7 +28,7 @@ interface Props {
 export function ConfirmarCambio({ cambios, riesgoAlto, guardando, onConfirmar, onVolver }: Props) {
   return (
     <View className="gap-3">
-      <Text className="text-sm font-semibold text-gray-900">¿Confirmas el cambio?</Text>
+      <Text className="text-sm font-semibold text-gray-900">{tx("¿Confirmas el cambio?")}</Text>
       {cambios.map((c) => (
         <View key={c.que} className="gap-0.5 rounded-xl bg-gray-50 p-3">
           <Text className="text-xs text-gray-500">{c.que}</Text>
@@ -36,14 +37,14 @@ export function ConfirmarCambio({ cambios, riesgoAlto, guardando, onConfirmar, o
       ))}
       {riesgoAlto ? (
         <Text className="text-xs text-warning">
-          Esto afecta a toda la app o a lo que se manda fuera de ella (ministerio, proveedores, correos).
+          {tx("Esto afecta a toda la app o a lo que se manda fuera de ella (ministerio, proveedores, correos).")}
         </Text>
       ) : null}
       <Button fullWidth variant={riesgoAlto ? "danger" : "primary"} onPress={onConfirmar} loading={guardando}>
-        Sí, cambiarlo
+        {tx("Sí, cambiarlo")}
       </Button>
       <Button fullWidth variant="secondary" onPress={onVolver} disabled={guardando}>
-        Volver
+        {tx("Volver")}
       </Button>
     </View>
   );

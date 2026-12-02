@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Badge, Card, StatusTabs, Cargando } from "@/shared/components/ui";
@@ -32,7 +33,7 @@ export function PlataformaSoporteScreen() {
 
   if (cargando) {
     return (
-      <Cargando texto="las solicitudes" />
+      <Cargando texto={tx("las solicitudes")} />
     );
   }
 
@@ -50,7 +51,7 @@ export function PlataformaSoporteScreen() {
         {error ? (
           <Card className="p-4">
             <Text className="text-sm text-danger">
-              {mensajeDeError(error, "No se pudieron cargar las PQRS")}
+              {mensajeDeError(error, tx("No se pudieron cargar las PQRS"))}
             </Text>
           </Card>
         ) : null}
@@ -59,8 +60,8 @@ export function PlataformaSoporteScreen() {
           <Card className="p-4">
             <Text className="text-sm text-gray-500">
               {pestana === "Sin atender"
-                ? "No hay nada esperando. "
-                : "Nada aquí por ahora."}
+                ? `${tx("No hay nada esperando.")} `
+                : tx("Nada aquí por ahora.")}
             </Text>
           </Card>
         ) : null}

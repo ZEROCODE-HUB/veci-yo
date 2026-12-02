@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { telefonoInternacional } from "@/shared/constants";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, desdeLaBase, formatDate, haciaLaBase } from "@/shared/utils";
@@ -309,7 +310,7 @@ export async function cambiarEstadoReclamo(params: {
 
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cambiar el estado de esa PQRS.");
+    throw new Error(tx("No tienes permiso para cambiar el estado de esa PQRS."));
   }
 }
 

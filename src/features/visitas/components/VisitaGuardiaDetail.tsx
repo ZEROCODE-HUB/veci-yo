@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { placasConResponsable } from "../helpers/vehiculos";
 import { VehiculosEnPorteria } from "./VehiculosEnPorteria";
 import { theme } from "@/config";
@@ -187,7 +188,7 @@ export function VisitaGuardiaDetail({
           {/* Con quién entra el niño, que es lo que se comprueba en la puerta (hueco 36). */}
           {conQuienViene ? (
             <Text className="text-sm text-gray-700">
-              👶 Menor · viene con {conQuienViene}
+              {tx`👶 Menor · viene con ${conQuienViene}`}
             </Text>
           ) : null}
         </View>
@@ -200,12 +201,12 @@ export function VisitaGuardiaDetail({
       */}
       <View className="flex-row flex-wrap gap-x-5 gap-y-1">
         <Franja
-          etiqueta="Entrada prevista"
+          etiqueta={tx("Entrada prevista")}
           fecha={item.fechaDesde}
           hora={item.horaEstimadaLlegada}
         />
         <Franja
-          etiqueta="Salida prevista"
+          etiqueta={tx("Salida prevista")}
           fecha={item.fechaHasta}
           hora={item.horaEstimadaSalida}
         />
@@ -214,7 +215,7 @@ export function VisitaGuardiaDetail({
       <View className="flex-row flex-wrap gap-1.5">
         {Boolean(item.instruccionDocumento) && (
           <InfoChip
-            label={documento ? "🪪 Verificar cédula" : "🔓 No verificar"}
+            label={documento ? tx("🪪 Verificar cédula") : tx("🔓 No verificar")}
             background={
               documento ? theme.colors.warningLight : theme.colors.infoBg
             }
@@ -229,24 +230,24 @@ export function VisitaGuardiaDetail({
           <InfoChip
             label={
               item.aviso === "notificar_y_anunciar"
-                ? "🔔 Anunciar con llamada"
-                : "🔔 Solo notificar en app"
+                ? tx("🔔 Anunciar con llamada")
+                : tx("🔔 Solo notificar en app")
             }
           />
         )}
         <InfoChip
           label={
             item.tieneVehiculo
-              ? `🚗 Con vehículo${vehiculos ? ` (${vehiculos})` : ""}`
-              : "🚗 Sin vehículo"
+              ? tx`🚗 Con vehículo${vehiculos ? ` (${vehiculos})` : ""}`
+              : tx("🚗 Sin vehículo")
           }
         />
         {lugaresDisponibles > 0 && (
           <InfoChip
             label={
               lugaresDisponibles === 1
-                ? "🚗 1 lugar libre"
-                : `🚗 ${lugaresDisponibles} lugares libres`
+                ? tx("🚗 1 lugar libre")
+                : tx`🚗 ${lugaresDisponibles} lugares libres`
             }
             background={theme.colors.successSoft}
             color={theme.colors.badgeGreenText}
@@ -265,7 +266,7 @@ export function VisitaGuardiaDetail({
         */}
         {ciVerificado ? (
           <Text className="text-xs font-semibold text-green-700">
-            ✓ Documento verificado
+            {tx("✓ Documento verificado")}
           </Text>
         ) : item.registradaEnPorteria ? (
           /*
@@ -273,13 +274,13 @@ export function VisitaGuardiaDetail({
             hay nada que verificar después, y el botón invitaba a hacerlo.
           */
           <Text className="text-xs text-gray-500">
-            Registrada en portería al llegar.
+            {tx("Registrada en portería al llegar.")}
           </Text>
         ) : huesped ? (
           // 09/11/2026 (Correcciones fila 22): al huésped lo verifica el
           // interruptor «Registrar llegada»; aquí ya no hay botón aparte.
           <Text className="text-xs text-gray-500">
-            Documento sin verificar: se verifica al registrar la llegada.
+            {tx("Documento sin verificar: se verifica al registrar la llegada.")}
           </Text>
         ) : (
           <Pressable
@@ -289,13 +290,13 @@ export function VisitaGuardiaDetail({
             style={{ backgroundColor: theme.colors.warningLight }}
           >
             <Text className="text-xs font-semibold text-amber-800">
-              🪪 Foto y verificación del documento
+              {tx("🪪 Foto y verificación del documento")}
             </Text>
           </Pressable>
         )}
         {fotoDePorteria && (
           <Text className="text-xs text-gray-500">
-            📷 Foto de portería guardada
+            {tx("📷 Foto de portería guardada")}
           </Text>
         )}
       </View>
@@ -325,7 +326,7 @@ export function VisitaGuardiaDetail({
       />
 
       {Boolean(identificacion && llego && ciVerificado) && (
-        <Text className="text-xs text-green-600">✓ Identidad verificada</Text>
+        <Text className="text-xs text-green-600">{tx("✓ Identidad verificada")}</Text>
       )}
 
       {/*
@@ -344,7 +345,7 @@ export function VisitaGuardiaDetail({
       <Modal
         visible={Boolean(timePicker)}
         onClose={() => setTimePicker(null)}
-        title={timePicker === "arrival" ? "Hora de ingreso" : "Hora de salida"}
+        title={timePicker === "arrival" ? tx("Hora de ingreso") : tx("Hora de salida")}
       >
         <ListaDeHoras
           value={(timePicker === "arrival" ? horaIngreso : horaSalida) ?? ""}
@@ -366,8 +367,8 @@ export function VisitaGuardiaDetail({
           visitaUuid={item.uuid}
           invitadoUuid={persona && "uuid" in persona ? persona.uuid : null}
           anteriores={[
-            { etiqueta: "Anotado al ingreso", texto: item.anotacionesIngreso, fotos: item.fotosIngreso },
-            { etiqueta: "Anotado a la salida", texto: item.anotacionesSalida, fotos: item.fotosSalida },
+            { etiqueta: tx("Anotado al ingreso"), texto: item.anotacionesIngreso, fotos: item.fotosIngreso },
+            { etiqueta: tx("Anotado a la salida"), texto: item.anotacionesSalida, fotos: item.fotosSalida },
           ]}
         />
       </View>
@@ -390,7 +391,7 @@ export function VisitaGuardiaDetail({
         {!horaSalida && (
           <View className="flex-1">
             <Button variant="secondary" onPress={onAssignParking || (() => {})}>
-              <Text>🅿️ Asignar estacionamiento</Text>
+              <Text>{tx("🅿️ Asignar estacionamiento")}</Text>
             </Button>
           </View>
         )}
@@ -408,7 +409,7 @@ export function VisitaGuardiaDetail({
                   onPress={onCallAnnounce || (() => {})}
                 >
                   <Text>
-                    📞 Llamar a {item.nombreResidente || "el residente"}
+                    {tx`📞 Llamar a ${item.nombreResidente || tx("el residente")}`}
                   </Text>
                 </Button>
               </View>
@@ -420,7 +421,7 @@ export function VisitaGuardiaDetail({
                 onPress={copiarTelefono}
                 className="items-center justify-center rounded-xl border border-gray-200 px-3 py-3"
                 hitSlop={6}
-                accessibilityLabel="Copiar el número de teléfono"
+                accessibilityLabel={tx("Copiar el número de teléfono")}
               >
                 <Ionicons
                   name={telefonoCopiado ? "checkmark" : "copy-outline"}
@@ -436,7 +437,7 @@ export function VisitaGuardiaDetail({
           ) : (
             <View className="w-full">
               <Text className="text-xs text-gray-400 text-center py-2">
-                Esta vivienda no tiene un teléfono de contacto visible.
+                {tx("Esta vivienda no tiene un teléfono de contacto visible.")}
               </Text>
             </View>
           ))}
@@ -445,7 +446,7 @@ export function VisitaGuardiaDetail({
       <Modal
         visible={verificationVisible}
         onClose={() => setVerificationVisible(false)}
-        title="Documento en portería"
+        title={tx("Documento en portería")}
       >
         {huesped && onVerifyDocument ? (
           <EntradaDelHuesped

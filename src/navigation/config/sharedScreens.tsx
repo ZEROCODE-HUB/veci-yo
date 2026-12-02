@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { NavegacionApp } from "@/shared/types";
@@ -83,22 +84,22 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "Notificaciones",
     component: NotificacionesScreen,
-    options: { title: "Notificaciones" },
+    options: { title: tx("Notificaciones") },
   },
   {
     name: "Configuracion",
     component: ConfiguracionScreen,
-    options: { title: "Configuración" },
+    options: { title: tx("Configuración") },
   },
   {
     name: "PropietarioConfiguracion",
     component: PropietarioConfiguracionScreen,
-    options: { title: "Configuración" },
+    options: { title: tx("Configuración") },
   },
   {
     name: "Correspondencia",
     component: CorrespondenciaScreen,
-    options: { title: "Correspondencia" },
+    options: { title: tx("Correspondencia") },
   },
   {
     name: "CorrespondenciaAgregar",
@@ -118,13 +119,13 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "ZonasComunes",
     component: ZonasComunesScreen,
-    options: { title: "Zonas Comunes" },
+    options: { title: tx("Zonas Comunes") },
   },
   {
     // Las reservas vistas desde la portería (29/10/2026).
     name: "ReservasPorteria",
     component: ReservasDePorteriaScreen,
-    options: { title: "Aprobaciones de Zonas Comunes" },
+    options: { title: tx("Aprobaciones de Zonas Comunes") },
   },
   {
     name: "ZonaDetalles",
@@ -139,7 +140,7 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "Reglas",
     component: ReglasScreen,
-    options: { title: "Gestión y Renta Corta" },
+    options: { title: tx("Gestión y Renta Corta") },
   },
   {
     name: "ReglaDetalle",
@@ -149,7 +150,7 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "Anuncios",
     component: AnunciosScreen,
-    options: { title: "Anuncios" },
+    options: { title: tx("Anuncios") },
   },
   {
     name: "AnuncioDetalle",
@@ -179,7 +180,7 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "AdministradorCanales",
     component: AdministradorCanalesScreen,
-    options: { title: "Canales del chat" },
+    options: { title: tx("Canales del chat") },
   },
   {
     name: "AdministradorReportes",
@@ -209,17 +210,17 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "Reclamos",
     component: ReclamosScreen,
-    options: { title: "Centro de Atención" },
+    options: { title: tx("Centro de Atención") },
   },
   {
     name: "ReclamoNuevo",
     component: ReclamoNuevoScreen,
-    options: { title: "Crear PQRS" },
+    options: { title: tx("Crear PQRS") },
   },
   {
     name: "ProrrogaTurno",
     component: ProrrogaTurnoScreen,
-    options: { title: "Prórroga de turno" },
+    options: { title: tx("Prórroga de turno") },
   },
   {
     name: "ReclamoDetalle",
@@ -229,9 +230,9 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "HistorialSos",
     component: HistorialSosScreen,
-    options: { title: "Historial de S.O.S." },
+    options: { title: tx("Historial de S.O.S.") },
   },
-  { name: "Llamada", component: CallScreen, options: { title: "Llamar" } },
+  { name: "Llamada", component: CallScreen, options: { title: tx("Llamar") } },
   { name: "Chat", component: ChatScreen, options: { title: "Chat" } },
   {
     name: "ChatConversacion",
@@ -241,27 +242,27 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "ChatNuevo",
     component: ChatNuevoScreen,
-    options: { title: "Nuevo chat" },
+    options: { title: tx("Nuevo chat") },
   },
   {
     name: "InvitarAUnidad",
     component: PropietarioInvitarScreen,
-    options: { title: "Invitar a alguien" },
+    options: { title: tx("Invitar a alguien") },
   },
   {
     name: "CrearRol",
     component: PropietarioCrearRolScreen,
-    options: { title: "Editar persona" },
+    options: { title: tx("Editar persona") },
   },
   {
     name: "HistorialContrato",
     component: PropietarioHistorialContratoScreen,
-    options: { title: "Historial de Contrato" },
+    options: { title: tx("Historial de Contrato") },
   },
   {
     name: "HuespedesTemporales",
     component: PropietarioHuespedesTemporalesScreen,
-    options: { title: "Conf. Huéspedes Temporales" },
+    options: { title: tx("Conf. Huéspedes Temporales") },
   },
   /*
     Estaba registrada **solo** en `navigation/stacks/PropietarioStack.tsx`, un
@@ -271,32 +272,32 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "AgregarServicio",
     component: PropietarioAgregarServicioScreen,
-    options: { title: "Servicios contratados" },
+    options: { title: tx("Servicios contratados") },
   },
   {
     name: "CuadroHonor",
     component: CuadroHonorScreen,
-    options: { title: "Cuadro de Honor" },
+    options: { title: tx("Cuadro de Honor") },
   },
   {
     name: "Reputacion",
     component: ReputacionScreen,
-    options: { title: "Reputación" },
+    options: { title: tx("Reputación") },
   },
   {
     name: "InquilinoLiderUbicacion",
     component: AdministracionUbicacionScreen,
-    options: { title: "Mis viviendas" },
+    options: { title: tx("Mis viviendas") },
   },
   {
     name: "MiAlojamiento",
     component: MiAlojamientoScreen,
-    options: { title: "Mi alojamiento" },
+    options: { title: tx("Mi alojamiento") },
   },
   {
     name: "DirectorioPropiedades",
     component: DirectorioPropiedadesScreen,
-    options: { title: "Directorio de Propiedades" },
+    options: { title: tx("Directorio de Propiedades") },
   },
 ];
 

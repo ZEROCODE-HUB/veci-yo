@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -47,34 +48,34 @@ const ACCIONES: Record<
   { boton: string; confirmar: string; hecho: string }
 > = {
   suspender: {
-    boton: "Suspender la cuenta",
-    confirmar: "Confirmar: suspender y avisarle por correo",
-    hecho: "Cuenta suspendida",
+    boton: tx("Suspender la cuenta"),
+    confirmar: tx("Confirmar: suspender y avisarle por correo"),
+    hecho: tx("Cuenta suspendida"),
   },
   reactivar: {
-    boton: "Reactivar la cuenta",
-    confirmar: "Confirmar: reactivar y avisarle por correo",
-    hecho: "Cuenta reactivada",
+    boton: tx("Reactivar la cuenta"),
+    confirmar: tx("Confirmar: reactivar y avisarle por correo"),
+    hecho: tx("Cuenta reactivada"),
   },
   enviar_contrasena: {
-    boton: "Enviar correo para poner contraseña",
-    confirmar: "Confirmar: enviar el correo",
-    hecho: "Correo enviado",
+    boton: tx("Enviar correo para poner contraseña"),
+    confirmar: tx("Confirmar: enviar el correo"),
+    hecho: tx("Correo enviado"),
   },
   confirmar_correo: {
-    boton: "Marcar el correo como confirmado",
-    confirmar: "Confirmar: dar el correo por confirmado",
-    hecho: "Correo confirmado",
+    boton: tx("Marcar el correo como confirmado"),
+    confirmar: tx("Confirmar: dar el correo por confirmado"),
+    hecho: tx("Correo confirmado"),
   },
   bloquear: {
-    boton: "Bloquear la cuenta",
-    confirmar: "Confirmar: no podrá entrar",
-    hecho: "Cuenta bloqueada",
+    boton: tx("Bloquear la cuenta"),
+    confirmar: tx("Confirmar: no podrá entrar"),
+    hecho: tx("Cuenta bloqueada"),
   },
   desbloquear: {
-    boton: "Desbloquear la cuenta",
-    confirmar: "Confirmar: podrá volver a entrar",
-    hecho: "Cuenta desbloqueada",
+    boton: tx("Desbloquear la cuenta"),
+    confirmar: tx("Confirmar: podrá volver a entrar"),
+    hecho: tx("Cuenta desbloqueada"),
   },
 };
 
@@ -136,12 +137,12 @@ export function PlataformaUsuariosScreen() {
       addToast(`${ACCIONES[accion].hecho}: ${cuenta.nombre}`, "success");
       if (correo && !correo.enviado) {
         addToast(
-          `No salió el correo: ${correo.motivo ?? "sin motivo"}`,
+          tx`No salió el correo: ${correo.motivo ?? tx("sin motivo")}`,
           "error",
         );
       }
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo completar"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo completar")), "error");
     }
   };
 
@@ -166,20 +167,20 @@ export function PlataformaUsuariosScreen() {
       <SearchBar
         value={texto}
         onChange={setTexto}
-        placeholder="Filtrar por correo o nombre"
+        placeholder={tx("Filtrar por correo o nombre")}
       />
 
       <Text className="px-1 text-xs text-gray-500">
-        {total === 1 ? "1 cuenta" : `${total} cuentas`}
-        {filtro ? ` con «${filtro}»` : ""}
+        {total === 1 ? tx("1 cuenta") : `${total} cuentas`}
+        {filtro ? tx` con «${filtro}»` : ""}
       </Text>
 
-      {cargando ? <Cargando texto="las cuentas" /> : null}
+      {cargando ? <Cargando texto={tx("las cuentas")} /> : null}
 
       {error ? (
         <Card className="p-4">
           <Text className="text-sm text-danger">
-            {mensajeDeError(error, "No se pudieron cargar las cuentas")}
+            {mensajeDeError(error, tx("No se pudieron cargar las cuentas"))}
           </Text>
         </Card>
       ) : null}
@@ -187,7 +188,7 @@ export function PlataformaUsuariosScreen() {
       {!cargando && !error && cuentas.length === 0 ? (
         <Card className="p-4">
           <Text className="text-sm text-gray-500">
-            No hay ninguna cuenta con ese correo o nombre.
+            {tx("No hay ninguna cuenta con ese correo o nombre.")}
           </Text>
         </Card>
       ) : null}
@@ -203,7 +204,7 @@ export function PlataformaUsuariosScreen() {
                   setPorConfirmar(null);
                 }}
                 accessibilityRole="button"
-                accessibilityLabel={`Ficha de ${c.nombre}`}
+                accessibilityLabel={tx`Ficha de ${c.nombre}`}
                 aria-expanded={desplegada}
                 accessibilityState={{ expanded: desplegada }}
                 className="flex-row items-center gap-3 p-4 active:opacity-70"
@@ -215,9 +216,9 @@ export function PlataformaUsuariosScreen() {
                   <Text className="text-xs text-gray-500">{c.correo}</Text>
                 </View>
                 {c.bloqueada ? (
-                  <Badge status="Cancelado">Suspendida</Badge>
+                  <Badge status="Cancelado">{tx("Suspendida")}</Badge>
                 ) : (
-                  <Badge status="Activa">Activa</Badge>
+                  <Badge status="Activa">{tx("Activa")}</Badge>
                 )}
                 <Ionicons
                   name={desplegada ? "chevron-up" : "chevron-down"}
@@ -230,18 +231,18 @@ export function PlataformaUsuariosScreen() {
                 <Animated.View entering={FadeIn}>
                   <View className="gap-2 border-t border-gray-100 px-4 pb-4 pt-3">
                     <Text className="text-xs text-gray-500">
-                      {`Alta ${c.creadaEn} · ${c.ultimoIngreso ? `último ingreso ${c.ultimoIngreso}` : "nunca ha entrado"}`}
+                      {tx`Alta ${c.creadaEn} · ${c.ultimoIngreso ? `último ingreso ${c.ultimoIngreso}` : "nunca ha entrado"}`}
                     </Text>
                     <Text className="text-xs text-gray-500">
                       {c.correoConfirmado
-                        ? "Correo confirmado"
-                        : "Correo sin confirmar"}
+                        ? tx("Correo confirmado")
+                        : tx("Correo sin confirmar")}
                       {c.rolPlataforma
                         ? ` · ${ROLES_PLATAFORMA[c.rolPlataforma]}`
                         : ""}
                     </Text>
                     {c.motivoSuspension ? (
-                      <Text className="text-xs text-danger">{`Motivo de la suspensión: ${c.motivoSuspension}`}</Text>
+                      <Text className="text-xs text-danger">{tx`Motivo de la suspensión: ${c.motivoSuspension}`}</Text>
                     ) : null}
                     {c.edificios.length > 0 ? (
                       c.edificios.map((e) => (
@@ -254,7 +255,7 @@ export function PlataformaUsuariosScreen() {
                       ))
                     ) : (
                       <Text className="text-xs text-gray-400">
-                        No está en ningún edificio
+                        {tx("No está en ningún edificio")}
                       </Text>
                     )}
 
@@ -267,8 +268,8 @@ export function PlataformaUsuariosScreen() {
                             <View key={accion} className="gap-2">
                               {pendiente && accion === "suspender" ? (
                                 <Input
-                                  label="Motivo *"
-                                  explicacion="Le llega por correo a la persona y lo ve al intentar entrar a la app."
+                                  label={tx("Motivo *")}
+                                  explicacion={tx("Le llega por correo a la persona y lo ve al intentar entrar a la app.")}
                                   value={motivo}
                                   onChangeText={(texto) => {
                                     setMotivo(texto);
@@ -276,10 +277,10 @@ export function PlataformaUsuariosScreen() {
                                   }}
                                   error={
                                     faltaMotivo
-                                      ? "Escribe el motivo, de al menos 3 letras: se lo mandamos por correo"
+                                      ? tx("Escribe el motivo, de al menos 3 letras: se lo mandamos por correo")
                                       : undefined
                                   }
-                                  placeholder="Por ejemplo: uso indebido de la portería"
+                                  placeholder={tx("Por ejemplo: uso indebido de la portería")}
                                   multiline
                                 />
                               ) : null}
@@ -317,7 +318,7 @@ export function PlataformaUsuariosScreen() {
         // empujaba «Siguiente» fuera de la pantalla (auditoría de
         // responsividad, 25/10/2026).
         <View className="gap-2">
-          <Text className="text-sm text-gray-700 text-center">{`Página ${pagina} de ${paginas}`}</Text>
+          <Text className="text-sm text-gray-700 text-center">{tx`Página ${pagina} de ${paginas}`}</Text>
           <View className="flex-row items-center justify-between gap-3">
             <Button
               size="sm"
@@ -325,7 +326,7 @@ export function PlataformaUsuariosScreen() {
               disabled={pagina <= 1}
               onPress={() => setPagina((p) => p - 1)}
             >
-              Anterior
+              {tx("Anterior")}
             </Button>
             <Button
               size="sm"
@@ -333,7 +334,7 @@ export function PlataformaUsuariosScreen() {
               disabled={pagina >= paginas}
               onPress={() => setPagina((p) => p + 1)}
             >
-              Siguiente
+              {tx("Siguiente")}
             </Button>
           </View>
         </View>
@@ -341,8 +342,7 @@ export function PlataformaUsuariosScreen() {
 
       {!esDueno ? (
         <Text className="px-1 text-xs text-gray-500">
-          Soporte puede ver las cuentas; actuar sobre ellas es solo del dueño de
-          la plataforma.
+          {tx("Soporte puede ver las cuentas; actuar sobre ellas es solo del dueño de la plataforma.")}
         </Text>
       ) : null}
     </DesplazableConTeclado>

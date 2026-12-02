@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { olvidarInvitacion, recordarInvitacion } from "@/shared/services/invitacionPendiente";
 import { useEffect, useState } from "react";
@@ -118,7 +119,7 @@ export function AceptarInvitacionScreen() {
   if (cargando) {
     return (
       <ScreenLayout edges={BORDES}>
-        <Cargando texto="la invitación" />
+        <Cargando texto={tx("la invitación")} />
       </ScreenLayout>
     );
   }
@@ -129,13 +130,13 @@ export function AceptarInvitacionScreen() {
         <View className="flex-1 items-center justify-center gap-3 p-6">
           <Text className="text-lg font-bold text-gray-900">
             {sinRespuesta
-              ? "No pudimos abrir la invitación"
-              : "Invitación no encontrada"}
+              ? tx("No pudimos abrir la invitación")
+              : tx("Invitación no encontrada")}
           </Text>
           <Text className="text-center text-sm text-gray-500">
             {sinRespuesta
-              ? "Revisa tu conexión y vuelve a abrir el enlace. La invitación sigue ahí."
-              : "El enlace no es válido. Pídele a quien te invitó que te envíe uno nuevo."}
+              ? tx("Revisa tu conexión y vuelve a abrir el enlace. La invitación sigue ahí.")
+              : tx("El enlace no es válido. Pídele a quien te invitó que te envíe uno nuevo.")}
           </Text>
         </View>
       </ScreenLayout>
@@ -160,11 +161,11 @@ export function AceptarInvitacionScreen() {
       await aceptarInvitacion(token);
       olvidarInvitacion();
       await sincronizarContexto();
-      addToast("¡Listo! Ya formas parte de tu edificio", "success");
+      addToast(tx("¡Listo! Ya formas parte de tu edificio"), "success");
       irAInicio();
     } catch (error) {
       addToast(
-        mensajeDeError(error, "No pudimos aceptar la invitación"),
+        mensajeDeError(error, tx("No pudimos aceptar la invitación")),
         "error",
       );
     } finally {
@@ -178,11 +179,11 @@ export function AceptarInvitacionScreen() {
     try {
       await rechazarInvitacion(token);
       olvidarInvitacion();
-      addToast("Invitación rechazada", "info");
+      addToast(tx("Invitación rechazada"), "info");
       navigation.goBack();
     } catch (error) {
       addToast(
-        mensajeDeError(error, "No pudimos rechazar la invitación"),
+        mensajeDeError(error, tx("No pudimos rechazar la invitación")),
         "error",
       );
     } finally {
@@ -196,18 +197,18 @@ export function AceptarInvitacionScreen() {
       <ScrollView contentContainerClassName="p-4 gap-4">
         <View className="gap-1 pt-4">
           <Text className="text-2xl font-bold text-gray-900">
-            Te invitaron a Veciyo
+            {tx("Te invitaron a Veciyo")}
           </Text>
           <Text className="text-base text-gray-500">
-            Hola {detalle.nombre}, revisa los datos antes de aceptar.
+            {tx`Hola ${detalle.nombre}, revisa los datos antes de aceptar.`}
           </Text>
         </View>
 
         <View className="gap-3 rounded-2xl border border-gray-200 bg-white p-4">
-          <Dato etiqueta="Edificio" valor={detalle.condominio} />
-          {detalle.unidad ? <Dato etiqueta="Unidad" valor={detalle.unidad} /> : null}
+          <Dato etiqueta={tx("Edificio")} valor={detalle.condominio} />
+          {detalle.unidad ? <Dato etiqueta={tx("Unidad")} valor={detalle.unidad} /> : null}
           <Dato
-            etiqueta="Rol"
+            etiqueta={tx("Rol")}
             valor={
               // En una vivienda, el `coadministrador` es el anfitrión (17/11/2026).
               detalle.unidad && detalle.rol === "coadministrador"
@@ -215,13 +216,13 @@ export function AceptarInvitacionScreen() {
                 : (ETIQUETA_ROL[detalle.rol] ?? detalle.rol)
             }
           />
-          <Dato etiqueta="Correo" valor={detalle.correo} />
+          <Dato etiqueta={tx("Correo")} valor={detalle.correo} />
         </View>
 
         {!detalle.vigente ? (
           <Aviso
             tono="error"
-            texto="Esta invitación ya venció o fue utilizada. Pídele a quien te invitó que te envíe una nueva."
+            texto={tx("Esta invitación ya venció o fue utilizada. Pídele a quien te invitó que te envíe una nueva.")}
           />
         ) : null}
 
@@ -230,10 +231,10 @@ export function AceptarInvitacionScreen() {
             tono="info"
             texto={
               tieneCuenta === true
-                ? `Ya tienes una cuenta con ${detalle.correo}: inicia sesión para aceptar la invitación.`
+                ? tx`Ya tienes una cuenta con ${detalle.correo}: inicia sesión para aceptar la invitación.`
                 : tieneCuenta === false
-                  ? `Todavía no tienes cuenta en Veciyo. Créala con ${detalle.correo} para aceptar la invitación: es un minuto.`
-                  : `Para aceptar necesitas iniciar sesión con ${detalle.correo}. Si todavía no tienes cuenta, regístrate con ese mismo correo.`
+                  ? tx`Todavía no tienes cuenta en Veciyo. Créala con ${detalle.correo} para aceptar la invitación: es un minuto.`
+                  : tx`Para aceptar necesitas iniciar sesión con ${detalle.correo}. Si todavía no tienes cuenta, regístrate con ese mismo correo.`
             }
           />
         ) : null}
@@ -241,7 +242,7 @@ export function AceptarInvitacionScreen() {
         {detalle.vigente && autenticado && !correoCoincide ? (
           <Aviso
             tono="error"
-            texto={`Estás dentro con ${usuario?.correo}, pero esta invitación es para ${detalle.correo}. Cierra sesión y entra con ese correo.`}
+            texto={tx`Estás dentro con ${usuario?.correo}, pero esta invitación es para ${detalle.correo}. Cierra sesión y entra con ese correo.`}
           />
         ) : null}
 
@@ -251,12 +252,12 @@ export function AceptarInvitacionScreen() {
               tono="info"
               texto={
                 detalle.rol === "propietario"
-                  ? "Tu invitación te espera en Inicio: pulsa «Ver», revisa los términos y acéptala."
-                  : "Tu invitación te espera en Inicio: revisa los datos de tu reserva y acéptala."
+                  ? tx("Tu invitación te espera en Inicio: pulsa «Ver», revisa los términos y acéptala.")
+                  : tx("Tu invitación te espera en Inicio: revisa los datos de tu reserva y acéptala.")
               }
             />
             <Button fullWidth onPress={irAInicio}>
-              Ir a mi invitación
+              {tx("Ir a mi invitación")}
             </Button>
           </View>
         ) : null}
@@ -269,7 +270,7 @@ export function AceptarInvitacionScreen() {
               disabled={rechazando}
               onPress={aceptar}
             >
-              Aceptar invitación
+              {tx("Aceptar invitación")}
             </Button>
             <Button
               fullWidth
@@ -278,7 +279,7 @@ export function AceptarInvitacionScreen() {
               disabled={procesando}
               onPress={rechazar}
             >
-              Rechazar
+              {tx("Rechazar")}
             </Button>
           </View>
         ) : null}
@@ -287,7 +288,7 @@ export function AceptarInvitacionScreen() {
           <View className="gap-2">
             {tieneCuenta !== false ? (
               <Button fullWidth onPress={entrar}>
-                Iniciar sesión
+                {tx("Iniciar sesión")}
               </Button>
             ) : null}
             {tieneCuenta !== true ? (
@@ -296,7 +297,7 @@ export function AceptarInvitacionScreen() {
                 variant={tieneCuenta === false ? "primary" : "secondary"}
                 onPress={registrarse}
               >
-                Crear cuenta
+                {tx("Crear cuenta")}
               </Button>
             ) : null}
           </View>

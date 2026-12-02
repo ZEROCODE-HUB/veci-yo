@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /*
   Las monedas viven en la base (tabla `moneda`) y se leen con `useMonedas`.
   Aquí había una lista de siete; el 28/10/2026 el cliente dejó solo COP, PEN y
@@ -11,22 +12,22 @@
  * los avisos. Era la del país --Bogotá o Lima-- sin poderse cambiar.
  */
 export const ZONAS_HORARIAS = [
-  { value: "America/Bogota", label: "Bogotá" },
-  { value: "America/Lima", label: "Lima" },
-  { value: "America/Guayaquil", label: "Guayaquil" },
-  { value: "America/Panama", label: "Panamá" },
-  { value: "America/Caracas", label: "Caracas" },
-  { value: "America/La_Paz", label: "La Paz" },
-  { value: "America/Santiago", label: "Santiago de Chile" },
-  { value: "America/Argentina/Buenos_Aires", label: "Buenos Aires" },
-  { value: "America/Asuncion", label: "Asunción" },
-  { value: "America/Montevideo", label: "Montevideo" },
-  { value: "America/Mexico_City", label: "Ciudad de México" },
-  { value: "America/Guatemala", label: "Guatemala" },
-  { value: "America/Costa_Rica", label: "Costa Rica" },
-  { value: "America/Santo_Domingo", label: "Santo Domingo" },
-  { value: "America/New_York", label: "Nueva York" },
-  { value: "Europe/Madrid", label: "Madrid" },
+  { value: "America/Bogota", label: tx("Bogotá") },
+  { value: "America/Lima", label: tx("Lima") },
+  { value: "America/Guayaquil", label: tx("Guayaquil") },
+  { value: "America/Panama", label: tx("Panamá") },
+  { value: "America/Caracas", label: tx("Caracas") },
+  { value: "America/La_Paz", label: tx("La Paz") },
+  { value: "America/Santiago", label: tx("Santiago de Chile") },
+  { value: "America/Argentina/Buenos_Aires", label: tx("Buenos Aires") },
+  { value: "America/Asuncion", label: tx("Asunción") },
+  { value: "America/Montevideo", label: tx("Montevideo") },
+  { value: "America/Mexico_City", label: tx("Ciudad de México") },
+  { value: "America/Guatemala", label: tx("Guatemala") },
+  { value: "America/Costa_Rica", label: tx("Costa Rica") },
+  { value: "America/Santo_Domingo", label: tx("Santo Domingo") },
+  { value: "America/New_York", label: tx("Nueva York") },
+  { value: "Europe/Madrid", label: tx("Madrid") },
 ] as const;
 
 /*

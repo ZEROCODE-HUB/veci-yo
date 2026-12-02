@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, Text, Pressable } from "react-native";
 import { theme } from "@/config";
 import { Badge, EtiquetaVivienda } from "@/shared/components";
@@ -29,7 +30,7 @@ export function ReclamoTarjeta({ reclamo, onPress }: Props) {
       <View className="flex-row items-center gap-1.5 mb-0.5">
         <Text style={{ fontSize: 16 }}>📋</Text>
         <Text className="font-semibold text-base text-gray-900">
-          PQRS #{reclamo.numero}
+          {tx`PQRS #${reclamo.numero}`}
         </Text>
       </View>
 

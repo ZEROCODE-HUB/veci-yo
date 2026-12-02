@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Image } from "react-native";
 
@@ -19,8 +20,7 @@ export function UbicacionIntroduccion() {
         className="text-sm font-semibold text-gray-900 text-center"
         style={{ lineHeight: 20 }}
       >
-        Aquí están las viviendas de las que eres miembro. Toca la estrella
-        para cambiar a la que quieras ver.
+        {tx("Aquí están las viviendas de las que eres miembro. Toca la estrella para cambiar a la que quieras ver.")}
       </Text>
       <Image
         source={bannerUbicacion}

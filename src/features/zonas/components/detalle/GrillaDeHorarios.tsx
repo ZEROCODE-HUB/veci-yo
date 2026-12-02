@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -34,7 +35,7 @@ export function GrillaDeHorarios({
       }}
     >
       <Text className="text-sm font-semibold text-gray-900 mb-2">
-        {usaSlots ? "Horarios disponibles" : `Horario libre (máx ${horasMaximas(duracionMaximaMin)} h)`}
+        {usaSlots ? tx("Horarios disponibles") : tx`Horario libre (máx ${horasMaximas(duracionMaximaMin)} h)`}
       </Text>
       {/*
         `selectedDate` faltaba en la cuenta: elegir un dia que no sea hoy ni
@@ -43,7 +44,7 @@ export function GrillaDeHorarios({
       */}
       {!z.dayFilter && !z.selectedDate && !z.fechaDesde && !z.fechaHasta ? (
         <Text className="text-xs text-gray-500">
-          Elige un día en la tira de arriba para ver los horarios.
+          {tx("Elige un día en la tira de arriba para ver los horarios.")}
         </Text>
       ) : z.motivoCerrado ? (
         <Text className="text-xs text-gray-500">{z.motivoCerrado}</Text>
@@ -53,9 +54,9 @@ export function GrillaDeHorarios({
           llegue y, si falla, se dice en vez de ofrecer horas que quizá están
           llenas (13/11/2026).
         */
-        <SegunLaCarga estado={z.estadoOcupacion} texto="los horarios" forma="filas" enLinea>
+        <SegunLaCarga estado={z.estadoOcupacion} texto={tx("los horarios")} forma="filas" enLinea>
           {z.freeHours.length === 0 ? (
-            <Text className="text-xs text-gray-500">Ya no quedan horas para reservar ese día.</Text>
+            <Text className="text-xs text-gray-500">{tx("Ya no quedan horas para reservar ese día.")}</Text>
           ) : (
             z.freeHours.map(({ hour, reservations, ajenas, deTuVivienda, libres, cupos }) => (
               <FranjaHoraria

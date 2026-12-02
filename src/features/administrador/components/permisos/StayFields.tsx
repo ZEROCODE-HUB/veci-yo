@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { Select, Toggle } from "@/shared/components";
 import { useLista } from "@/shared/hooks/useLista";
@@ -23,7 +24,7 @@ const PERMISOS: Array<[CampoBooleano, string]> = [
   ["permiteVisitas", "Permite visitas"],
   ["permiteHuespedNinos", "Permite huésped niños"],
   ["permiteMascotas", "Permite mascotas"],
-  ["permiteCocherasVisit", "Permite cocheras de visita"],
+  ["permiteCocherasVisit", tx("Permite cocheras de visita")],
 ];
 
 /** El valor del desplegable para un horario guardado que no es de la lista. */
@@ -92,10 +93,10 @@ export function StayFields({
       */}
 
       <Select
-        label="Horario de check-in (opcional)"
+        label={tx("Horario de check-in (opcional)")}
         value={valorDelHorario}
         options={[
-          { value: "", label: "Sin horario" },
+          { value: "", label: tx("Sin horario") },
           ...horarios.map((o) => ({ value: o.codigo, label: o.etiqueta })),
           // Un rango guardado que no es de los de la lista: sin esto el
           // desplegable sale vacío y parece que no hay nada guardado.
@@ -103,7 +104,7 @@ export function StayFields({
             ? [{ value: OTRO_HORARIO, label: `${desde} a ${hasta}` }]
             : []),
         ]}
-        placeholder="Seleccionar"
+        placeholder={tx("Seleccionar")}
         onChange={(valor) => elegirHorario(String(valor))}
       />
     </View>

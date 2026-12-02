@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores";
 import { mensajeDeError } from "@/shared/utils/error.util";
@@ -18,7 +19,7 @@ export function usePasosDescartados() {
     },
     onError: (e) => {
       void cliente.invalidateQueries({ queryKey: CLAVE });
-      addToast(mensajeDeError(e, "No se pudo quitar"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo quitar")), "error");
     },
   });
   return {

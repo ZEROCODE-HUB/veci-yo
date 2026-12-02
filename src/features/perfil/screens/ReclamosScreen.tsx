@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useLayoutEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -48,7 +49,7 @@ export function ReclamosScreen() {
       headerRight: () => (
         // Con texto: un sobre suelto no decía que ahí se crea (Para Claude, 21/10/2026).
         <Pressable
-          accessibilityLabel="Crear PQRS"
+          accessibilityLabel={tx("Crear PQRS")}
           onPress={() => navigation.navigate("ReclamoNuevo")}
           className="flex-row items-center justify-center mr-1 px-2 rounded-md"
           style={{ height: 32, backgroundColor: theme.colors.warning }}
@@ -60,7 +61,7 @@ export function ReclamosScreen() {
             className="text-xs font-semibold"
             style={{ color: theme.colors.text, flexShrink: 0 }}
           >
-            Crear PQRS
+            {tx("Crear PQRS")}
           </Text>
         </Pressable>
       ),
@@ -119,7 +120,7 @@ export function ReclamosScreen() {
         <View className="items-center mt-2">
           <Pressable
             accessibilityLabel={
-              filterOpen ? "Ocultar los filtros" : "Ver los filtros"
+              filterOpen ? tx("Ocultar los filtros") : tx("Ver los filtros")
             }
             onPress={() => setFilterOpen((o) => !o)}>
             <Text
@@ -139,7 +140,7 @@ export function ReclamosScreen() {
             {/* Categoría + Subcategoría */}
             <FilaDeCampos>
               <Select
-                label="Categoría"
+                label={tx("Categoría")}
                 value={areaFilter || "Todas"}
                 options={[
                   "Todas",
@@ -152,7 +153,7 @@ export function ReclamosScreen() {
               />
               {tieneSubcategorias ? (
                 <Select
-                  label="Subcategoría"
+                  label={tx("Subcategoría")}
                   value={tipoFilter || "Todas"}
                   options={["Todas", ...subcategoriasDisponibles]}
                   onChange={(v) =>
@@ -162,7 +163,7 @@ export function ReclamosScreen() {
               ) : areaFilter ? (
                 <View className="flex-grow items-center justify-center">
                   <Text className="text-sm text-gray-400">
-                    Sin subcategorías
+                    {tx("Sin subcategorías")}
                   </Text>
                 </View>
               ) : null}
@@ -197,16 +198,16 @@ export function ReclamosScreen() {
             la espera es una espera.
           */}
           {/* Y si la carga falla, tampoco es «no has enviado ninguna» (13/11/2026). */}
-          <SegunLaCarga estado={estadoDe(consulta)} texto="las solicitudes" enLinea>
+          <SegunLaCarga estado={estadoDe(consulta)} texto={tx("las solicitudes")} enLinea>
             <Text
               className="text-base text-center"
               style={{ color: theme.colors.textMuted }}
             >
               {reclamos.length === 0
                 ? esAdmin
-                  ? "Todavía no hay solicitudes en el condominio."
-                  : "Todavía no has enviado ninguna solicitud. Usa el botón ✉️ para escribir una."
-                : "Ninguna solicitud coincide con lo que buscas."}
+                  ? tx("Todavía no hay solicitudes en el condominio.")
+                  : tx("Todavía no has enviado ninguna solicitud. Usa el botón ✉️ para escribir una.")
+                : tx("Ninguna solicitud coincide con lo que buscas.")}
             </Text>
           </SegunLaCarga>
         </View>

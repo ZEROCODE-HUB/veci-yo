@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,7 +17,7 @@ const CLAVE = ["mis-invitaciones", "edificio"];
 const CLAVE_VIVIENDA = ["mis-invitaciones", "vivienda"];
 
 const ROL: Record<string, string> = {
-  guardia: "guardia de portería",
+  guardia: tx("guardia de portería"),
   coadministrador: "coadministración",
   administrador: "administración",
   inquilino_lider: "inquilino líder",
@@ -74,26 +75,26 @@ export function InvitacionesDelEdificio() {
     onSuccess: async (_r, datos) => {
       await client.invalidateQueries({ queryKey: datos.de === "edificio" ? CLAVE : CLAVE_VIVIENDA });
       if (datos.acepta) {
-        addToast("Invitación aceptada: ya tienes el rol nuevo", "success");
+        addToast(tx("Invitación aceptada: ya tienes el rol nuevo"), "success");
         await refrescarContexto();
       } else {
-        addToast("Invitación rechazada", "info");
+        addToast(tx("Invitación rechazada"), "info");
       }
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo responder la invitación"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo responder la invitación")), "error"),
   });
 
   const lista: Pendiente[] = [
     ...(delEdificio.data ?? []).map((inv) => ({
       id: inv.id,
       de: "edificio" as const,
-      texto: `Te invitaron como ${ROL[inv.rol] ?? inv.rol} en ${inv.edificio}.`,
+      texto: tx`Te invitaron como ${ROL[inv.rol] ?? inv.rol} en ${inv.edificio}.`,
       invitadaPor: inv.invitadaPor,
     })),
     ...(deLaVivienda.data ?? []).map((inv) => ({
       id: inv.id,
       de: "vivienda" as const,
-      texto: `Te invitaron como ${ROL_EN_LA_VIVIENDA[inv.rol] ?? ROL[inv.rol] ?? inv.rol} de Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`,
+      texto: tx`Te invitaron como ${ROL_EN_LA_VIVIENDA[inv.rol] ?? ROL[inv.rol] ?? inv.rol} de Torre ${inv.torre} · Depto ${inv.unidad}, ${inv.edificio}.`,
       invitadaPor: inv.invitadaPor,
     })),
   ];
@@ -114,7 +115,7 @@ export function InvitacionesDelEdificio() {
             </Text>
             {inv.invitadaPor ? (
               <Text className="text-xs" style={{ color: theme.colors.badgeAmberText }}>
-                {`Te invitó ${inv.invitadaPor}.`}
+                {tx`Te invitó ${inv.invitadaPor}.`}
               </Text>
             ) : null}
             <View className="flex-row gap-2">
@@ -124,7 +125,7 @@ export function InvitacionesDelEdificio() {
                 disabled={responder.isPending}
                 onPress={() => responder.mutate({ id: inv.id, de: inv.de, acepta: true })}
               >
-                Aceptar
+                {tx("Aceptar")}
               </Button>
               <Button
                 size="sm"
@@ -133,7 +134,7 @@ export function InvitacionesDelEdificio() {
                 disabled={responder.isPending}
                 onPress={() => responder.mutate({ id: inv.id, de: inv.de, acepta: false })}
               >
-                Rechazar
+                {tx("Rechazar")}
               </Button>
             </View>
           </View>

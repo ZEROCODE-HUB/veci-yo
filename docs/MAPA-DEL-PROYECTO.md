@@ -152,7 +152,8 @@ Es la pestaña Parametrización del GSheet, con lo que hay hoy. Si se añade un 
 
 - **De la plataforma, fuera del alcance de un edificio:**
   - parámetros por edificio (`parametro_condominio`) y el catálogo de monedas: siguen en Supabase;
-  - verificaciones incluidas (20 al mes);
+  - verificaciones de antecedentes incluidas (`verificaciones_incluidas`, 20 al mes; desde el 01/12/2026 se renuevan el día 1, en la hora del edificio). Paquete extra (`verificaciones_paquete_tamano`, 10, plan `paquete_verificaciones` en Precios): no vence y se gasta después del cupo del mes; se compra en Visitas › Huéspedes, siempre a la vista. `verificaciones_paquete_dias` y `verificaciones_aviso_quedan` quedan sin uso;
+  - TRA y SIRE incluidos en la renta corta (`tra_incluidas` y `sire_incluidas`, 20 huéspedes al mes cada uno, 01/12/2026): los trae la suscripción nueva (`tra_base`, `sire_base`) y los sujetan `reportar-tra` y `reportar-sire`. Paquetes extra (`tra_paquete_tamano`, `sire_paquete_tamano`, planes `paquete_tra` y `paquete_sire` en Precios): no vencen y se gastan después del cupo del mes; se ven y se compran en Visitas › Huéspedes;
   - cada cuánto se lee el iCal (60 min);
   - horas de las tareas automáticas (en hora universal).
 - **Fijos en código:**
@@ -274,3 +275,10 @@ Detalle en `docs/archivo/CORRECCIONES-16.10.md`. Pantallas y piezas nuevas:
 - **Reservas (administración y portería):** pendientes más cercanas primero, «Más…» con editar/cancelar/eliminar, «Ver documento adjunto», historial (`reserva_zona_accion`, `BitacoraDeReserva`). Aviso «Reserva por aprobar» con cuánto falta. Portería: «Ahora en las zonas comunes» con «Ampliar 30 min» y «Cancelar».
 - **Cancelación automática:** `reservas_por_cancelar` / `cancelar_reservas_vencidas` (sin adjunto a tiempo, o sin respuesta al empezar). La tarea programada se enciende al publicar.
 - **Menú:** globito con los avisos sin leer de cada módulo (`novedadesPorModulo`); al entrar, se marcan vistos.
+
+## 12. Idiomas (01/12/2026)
+
+- Todo sale en **español** para todos: no se mira el idioma del teléfono y **no hay selector** en ningún lugar (decisión del cliente).
+- El inglés está terminado por dentro y **apagado**: `src/shared/idioma` (`tx`, `tr`, `trValor`), catálogos en `src/shared/idioma/catalogos/`, glosario en `scripts/idiomas/GLOSARIO.en.md`. `npm run idiomas` (también en `pretest`) dice qué falta por traducir.
+- Para revisarlo en la web: `localStorage["veciyo.idioma"] = "en"` y recargar. Para encenderlo: descomentar `en` en `IDIOMAS` y volver a poner un selector.
+- Los avisos al celular salen en `perfil.idioma` (`enviar-push`). Pendiente para cuando se encienda: los correos (`enviar-correo`), el preregistro web (`veciyo-web`) y los reportes en Excel siguen solo en español.

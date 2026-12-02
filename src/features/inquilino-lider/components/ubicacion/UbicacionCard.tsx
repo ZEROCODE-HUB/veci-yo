@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
 import type { UbicacionAccionProps } from "../../types";
@@ -30,7 +31,7 @@ export function UbicacionCard({
 }: UbicacionAccionProps) {
   const apodo = ubicacion.apodo?.trim() || "";
   const nombre = esGuardia
-    ? `Guardia de seguridad: ${ubicacion.alias || ubicacion.direccion}`
+    ? tx`Guardia de seguridad: ${ubicacion.alias || ubicacion.direccion}`
     : ubicacion.direccion;
 
   return (
@@ -62,8 +63,8 @@ export function UbicacionCard({
           accessibilityRole="button"
           accessibilityLabel={
             ubicacion.favorito
-              ? "Esta es la vivienda que estás viendo"
-              : "Ver esta vivienda"
+              ? tx("Esta es la vivienda que estás viendo")
+              : tx("Ver esta vivienda")
           }
           onPress={() => onFavorito(ubicacion.id)}
           className="p-0.5"
@@ -96,7 +97,7 @@ export function UbicacionCard({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={
-              apodo ? "Cambiar el nombre que le diste" : "Ponle nombre"
+              apodo ? tx("Cambiar el nombre que le diste") : tx("Ponle nombre")
             }
             onPress={() => onPonerNombre(ubicacion)}
             className="p-0.5"

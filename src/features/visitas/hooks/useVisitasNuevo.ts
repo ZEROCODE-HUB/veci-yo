@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { obtenerLimitesRentaCorta } from "@/features/administrador/services/condominio.repo";
 import { useRentaCortaPermitida } from "@/features/propietario/hooks/useRentaCortaPermitida";
 import { useQueryClient } from "@tanstack/react-query";
@@ -398,10 +399,10 @@ export function useVisitasNuevo() {
     ? []
     : [
         limitesDelEdificio?.capacidadMaxima && fijarCuantos && cuantasPersonas > limitesDelEdificio.capacidadMaxima
-          ? `El edificio permite hasta ${limitesDelEdificio.capacidadMaxima} personas en renta corta y la reserva lleva ${cuantasPersonas}.`
+          ? tx`El edificio permite hasta ${limitesDelEdificio.capacidadMaxima} personas en renta corta y la reserva lleva ${cuantasPersonas}.`
           : null,
         limitesDelEdificio?.estanciaMinimaNoches && nochesElegidas !== null && nochesElegidas < limitesDelEdificio.estanciaMinimaNoches
-          ? `El edificio pide al menos ${limitesDelEdificio.estanciaMinimaNoches} noches en renta corta y la reserva tiene ${nochesElegidas}.`
+          ? tx`El edificio pide al menos ${limitesDelEdificio.estanciaMinimaNoches} noches en renta corta y la reserva tiene ${nochesElegidas}.`
           : null,
       ].filter((t): t is string => Boolean(t));
 
@@ -535,7 +536,7 @@ export function useVisitasNuevo() {
     if (creando || enviando.current) return;
     limpiarErrores();
     if (!tipoSeleccionado) {
-      addToast("Selecciona un tipo de visita", "error");
+      addToast(tx("Selecciona un tipo de visita"), "error");
       return;
     }
     const esHuespedTemporal = tipoSeleccionado === "huesped-temporal";
@@ -551,7 +552,7 @@ export function useVisitasNuevo() {
       exige, y el dia que falto, el preregistro entero fallo con un 409.
     */
     if (!esHuespedTemporal && !nombre.trim()) {
-      fallar("nombre", "El nombre es obligatorio");
+      fallar("nombre", tx("El nombre es obligatorio"));
       return;
     }
     /*
@@ -561,7 +562,7 @@ export function useVisitasNuevo() {
       en la puerta que es quien dice ser. El huésped sigue con su preregistro.
     */
     if (!esHuespedTemporal && pideDocumento && !identificacion.trim()) {
-      fallar("documento", "El número de documento es obligatorio");
+      fallar("documento", tx("El número de documento es obligatorio"));
       return;
     }
     /*
@@ -573,7 +574,7 @@ export function useVisitasNuevo() {
         ? profesionOtro.trim()
         : profesion;
     if (esProfesional && !profesionEscrita) {
-      fallar("profesion", "Indica la profesión");
+      fallar("profesion", tx("Indica la profesión"));
       return;
     }
     const errorDelDocumento = errorDeDocumento(identificacion, documentos.reglaDe(tipoId));
@@ -614,7 +615,7 @@ export function useVisitasNuevo() {
     */
     const sinVivienda = esParaAdministracion || (torreYDeptoOpcionales && !depto);
     if (esGuardiaOAdmin && !sinVivienda && !depto) {
-      fallar("depto", "Elige la torre y el departamento de la visita");
+      fallar("depto", tx("Elige la torre y el departamento de la visita"));
       return;
     }
     /*
@@ -627,7 +628,7 @@ export function useVisitasNuevo() {
       cuposDeVisita.some((c) => !c.ocupado) &&
       estacionamientosSel.length === 0
     ) {
-      addToast("Elige el estacionamiento de la visita", "error");
+      addToast(tx("Elige el estacionamiento de la visita"), "error");
       return;
     }
     /*
@@ -638,7 +639,7 @@ export function useVisitasNuevo() {
       !esGuardiaOAdmin &&
       yaPaso(formatDateInput(selectedDate), formatDateInput(ahora()))
     ) {
-      addToast("Ese día ya pasó. Elige hoy o un día posterior.", "error");
+      addToast(tx("Ese día ya pasó. Elige hoy o un día posterior."), "error");
       return;
     }
     if (
@@ -646,7 +647,7 @@ export function useVisitasNuevo() {
       acompanantes.some((a) => !a.ci.trim())
     ) {
       addToast(
-        "La identificación es obligatoria para todos los acompañantes",
+        tx("La identificación es obligatoria para todos los acompañantes"),
         "error",
       );
       return;
@@ -656,19 +657,19 @@ export function useVisitasNuevo() {
       porteriaPideDocumento &&
       acompanantes.some((a) => !a.esMenor && a.nombre.trim() && !a.ci.trim())
     ) {
-      addToast("En este edificio la portería pide el documento a cada adulto", "error");
+      addToast(tx("En este edificio la portería pide el documento a cada adulto"), "error");
       return;
     }
     if (esGuardia && !horaInicio) {
-      fallar("horaInicio", "La hora de ingreso es obligatoria");
+      fallar("horaInicio", tx("La hora de ingreso es obligatoria"));
       return;
     }
     if (esGuardia && !aprobadoPor.trim()) {
-      fallar("aprobadoPor", "Indica quién aprobó el ingreso");
+      fallar("aprobadoPor", tx("Indica quién aprobó el ingreso"));
       return;
     }
     if (esGuardia && tipoSeleccionado === "temporal" && !telefono.trim()) {
-      fallar("telefono", "El teléfono es obligatorio para profesional temporal");
+      fallar("telefono", tx("El teléfono es obligatorio para profesional temporal"));
       return;
     }
     const fechaStr = formatDate(selectedDate);
@@ -679,11 +680,11 @@ export function useVisitasNuevo() {
     */
     const esEstancia = esHuespedTemporal;
     if (esEstancia && !llegadaElegida) {
-      addToast("Elige en el calendario el día en que llega el huésped", "error");
+      addToast(tx("Elige en el calendario el día en que llega el huésped"), "error");
       return;
     }
     if (esEstancia && !fechaSalida) {
-      addToast("Indica el día en que el huésped se va", "error");
+      addToast(tx("Indica el día en que el huésped se va"), "error");
       return;
     }
     /*
@@ -703,7 +704,7 @@ export function useVisitasNuevo() {
     */
     if (esEstancia && fechaSalida <= formatDateInput(selectedDate)) {
       addToast(
-        "La salida tiene que ser al menos el día siguiente a la llegada",
+        tx("La salida tiene que ser al menos el día siguiente a la llegada"),
         "error",
       );
       return;
@@ -715,8 +716,8 @@ export function useVisitasNuevo() {
       if (noches < nochesMinimas || (nochesMaximas != null && noches > nochesMaximas)) {
         addToast(
           nochesMaximas != null
-            ? `La estancia tiene que ser de ${nochesMinimas} a ${nochesMaximas} noches (lo configuraste en Huéspedes temporales)`
-            : `La estancia tiene que ser de al menos ${nochesMinimas} noches (lo configuraste en Huéspedes temporales)`,
+            ? tx`La estancia tiene que ser de ${nochesMinimas} a ${nochesMaximas} noches (lo configuraste en Huéspedes temporales)`
+            : tx`La estancia tiene que ser de al menos ${nochesMinimas} noches (lo configuraste en Huéspedes temporales)`,
           "error",
         );
         return;
@@ -791,7 +792,7 @@ export function useVisitasNuevo() {
     if (!validacion.success) {
       addToast(
         validacion.error.issues[0]?.message ||
-          "Completa los datos de la visita",
+          tx("Completa los datos de la visita"),
         "error",
       );
       return;
@@ -804,7 +805,7 @@ export function useVisitasNuevo() {
       sesion. Lo que esto puede o no hacer lo garantiza RLS, no la interfaz.
     */
     if (esGuardiaOAdmin && cargandoUnidades) {
-      addToast("Estamos cargando las viviendas. Prueba en un momento.", "error");
+      addToast(tx("Estamos cargando las viviendas. Prueba en un momento."), "error");
       return;
     }
 
@@ -827,12 +828,12 @@ export function useVisitasNuevo() {
       tipoSeleccionado !== "huesped-temporal" &&
       acompanantes.some((a) => a.esMenor && a.nombre.trim() && !a.parentesco)
     ) {
-      addToast("Di qué es del menor el adulto con quien viene (padre, madre…).", "error");
+      addToast(tx("Di qué es del menor el adulto con quien viene (padre, madre…)."), "error");
       return;
     }
 
     if (tipoSeleccionado === "permanente" && !diasTrabajo.length) {
-      addToast("Elige al menos un día en que viene.", "error");
+      addToast(tx("Elige al menos un día en que viene."), "error");
       return;
     }
 
@@ -841,15 +842,15 @@ export function useVisitasNuevo() {
       conCuenta &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
     ) {
-      addToast("Para darle cuenta en la app, escribe su correo.", "error");
+      addToast(tx("Para darle cuenta en la app, escribe su correo."), "error");
       return;
     }
 
     if (!unidadDestino && !sinVivienda) {
       addToast(
         esGuardiaOAdmin
-          ? "No pudimos identificar la unidad de la visita. Elige torre y departamento."
-          : "No pudimos identificar tu vivienda. Vuelve a entrar a la aplicación.",
+          ? tx("No pudimos identificar la unidad de la visita. Elige torre y departamento.")
+          : tx("No pudimos identificar tu vivienda. Vuelve a entrar a la aplicación."),
         "error",
       );
       return;
@@ -883,7 +884,7 @@ export function useVisitasNuevo() {
           return;
         }
       } catch (e) {
-        addToast(mensajeDeError(e, "No se pudo comprobar si hay visitas en esas fechas"), "error");
+        addToast(mensajeDeError(e, tx("No se pudo comprobar si hay visitas en esas fechas")), "error");
         enviando.current = false;
         return;
       }
@@ -896,14 +897,14 @@ export function useVisitasNuevo() {
         const hasta = await huespedAlojadoHasta(unidadDestino.unidadId, fechaIso);
         if (hasta) {
           addToast(
-            `La vivienda tiene un huésped alojado hasta el ${formatDateIso(hasta)}: las visitas de amigos o familia las anuncia el huésped. Si es un técnico o la limpieza, anúnciala como «Visita temporal».`,
+            tx`La vivienda tiene un huésped alojado hasta el ${formatDateIso(hasta)}: las visitas de amigos o familia las anuncia el huésped. Si es un técnico o la limpieza, anúnciala como «Visita temporal».`,
             "error",
           );
           enviando.current = false;
           return;
         }
       } catch (e) {
-        addToast(mensajeDeError(e, "No se pudo comprobar si hay un huésped alojado"), "error");
+        addToast(mensajeDeError(e, tx("No se pudo comprobar si hay un huésped alojado")), "error");
         enviando.current = false;
         return;
       }
@@ -976,7 +977,7 @@ export function useVisitasNuevo() {
             estancia sin invitados, y el dia que falto el titular el preregistro
             entero fallo con un 409.
           */
-          nombre: nombre.trim() || "Huésped por confirmar",
+          nombre: nombre.trim() || tx("Huésped por confirmar"),
           documentoNumero: identificacion.trim(),
           /*
             El tipo de documento se elegia en el formulario y **no se guardaba**:
@@ -1040,7 +1041,7 @@ export function useVisitasNuevo() {
             .then(() => void queryClient.invalidateQueries({ queryKey: VISITAS_QUERY_KEY }))
             .catch(() =>
               addToast(
-                `${tipoSeleccionado === "temporal" || tipoSeleccionado === "permanente" ? "El profesional quedó registrado" : "La visita quedó guardada"}, pero no se pudieron subir las fotos`,
+                tx`${tipoSeleccionado === "temporal" || tipoSeleccionado === "permanente" ? tx("El profesional quedó registrado") : tx("La visita quedó guardada")}, pero no se pudieron subir las fotos`,
                 "error",
               ),
             );
@@ -1071,11 +1072,11 @@ export function useVisitasNuevo() {
                 correo: email.trim().toLowerCase(),
                 nombre: nombre.trim(),
               });
-              addToast("Le enviamos la invitación a la app a su correo", "success");
+              addToast(tx("Le enviamos la invitación a la app a su correo"), "success");
             })
             .catch((e) => {
               if (conCuenta) {
-                addToast(mensajeDeError(e, "La visita quedó, pero no se le pudo dar cuenta en la app"), "error");
+                addToast(mensajeDeError(e, tx("La visita quedó, pero no se le pudo dar cuenta en la app")), "error");
               }
             });
         }
@@ -1099,9 +1100,9 @@ export function useVisitasNuevo() {
         const quedan = (lista ?? []).filter((a) => a.visitaId !== visitaId);
         return quedan.length ? quedan : null;
       });
-      addToast("Visita cancelada", "success");
+      addToast(tx("Visita cancelada"), "success");
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo cancelar la visita"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo cancelar la visita")), "error");
     }
   };
 

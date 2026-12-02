@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, View } from "react-native";
@@ -26,18 +27,18 @@ export function ConfirmarSalida({
     >
       <Text className="text-sm text-gray-900">
         {definitiva
-          ? "¿Registrar la salida ahora? Una vez registrada no se puede deshacer."
-          : "¿Registrar la salida ahora?"}
+          ? tx("¿Registrar la salida ahora? Una vez registrada no se puede deshacer.")
+          : tx("¿Registrar la salida ahora?")}
       </Text>
       <View className="flex-row gap-2">
         <View className="flex-1">
           <Button variant="secondary" size="sm" fullWidth onPress={onCancelar}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
         <View className="flex-1">
           <Button size="sm" fullWidth onPress={onConfirmar}>
-            Sí, registrar salida
+            {tx("Sí, registrar salida")}
           </Button>
         </View>
       </View>

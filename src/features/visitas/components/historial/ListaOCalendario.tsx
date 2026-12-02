@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,8 +7,8 @@ import { theme } from "@/config";
 type Vista = "lista" | "calendario";
 
 const OPCIONES = [
-  { value: "lista" as const, label: "Lista", icon: "list" as const },
-  { value: "calendario" as const, label: "Calendario", icon: "calendar" as const },
+  { value: "lista" as const, label: tx("Lista"), icon: "list" as const },
+  { value: "calendario" as const, label: tx("Calendario"), icon: "calendar" as const },
 ];
 
 /**

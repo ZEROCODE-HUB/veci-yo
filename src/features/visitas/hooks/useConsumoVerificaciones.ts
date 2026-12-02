@@ -1,7 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/shared/services/supabase";
-import { useAuthStore } from "@/stores";
-import { formatDate } from "@/shared/utils";
 import { estadoDe } from "@/shared/components";
 
 /**
@@ -13,17 +11,16 @@ import { estadoDe } from "@/shared/components";
  *
  * Sale de `consumo_verificaciones`, que cruza lo que trae la suscripcion, lo
  * comprado aparte y lo ya consumido (migracion 20260922160000).
+ *
+ * Desde el 01/12/2026 las incluidas son del mes (se renuevan el día 1) y las
+ * extra no vencen.
  */
-export function useConsumoVerificaciones() {
-  const unidades = useAuthStore((s) => s.unidades);
-  // El consumo es por vivienda; se muestra el de la primera del usuario.
-  const unidadId = unidades[0]?.unidadId ?? "";
-
+export function useConsumoVerificaciones(unidadId: string | undefined) {
   const consulta = useQuery({
     queryKey: ["visitas", "verificaciones", unidadId],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("consumo_verificaciones", {
-        p_unidad_id: unidadId,
+        p_unidad_id: unidadId ?? "",
       });
       if (error) throw error;
 
@@ -38,9 +35,6 @@ export function useConsumoVerificaciones() {
           fila.suplementarias - fila.suplementarias_usadas,
           0,
         ),
-        vencimientoSuplementarias: fila.vencimiento_suplementarias
-          ? formatDate(new Date(`${fila.vencimiento_suplementarias}T00:00:00`))
-          : "",
       };
     },
     enabled: Boolean(unidadId),

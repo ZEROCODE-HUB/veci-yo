@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/shared/services/supabase";
 import { esParaElRol } from "@/shared/utils/audienciaPorRol";
@@ -86,7 +87,7 @@ export function useAnuncios() {
     mutationFn: (datos: Omit<NuevoAnuncio, "condominioId">) =>
       crearAnuncio({ ...datos, condominioId }),
     onSuccess: invalidar,
-    onError: alFallar("No se pudo publicar el anuncio"),
+    onError: alFallar(tx("No se pudo publicar el anuncio")),
   });
 
   const emitirVoto = useMutation({
@@ -101,13 +102,13 @@ export function useAnuncios() {
       unidadId?: string;
     }) => votar(publicacionUuid, opcionUuid, unidadId),
     onSuccess: invalidar,
-    onError: alFallar("No se pudo registrar tu voto"),
+    onError: alFallar(tx("No se pudo registrar tu voto")),
   });
 
   const borrar = useMutation({
     mutationFn: (uuid: string) => eliminarAnuncio(uuid),
     onSuccess: invalidar,
-    onError: alFallar("No se pudo eliminar el anuncio"),
+    onError: alFallar(tx("No se pudo eliminar el anuncio")),
   });
 
   const anuncios = useMemo(

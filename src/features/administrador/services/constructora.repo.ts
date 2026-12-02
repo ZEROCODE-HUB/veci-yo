@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { paisPorDefecto } from "@/shared/constants";
 
@@ -51,7 +52,7 @@ export async function guardarConstructora(condominioId: string, datos: Informaci
     .eq("id", condominioId)
     .select("id");
   if (error) throw error;
-  if (!data?.length) throw new Error("No tienes permiso para cambiar los datos del edificio.");
+  if (!data?.length) throw new Error(tx("No tienes permiso para cambiar los datos del edificio."));
 }
 
 /** Si el edificio tiene correo de postventa: sin él no se ofrece «Constructora» en las PQRS (194). */

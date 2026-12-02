@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { theme } from "@/config";
@@ -54,7 +55,7 @@ export function ChatNewForm({
         value={destino || null}
         options={destinos.map((d) => ({ value: d.valor, label: d.etiqueta }))}
         onChange={(valor) => onDestinoChange(String(valor))}
-        placeholder="Elige con quién"
+        placeholder={tx("Elige con quién")}
       />
 
       {Boolean(aviso) && (
@@ -73,7 +74,7 @@ export function ChatNewForm({
           onPress={onStartChat}
           disabled={!destino || abriendo}
         >
-          {abriendo ? "Abriendo..." : "Iniciar conversación"}
+          {abriendo ? tx("Abriendo...") : tx("Iniciar conversación")}
         </Button>
       </View>
     </ScrollView>

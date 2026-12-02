@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
@@ -48,7 +49,7 @@ export function ZonaReservarScreen() {
   if (!zona) {
     return (
       <View className="flex-1 bg-white">
-        <PageHeader title="Reserva" />
+        <PageHeader title={tx("Reserva")} />
         {/*
           Dos cosas distintas, y antes compartían un `Text`: mientras carga se
           dice que carga, y cuando ya se sabe que no está, se dice eso. Juntarlas
@@ -56,13 +57,13 @@ export function ZonaReservarScreen() {
           estado de carga más.
         */}
         {cargando ? (
-          <Cargando texto="la zona" />
+          <Cargando texto={tx("la zona")} />
         ) : estadoZonas.fallo ? (
           // Una red caída no es una zona borrada (13/11/2026).
-          <ErrorAlCargar texto="la zona" reintentar={estadoZonas.reintentar} />
+          <ErrorAlCargar texto={tx("la zona")} reintentar={estadoZonas.reintentar} />
         ) : (
           <Text className="text-center text-gray-500 py-10">
-            Esta zona común ya no está disponible.
+            {tx("Esta zona común ya no está disponible.")}
           </Text>
         )}
       </View>
@@ -77,8 +78,8 @@ export function ZonaReservarScreen() {
   if (reservaPorSuVivienda && permisos.cargando) {
     return (
       <View className="flex-1 bg-white">
-        <PageHeader title={`Reserva ${zona.nombre}`} />
-        <Cargando texto="la reserva" forma="formulario" />
+        <PageHeader title={tx`Reserva ${zona.nombre}`} />
+        <Cargando texto={tx("la reserva")} forma="formulario" />
       </View>
     );
   }
@@ -86,11 +87,9 @@ export function ZonaReservarScreen() {
   if (reservaPorSuVivienda && !permisos.puede("reservar_zonas")) {
     return (
       <View className="flex-1 bg-white">
-        <PageHeader title={`Reserva ${zona.nombre}`} />
+        <PageHeader title={tx`Reserva ${zona.nombre}`} />
         <Text className="text-center text-gray-500 py-10 px-6">
-          Tu rol en esta vivienda no puede reservar zonas comunes. Lo decide el
-          administrador de la app; si lo necesitas, pídeselo a quien gestiona tu
-          vivienda.
+          {tx("Tu rol en esta vivienda no puede reservar zonas comunes. Lo decide el administrador de la app; si lo necesitas, pídeselo a quien gestiona tu vivienda.")}
         </Text>
       </View>
     );
@@ -98,7 +97,7 @@ export function ZonaReservarScreen() {
 
   return (
     <View className="flex-1 bg-white">
-      <PageHeader title={`Reserva ${zona.nombre}`} />
+      <PageHeader title={tx`Reserva ${zona.nombre}`} />
       <ScrollView className="flex-1" contentContainerClassName="gap-3.5">
         <ZonaReservaForm
           zona={zona}
@@ -118,7 +117,7 @@ export function ZonaReservarScreen() {
       <Modal
         visible={!!successReservation}
         onClose={closeSuccess}
-        title={successReservation?.pendiente ? "Reserva pendiente" : "Reserva confirmada"}
+        title={successReservation?.pendiente ? tx("Reserva pendiente") : tx("Reserva confirmada")}
       >
         <View className="gap-4">
           <View className="items-center gap-1">
@@ -129,8 +128,8 @@ export function ZonaReservarScreen() {
             />
             <Text className="text-base font-semibold text-center text-gray-900">
               {successReservation?.pendiente
-                ? "La administración tiene que aprobarla"
-                : "Tu reserva quedó confirmada"}
+                ? tx("La administración tiene que aprobarla")
+                : tx("Tu reserva quedó confirmada")}
             </Text>
           </View>
           <View
@@ -139,36 +138,36 @@ export function ZonaReservarScreen() {
           >
             <Dato
               icono="location-outline"
-              etiqueta="Zona"
+              etiqueta={tx("Zona")}
               valor={successReservation?.puestoNombre || successReservation?.zona || zona.nombre}
             />
-            <Dato icono="calendar-outline" etiqueta="Fecha" valor={successReservation?.fecha ?? ""} />
-            <Dato icono="time-outline" etiqueta="Hora" valor={successReservation?.hora ?? ""} />
-            <Dato icono="home-outline" etiqueta="Vivienda" valor={`Dpto ${successReservation?.depto ?? ""}`} />
+            <Dato icono="calendar-outline" etiqueta={tx("Fecha")} valor={successReservation?.fecha ?? ""} />
+            <Dato icono="time-outline" etiqueta={tx("Hora")} valor={successReservation?.hora ?? ""} />
+            <Dato icono="home-outline" etiqueta={tx("Vivienda")} valor={`Dpto ${successReservation?.depto ?? ""}`} />
             <Dato
               icono="people-outline"
-              etiqueta="Personas"
+              etiqueta={tx("Personas")}
               valor={
-                successReservation?.personas === 1 ? "Solo tú" : `${successReservation?.personas ?? 1} personas, contigo`
+                successReservation?.personas === 1 ? tx("Solo tú") : `${successReservation?.personas ?? 1} personas, contigo`
               }
             />
-            <Text className="text-xs text-gray-400">N° de reserva: {successReservation?.reservaNum}</Text>
+            <Text className="text-xs text-gray-400">{tx("N° de reserva:")}{" "}{successReservation?.reservaNum}</Text>
           </View>
           {successReservation?.faltaComprobante ? (
             <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.warningLight }}>
               <Text className="text-xs leading-4 text-gray-800">
                 {successReservation.plazoAdjuntoMinutos > 0
-                  ? `Falta el comprobante de pago. Adjúntalo desde «Mis reservas» en las próximas ${textoDelPlazo(successReservation.plazoAdjuntoMinutos)}; si no, la reserva se cancela sola.`
-                  : "Falta el comprobante de pago. Adjúntalo desde «Mis reservas»."}
+                  ? tx`Falta el comprobante de pago. Adjúntalo desde «Mis reservas» en las próximas ${textoDelPlazo(successReservation.plazoAdjuntoMinutos)}; si no, la reserva se cancela sola.`
+                  : tx("Falta el comprobante de pago. Adjúntalo desde «Mis reservas».")}
               </Text>
             </View>
           ) : successReservation?.pendiente ? (
             <Text className="text-xs text-center text-gray-500">
-              Te avisaremos cuando la apruebe o la rechace.
+              {tx("Te avisaremos cuando la apruebe o la rechace.")}
             </Text>
           ) : null}
           <Button fullWidth onPress={closeSuccess}>
-            Entendido
+            {tx("Entendido")}
           </Button>
         </View>
       </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { DatosDeLlamada } from "@/features/intercom/services/intercom.repo";
 
 /**
@@ -74,8 +75,8 @@ export function quienesContestanEnLaVivienda(
   const una = personas.flatMap((p) => {
     if (!p.usuarioId || !p.recibeLlamadasApp || vistas.has(p.usuarioId)) return [];
     vistas.add(p.usuarioId);
-    return [{ value: p.usuarioId, label: p.nombre.trim() || "Sin nombre" }];
+    return [{ value: p.usuarioId, label: p.nombre.trim() || tx("Sin nombre") }];
   });
   if (una.length === 0) return [];
-  return [{ value: TODOS_EN_LA_VIVIENDA, label: "Todos (contesta el primero)" }, ...una];
+  return [{ value: TODOS_EN_LA_VIVIENDA, label: tx("Todos (contesta el primero)") }, ...una];
 }

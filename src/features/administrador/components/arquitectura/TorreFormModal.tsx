@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,8 +22,8 @@ type Props = {
 };
 
 const NUMERACIONES = [
-  { value: "numero", label: "501, 502, 503… (piso y número)" },
-  { value: "letra", label: "5A, 5B, 5C… (piso y letra)" },
+  { value: "numero", label: tx("501, 502, 503… (piso y número)") },
+  { value: "letra", label: tx("5A, 5B, 5C… (piso y letra)") },
 ];
 
 export function TorreFormModal({
@@ -95,21 +96,21 @@ export function TorreFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? "Editar Torre" : "Nueva Torre"}
+      title={editing ? tx("Editar Torre") : tx("Nueva Torre")}
     >
       <View className="gap-3">
         <Text className="text-sm text-gray-500 text-center">
-          Torre N: {editing?.numero || nextNumber}
+          {tx`Torre N: ${editing?.numero || nextNumber}`}
         </Text>
         <Controller
           control={control}
           name="nombre"
           render={({ field, fieldState }) => (
             <Input
-              label="Nombre de la torre *"
+              label={tx("Nombre de la torre *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej: Torre A"
+              placeholder={tx("Ej: Torre A")}
               error={fieldState.error?.message}
             />
           )}
@@ -123,13 +124,13 @@ export function TorreFormModal({
             («Desde 101 / Hasta 105») y el piso se adivinaba dividiendo.
           */
           <View className="gap-3 rounded-xl border border-gray-200 p-3">
-            <Text className="text-sm font-bold text-gray-900">Departamentos (opcional)</Text>
+            <Text className="text-sm font-bold text-gray-900">{tx("Departamentos (opcional)")}</Text>
             <View className="flex-row gap-2">
               {(
                 [
-                  ["pisoDesde", "¿Desde qué piso empiezan?", "5"],
+                  ["pisoDesde", tx("¿Desde qué piso empiezan?"), "5"],
                   ["pisoHasta", "¿Hasta qué piso?", "7"],
-                  ["porPiso", topePorPiso ? `¿Cuántos por piso? (máx. ${topePorPiso})` : "¿Cuántos por piso?", "3"],
+                  ["porPiso", topePorPiso ? tx`¿Cuántos por piso? (máx. ${topePorPiso})` : "¿Cuántos por piso?", "3"],
                 ] as const
               ).map(([nombre, etiqueta, ejemplo]) => (
                 <View key={nombre} className="flex-1">
@@ -156,8 +157,8 @@ export function TorreFormModal({
               name="numeracion"
               render={({ field }) => (
                 <Select
-                  label="Numeración"
-                  explicacion="Cómo se llaman los departamentos que se crean: con el piso y un número, o con el piso y una letra."
+                  label={tx("Numeración")}
+                  explicacion={tx("Cómo se llaman los departamentos que se crean: con el piso y un número, o con el piso y una letra.")}
                   value={field.value}
                   options={NUMERACIONES}
                   onChange={(valor) => field.onChange(String(valor))}
@@ -170,8 +171,7 @@ export function TorreFormModal({
               </View>
             ) : null}
             <Text className="text-xs text-gray-500">
-              Si algún piso tiene una cantidad distinta, después puedes agregar o eliminar
-              departamentos uno por uno en la torre.
+              {tx("Si algún piso tiene una cantidad distinta, después puedes agregar o eliminar departamentos uno por uno en la torre.")}
             </Text>
           </View>
         )}
@@ -182,7 +182,7 @@ export function TorreFormModal({
           onPress={() => void handleSubmit(guardar)()}
           disabled={Boolean(plan?.motivo)}
         >
-          {editing ? "Guardar cambios" : "Crear torre"}
+          {editing ? tx("Guardar cambios") : tx("Crear torre")}
         </Button>
       </View>
     </Modal>

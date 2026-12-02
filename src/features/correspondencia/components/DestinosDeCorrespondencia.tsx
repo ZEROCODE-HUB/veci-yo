@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
@@ -93,8 +94,8 @@ export function DestinosDeCorrespondencia({
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Select
-            label="Torre (opcional)"
-            explicacion="La torre y el piso solo acortan la lista de departamentos de abajo."
+            label={tx("Torre (opcional)")}
+            explicacion={tx("La torre y el piso solo acortan la lista de departamentos de abajo.")}
             value={torre || null}
             placeholder="Todas"
             options={[TODAS, ...torres]}
@@ -103,7 +104,7 @@ export function DestinosDeCorrespondencia({
         </View>
         <View className="flex-1">
           <Select
-            label="Piso (opcional)"
+            label={tx("Piso (opcional)")}
             value={piso || null}
             placeholder="Todos"
             options={[TODOS, ...pisos]}
@@ -113,8 +114,7 @@ export function DestinosDeCorrespondencia({
       </View>
 
       <Text className="text-sm text-gray-900 text-center leading-5">
-        Elige el departamento al que va destinada la correspondencia
-        recibida
+        {tx("Elige el departamento al que va destinada la correspondencia recibida")}
         {/* Obligatorio: sin destino no hay a quién avisar (Para Claude 121). */}
         <Text style={{ color: theme.colors.danger }}> *</Text>
       </Text>
@@ -137,11 +137,11 @@ export function DestinosDeCorrespondencia({
       >
         {cargando ? (
           <View className="w-full">
-            <Cargando texto="los departamentos" variante="enLinea" forma="lineas" cuantos={2} />
+            <Cargando texto={tx("los departamentos")} variante="enLinea" forma="lineas" cuantos={2} />
           </View>
         ) : visibles.length === 0 ? (
           <Text className="text-sm text-gray-500">
-            No hay departamentos en esa torre y ese piso.
+            {tx("No hay departamentos en esa torre y ese piso.")}
           </Text>
         ) : null}
         {visibles.map((u) => {
@@ -155,7 +155,7 @@ export function DestinosDeCorrespondencia({
                 departamentos a la vez-- así que es una casilla, no un radio.
               */
               accessibilityRole="checkbox"
-              accessibilityLabel={`Departamento ${u.codigo}, ${u.torre}`}
+              accessibilityLabel={tx`Departamento ${u.codigo}, ${u.torre}`}
               accessibilityState={{ checked: sel }}
               aria-checked={sel}
               className="h-9 rounded-full items-center justify-center px-3"

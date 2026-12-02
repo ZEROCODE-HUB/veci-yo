@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -20,20 +21,20 @@ import { EditarAjuste } from "../components/EditarAjuste";
 
 const CATEGORIAS: Record<string, string> = {
   cuentas: "Cuentas e invitaciones",
-  preregistro: "Preregistro de huéspedes",
-  antecedentes: "Consulta de antecedentes",
-  cuotas: "Cuotas y morosidad",
+  preregistro: tx("Preregistro de huéspedes"),
+  antecedentes: tx("Consulta de antecedentes"),
+  cuotas: tx("Cuotas y morosidad"),
   zonas: "Zonas comunes",
   renta_corta: "Renta corta",
   porteria: "Portería",
   archivos: "Archivos",
   tareas: "Tareas automáticas",
-  avisos: "Avisos y correos",
+  avisos: tx("Avisos y correos"),
   edificio: "Edificios nuevos",
-  integraciones: "Interruptores y conexiones",
+  integraciones: tx("Interruptores y conexiones"),
   calendario: "Calendario externo",
-  soporte: "Soporte y contacto",
-  legal: "Legal y reportes al gobierno",
+  soporte: tx("Soporte y contacto"),
+  legal: tx("Legal y reportes al gobierno"),
 };
 
 function valorLegible(p: Parametro): string {
@@ -57,7 +58,7 @@ export function PlataformaAjustesScreen() {
     return [...grupos.entries()];
   }, [parametros, busqueda]);
 
-  if (cargando) return <Cargando texto="los ajustes" />;
+  if (cargando) return <Cargando texto={tx("los ajustes")} />;
 
   const buscando = busqueda.trim().length > 0;
 
@@ -65,11 +66,11 @@ export function PlataformaAjustesScreen() {
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar los ajustes")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar los ajustes"))}</Text>
         </Card>
       ) : null}
 
-      <SearchBar value={busqueda} onChange={setBusqueda} placeholder="Buscar un ajuste" />
+      <SearchBar value={busqueda} onChange={setBusqueda} placeholder={tx("Buscar un ajuste")} />
 
       {porCategoria.map(([categoria, lista]) => {
         const desplegada = buscando || abierta === categoria;
@@ -105,7 +106,7 @@ export function PlataformaAjustesScreen() {
                     <Text className="text-sm text-gray-900">{p.descripcion || p.clave}</Text>
                     <View className="mt-1 flex-row items-center justify-between">
                       <Text className="text-sm font-semibold text-primary">{valorLegible(p)}</Text>
-                      {p.riesgo === "alto" ? <Text className="text-xs text-warning">Riesgo alto</Text> : null}
+                      {p.riesgo === "alto" ? <Text className="text-xs text-warning">{tx("Riesgo alto")}</Text> : null}
                     </View>
                   </Pressable>
                 ))

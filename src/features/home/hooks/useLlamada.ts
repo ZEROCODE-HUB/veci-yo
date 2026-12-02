@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { Linking } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -82,7 +83,7 @@ export function useLlamada() {
     () =>
       unidades
         .filter((u) => !torre || u.torre === torre)
-        .map((u) => ({ value: u.unidadId, label: `Departamento ${u.codigo}` })),
+        .map((u) => ({ value: u.unidadId, label: tx`Departamento ${u.codigo}` })),
     [unidades, torre],
   );
 
@@ -167,16 +168,16 @@ export function useLlamada() {
   /** Por qué no se puede llamar de ninguna forma. Vacío: se puede. */
   const motivo = !aQuien
     ? aUnaVivienda
-      ? "Elige la vivienda a la que quieres llamar."
-      : "Elige a quién quieres llamar."
+      ? tx("Elige la vivienda a la que quieres llamar.")
+      : tx("Elige a quién quieres llamar.")
     : buscando || porInternet || numero
       ? ""
-      : `${aQuien} no recibe llamadas por el ${citofono} y no tiene un teléfono registrado.`;
+      : tx`${aQuien} no recibe llamadas por el ${citofono} y no tiene un teléfono registrado.`;
 
   /** Por qué no sale por la app, cuando sí se puede por teléfono. */
   const sinApp =
     aQuien && !buscando && !porInternet && numero
-      ? `${aQuien} no recibe llamadas por el ${citofono}: llama por teléfono.`
+      ? tx`${aQuien} no recibe llamadas por el ${citofono}: llama por teléfono.`
       : "";
 
   const anotar = useMutation({
@@ -197,7 +198,7 @@ export function useLlamada() {
     // Que no quede anotada no impide llamar: se dice y se sigue.
     onError: (fallo) =>
       addToast(
-        mensajeDeError(fallo, "La llamada no quedó anotada en el historial"),
+        mensajeDeError(fallo, tx("La llamada no quedó anotada en el historial")),
         "error",
       ),
   });
@@ -208,8 +209,8 @@ export function useLlamada() {
     if (!porLaApp) {
       addToast(
         esPersonal
-          ? "Elige a quién quieres llamar."
-          : "Elige primero tu vivienda (arriba, en Inicio) para llamar desde ella.",
+          ? tx("Elige a quién quieres llamar.")
+          : tx("Elige primero tu vivienda (arriba, en Inicio) para llamar desde ella."),
         "error",
       );
       return;
@@ -222,7 +223,7 @@ export function useLlamada() {
     } catch (e) {
       const { mensaje, detalle } = describirError(e);
       void anotarEnLaBase("error", "llamar", `a ${aQuien} (${porLaApp.destino}): ${mensaje}`, detalle);
-      addToast(mensajeDeError(e, `No se pudo llamar a ${aQuien}`), "error");
+      addToast(mensajeDeError(e, tx`No se pudo llamar a ${aQuien}`), "error");
       // Quizá apagó las llamadas por la app mientras tanto: se vuelve a preguntar.
       void queryClient.invalidateQueries({
         queryKey: [...LLAMADAS_QUERY_KEY, "por-la-app"],
@@ -234,14 +235,14 @@ export function useLlamada() {
 
   const llamarPorTelefono = async () => {
     if (!numero) {
-      addToast(`${aQuien || "Ese destino"} no tiene un teléfono registrado.`, "error");
+      addToast(tx`${aQuien || tx("Ese destino")} no tiene un teléfono registrado.`, "error");
       return;
     }
     anotar.mutate();
     try {
       await Linking.openURL(`tel:${numero}`);
     } catch {
-      addToast(`No se pudo abrir el marcador. Marca ${numero}.`, "error");
+      addToast(tx`No se pudo abrir el marcador. Marca ${numero}.`, "error");
     }
   };
 
@@ -290,7 +291,7 @@ export function useLlamada() {
      * una portería.
      */
     opcionesDelPersonal: [
-      { value: A_UNA_VIVIENDA, label: "A una vivienda" },
+      { value: A_UNA_VIVIENDA, label: tx("A una vivienda") },
       ...(esAdministracion ? porterias : administracion),
     ],
     aUnaVivienda,

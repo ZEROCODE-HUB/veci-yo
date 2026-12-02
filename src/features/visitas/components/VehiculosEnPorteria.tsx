@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useContext, useState } from "react";
 import { Text, View } from "react-native";
 import { QueryClientContext } from "@tanstack/react-query";
@@ -53,7 +54,7 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
       addToast(exito, "success");
       cerrar();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo guardar el vehículo"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo guardar el vehículo")), "error");
     } finally {
       setGuardando(false);
     }
@@ -63,9 +64,9 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
 
   return (
     <View className="gap-2 rounded-2xl bg-white p-4">
-      <Text className="text-sm font-semibold text-gray-900">Vehículos</Text>
+      <Text className="text-sm font-semibold text-gray-900">{tx("Vehículos")}</Text>
       {visita.vehiculos.length === 0 ? (
-        <Text className="text-xs text-gray-500">Sin vehículos apuntados.</Text>
+        <Text className="text-xs text-gray-500">{tx("Sin vehículos apuntados.")}</Text>
       ) : null}
       {visita.vehiculos.map((v) => (
         <View key={v.uuid ?? v.placa} className="flex-row items-center justify-between gap-2">
@@ -79,7 +80,7 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
               variant="secondary"
               onPress={() => setEditando({ uuid: v.uuid ?? "", placa: v.placa })}
             >
-              Editar placa
+              {tx("Editar placa")}
             </Button>
           ) : null}
         </View>
@@ -89,17 +90,17 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
             setIntentoNuevo(false);
             setNuevo({ placa: "", tipo: tiposDeVehiculo[0]?.codigo ?? "" });
           }}>
-          Agregar vehículo
+          {tx("Agregar vehículo")}
         </Button>
       </View>
 
-      <Modal visible={!!editando} onClose={() => setEditando(null)} title="Editar placa">
+      <Modal visible={!!editando} onClose={() => setEditando(null)} title={tx("Editar placa")}>
         <View className="gap-4">
           <Input
-            label="Placa *"
+            label={tx("Placa *")}
             value={editando?.placa ?? ""}
             onChangeText={(t) => setEditando((e) => (e ? { ...e, placa: t } : e))}
-            error={editando && !editando.placa.trim() ? "Escribe la placa" : errorPlaca(editando?.placa)}
+            error={editando && !editando.placa.trim() ? tx("Escribe la placa") : errorPlaca(editando?.placa)}
             showEditIcon={false}
           />
           <Button
@@ -113,23 +114,23 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
               )
             }
           >
-            Guardar
+            {tx("Guardar")}
           </Button>
         </View>
       </Modal>
 
-      <Modal visible={!!nuevo} onClose={() => setNuevo(null)} title="Agregar vehículo">
+      <Modal visible={!!nuevo} onClose={() => setNuevo(null)} title={tx("Agregar vehículo")}>
         <View className="gap-4">
           <Input
-            label="Placa *"
+            label={tx("Placa *")}
             value={nuevo?.placa ?? ""}
             onChangeText={(t) => setNuevo((n) => (n ? { ...n, placa: t } : n))}
             placeholder="ABC123"
-            error={intentoNuevo && !nuevo?.placa.trim() ? "Escribe la placa" : errorPlaca(nuevo?.placa)}
+            error={intentoNuevo && !nuevo?.placa.trim() ? tx("Escribe la placa") : errorPlaca(nuevo?.placa)}
             showEditIcon={false}
           />
           <Select
-            label="Tipo *"
+            label={tx("Tipo *")}
             value={nuevo?.tipo ?? null}
             options={tipos}
             onChange={(t) => setNuevo((n) => (n ? { ...n, tipo: String(t) } : n))}
@@ -150,7 +151,7 @@ export function VehiculosEnPorteria({ visita }: { visita: VisitaItem }) {
               );
             }}
           >
-            Agregar
+            {tx("Agregar")}
           </Button>
         </View>
       </Modal>

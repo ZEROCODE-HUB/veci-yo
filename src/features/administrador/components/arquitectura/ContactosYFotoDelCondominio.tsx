@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Cargando, ImageUploadCard, SegunLaCarga } from "@/shared/components";
@@ -45,12 +46,12 @@ export function ContactosYFotoDelCondominio() {
 
   return (
     <>
-      <AdminSectionCard title="Foto del condominio">
-        <SegunLaCarga estado={estadoFoto} texto="la foto" enLinea>
+      <AdminSectionCard title={tx("Foto del condominio")}>
+        <SegunLaCarga estado={estadoFoto} texto={tx("la foto")} enLinea>
           <ImageUploadCard
             value={fotoUrl}
             onChange={(uri) => subirFoto(uri)}
-            placeholder={subiendoFoto ? "Subiendo…" : "Tocar para agregar foto"}
+            placeholder={subiendoFoto ? tx("Subiendo…") : tx("Tocar para agregar foto")}
             helperText={`${FOTO_CONDOMINIO.extensiones}${topeMb ? `, hasta ${topeMb} MB` : ""}.`}
             tiposAceptados={FOTO_CONDOMINIO.tiposMime}
             height={120}
@@ -62,31 +63,31 @@ export function ContactosYFotoDelCondominio() {
         */}
         {subiendoFoto ? (
           <View className="flex-row items-center justify-center gap-2" aria-busy>
-            <Cargando variante="control" texto="la foto" />
-            <Text className="text-xs text-gray-500">Subiendo la foto…</Text>
+            <Cargando variante="control" texto={tx("la foto")} />
+            <Text className="text-xs text-gray-500">{tx("Subiendo la foto…")}</Text>
           </View>
         ) : null}
       </AdminSectionCard>
-      <SegunLaCarga estado={estadoContactos} texto="los contactos del edificio" forma="filas" enLinea>
+      <SegunLaCarga estado={estadoContactos} texto={tx("los contactos del edificio")} forma="filas" enLinea>
       <BloqueDeContactos
-        titulo="Equipo Administrativo"
+        titulo={tx("Equipo Administrativo")}
         tipo="equipo"
         contactos={deTipo("equipo")}
         textoAgregar="Agregar persona"
         {...comun}
       />
       <BloqueDeContactos
-        titulo="Empresa de Seguridad"
+        titulo={tx("Empresa de Seguridad")}
         tipo="empresa_seguridad"
         contactos={deTipo("empresa_seguridad")}
-        textoAgregar="Agregar empresa de seguridad"
+        textoAgregar={tx("Agregar empresa de seguridad")}
         {...comun}
       />
       <BloqueDeContactos
-        titulo="Empresa de Limpieza"
+        titulo={tx("Empresa de Limpieza")}
         tipo="empresa_limpieza"
         contactos={deTipo("empresa_limpieza")}
-        textoAgregar="Agregar empresa de limpieza"
+        textoAgregar={tx("Agregar empresa de limpieza")}
         {...comun}
       />
       </SegunLaCarga>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/shared/components";
@@ -16,8 +17,8 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
   const { enlaces, setEnlaces, calendario } = r;
   return (
     <SeccionDeConfiguracion
-      titulo="Calendarios de tus plataformas"
-      subtitulo="Pega el enlace de calendario (iCal) de cada plataforma donde publicas tu alojamiento y Veciyo trae tus reservas."
+      titulo={tx("Calendarios de tus plataformas")}
+      subtitulo={tx("Pega el enlace de calendario (iCal) de cada plataforma donde publicas tu alojamiento y Veciyo trae tus reservas.")}
     >
       {/*
         Un calendario por plataforma (21/10/2026). Antes había un solo enlace,
@@ -61,8 +62,7 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
         <View>
           {calendario.conectado ? (
             <Text className="text-xs text-gray-500">
-              Veciyo los vuelve a leer solo, varias veces al día. No hace falta
-              que pulses nada.
+              {tx("Veciyo los vuelve a leer solo, varias veces al día. No hace falta que pulses nada.")}
             </Text>
           ) : null}
           <Button
@@ -75,15 +75,11 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
             style={{ marginTop: 10 }}
           >
             {calendario.conectado
-              ? "Traer mis reservas ahora"
-              : "Guarda un enlace para poder traerlas"}
+              ? tx("Traer mis reservas ahora")
+              : tx("Guarda un enlace para poder traerlas")}
           </Button>
           <Text className="mt-2 text-xs leading-5 text-gray-400">
-            Las plataformas solo mandan las fechas (Airbnb, además, el código de
-            la reserva). El nombre y los datos del huésped los pone él mismo
-            cuando abra su enlace de preregistro. En Booking, los días que
-            cierres a mano también llegan como una reserva: si alguna no es
-            real, cancélala.
+            {tx("Las plataformas solo mandan las fechas (Airbnb, además, el código de la reserva). El nombre y los datos del huésped los pone él mismo cuando abra su enlace de preregistro. En Booking, los días que cierres a mano también llegan como una reserva: si alguna no es real, cancélala.")}
           </Text>
         </View>
       </View>

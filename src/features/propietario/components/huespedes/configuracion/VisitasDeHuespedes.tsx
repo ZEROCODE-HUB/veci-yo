@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -9,9 +10,9 @@ import type { RentaCorta } from "./tipos";
 export function VisitasDeHuespedes({ renta: r }: { renta: RentaCorta }) {
   const elegido = r.permiteVisitasHuespedes;
   return (
-    <SeccionDeConfiguracion titulo="Visitas de huéspedes">
+    <SeccionDeConfiguracion titulo={tx("Visitas de huéspedes")}>
       <Text className="text-sm text-center mb-3" style={{ color: theme.colors.textSecondary }}>
-        ¿Permites que tus huéspedes temporales registren visitas?
+        {tx("¿Permites que tus huéspedes temporales registren visitas?")}
       </Text>
       <View className="flex-col gap-3">
         {/*
@@ -55,8 +56,7 @@ export function VisitasDeHuespedes({ renta: r }: { renta: RentaCorta }) {
         })}
         <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.bgMuted }}>
           <Text className="text-xs" style={{ color: theme.colors.textMuted, lineHeight: 18 }}>
-            Esta configuración aplica a todos los huéspedes temporales de esta
-            propiedad.
+            {tx("Esta configuración aplica a todos los huéspedes temporales de esta propiedad.")}
           </Text>
         </View>
       </View>

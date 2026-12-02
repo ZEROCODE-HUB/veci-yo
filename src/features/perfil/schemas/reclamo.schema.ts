@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -50,22 +51,22 @@ export function crearEsquemaReclamo({
         }
       };
 
-      requerido("titulo", "Escribe un título");
-      requerido("descripcion", "Describe el problema");
-      requerido("area", "Selecciona una categoría");
+      requerido("titulo", tx("Escribe un título"));
+      requerido("descripcion", tx("Describe el problema"));
+      requerido("area", tx("Selecciona una categoría"));
 
       if (data.area && areaPideTipo(data.area) && !data.tipo) {
         ctx.addIssue({
           code: "custom",
           path: ["tipo"],
-          message: "Selecciona una subcategoría",
+          message: tx("Selecciona una subcategoría"),
         });
       }
 
       // Por código y no por nombre: el nombre lo cambia el administrador, y la
       // restricción `reclamo_modelo_solo_para_app` habla del código.
       if (data.area === "aplicacion") {
-        requerido("modelo", "Escribe el modelo de tu teléfono");
+        requerido("modelo", tx("Escribe el modelo de tu teléfono"));
       }
 
       /*
@@ -78,7 +79,7 @@ export function crearEsquemaReclamo({
         ctx.addIssue({
           code: "custom",
           path: ["correo"],
-          message: "Ese correo no parece válido",
+          message: tx("Ese correo no parece válido"),
         });
       }
       const cifras = data.telefono.replace(/\D/g, "");
@@ -89,28 +90,28 @@ export function crearEsquemaReclamo({
         ctx.addIssue({
           code: "custom",
           path: ["telefono"],
-          message: `Entre ${telefonoMin} y ${telefonoMax} cifras`,
+          message: tx`Entre ${telefonoMin} y ${telefonoMax} cifras`,
         });
       }
       if (/tel[eé]fono|whatsapp|llamada/i.test(data.medioContacto) && !cifras) {
         ctx.addIssue({
           code: "custom",
           path: ["telefono"],
-          message: "Escribe el teléfono al que quieres que te contacten",
+          message: tx("Escribe el teléfono al que quieres que te contacten"),
         });
       }
       if (/correo/i.test(data.medioContacto) && !correo) {
         ctx.addIssue({
           code: "custom",
           path: ["correo"],
-          message: "Escribe el correo al que quieres que te contacten",
+          message: tx("Escribe el correo al que quieres que te contacten"),
         });
       }
       if (data.titulo.trim().length > tituloMax) {
         ctx.addIssue({
           code: "custom",
           path: ["titulo"],
-          message: `El título no puede pasar de ${tituloMax} caracteres`,
+          message: tx`El título no puede pasar de ${tituloMax} caracteres`,
         });
       }
     });

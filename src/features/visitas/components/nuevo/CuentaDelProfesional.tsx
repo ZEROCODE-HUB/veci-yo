@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
 import { Tabs, Toggle } from "@/shared/components";
@@ -20,16 +21,15 @@ export function CuentaDelProfesional({ alta: v }: { alta: AltaDeVisita }) {
       style={{ backgroundColor: theme.colors.bgMuted, boxShadow: theme.shadows.card }}
     >
       <View className="gap-1">
-        <Text className="text-sm font-semibold text-gray-900">¿Tendrá cuenta en la app?</Text>
+        <Text className="text-sm font-semibold text-gray-900">{tx("¿Tendrá cuenta en la app?")}</Text>
         <Text className="text-xs leading-4 text-gray-500">
-          Sin cuenta, sale en el directorio de tu vivienda para que la portería lo ubique. Con cuenta, entra a
-          Veciyo con su correo y hace solo lo que le permitas.
+          {tx("Sin cuenta, sale en el directorio de tu vivienda para que la portería lo ubique. Con cuenta, entra a Veciyo con su correo y hace solo lo que le permitas.")}
         </Text>
       </View>
       <Tabs
         tabs={[
-          { value: "no", label: "No" },
-          { value: "si", label: "Sí" },
+          { value: "no", label: tx("No") },
+          { value: "si", label: tx("Sí") },
         ]}
         active={v.conCuenta ? "si" : "no"}
         allowDeselect={false}
@@ -39,33 +39,33 @@ export function CuentaDelProfesional({ alta: v }: { alta: AltaDeVisita }) {
         <View className="gap-3">
           <Text className="text-xs leading-4" style={{ color: correo ? theme.colors.textSecondary : theme.colors.danger }}>
             {correo
-              ? `Le enviaremos el acceso a ${correo}. Tiene que entrar con ese mismo correo.`
-              : "Escribe su correo arriba: ahí le enviaremos el acceso."}
+              ? tx`Le enviaremos el acceso a ${correo}. Tiene que entrar con ese mismo correo.`
+              : tx("Escribe su correo arriba: ahí le enviaremos el acceso.")}
           </Text>
           <View className="flex-row items-center justify-between gap-3">
             <View className="flex-1 gap-0.5">
-              <Text className="text-sm text-gray-900">Contestar el citófono</Text>
+              <Text className="text-sm text-gray-900">{tx("Contestar el citófono")}</Text>
               <Text className="text-xs leading-4 text-gray-500">
-                Le suena cuando la portería llama a tu vivienda.
+                {tx("Le suena cuando la portería llama a tu vivienda.")}
               </Text>
             </View>
             <Toggle
               value={v.puedeContestarCitofono}
               onChange={v.setPuedeContestarCitofono}
-              accessibilityLabel="Contestar el citófono"
+              accessibilityLabel={tx("Contestar el citófono")}
             />
           </View>
           <View className="flex-row items-center justify-between gap-3">
             <View className="flex-1 gap-0.5">
-              <Text className="text-sm text-gray-900">Registrar visitas</Text>
+              <Text className="text-sm text-gray-900">{tx("Registrar visitas")}</Text>
               <Text className="text-xs leading-4 text-gray-500">
-                Anunciar a amigos o profesionales que vienen. Solo ve las que registra él.
+                {tx("Anunciar a amigos o profesionales que vienen. Solo ve las que registra él.")}
               </Text>
             </View>
             <Toggle
               value={v.puedeCrearVisitas}
               onChange={v.setPuedeCrearVisitas}
-              accessibilityLabel="Registrar visitas"
+              accessibilityLabel={tx("Registrar visitas")}
             />
           </View>
         </View>

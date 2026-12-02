@@ -4,6 +4,7 @@
   siempre, sin error visible. Cuesta tamaño de bundle; costaba mas un boton
   que no termina nunca.
 */
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Database } from "@/shared/types/database.types";
 
@@ -59,7 +60,7 @@ export async function generarReporte(
   solicitud: SolicitudReporte,
 ): Promise<ResultadoReporte> {
   const funcion = FUNCION[solicitud.reporteId];
-  if (!funcion) throw new Error("Tipo de reporte desconocido");
+  if (!funcion) throw new Error(tx("Tipo de reporte desconocido"));
 
   const desde = solicitud.todoHistorial ? null : solicitud.desde || null;
   const hasta = solicitud.todoHistorial ? null : solicitud.hasta || null;
@@ -71,7 +72,7 @@ export async function generarReporte(
     como texto.
   */
   if (desde && hasta && desde > hasta) {
-    throw new Error("La fecha «desde» es posterior a la fecha «hasta».");
+    throw new Error(tx("La fecha «desde» es posterior a la fecha «hasta»."));
   }
 
   const { data, error } = await supabase.rpc(funcion as never, {

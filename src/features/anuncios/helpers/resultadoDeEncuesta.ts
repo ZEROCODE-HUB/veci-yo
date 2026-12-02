@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * El resultado de una encuesta, tal como lo calcula la base
  * (`resultado_de_encuesta`, 17/11/2026), y lo que la pantalla dice de él.
@@ -105,12 +106,12 @@ export function formatearCantidad(n: number): string {
 /** «De 240 departamentos», «Del índice total (6,5)», «De 30 residentes». */
 export function deQueTotal(r: Pick<ResultadoDeEncuesta, "quienVota" | "comoSeCuenta" | "totalPosible" | "electores">): string {
   if (r.quienVota === "residente") {
-    return `De ${r.electores} ${r.electores === 1 ? "residente con derecho a voto" : "residentes con derecho a voto"}`;
+    return tx`De ${r.electores} ${r.electores === 1 ? tx("residente con derecho a voto") : tx("residentes con derecho a voto")}`;
   }
   if (r.comoSeCuenta === "indice") {
-    return `Del índice total del edificio (${formatearCantidad(r.totalPosible)})`;
+    return tx`Del índice total del edificio (${formatearCantidad(r.totalPosible)})`;
   }
-  return `De ${r.electores} ${r.electores === 1 ? "departamento" : "departamentos"}`;
+  return tx`De ${r.electores} ${r.electores === 1 ? tx("departamento") : tx("departamentos")}`;
 }
 
 function opcionesQueCuentan(r: ResultadoDeEncuesta) {
@@ -132,29 +133,29 @@ function recuento(r: ResultadoDeEncuesta): string {
 export function estadoDelResultado(r: ResultadoDeEncuesta): string {
   if (!r.visibles) {
     return r.cerrada
-      ? "La administración todavía no ha publicado los resultados."
-      : "Los resultados se ven cuando la administración los publique.";
+      ? tx("La administración todavía no ha publicado los resultados.")
+      : tx("Los resultados se ven cuando la administración los publique.");
   }
   const lider = r.objetivoEtiqueta ?? "";
   const pct = `${formatearCantidad(r.umbralPorcentaje ?? 0)} %`;
 
   if (r.regla === "umbral") {
     if (r.aprobada) {
-      return r.esSiNo ? `Aprobada: superó el ${pct}.` : `Aprobada: «${lider}» llegó al ${pct}.`;
+      return r.esSiNo ? tx`Aprobada: superó el ${pct}.` : tx`Aprobada: «${lider}» llegó al ${pct}.`;
     }
     const falta = formatearCantidad(r.falta ?? 0);
-    if (r.cerrada) return `No se aprobó: faltaron ${falta} para llegar al ${pct}.`;
-    return `Aún no se aprueba: faltan ${falta} para llegar al ${pct}.`;
+    if (r.cerrada) return tx`No se aprobó: faltaron ${falta} para llegar al ${pct}.`;
+    return tx`Aún no se aprueba: faltan ${falta} para llegar al ${pct}.`;
   }
 
   // Mayoría simple de los votos emitidos.
-  if (r.pesoEmitido <= 0) return r.cerrada ? "Cerró sin votos." : "Todavía no hay votos.";
-  if (r.empate) return r.cerrada ? "Terminó en empate." : "Van empatados.";
+  if (r.pesoEmitido <= 0) return r.cerrada ? tx("Cerró sin votos.") : tx("Todavía no hay votos.");
+  if (r.empate) return r.cerrada ? tx("Terminó en empate.") : tx("Van empatados.");
   if (r.esSiNo) {
-    if (r.cerrada) return r.aprobada ? "Aprobada por mayoría simple." : "No se aprobó.";
-    return r.aprobada ? "Va ganando Sí." : "Va ganando No.";
+    if (r.cerrada) return r.aprobada ? tx("Aprobada por mayoría simple.") : tx("No se aprobó.");
+    return r.aprobada ? tx("Va ganando Sí.") : tx("Va ganando No.");
   }
-  return r.cerrada ? `Ganó «${lider}».` : `Va ganando «${lider}».`;
+  return r.cerrada ? tx`Ganó «${lider}».` : tx`Va ganando «${lider}».`;
 }
 
 /**
@@ -169,7 +170,7 @@ export function fraseDeAvance(r: ResultadoDeEncuesta): string {
     return `${total}: ${quienes} ${r.participantes}. ${estadoDelResultado(r)}`;
   }
   const cuenta = recuento(r);
-  return `${total}: ${cuenta || "sin votos"}. ${estadoDelResultado(r)}`;
+  return `${total}: ${cuenta || tx("sin votos")}. ${estadoDelResultado(r)}`;
 }
 
 export interface TramoDeBarra {
@@ -215,7 +216,7 @@ export function tramosDeLaBarra(r: ResultadoDeEncuesta): TramoDeBarra[] {
   }
   tramos.push({
     clave: "falta",
-    etiqueta: "Falta por votar",
+    etiqueta: tx("Falta por votar"),
     ancho: Math.max(0, 100 - usado),
     tono: "falta",
   });
@@ -255,12 +256,12 @@ export function medirParticipacion(r: Pick<ResultadoDeEncuesta, "participantes" 
  * «Se aprueba cuando una opción reúne el 70 % de todos los departamentos».
  */
 export function explicarUmbral(quienVota: QuienVota, comoSeCuenta: ComoSeCuenta, porcentajeTexto: string): string {
-  const pct = porcentajeTexto.trim() ? `el ${porcentajeTexto.trim()} %` : "ese porcentaje";
+  const pct = porcentajeTexto.trim() ? tx`el ${porcentajeTexto.trim()} %` : "ese porcentaje";
   const deQue =
     quienVota === "residente"
-      ? "de todos los residentes con derecho a voto"
+      ? tx("de todos los residentes con derecho a voto")
       : comoSeCuenta === "indice"
-        ? "del índice total del edificio"
-        : "de todos los departamentos";
-  return `Se aprueba cuando el Sí (o la opción elegida) reúne ${pct} ${deQue}, hayan votado o no.`;
+        ? tx("del índice total del edificio")
+        : tx("de todos los departamentos");
+  return tx`Se aprueba cuando el Sí (o la opción elegida) reúne ${pct} ${deQue}, hayan votado o no.`;
 }

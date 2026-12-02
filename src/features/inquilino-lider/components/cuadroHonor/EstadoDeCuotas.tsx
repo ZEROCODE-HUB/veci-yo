@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -40,7 +41,7 @@ export function EstadoDeCuotas({
     <View className="bg-white rounded-xl p-4 gap-3" style={{ boxShadow: theme.shadows.card }}>
       {miCuota ? (
         <View className="gap-1">
-          <Text className="text-xs text-gray-500">Tu cuota de {miCuota.mes}</Text>
+          <Text className="text-xs text-gray-500">{tx`Tu cuota de ${miCuota.mes}`}</Text>
           <View className="flex-row items-center justify-between">
             <Text className="text-base font-bold text-gray-900">
               {formatMoney(miCuota.monto, miCuota.moneda)}
@@ -53,30 +54,30 @@ export function EstadoDeCuotas({
                 className="text-xs font-semibold"
                 style={{ color: miCuota.pagado ? theme.colors.success : theme.colors.iconAmberDark }}
               >
-                {miCuota.pagado ? "Pagada" : "Pendiente"}
+                {miCuota.pagado ? tx("Pagada") : "Pendiente"}
               </Text>
             </View>
           </View>
           {!miCuota.pagado && miCuota.venceEn ? (
-            <Text className="text-xs text-gray-500">Vence el {formatDateIso(miCuota.venceEn)}</Text>
+            <Text className="text-xs text-gray-500">{tx`Vence el ${formatDateIso(miCuota.venceEn)}`}</Text>
           ) : null}
         </View>
       ) : null}
 
       {mostrarAlDia ? (
         <View className="gap-1.5">
-          <Text className="text-sm font-semibold text-gray-900">Al día ({alDia.length})</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx`Al día (${alDia.length})`}</Text>
           <Text className="text-xs text-gray-600">
-            {alDia.length ? alDia.map(etiqueta).join(" · ") : "Todavía nadie."}
+            {alDia.length ? alDia.map(etiqueta).join(" · ") : tx("Todavía nadie.")}
           </Text>
         </View>
       ) : null}
 
       {mostrarPendientes ? (
         <View className="gap-1.5">
-          <Text className="text-sm font-semibold text-gray-900">Pendientes ({pendientes.length})</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx`Pendientes (${pendientes.length})`}</Text>
           <Text className="text-xs text-gray-600">
-            {pendientes.length ? pendientes.map(etiqueta).join(" · ") : "Ninguna."}
+            {pendientes.length ? pendientes.map(etiqueta).join(" · ") : tx("Ninguna.")}
           </Text>
         </View>
       ) : null}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
@@ -38,7 +39,7 @@ export function CorrespondenciaCard({
             </Text>
           ) : null}
           {item.ci ? (
-            <Text className="text-sm text-gray-500">CI: {item.ci}</Text>
+            <Text className="text-sm text-gray-500">{tx`CI: ${item.ci}`}</Text>
           ) : null}
         </View>
         {puedeModificarEstado ? (
@@ -46,7 +47,7 @@ export function CorrespondenciaCard({
           // «⋮» un toque un poco desviado abría el detalle (Para Claude 166,
           // 29/10/2026).
           <Pressable
-            accessibilityLabel="Opciones de este paquete"
+            accessibilityLabel={tx("Opciones de este paquete")}
             accessibilityRole="button"
             hitSlop={8}
             onPress={(e) => {
@@ -86,7 +87,7 @@ export function CorrespondenciaCard({
                 className="text-xs font-medium"
                 style={{ color: theme.colors.secondary }}
               >
-                🚪 Puerta
+                {tx("🚪 Puerta")}
               </Text>
             </View>
           )}

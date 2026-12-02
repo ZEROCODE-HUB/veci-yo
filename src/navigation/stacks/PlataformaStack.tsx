@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { abrirCambioDeRol } from "@/shared/layouts/SelectorDeRol";
 import { Pressable, Text, View } from "react-native";
@@ -67,11 +68,11 @@ function BarraDelPanel() {
       <View className="flex-row items-center justify-between">
         <View className="flex-1">
           <Text className="text-base font-bold text-gray-900">
-            Panel de Veciyo
+            {tx("Panel de Veciyo")}
           </Text>
           <Text className="text-xs text-gray-500">
             {[usuario?.nombre, usuario?.apellido].filter(Boolean).join(" ")}
-            {rolPlataforma === "dueno" ? " · dueño" : " · soporte"}
+            {rolPlataforma === "dueno" ? ` ${tx("· dueño")}` : ` ${tx("· soporte")}`}
           </Text>
         </View>
 
@@ -79,7 +80,7 @@ function BarraDelPanel() {
           <Pressable
             onPress={abrirCambioDeRol}
             accessibilityRole="button"
-            accessibilityLabel="Cambiar de rol"
+            accessibilityLabel={tx("Cambiar de rol")}
             className="mr-3 p-2 active:opacity-70"
           >
             <Ionicons
@@ -93,7 +94,7 @@ function BarraDelPanel() {
         <Pressable
           onPress={cerrarSesion}
           accessibilityRole="button"
-          accessibilityLabel="Cerrar sesión"
+          accessibilityLabel={tx("Cerrar sesión")}
           className="p-2 active:opacity-70"
         >
           <Ionicons
@@ -141,25 +142,25 @@ function MasStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="PlataformaMas" component={PlataformaMasScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="PlataformaPrecios" component={PlataformaPreciosScreen} options={{ title: "Planes y precios" }} />
-      <Stack.Screen name="PlataformaDescuentos" component={PlataformaDescuentosScreen} options={{ title: "Descuentos" }} />
+      <Stack.Screen name="PlataformaPrecios" component={PlataformaPreciosScreen} options={{ title: tx("Planes y precios") }} />
+      <Stack.Screen name="PlataformaDescuentos" component={PlataformaDescuentosScreen} options={{ title: tx("Descuentos") }} />
       {/* Los países y los documentos que se piden en cada uno (25/10/2026). */}
-      <Stack.Screen name="PlataformaPaises" component={PlataformaPaisesScreen} options={{ title: "Países" }} />
-      <Stack.Screen name="PlataformaMonedas" component={PlataformaMonedasScreen} options={{ title: "Monedas" }} />
-      <Stack.Screen name="PlataformaListas" component={PlataformaListasScreen} options={{ title: "Listas" }} />
-      <Stack.Screen name="PlataformaPermisos" component={PlataformaPermisosScreen} options={{ title: "Permisos por rol" }} />
-      <Stack.Screen name="PlataformaPais" component={PlataformaPaisScreen} options={{ title: "País" }} />
+      <Stack.Screen name="PlataformaPaises" component={PlataformaPaisesScreen} options={{ title: tx("Países") }} />
+      <Stack.Screen name="PlataformaMonedas" component={PlataformaMonedasScreen} options={{ title: tx("Monedas") }} />
+      <Stack.Screen name="PlataformaListas" component={PlataformaListasScreen} options={{ title: tx("Listas") }} />
+      <Stack.Screen name="PlataformaPermisos" component={PlataformaPermisosScreen} options={{ title: tx("Permisos por rol") }} />
+      <Stack.Screen name="PlataformaPais" component={PlataformaPaisScreen} options={{ title: tx("País") }} />
       <Stack.Screen
         name="PlataformaTextosLegales"
         component={PlataformaTextosLegalesScreen}
-        options={{ title: "Textos legales" }}
+        options={{ title: tx("Textos legales") }}
       />
-      <Stack.Screen name="PlataformaEquipo" component={PlataformaEquipoScreen} options={{ title: "Equipo" }} />
-      <Stack.Screen name="PlataformaBitacora" component={PlataformaBitacoraScreen} options={{ title: "Bitácora" }} />
+      <Stack.Screen name="PlataformaEquipo" component={PlataformaEquipoScreen} options={{ title: tx("Equipo") }} />
+      <Stack.Screen name="PlataformaBitacora" component={PlataformaBitacoraScreen} options={{ title: tx("Bitácora") }} />
       <Stack.Screen
         name="PlataformaErrores"
         component={PlataformaErroresScreen}
-        options={{ title: "Errores de la app" }}
+        options={{ title: tx("Errores de la app") }}
       />
     </Stack.Navigator>
   );
@@ -195,7 +196,7 @@ export function PlataformaStack() {
         name="EdificiosTab"
         component={EdificiosStack}
         options={{
-          tabBarLabel: "Edificios",
+          tabBarLabel: tx("Edificios"),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="business-outline" size={size} color={color} />
           ),
@@ -206,7 +207,7 @@ export function PlataformaStack() {
         name="UsuariosTab"
         component={PlataformaUsuariosScreen}
         options={{
-          tabBarLabel: "Usuarios",
+          tabBarLabel: tx("Usuarios"),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person-circle-outline" size={size} color={color} />
           ),
@@ -218,7 +219,7 @@ export function PlataformaStack() {
         component={PlataformaAjustesScreen}
         options={{
           ...OCULTA,
-          tabBarLabel: "Ajustes",
+          tabBarLabel: tx("Ajustes"),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="options-outline" size={size} color={color} />
           ),
@@ -229,7 +230,7 @@ export function PlataformaStack() {
         component={SoporteStack}
         options={{
           ...OCULTA,
-          tabBarLabel: "Soporte",
+          tabBarLabel: tx("Soporte"),
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="chatbox-ellipses-outline"
@@ -249,7 +250,7 @@ export function PlataformaStack() {
         component={MasStack}
         options={{
           ...OCULTA,
-          tabBarLabel: "Más",
+          tabBarLabel: tx("Más"),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="ellipsis-horizontal" size={size} color={color} />
           ),

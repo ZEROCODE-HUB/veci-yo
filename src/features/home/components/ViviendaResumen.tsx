@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Image, Pressable } from "react-native";
 import { InfoButton } from "@/shared/components/ui/InfoButton";
@@ -59,7 +60,7 @@ export function ViviendaResumen() {
     y se explica con su cartel. Una lista vacía porque no hay y una vacía
     porque no ha llegado se ven igual y significan lo contrario.
   */
-  if (cargando) return <Cargando texto="tus viviendas" />;
+  if (cargando) return <Cargando texto={tx("tus viviendas")} />;
 
   return (
     <View className="px-4 gap-4 pt-5">
@@ -81,7 +82,7 @@ export function ViviendaResumen() {
           {/* La foto del edificio si la administración la subió (hueco 6). */}
           <Image
             source={fotoDelEdificio ? { uri: fotoDelEdificio } : iconVivienda}
-            accessibilityLabel={fotoDelEdificio ? "Foto del edificio" : undefined}
+            accessibilityLabel={fotoDelEdificio ? tx("Foto del edificio") : undefined}
             style={{ width: "100%", height: "100%" }}
             resizeMode="cover"
           />
@@ -99,7 +100,7 @@ export function ViviendaResumen() {
           </Text>
         ) : null}
         <Text className="text-xl font-bold text-gray-900">
-          {ubicacionActiva?.apodo || ubicacionActiva?.alias || "Vivienda"}
+          {ubicacionActiva?.apodo || ubicacionActiva?.alias || tx("Vivienda")}
         </Text>
         <View
           className="flex-row items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200"
@@ -113,7 +114,7 @@ export function ViviendaResumen() {
               Quien no vive en ella y la alquila por renta corta la tiene como
               alojamiento, no como su vivienda (QA 23/10/2026).
             */}
-            {rolActivo === "huesped-temporal" || esAlojamiento ? "Alojamiento" : "Vivienda"}
+            {rolActivo === "huesped-temporal" || esAlojamiento ? tx("Alojamiento") : tx("Vivienda")}
           </Text>
         </View>
         {/* El profesional permanente no configura la vivienda (20/11/2026). */}
@@ -130,7 +131,7 @@ export function ViviendaResumen() {
             <Text
               className={`text-sm font-semibold ${sinPropiedades ? "text-gray-400" : "text-gray-900"}`}
             >
-              Configuración
+              {tx("Configuración")}
             </Text>
             {!sinPropiedades && esAdministrador && (
               <Text
@@ -253,7 +254,7 @@ export function ViviendaResumen() {
                     backgroundColor: theme.colors.danger,
                     zIndex: 10,
                   }}
-                  accessibilityLabel={`${novedades[modulo.id]} sin ver`}
+                  accessibilityLabel={tx`${novedades[modulo.id]} sin ver`}
                 >
                   <Text className="text-xs font-bold" style={{ color: theme.colors.textInverse }}>
                     {novedades[modulo.id] > 9 ? "9+" : String(novedades[modulo.id])}

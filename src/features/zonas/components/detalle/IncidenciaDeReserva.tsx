@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
@@ -35,7 +36,7 @@ export function IncidenciaDeReserva({ zona: z, nombreDeLaZona }: { zona: Detalle
     crearPqrs
       .mutateAsync({
         datos: {
-          titulo: `Incidencia en ${nombreDeLaZona} · reserva N° ${item.reservaNum}`,
+          titulo: tx`Incidencia en ${nombreDeLaZona} · reserva N° ${item.reservaNum}`,
           descripcion: [
             z.incidenciaTexto.trim(),
             "",
@@ -57,30 +58,30 @@ export function IncidenciaDeReserva({ zona: z, nombreDeLaZona }: { zona: Detalle
         cerrar();
         addToast(
           creada?.numero
-            ? `PQRS N° ${creada.numero} enviada a la administración`
-            : "PQRS enviada a la administración",
+            ? tx`PQRS N° ${creada.numero} enviada a la administración`
+            : tx("PQRS enviada a la administración"),
           "success",
         );
       })
-      .catch((fallo) => addToast(mensajeDeError(fallo, "No se pudo enviar la incidencia"), "error"));
+      .catch((fallo) => addToast(mensajeDeError(fallo, tx("No se pudo enviar la incidencia")), "error"));
   };
 
   return (
-    <Modal visible={!!item} onClose={cerrar} title="Registrar comentario o incidencia">
+    <Modal visible={!!item} onClose={cerrar} title={tx("Registrar comentario o incidencia")}>
       {item && (
         <View className="gap-4">
           <View className="rounded-2xl border-[1.5px] border-primary p-3.5 gap-1.5">
             <Text className="text-base font-bold text-gray-900">{item.depto}</Text>
             <Text className="text-sm text-gray-500">
-              Reserva N°:{item.reservaNum} · {item.horario}
+              {tx`Reserva N°:${item.reservaNum} · ${item.horario}`}
             </Text>
           </View>
           <Input
-            label="Comentario o incidencia *"
+            label={tx("Comentario o incidencia *")}
             value={z.incidenciaTexto}
             onChangeText={z.setIncidenciaTexto}
-            error={intento && !z.incidenciaTexto.trim() ? "Escribe qué pasó" : undefined}
-            placeholder="Describe el comentario o la incidencia…"
+            error={intento && !z.incidenciaTexto.trim() ? tx("Escribe qué pasó") : undefined}
+            placeholder={tx("Describe el comentario o la incidencia…")}
             multiline
             rows={5}
             showEditIcon={false}
@@ -90,7 +91,7 @@ export function IncidenciaDeReserva({ zona: z, nombreDeLaZona }: { zona: Detalle
             loading={crearPqrs.isPending}
             onPress={enviar}
           >
-            Enviar a PQRs
+            {tx("Enviar a PQRs")}
           </Button>
         </View>
       )}

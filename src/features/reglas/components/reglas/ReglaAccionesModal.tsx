@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { BottomSheet, Button } from "@/shared/components";
 import type { DepartamentoRentaCorta } from "../../types/reglas";
@@ -32,7 +33,7 @@ export function ReglaAccionesModal({
               fullWidth
               onPress={() => onCall("anfitrion")}
             >
-              1er contacto: llamar al anfitrión
+              {tx("1er contacto: llamar al anfitrión")}
             </Button>
           ) : null}
           {departamento?.telAdmin ? (
@@ -41,7 +42,7 @@ export function ReglaAccionesModal({
               fullWidth
               onPress={() => onCall("administrador")}
             >
-              2do contacto: llamar al administrador
+              {tx("2do contacto: llamar al administrador")}
             </Button>
           ) : null}
           {departamento?.telPropietario ? (
@@ -50,21 +51,21 @@ export function ReglaAccionesModal({
               fullWidth
               onPress={() => onCall("propietario")}
             >
-              3er contacto: llamar al propietario
+              {tx("3er contacto: llamar al propietario")}
             </Button>
           ) : null}
           {!departamento?.telAnfitrion &&
           !departamento?.telAdmin &&
           !departamento?.telPropietario ? (
             <Text className="text-sm text-center text-gray-500">
-              Esta vivienda no tiene ningún teléfono de contacto visible.
+              {tx("Esta vivienda no tiene ningún teléfono de contacto visible.")}
             </Text>
           ) : null}
         </View>
       ) : (
         <Button variant="blue" fullWidth onPress={onReport}>
           <Text className="text-white font-bold">
-            Reportar PQRS con el departamento {departamento?.departamento || ""}
+            {tx`Reportar PQRS con el departamento ${departamento?.departamento || ""}`}
           </Text>
         </Button>
       )}

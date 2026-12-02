@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -27,10 +28,10 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
         className="rounded-2xl p-4 items-center gap-2"
         style={{ backgroundColor: theme.colors.bgMuted, boxShadow: theme.shadows.card }}
       >
-        <Text className="text-sm text-gray-500">Fecha de la visita</Text>
-        <Text className="text-lg font-bold text-gray-900">Hoy — {formatDate(ahora())}</Text>
+        <Text className="text-sm text-gray-500">{tx("Fecha de la visita")}</Text>
+        <Text className="text-lg font-bold text-gray-900">{tx`Hoy — ${formatDate(ahora())}`}</Text>
         <Text className="text-xs text-gray-400">
-          El Guardia solo puede registrar visitas del mismo día
+          {tx("El Guardia solo puede registrar visitas del mismo día")}
         </Text>
       </View>
     );
@@ -47,9 +48,9 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
         className="rounded-2xl p-4 gap-1"
         style={{ backgroundColor: theme.colors.bgMuted, boxShadow: theme.shadows.card }}
       >
-        <Text className="text-sm font-semibold text-gray-900">Desde hoy, sin fecha de fin</Text>
+        <Text className="text-sm font-semibold text-gray-900">{tx("Desde hoy, sin fecha de fin")}</Text>
         <Text className="text-xs leading-4 text-gray-500">
-          Viene cada semana los días que marcaste. Cuando ya no venga, cancélalo desde la lista de visitas.
+          {tx("Viene cada semana los días que marcaste. Cuando ya no venga, cancélalo desde la lista de visitas.")}
         </Text>
       </View>
     );
@@ -71,7 +72,7 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
     return (
       <SegunLaCarga
         estado={cargaDeOcupados}
-        texto="los días reservados"
+        texto={tx("los días reservados")}
         forma="ficha"
         enLinea
       >
@@ -92,7 +93,7 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
             maxNoches={v.nochesMaximas}
             onRango={v.alElegirRango}
             onRangoCruzado={() =>
-              addToast("Hay una reserva en medio de esas fechas. Elige una salida anterior.", "error")
+              addToast(tx("Hay una reserva en medio de esas fechas. Elige una salida anterior."), "error")
             }
             /*
               Los dias que esta vivienda ya tiene reservados salen tachados. La
@@ -126,7 +127,7 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
   return (
     <SegunLaCarga
       estado={tacharNochesDelHuesped ? cargaDeOcupados : { cargando: false }}
-      texto="los días reservados"
+      texto={tx("los días reservados")}
       forma="ficha"
       enLinea
     >
@@ -143,8 +144,7 @@ export function FechasDeLaVisita({ alta: v }: { alta: AltaDeVisita }) {
         />
         {hayNochesTachadas ? (
           <Text className="text-xs text-gray-500">
-            En los días tachados hay un huésped alojado: las visitas de amigos o familia las anuncia
-            él. Si es un técnico o la limpieza, elige «Visita temporal».
+            {tx("En los días tachados hay un huésped alojado: las visitas de amigos o familia las anuncia él. Si es un técnico o la limpieza, elige «Visita temporal».")}
           </Text>
         ) : null}
       </View>

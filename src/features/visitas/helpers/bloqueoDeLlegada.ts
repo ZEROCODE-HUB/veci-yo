@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Por qué la portería todavía no puede marcar la llegada de alguien.
  *
@@ -52,13 +53,13 @@ export function bloqueoDeLlegada(datos: {
 
   if (esEstancia && datos.reservaFuturaDesde) {
     return {
-      motivo: `La reserva empieza el ${datos.reservaFuturaDesde}: todavía no puede ingresar.`,
+      motivo: tx`La reserva empieza el ${datos.reservaFuturaDesde}: todavía no puede ingresar.`,
       seVerificaAqui: false,
     };
   }
 
   const porVerificar: BloqueoDeLlegada = {
-    motivo: "Primero verifica su documento.",
+    motivo: tx("Primero verifica su documento."),
     seVerificaAqui: true,
   };
 
@@ -75,7 +76,7 @@ export function bloqueoDeLlegada(datos: {
   */
   if (persona.verificacion === "rechazada") {
     return {
-      motivo: `El anfitrión no autorizó a ${persona.nombre}: no puede entrar.`,
+      motivo: tx`El anfitrión no autorizó a ${persona.nombre}: no puede entrar.`,
       seVerificaAqui: false,
     };
   }
@@ -86,19 +87,19 @@ export function bloqueoDeLlegada(datos: {
     );
     if (adulto?.verificacion === "rechazada") {
       return {
-        motivo: `${adulto.nombre}, que responde por él, no fue autorizado por el anfitrión: no puede entrar.`,
+        motivo: tx`${adulto.nombre}, que responde por él, no fue autorizado por el anfitrión: no puede entrar.`,
         seVerificaAqui: false,
       };
     }
     if (!adulto) {
       return {
-        motivo: "No tiene un adulto responsable registrado: no puede ingresar.",
+        motivo: tx("No tiene un adulto responsable registrado: no puede ingresar."),
         seVerificaAqui: false,
       };
     }
     if (!adulto.ciVerificado) {
       return {
-        motivo: `Entra cuando se verifique el documento de ${adulto.nombre}.`,
+        motivo: tx`Entra cuando se verifique el documento de ${adulto.nombre}.`,
         seVerificaAqui: false,
       };
     }
@@ -108,7 +109,7 @@ export function bloqueoDeLlegada(datos: {
     */
     if (!persona.revisionMenor) {
       return {
-        motivo: "Confírmalo con su documento antes de que entre.",
+        motivo: tx("Confírmalo con su documento antes de que entre."),
         seVerificaAqui: false,
         confirmarMenor: true,
       };
@@ -118,7 +119,7 @@ export function bloqueoDeLlegada(datos: {
       persona.verificacion !== "aprobada_manual"
     ) {
       return {
-        motivo: "Espera a que el anfitrión lo revise: ya se le avisó.",
+        motivo: tx("Espera a que el anfitrión lo revise: ya se le avisó."),
         seVerificaAqui: false,
       };
     }
@@ -128,7 +129,7 @@ export function bloqueoDeLlegada(datos: {
   if (!tieneDocumento) {
     return {
       motivo:
-        "No tiene documento registrado: tiene que completar su registro antes de ingresar.",
+        tx("No tiene documento registrado: tiene que completar su registro antes de ingresar."),
       seVerificaAqui: false,
     };
   }

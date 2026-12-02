@@ -1,3 +1,4 @@
+import { tr } from "@/shared/idioma";
 import {
   esDeLaMaquina,
   traducirRestriccion,
@@ -49,5 +50,5 @@ export function mensajeDeError(error: unknown, porDefecto: string): string {
   */
   if (esDeLaMaquina(crudo)) return traducirRestriccion(crudo) ?? porDefecto;
 
-  return crudo;
+  return tr(crudo);
 }

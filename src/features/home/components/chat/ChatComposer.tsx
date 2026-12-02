@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, TextInput, Pressable, Text } from "react-native";
@@ -55,7 +56,7 @@ export function ChatComposer({
           <Pressable
             onPress={onQuitarAdjunto}
             accessibilityRole="button"
-            accessibilityLabel="Quitar el archivo"
+            accessibilityLabel={tx("Quitar el archivo")}
             hitSlop={8}
           >
             <Ionicons name="close" size={18} color={theme.colors.textMuted} />
@@ -70,7 +71,7 @@ export function ChatComposer({
           <Pressable
             onPress={onAdjuntar}
             accessibilityRole="button"
-            accessibilityLabel="Adjuntar una foto o un PDF"
+            accessibilityLabel={tx("Adjuntar una foto o un PDF")}
             className="w-11 h-11 rounded-full items-center justify-center"
             style={{ backgroundColor: theme.colors.bgMuted }}
           >
@@ -81,7 +82,7 @@ export function ChatComposer({
           value={value}
           onChangeText={onChangeText}
           onSubmitEditing={onSend}
-          placeholder="Escribe un mensaje"
+          placeholder={tx("Escribe un mensaje")}
           placeholderTextColor={theme.colors.textMuted}
           className="flex-1 text-base text-gray-900 rounded-full px-4"
           style={{
@@ -95,7 +96,7 @@ export function ChatComposer({
           onPress={onSend}
           disabled={vacio}
           accessibilityRole="button"
-          accessibilityLabel="Enviar mensaje"
+          accessibilityLabel={tx("Enviar mensaje")}
           accessibilityState={{ disabled: vacio, busy: enviando }}
           aria-disabled={vacio}
           className="w-11 h-11 rounded-full items-center justify-center"

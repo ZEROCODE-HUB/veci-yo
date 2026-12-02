@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
 import { Toggle, SegunLaCarga } from "@/shared/components";
@@ -54,10 +55,10 @@ export function AvisosPorDonde() {
     dice y se ofrece reintentar.
   */
   return (
-    <SegunLaCarga estado={{ cargando, fallo, reintentar }} texto="tus avisos" enLinea>
+    <SegunLaCarga estado={{ cargando, fallo, reintentar }} texto={tx("tus avisos")} enLinea>
       <View className="gap-3">
         <Text className="text-xs leading-5 text-gray-500">
-          Elige qué avisos te llegan a la campana y como notificación push.
+          {tx("Elige qué avisos te llegan a la campana y como notificación push.")}
         </Text>
 
         {avisos.map((aviso) => (
@@ -76,15 +77,15 @@ export function AvisosPorDonde() {
             {aviso.configurable ? (
               <View className="gap-1.5">
                 <Fila
-                  etiqueta="En la aplicación"
-                  nombre={`${aviso.etiqueta}: en la aplicación`}
+                  etiqueta={tx("En la aplicación")}
+                  nombre={tx`${aviso.etiqueta}: en la aplicación`}
                   valor={aviso.porApp}
                   cargando={girando(aviso, "porApp")}
                   onChange={(v) => guardar({ ...aviso, porApp: v })}
                 />
                 <Fila
-                  etiqueta="Notificación push"
-                  nombre={`${aviso.etiqueta}: notificación push`}
+                  etiqueta={tx("Notificación push")}
+                  nombre={tx`${aviso.etiqueta}: notificación push`}
                   valor={aviso.porPush}
                   cargando={girando(aviso, "porPush")}
                   onChange={(v) => guardar({ ...aviso, porPush: v })}
@@ -97,7 +98,7 @@ export function AvisosPorDonde() {
                 */}
                 {whatsappVisible ? (
                   <Fila
-                    etiqueta="Por WhatsApp"
+                    etiqueta={tx("Por WhatsApp")}
                     nombre={`${aviso.etiqueta}: por WhatsApp`}
                     valor={aviso.porWhatsapp}
                     cargando={girando(aviso, "porWhatsapp")}
@@ -111,8 +112,7 @@ export function AvisosPorDonde() {
                 enseñar un interruptor desactivado que nadie entiende.
               */
               <Text className="text-xs text-gray-500">
-                Siempre activa, por todos los medios. Una alarma que se puede
-                silenciar no es una alarma.
+                {tx("Siempre activa, por todos los medios. Una alarma que se puede silenciar no es una alarma.")}
               </Text>
             )}
           </View>

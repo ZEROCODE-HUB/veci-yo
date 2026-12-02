@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -22,10 +23,10 @@ export function AvisoFueraDeTurno({
   }, [fueraDeTurno]);
 
   return (
-    <Modal visible={visible} onClose={() => setVisible(false)} title="Estás fuera de tu turno">
+    <Modal visible={visible} onClose={() => setVisible(false)} title={tx("Estás fuera de tu turno")}>
       <View className="gap-3">
         <Text className="text-sm text-gray-700" style={{ lineHeight: 20 }}>
-          Tu horario de turno es:
+          {tx("Tu horario de turno es:")}
         </Text>
         <View className="rounded-xl p-3 gap-1" style={{ backgroundColor: theme.colors.warningSoft }}>
           {horario.map((linea) => (
@@ -35,10 +36,10 @@ export function AvisoFueraDeTurno({
           ))}
         </View>
         <Text className="text-sm text-gray-700" style={{ lineHeight: 20 }}>
-          Hasta que empiece tu turno solo puedes entrar a tu perfil. Cuando empiece, se abre todo solo.
+          {tx("Hasta que empiece tu turno solo puedes entrar a tu perfil. Cuando empiece, se abre todo solo.")}
         </Text>
         <Button variant="primary" onPress={() => setVisible(false)}>
-          Entendido
+          {tx("Entendido")}
         </Button>
       </View>
     </Modal>

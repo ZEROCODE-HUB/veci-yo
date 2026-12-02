@@ -1,4 +1,5 @@
 
+import { tx } from "@/shared/idioma";
 import { residentesDeLaLista } from "../services/residentesActuales";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores/auth-store";
@@ -93,14 +94,14 @@ export function usePropietarioConfiguracion() {
   const quitarAnfitrion = useMutation({
     mutationFn: (membresiaId: string) => quitarAnfitrionPrimario(membresiaId),
     onSuccess: () => refrescar(),
-    onError: (error) => avisar(error, "No se pudo quitar la marca de anfitrión"),
+    onError: (error) => avisar(error, tx("No se pudo quitar la marca de anfitrión")),
   });
 
   const permisoVisitas = useMutation({
     mutationFn: ({ membresiaId, permitir }: { membresiaId: string; permitir: boolean }) =>
       cambiarPermisoDeVisitas(membresiaId, permitir),
     onSuccess: () => refrescar(),
-    onError: (error) => avisar(error, "No se pudo guardar"),
+    onError: (error) => avisar(error, tx("No se pudo guardar")),
   });
 
   const todos = query.data ?? [];
@@ -124,7 +125,7 @@ export function usePropietarioConfiguracion() {
       cual: "anfitrion" | "administrador";
     }) => designarPrimario(membresiaId, cual),
     onSuccess: refrescar,
-    onError: (error) => avisar(error, "No se pudo designar"),
+    onError: (error) => avisar(error, tx("No se pudo designar")),
   });
 
   const declarar = useMutation({
@@ -134,7 +135,7 @@ export function usePropietarioConfiguracion() {
       // El menú de la vivienda sale de la sesión: se relee al momento.
       void useAuthStore.getState().refrescarContexto();
     },
-    onError: (error) => avisar(error, "No se pudo guardar la declaración"),
+    onError: (error) => avisar(error, tx("No se pudo guardar la declaración")),
   });
 
   const visibilidad = useMutation({
@@ -146,17 +147,17 @@ export function usePropietarioConfiguracion() {
       cambios: Parameters<typeof cambiarVisibilidad>[1];
     }) => cambiarVisibilidad(membresiaId, cambios),
     onSuccess: refrescar,
-    onError: (error) => avisar(error, "No se pudo cambiar la visibilidad"),
+    onError: (error) => avisar(error, tx("No se pudo cambiar la visibilidad")),
   });
 
   const quitar = useMutation({
     mutationFn: (membresiaId: string) => quitarDeLaVivienda(membresiaId),
     onSuccess: () => {
       refrescar();
-      addToast("Se dio de baja de la vivienda", "success");
+      addToast(tx("Se dio de baja de la vivienda"), "success");
     },
     onError: (error) =>
-      avisar(error, "No se pudo dar de baja a esa persona"),
+      avisar(error, tx("No se pudo dar de baja a esa persona")),
   });
 
   /*

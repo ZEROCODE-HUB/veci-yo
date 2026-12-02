@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { useUIStore } from "@/stores/ui-store";
 import { ScrollView } from "react-native";
@@ -73,7 +74,7 @@ export function SOSScreen() {
         if (!vigente) return;
         setSaliendo(null);
         addToast(
-          "No se pudo cerrar la alarma. Inténtalo otra vez o avisa a la portería.",
+          tx("No se pudo cerrar la alarma. Inténtalo otra vez o avisa a la portería."),
           "error",
         );
       });

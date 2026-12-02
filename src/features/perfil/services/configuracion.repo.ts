@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Database } from "@/shared/types/database.types";
 import { paisPorDefecto } from "@/shared/constants";
@@ -84,7 +85,7 @@ export async function guardarPreferencias(
 ): Promise<void> {
   const { data: sesion } = await supabase.auth.getUser();
   const id = sesion.user?.id;
-  if (!id) throw new Error("No hay sesión activa");
+  if (!id) throw new Error(tx("No hay sesión activa"));
 
   // Una cadena vacía es "no tengo", no "": la restricción del correo
   // alternativo rechaza cualquier cosa que no parezca un correo.
@@ -114,6 +115,6 @@ export async function guardarPreferencias(
   // Sin fila de perfil el `update` no toca nada y no se queja: se anunciaba
   // «guardado» de algo que no se guardó.
   if (!data?.length) {
-    throw new Error("No encontramos tu perfil. Vuelve a entrar a la aplicación.");
+    throw new Error(tx("No encontramos tu perfil. Vuelve a entrar a la aplicación."));
   }
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -49,7 +50,7 @@ export function FilaDeDepartamento({
         <Pressable
           hitSlop={10}
           accessibilityRole="button"
-          accessibilityLabel={`Opciones de ${titulo}`}
+          accessibilityLabel={tx`Opciones de ${titulo}`}
           onPress={(event) => {
             event.stopPropagation();
             setMenu(true);
@@ -63,21 +64,21 @@ export function FilaDeDepartamento({
       {/* Pegado al «⋮», como un menú (25/11/2026). */}
       <BottomSheet visible={menu} onClose={() => setMenu(false)}>
         <BottomSheetOption
-          label="Editar"
+          label={tx("Editar")}
           onPress={() => {
             setMenu(false);
             onEditar();
           }}
         />
         <BottomSheetOption
-          label="Ver detalle"
+          label={tx("Ver detalle")}
           onPress={() => {
             setMenu(false);
             onVerDetalle();
           }}
         />
         <BottomSheetOption
-          label="Eliminar"
+          label={tx("Eliminar")}
           variant="danger"
           onPress={() => {
             setMenu(false);
@@ -86,10 +87,10 @@ export function FilaDeDepartamento({
         />
       </BottomSheet>
 
-      <Modal visible={confirmando} onClose={() => setConfirmando(false)} title="Eliminar">
+      <Modal visible={confirmando} onClose={() => setConfirmando(false)} title={tx("Eliminar")}>
         <View className="gap-4">
           <Text className="text-base text-center text-gray-900">
-            ¿Eliminar <Text className="font-bold">{titulo}</Text>?
+            {tx("¿Eliminar")}{" "}<Text className="font-bold">{titulo}</Text>?
           </Text>
           <Button
             variant="danger"
@@ -97,10 +98,10 @@ export function FilaDeDepartamento({
             loading={borrando}
             onPress={() => void borrar()}
           >
-            <Text>Eliminar</Text>
+            <Text>{tx("Eliminar")}</Text>
           </Button>
           <Button variant="ghost" fullWidth onPress={() => setConfirmando(false)}>
-            <Text>Cancelar</Text>
+            <Text>{tx("Cancelar")}</Text>
           </Button>
         </View>
       </Modal>

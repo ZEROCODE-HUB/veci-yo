@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useLayoutEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, InfoButton, SegunLaCarga } from "@/shared/components";
@@ -46,10 +47,10 @@ export function ReglasScreen() {
         {reglas.role === "administrador" ? (
           <View className="gap-2">
             <Button variant="blue" fullWidth onPress={() => setEquipo("oficina")}>
-              Directorio Oficina y Administración
+              {tx("Directorio Oficina y Administración")}
             </Button>
             <Button variant="secondary" fullWidth onPress={() => setEquipo("guardias")}>
-              Guardias
+              {tx("Guardias")}
             </Button>
           </View>
         ) : null}
@@ -82,7 +83,7 @@ export function ReglasScreen() {
             <View className="flex-1">
               <ReglaTipoCard
                 icon={iconGuardia}
-                label="Guardia de Seguridad"
+                label={tx("Guardia de Seguridad")}
                 onPress={() =>
                   navigation.navigate("ReglaDetalle", {
                     tipo: "guardia-seguridad",
@@ -115,7 +116,7 @@ export function ReglasScreen() {
               pisos={reglas.pisos}
             />
             <Text className="py-1 text-sm text-center text-gray-500">
-              Lista de departamentos habilitados para renta corta
+              {tx("Lista de departamentos habilitados para renta corta")}
             </Text>
           </>
         )}
@@ -129,11 +130,10 @@ export function ReglasScreen() {
                   fullWidth
                   onPress={() => navigation.navigate("ReclamoNuevo")}
                 >
-                  Crear PQRS
+                  {tx("Crear PQRS")}
                 </Button>
                 <Text className="text-xs leading-4 text-center text-gray-500">
-                  Este botón permite crear un reporte o solicitud de Pregunta,
-                  Queja, Reclamo o Solicitud (PQRS).
+                  {tx("Este botón permite crear un reporte o solicitud de Pregunta, Queja, Reclamo o Solicitud (PQRS).")}
                 </Text>
               </View>
             )}
@@ -144,10 +144,10 @@ export function ReglasScreen() {
           quedaba así (13/11/2026).
         */}
         {reglas.comoPersonal ? (
-          <SegunLaCarga estado={reglas.estado} texto="los departamentos" forma="tarjetas" enLinea>
+          <SegunLaCarga estado={reglas.estado} texto={tx("los departamentos")} forma="tarjetas" enLinea>
             {reglas.filtered.length === 0 ? (
               <Text className="py-4 text-sm text-center text-gray-500">
-                No hay departamentos que mostrar.
+                {tx("No hay departamentos que mostrar.")}
               </Text>
             ) : null}
             {reglas.filtered.map((item) => (

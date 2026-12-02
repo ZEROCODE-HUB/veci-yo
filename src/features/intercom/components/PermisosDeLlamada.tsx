@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/shared/components";
@@ -17,17 +18,17 @@ export function PermisosDeLlamada({ permisos }: { permisos: Permisos }) {
   return (
     <View className="gap-3">
       <Fila
-        titulo="Pantalla completa con el celular bloqueado"
-        detalle="Para que la llamada encienda la pantalla y se pueda contestar sin desbloquear antes."
+        titulo={tx("Pantalla completa con el celular bloqueado")}
+        detalle={tx("Para que la llamada encienda la pantalla y se pueda contestar sin desbloquear antes.")}
         listo={permisos.pantallaCompleta}
-        boton="Activar"
+        boton={tx("Activar")}
         alPulsar={abrirAjustePantallaCompleta}
       />
       <Fila
-        titulo="Sin ahorro de batería para Veciyo"
-        detalle="Algunos celulares cierran las apps para ahorrar batería, y entonces la llamada no llega."
+        titulo={tx("Sin ahorro de batería para Veciyo")}
+        detalle={tx("Algunos celulares cierran las apps para ahorrar batería, y entonces la llamada no llega.")}
         listo={permisos.sinAhorroDeBateria}
-        boton="Permitir"
+        boton={tx("Permitir")}
         alPulsar={pedirSinAhorroDeBateria}
       />
     </View>
@@ -55,7 +56,7 @@ function Fila({
       </View>
       {listo ? (
         <Text className="text-sm font-semibold" style={{ color: theme.colors.success }}>
-          ✓ Listo
+          {tx("✓ Listo")}
         </Text>
       ) : (
         <Button size="sm" onPress={alPulsar}>

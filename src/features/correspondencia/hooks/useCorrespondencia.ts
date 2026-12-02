@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FILTROS_ESTADO } from "../constants";
@@ -99,7 +100,7 @@ export function useCorrespondencia() {
 
   const alFallar = (error: unknown) =>
     addToast(
-      mensajeDeError(error, "No se pudo guardar el cambio"),
+      mensajeDeError(error, tx("No se pudo guardar el cambio")),
       "error",
     );
 

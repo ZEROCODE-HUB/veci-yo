@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Qué le falta a la reserva para poder guardarse.
  *
@@ -23,9 +24,9 @@ export interface EstadoDelFormulario {
 
 export function loQueFalta(estado: EstadoDelFormulario): string[] {
   const falta: string[] = [];
-  if (!estado.hora) falta.push("elegir una hora");
-  if (estado.pideNumero && !estado.numero) falta.push("elegir el número");
-  if (!estado.aceptaReglamento) falta.push("aceptar el reglamento");
+  if (!estado.hora) falta.push(tx("elegir una hora"));
+  if (estado.pideNumero && !estado.numero) falta.push(tx("elegir el número"));
+  if (!estado.aceptaReglamento) falta.push(tx("aceptar el reglamento"));
   return falta;
 }
 
@@ -34,5 +35,5 @@ export function frasede(falta: readonly string[]): string {
   if (falta.length === 0) return "";
   if (falta.length === 1) return `Falta ${falta[0]}.`;
   const ultimo = falta[falta.length - 1];
-  return `Falta ${falta.slice(0, -1).join(", ")} y ${ultimo}.`;
+  return tx`Falta ${falta.slice(0, -1).join(", ")} y ${ultimo}.`;
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Button, Input, Modal, Select, Cargando, ErrorAlCargar } from "@/shared/components";
@@ -56,7 +57,7 @@ export function ZonaDetallesScreen() {
   if (!zona || diasAdelanto == null || duracionMaximaMin == null) {
     return (
       <View className="flex-1 bg-white">
-        <PageHeader title="Zona común" />
+        <PageHeader title={tx("Zona común")} />
         {/*
           Dos cosas distintas, y antes compartían un `Text`: mientras carga se
           dice que carga, y cuando ya se sabe que no está, se dice eso. Juntarlas
@@ -64,13 +65,13 @@ export function ZonaDetallesScreen() {
           estado de carga más.
         */}
         {cargando ? (
-          <Cargando texto="la zona" />
+          <Cargando texto={tx("la zona")} />
         ) : falloZonas ? (
           // Una red caída no es una zona borrada (13/11/2026).
-          <ErrorAlCargar texto="la zona" reintentar={reintentarZonas} />
+          <ErrorAlCargar texto={tx("la zona")} reintentar={reintentarZonas} />
         ) : (
           <Text className="text-center text-gray-500 py-10">
-            Esta zona común ya no está disponible.
+            {tx("Esta zona común ya no está disponible.")}
           </Text>
         )}
       </View>
@@ -94,7 +95,7 @@ export function ZonaDetallesScreen() {
           className="items-center rounded-xl py-2.5 border border-gray-200"
         >
           <Text className="text-sm font-semibold text-gray-500">
-            📋 Reglamento de la zona
+            {tx("📋 Reglamento de la zona")}
           </Text>
         </Pressable>
         <FiltrosDeLaZona zona={z} dias={diasAdelanto} />
@@ -125,7 +126,7 @@ export function ZonaDetallesScreen() {
       <Modal
         visible={!!ruleOpen}
         onClose={() => setRuleOpen(false)}
-        title="Reglamento de la zona"
+        title={tx("Reglamento de la zona")}
       >
         <View className="gap-4">
           <Text className="font-bold text-base text-gray-900">
@@ -133,7 +134,7 @@ export function ZonaDetallesScreen() {
           </Text>
           {zonaConfig?.reglas || !zonaConfig?.reglamentoArchivo ? (
             <Text className="text-sm text-gray-700 leading-6">
-              {zonaConfig?.reglas || "Esta zona no tiene reglamento definido."}
+              {zonaConfig?.reglas || tx("Esta zona no tiene reglamento definido.")}
             </Text>
           ) : null}
           {/* El documento, si lo subió la administración (Para Claude 201). */}
@@ -142,30 +143,30 @@ export function ZonaDetallesScreen() {
             nombre={zonaConfig?.reglamentoArchivoNombre}
           />
           <Button fullWidth onPress={() => setRuleOpen(false)}>
-            Entendido
+            {tx("Entendido")}
           </Button>
         </View>
       </Modal>
       <Modal
         visible={deptoReservaOpen}
         onClose={() => setDeptoReservaOpen(false)}
-        title="¿Para qué departamento es la reserva?"
+        title={tx("¿Para qué departamento es la reserva?")}
       >
         <View className="gap-4">
           <Select
-            label="Departamento *"
+            label={tx("Departamento *")}
             value={deptoReserva || null}
             options={codigosDe()}
             onChange={(value) => setDeptoReserva(String(value))}
-            placeholder="Elige el departamento"
-            error={faltaDepto && !deptoReserva ? "Elige el departamento" : undefined}
+            placeholder={tx("Elige el departamento")}
+            error={faltaDepto && !deptoReserva ? tx("Elige el departamento") : undefined}
           />
           {/* Correcciones fila 12: lo que quiera dejar anotado la portería. */}
           <Input
-            label="Anotaciones (opcional)"
+            label={tx("Anotaciones (opcional)")}
             value={anotacionesReserva}
             onChangeText={setAnotacionesReserva}
-            placeholder="Por ejemplo: lo pidió por el citófono"
+            placeholder={tx("Por ejemplo: lo pidió por el citófono")}
             multiline
             rows={2}
             showEditIcon={false}
@@ -187,14 +188,14 @@ export function ZonaDetallesScreen() {
               });
             }}
           >
-            Continuar
+            {tx("Continuar")}
           </Button>
         </View>
       </Modal>
       <Modal
         visible={!!detailItem}
         onClose={() => setDetailItem(null)}
-        title="Editar personas en la reserva"
+        title={tx("Editar personas en la reserva")}
       >
         {detailItem ? (
           <RegistroDeAsistentes
@@ -206,7 +207,7 @@ export function ZonaDetallesScreen() {
                 personas,
               });
               setDetailItem(null);
-              addToast("Asistencia registrada correctamente", "success");
+              addToast(tx("Asistencia registrada correctamente"), "success");
             }}
           />
         ) : null}

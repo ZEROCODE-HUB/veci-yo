@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
 import { useUIStore } from "@/stores/ui-store";
@@ -43,27 +44,27 @@ export function useContactosDelCondominio() {
     ) => guardarContactoDelCondominio(condominioId, contacto),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: contactosQueryKey });
-      addToast("Contacto guardado", "success");
+      addToast(tx("Contacto guardado"), "success");
     },
-    onError: alFallar("No se pudo guardar el contacto"),
+    onError: alFallar(tx("No se pudo guardar el contacto")),
   });
 
   const retirar = useMutation({
     mutationFn: retirarContactoDelCondominio,
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: contactosQueryKey });
-      addToast("Contacto quitado", "success");
+      addToast(tx("Contacto quitado"), "success");
     },
-    onError: alFallar("No se pudo quitar el contacto"),
+    onError: alFallar(tx("No se pudo quitar el contacto")),
   });
 
   const subirFoto = useMutation({
     mutationFn: (uri: string) => subirFotoDelCondominio(condominioId, uri),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: fotoQueryKey });
-      addToast("Foto del condominio guardada", "success");
+      addToast(tx("Foto del condominio guardada"), "success");
     },
-    onError: alFallar("No se pudo guardar la foto"),
+    onError: alFallar(tx("No se pudo guardar la foto")),
   });
 
   return {

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import type { ResidenteDeUnidad } from "../../services/residentes.repo";
@@ -54,13 +55,13 @@ export function ResidentesDeLaVivienda({
     <View className="gap-2.5">
       {viven.length > 0 ? (
         <>
-          <Text className="text-base font-bold text-gray-900">Viven aquí ({viven.length})</Text>
+          <Text className="text-base font-bold text-gray-900">{tx`Viven aquí (${viven.length})`}</Text>
           {viven.map(tarjeta)}
         </>
       ) : null}
       {huespedes.length > 0 ? (
         <>
-          <Text className="text-base font-bold text-gray-900 mt-2">Huéspedes de hoy ({huespedes.length})</Text>
+          <Text className="text-base font-bold text-gray-900 mt-2">{tx`Huéspedes de hoy (${huespedes.length})`}</Text>
           {huespedes.map(tarjeta)}
         </>
       ) : null}

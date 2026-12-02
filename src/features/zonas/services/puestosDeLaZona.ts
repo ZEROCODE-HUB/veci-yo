@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { FranjaOcupada } from "./zonas.repo";
 
 /**
@@ -80,7 +81,7 @@ export function etiquetaDelPuesto(nombreZona: string, numero: number, nombres?: 
 }
 
 /** La opción de no elegir: la base le asigna una libre (18/11/2026). */
-export const CUALQUIERA = "Cualquiera libre";
+export const CUALQUIERA = tx("Cualquiera libre");
 
 /**
  * Si una reserva ocupa su franja.

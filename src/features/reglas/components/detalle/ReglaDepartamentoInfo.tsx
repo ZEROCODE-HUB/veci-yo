@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import { SegunLaCarga } from "@/shared/components";
@@ -35,20 +36,20 @@ export function ReglaDepartamentoInfo() {
       }}
     >
       <Text className="text-base font-bold text-gray-900">
-        Información del departamento
+        {tx("Información del departamento")}
       </Text>
       {/*
         «Sin asignar» es un dato: mientras llegan, o si no llegan, no se dice
         (13/11/2026).
       */}
-      <SegunLaCarga estado={estado} texto="los contactos" forma="lineas" cuantos={3} enLinea>
+      <SegunLaCarga estado={estado} texto={tx("los contactos")} forma="lineas" cuantos={3} enLinea>
         {filas.map(({ orden, cargo, persona }) => (
           <Text key={cargo} className="text-sm text-gray-900">
             <Text className="font-semibold">
-              {orden} contacto: {cargo}
+              {tx`${orden} contacto: ${cargo}`}
             </Text>
             {" — "}
-            {persona?.nombre || "Sin asignar"}
+            {persona?.nombre || tx("Sin asignar")}
             {persona?.telefono ? ` · ${persona.telefono}` : ""}
           </Text>
         ))}

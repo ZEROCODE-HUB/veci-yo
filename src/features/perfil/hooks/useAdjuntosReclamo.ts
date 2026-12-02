@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Linking } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores/auth-store";
@@ -37,7 +38,7 @@ export function useAdjuntosReclamo(reclamoId: string) {
     mutationFn: (archivo: ArchivoElegido) =>
       adjuntarAReclamo({ reclamoId, archivo, usuarioId }),
     onSuccess: () => {
-      addToast("Archivo adjuntado", "success");
+      addToast(tx("Archivo adjuntado"), "success");
       refrescar();
     },
     onError: (error: Error) => addToast(error.message, "error"),
@@ -46,7 +47,7 @@ export function useAdjuntosReclamo(reclamoId: string) {
   const borrar = useMutation({
     mutationFn: quitarAdjunto,
     onSuccess: () => {
-      addToast("Archivo eliminado", "success");
+      addToast(tx("Archivo eliminado"), "success");
       refrescar();
     },
     onError: (error: Error) => addToast(error.message, "error"),

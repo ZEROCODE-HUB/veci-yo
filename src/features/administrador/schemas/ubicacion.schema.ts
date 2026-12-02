@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -18,8 +19,8 @@ export function crearEsquemaUbicacion() {
     aquí (13/11/2026): los pone la plataforma al dar de alta el edificio.
   */
   return z.object({
-    nombre: z.string().trim().min(1, "Escribe el nombre del condominio."),
-    direccion: z.string().trim().min(1, "Escribe la dirección."),
+    nombre: z.string().trim().min(1, tx("Escribe el nombre del condominio.")),
+    direccion: z.string().trim().min(1, tx("Escribe la dirección.")),
     codigoPais: z.string(),
     // Viajan sin tocarse: ya no se editan aquí y el guardado no los escribe.
     ciudad: z.string(),

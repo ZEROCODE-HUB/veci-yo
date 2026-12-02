@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View, Text } from "react-native";
 import { theme } from "@/config";
 import { Button, Input, Toggle } from "@/shared/components";
@@ -30,7 +31,7 @@ export function PerfilAliasCard(props: Props) {
     >
       <View>
         <Text className="text-base font-bold text-gray-900">
-          Alias / Anonimato
+          {tx("Alias / Anonimato")}
         </Text>
         {/*
           Hueco 21 (21/10/2026): el alias se usa siempre que exista, con el
@@ -38,24 +39,23 @@ export function PerfilAliasCard(props: Props) {
           casilla por sección.
         */}
         <Text className="text-xs text-gray-500 mt-1">
-          Si pones un alias, es lo que ven los demás en el chat y en las
-          reservas de zonas comunes, con el número de tu depto al lado.
+          {tx("Si pones un alias, es lo que ven los demás en el chat y en las reservas de zonas comunes, con el número de tu depto al lado.")}
         </Text>
       </View>
 
       {/* El marcador de posición decía "GuilleSv" a cualquiera que abriera la
           pantalla, y ese mismo valor se guardaba si se dejaba vacío. */}
       <Input
-        label="Alias (opcional)"
+        label={tx("Alias (opcional)")}
         value={props.alias}
         onChangeText={props.onAliasChange}
-        placeholder="Ej. VecinoDel301"
+        placeholder={tx("Ej. VecinoDel301")}
       />
 
       {!props.ocultarCuadroHonor && (
         <View className="flex-row justify-between items-center">
           <Text className="shrink text-sm text-gray-900">
-            Usar alias en Cuadro de Honor
+            {tx("Usar alias en Cuadro de Honor")}
           </Text>
           <Toggle
             value={props.usaCuadroHonor}
@@ -69,8 +69,7 @@ export function PerfilAliasCard(props: Props) {
         className="text-xs text-gray-400 p-2.5 rounded-xl"
         style={{ backgroundColor: theme.colors.bgMuted }}
       >
-        En el directorio de propiedades, la administración y la portería ven
-        tu nombre real.
+        {tx("En el directorio de propiedades, la administración y la portería ven tu nombre real.")}
       </Text>
 
       <Button
@@ -78,7 +77,7 @@ export function PerfilAliasCard(props: Props) {
         onPress={props.onGuardar}
         disabled={props.guardando}
       >
-        {props.guardando ? "Guardando..." : "Guardar alias"}
+        {props.guardando ? tx("Guardando...") : tx("Guardar alias")}
       </Button>
     </View>
   );

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input } from "@/shared/components";
@@ -36,16 +37,15 @@ export function FormularioDeEntrega({
         la hora de entrega la pone la base en el momento de confirmar.
       */}
       <Text className="text-sm text-gray-500 text-center">
-        Indica quién recibió la encomienda. La hora queda registrada al
-        confirmar.
+        {tx("Indica quién recibió la encomienda. La hora queda registrada al confirmar.")}
       </Text>
       <Input
-        label="Nombre de quien recibe *"
+        label={tx("Nombre de quien recibe *")}
         soloLetras
         value={nombre}
         onChangeText={onNombreChange}
-        placeholder="Nombre y apellido"
-        error={intento && falta ? "Escribe el nombre de quien recibe" : undefined}
+        placeholder={tx("Nombre y apellido")}
+        error={intento && falta ? tx("Escribe el nombre de quien recibe") : undefined}
       />
       <Button
         variant="primary"
@@ -60,11 +60,11 @@ export function FormularioDeEntrega({
           onConfirmar();
         }}
       >
-        Confirmar Entrega
+        {tx("Confirmar Entrega")}
       </Button>
       {onCancelar ? (
         <Button variant="secondary" fullWidth disabled={entregando} onPress={onCancelar}>
-          Cancelar
+          {tx("Cancelar")}
         </Button>
       ) : null}
     </View>

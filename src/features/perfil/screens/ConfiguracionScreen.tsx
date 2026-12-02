@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useLayoutEffect } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -56,7 +57,7 @@ export function ConfiguracionScreen() {
     navigation.setOptions({
       headerLeft: () => (
         <Pressable
-          accessibilityLabel="Volver"
+          accessibilityLabel={tx("Volver")}
           onPress={() => navigation.goBack()}
           className="flex-row items-center gap-1 mr-4"
         >
@@ -96,12 +97,12 @@ export function ConfiguracionScreen() {
           }}
         >
           <Text className="text-base font-bold text-gray-900 text-center mb-1">
-            Información personal
+            {tx("Información personal")}
           </Text>
-          <ConfiguracionCampoBloqueado label="Nombre" value={nombre} />
-          <ConfiguracionCampoBloqueado label="Apellido" value={apellido} />
+          <ConfiguracionCampoBloqueado label={tx("Nombre")} value={nombre} />
+          <ConfiguracionCampoBloqueado label={tx("Apellido")} value={apellido} />
           <ConfiguracionCampoBloqueado
-            label="Documento"
+            label={tx("Documento")}
             value={documento}
             isLast
           />
@@ -109,7 +110,7 @@ export function ConfiguracionScreen() {
 
         <SegunLaCarga
           estado={cargaDeLaPantalla}
-          texto="tus preferencias"
+          texto={tx("tus preferencias")}
           forma="formulario"
           enLinea
         >
@@ -125,16 +126,16 @@ export function ConfiguracionScreen() {
             }}
           >
             <Text className="text-base font-bold text-gray-900 text-center mb-3.5">
-              Información Contacto
+              {tx("Información Contacto")}
             </Text>
             {esGuardia ? (
               <>
                 <ConfiguracionCampoBloqueado
-                  label="Correo"
+                  label={tx("Correo")}
                   value={usuario?.correo ?? ""}
                 />
                 <ConfiguracionCampoBloqueado
-                  label="Teléfono"
+                  label={tx("Teléfono")}
                   value={preferencias.telefono}
                   isLast
                 />
@@ -152,7 +153,7 @@ export function ConfiguracionScreen() {
                 */}
                 <View className="mb-3">
                   <CampoTelefono
-                    label="Teléfono *"
+                    label={tx("Teléfono *")}
                     codigoPais={preferencias.codigoPais}
                     onCodigoPaisChange={(codigo) => escribir({ codigoPais: codigo })}
                     telefono={preferencias.telefono}
@@ -165,14 +166,14 @@ export function ConfiguracionScreen() {
                     cuenta, no desde aqui: editarlo en esta caja no lo cambiaba
                     en ningun sitio. */}
                 <ConfiguracionCampoBloqueado
-                  label="Correo electrónico"
+                  label={tx("Correo electrónico")}
                   value={usuario?.correo ?? ""}
                 />
                 {/* Es el mismo alias del Perfil, no otro: habia dos campos con
                     dos valores por defecto distintos para el mismo dato. */}
                 <Input
-                  label="Alias (opcional)"
-                  explicacion="Si pones un alias, es lo que ven los demás en el chat y en las reservas de zonas comunes."
+                  label={tx("Alias (opcional)")}
+                  explicacion={tx("Si pones un alias, es lo que ven los demás en el chat y en las reservas de zonas comunes.")}
                   value={aliasForm.alias}
                   onChangeText={aliasForm.setAlias}
                 />
@@ -192,15 +193,13 @@ export function ConfiguracionScreen() {
                       localizarte que ven la portería y la administración en el
                       directorio de propiedades.
                     */}
-                    Si quieres, deja otro teléfono o correo donde localizarte. La
-                    portería y la administración lo verán en el directorio de tu
-                    vivienda. Tus avisos siguen llegando a los datos de arriba.
+                    {tx("Si quieres, deja otro teléfono o correo donde localizarte. La portería y la administración lo verán en el directorio de tu vivienda. Tus avisos siguen llegando a los datos de arriba.")}
                   </Text>
                 </View>
 
                 <View className="flex-row justify-between items-center mt-4">
                   <Text className="flex-1 text-sm font-medium text-gray-900">
-                    ¿Dejar un contacto alternativo?
+                    {tx("¿Dejar un contacto alternativo?")}
                   </Text>
                   <Toggle
                     value={usarAltNotif}
@@ -218,8 +217,8 @@ export function ConfiguracionScreen() {
                     }}
                   >
                     <CampoTelefono
-                      label="Teléfono alternativo (opcional)"
-                      explicacion="Basta con uno de los dos: un teléfono o un correo alternativo."
+                      label={tx("Teléfono alternativo (opcional)")}
+                      explicacion={tx("Basta con uno de los dos: un teléfono o un correo alternativo.")}
                       codigoPais={preferencias.codigoPaisAlt}
                       onCodigoPaisChange={(codigo) => escribir({ codigoPaisAlt: codigo })}
                       telefono={preferencias.telefonoAlt}
@@ -227,10 +226,10 @@ export function ConfiguracionScreen() {
                       error={errorDelCampo("telefonoAlt")}
                     />
                     <Input
-                      label="Correo alternativo (opcional)"
+                      label={tx("Correo alternativo (opcional)")}
                       value={preferencias.correoAlt}
                       onChangeText={(v) => escribir({ correoAlt: v })}
-                      placeholder="tu@correo.com"
+                      placeholder={tx("tu@correo.com")}
                       type="email"
                       error={errorDelCampo("correoAlt")}
                     />
@@ -246,7 +245,7 @@ export function ConfiguracionScreen() {
                   fullWidth
                   style={{ marginTop: 16 }}
                 >
-                  Guardar
+                  {tx("Guardar")}
                 </Button>
               </>
             )}
@@ -266,23 +265,22 @@ export function ConfiguracionScreen() {
             }}
           >
             <Text className="text-base font-bold text-gray-900">
-              Notificaciones push
+              {tx("Notificaciones push")}
             </Text>
             <View className="flex-row justify-between items-center gap-3">
               <View className="flex-1 gap-0.5">
                 <Text className="text-sm font-medium text-gray-900">
-                  Recibir notificaciones en el celular
+                  {tx("Recibir notificaciones en el celular")}
                 </Text>
                 <Text className="text-xs leading-5 text-gray-500">
-                  En todos los celulares donde tengas la sesión abierta. La
-                  alarma de S.O.S. llega siempre.
+                  {tx("En todos los celulares donde tengas la sesión abierta. La alarma de S.O.S. llega siempre.")}
                 </Text>
               </View>
               <Toggle
                 value={preferencias.avisosPush}
                 onChange={(v) => cambiar({ avisosPush: v })}
                 cargando={guardandoCampo("avisosPush")}
-                accessibilityLabel="Recibir notificaciones en el celular"
+                accessibilityLabel={tx("Recibir notificaciones en el celular")}
               />
             </View>
             {preferencias.avisosPush ? <AvisosEnEsteCelular /> : null}
@@ -300,23 +298,23 @@ export function ConfiguracionScreen() {
               boxShadow: theme.shadows.card,
             }}
           >
-            <Text className="text-base font-bold text-gray-900">Llamadas</Text>
+            <Text className="text-base font-bold text-gray-900">{tx("Llamadas")}</Text>
             <View className="flex-row justify-between items-center gap-3">
               <View className="flex-1 gap-0.5">
                 <Text className="text-sm font-medium text-gray-900">
-                  {`Recibir llamadas por el ${citofono}`}
+                  {tx`Recibir llamadas por el ${citofono}`}
                 </Text>
                 <Text className="text-xs leading-5 text-gray-500">
                   {preferencias.recibeLlamadasApp
-                    ? "Te pueden llamar por internet desde la app. También por teléfono, si tu número es visible."
-                    : `Nadie te puede llamar por el ${citofono}: solo por teléfono, si tu número es visible.`}
+                    ? tx("Te pueden llamar por internet desde la app. También por teléfono, si tu número es visible.")
+                    : tx`Nadie te puede llamar por el ${citofono}: solo por teléfono, si tu número es visible.`}
                 </Text>
               </View>
               <Toggle
                 value={preferencias.recibeLlamadasApp}
                 onChange={(v) => cambiar({ recibeLlamadasApp: v })}
                 cargando={guardandoCampo("recibeLlamadasApp")}
-                accessibilityLabel={`Recibir llamadas por el ${citofono}`}
+                accessibilityLabel={tx`Recibir llamadas por el ${citofono}`}
               />
             </View>
             {preferencias.recibeLlamadasApp && permisosDeLlamada ? (
@@ -340,7 +338,7 @@ export function ConfiguracionScreen() {
             }}
           >
             <Text className="text-base font-bold text-gray-900">
-              Avisos: de qué y por dónde
+              {tx("Avisos: de qué y por dónde")}
             </Text>
             <AvisosPorDonde />
           </View>
@@ -388,7 +386,7 @@ export function ConfiguracionScreen() {
           }}
         >
           <Text className="text-base font-bold text-gray-900 text-center mb-3.5">
-            Cuenta
+            {tx("Cuenta")}
           </Text>
           {/*
             «Pausar cuenta» se retira (13/10/2026, decidido con el cliente):

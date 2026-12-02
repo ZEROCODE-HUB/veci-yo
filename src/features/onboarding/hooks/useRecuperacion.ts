@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { recuperacionSchema } from "../schemas";
@@ -22,7 +23,7 @@ export function useRecuperacion() {
       setError(
         mensajeDeError(
           e,
-          "No pudimos enviar el correo. Inténtalo de nuevo en unos minutos.",
+          tx("No pudimos enviar el correo. Inténtalo de nuevo en unos minutos."),
         ),
       ),
   });
@@ -30,7 +31,7 @@ export function useRecuperacion() {
   const enviar = () => {
     const resultado = recuperacionSchema.safeParse({ correo: correo.trim() });
     if (!resultado.success) {
-      setError("Ingresa un correo válido");
+      setError(tx("Ingresa un correo válido"));
       return;
     }
     setError("");

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -14,8 +15,8 @@ import { z } from "zod";
 const correoDeAlta = z
   .string()
   .trim()
-  .min(1, "Escribe el correo")
-  .email("Ese correo no parece válido");
+  .min(1, tx("Escribe el correo"))
+  .email(tx("Ese correo no parece válido"));
 
 /**
  * Según sea un alta o una edición.
@@ -33,7 +34,7 @@ export function coadministradorSchemaPara(
   telefono: { min: number; max: number },
 ) {
   return z.object({
-    nombre: z.string().trim().min(1, "Escribe el nombre"),
+    nombre: z.string().trim().min(1, tx("Escribe el nombre")),
     apellido: z.string(),
     correo: esAlta ? correoDeAlta : z.string(),
     celular: z
@@ -44,7 +45,7 @@ export function coadministradorSchemaPara(
           const cifras = v.replace(/\D/g, "");
           return cifras.length >= telefono.min && cifras.length <= telefono.max;
         },
-        `Revisa el celular: entre ${telefono.min} y ${telefono.max} cifras`,
+        tx`Revisa el celular: entre ${telefono.min} y ${telefono.max} cifras`,
       ),
     codigoPais: z.string(),
     permisos: z.record(z.string(), z.boolean()),

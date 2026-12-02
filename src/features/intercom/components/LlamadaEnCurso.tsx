@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -101,7 +102,7 @@ export function LlamadaEnCurso({
             onPress={() => void esperar(onSilenciar, setSilenciando)}
             disabled={silenciando || colgando}
             accessibilityRole="button"
-            accessibilityLabel={silencio ? "Activar micrófono" : "Silenciar"}
+            accessibilityLabel={silencio ? tx("Activar micrófono") : tx("Silenciar")}
             aria-pressed={silencio}
             aria-busy={silenciando}
             accessibilityState={{ selected: silencio, busy: silenciando }}
@@ -118,7 +119,7 @@ export function LlamadaEnCurso({
             }}
           >
             {silenciando ? (
-              <Cargando variante="control" texto="el micrófono" />
+              <Cargando variante="control" texto={tx("el micrófono")} />
             ) : (
               <Ionicons
                 name={silencio ? "mic-off" : "mic"}
@@ -128,7 +129,7 @@ export function LlamadaEnCurso({
             )}
           </Pressable>
           <Text className="text-xs text-gray-600">
-            {silencio ? "Micrófono apagado" : "Silenciar"}
+            {silencio ? tx("Micrófono apagado") : tx("Silenciar")}
           </Text>
         </View>
 
@@ -138,7 +139,7 @@ export function LlamadaEnCurso({
               onPress={() => void esperar(onAltavoz, setCambiandoSalida)}
               disabled={cambiandoSalida || colgando}
               accessibilityRole="button"
-              accessibilityLabel={altavoz ? "Quitar el altavoz" : "Poner el altavoz"}
+              accessibilityLabel={altavoz ? tx("Quitar el altavoz") : tx("Poner el altavoz")}
               aria-pressed={altavoz}
               aria-busy={cambiandoSalida}
               accessibilityState={{ selected: altavoz, busy: cambiandoSalida }}
@@ -150,7 +151,7 @@ export function LlamadaEnCurso({
               }}
             >
               {cambiandoSalida ? (
-                <Cargando variante="control" texto="el altavoz" />
+                <Cargando variante="control" texto={tx("el altavoz")} />
               ) : (
                 <Ionicons
                   name={altavoz ? "volume-high" : "volume-low"}
@@ -160,7 +161,7 @@ export function LlamadaEnCurso({
               )}
             </Pressable>
             <Text className="text-xs text-gray-600">
-              {altavoz ? "Altavoz activado" : "Altavoz"}
+              {altavoz ? tx("Altavoz activado") : tx("Altavoz")}
             </Text>
           </View>
         ) : null}
@@ -170,14 +171,14 @@ export function LlamadaEnCurso({
             onPress={() => void esperar(onColgar, setColgando)}
             disabled={colgando}
             accessibilityRole="button"
-            accessibilityLabel="Colgar"
+            accessibilityLabel={tx("Colgar")}
             aria-busy={colgando}
             accessibilityState={{ busy: colgando, disabled: colgando }}
             className="h-16 w-16 items-center justify-center rounded-full"
             style={{ backgroundColor: theme.colors.danger, opacity: colgando ? 0.6 : 1 }}
           >
             {colgando ? (
-              <Cargando variante="control" texto="la llamada" />
+              <Cargando variante="control" texto={tx("la llamada")} />
             ) : (
               <Ionicons
                 name="call"
@@ -187,7 +188,7 @@ export function LlamadaEnCurso({
               />
             )}
           </Pressable>
-          <Text className="text-xs text-gray-600">{colgando ? "Colgando…" : "Colgar"}</Text>
+          <Text className="text-xs text-gray-600">{colgando ? tx("Colgando…") : tx("Colgar")}</Text>
         </View>
       </View>
     </View>

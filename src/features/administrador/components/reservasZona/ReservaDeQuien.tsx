@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 
 /**
@@ -19,7 +20,7 @@ export function ReservaDeQuien({ solicitante, depto }: Props) {
   return (
     <View className="gap-1 rounded-xl bg-gray-100 p-3">
       <Text className="text-xs uppercase tracking-wide text-gray-500">
-        Reserva de
+        {tx("Reserva de")}
       </Text>
       <Text className="text-base font-semibold text-gray-900">
         {solicitante ?? "—"}

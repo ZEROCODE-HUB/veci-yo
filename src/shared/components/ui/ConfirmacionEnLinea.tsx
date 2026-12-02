@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, View } from "react-native";
@@ -34,7 +35,7 @@ export function ConfirmacionEnLinea({
       <View className="flex-row gap-2">
         <View className="flex-1">
           <Button variant="secondary" size="sm" fullWidth onPress={onCancelar} disabled={ocupado}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
         <View className="flex-1">

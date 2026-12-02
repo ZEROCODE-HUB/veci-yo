@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input, Modal, Toggle } from "@/shared/components/ui";
@@ -72,23 +73,23 @@ export function EditarOpcion({ lista, opcion, esDueno, onClose }: Props) {
     const valor = deTexto(c, texto);
     if (valor === undefined) {
       extraMalo = `Revisa «${c.etiqueta}»`;
-      erroresExtra[c.clave] = c.tipo === "hora" ? "Escríbelo como HH:MM, por ejemplo 08:30" : "Escribe solo un número";
+      erroresExtra[c.clave] = c.tipo === "hora" ? tx("Escríbelo como HH:MM, por ejemplo 08:30") : tx("Escribe solo un número");
       continue;
     }
     nuevoExtra[c.clave] = valor;
     resumen.push({ que: c.etiqueta, antes: aTexto(c, opcion.extra[c.clave]), despues: texto.trim() });
   }
   if (Object.keys(nuevoExtra).length > 0) cambios.extra = nuevoExtra;
-  const errorNombre = etiqueta.trim() === "" ? "Escribe el nombre" : undefined;
-  const errorOrden = /^\d+$/.test(orden.trim()) ? undefined : "Escribe un número";
+  const errorNombre = etiqueta.trim() === "" ? tx("Escribe el nombre") : undefined;
+  const errorOrden = /^\d+$/.test(orden.trim()) ? undefined : tx("Escribe un número");
 
   const confirmar = async () => {
     try {
       await guardar.mutateAsync({ id: opcion.id, cambios });
-      addToast("Opción guardada", "success");
+      addToast(tx("Opción guardada"), "success");
       onClose();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo guardar la opción"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo guardar la opción")), "error");
       setConfirmando(false);
     }
   };
@@ -96,7 +97,7 @@ export function EditarOpcion({ lista, opcion, esDueno, onClose }: Props) {
   return (
     <Modal visible onClose={onClose} title={lista.titulo}>
       <View className="gap-3 p-4">
-        <Text className="text-xs text-gray-400">{`Código: ${opcion.codigo}${opcion.pais ? ` · ${opcion.pais}` : ""}`}</Text>
+        <Text className="text-xs text-gray-400">{tx`Código: ${opcion.codigo}${opcion.pais ? ` · ${opcion.pais}` : ""}`}</Text>
         {confirmando ? (
           <ConfirmarCambio
             cambios={resumen}
@@ -107,14 +108,14 @@ export function EditarOpcion({ lista, opcion, esDueno, onClose }: Props) {
           />
         ) : (
           <>
-            <Input label="Nombre *" value={etiqueta} onChangeText={setEtiqueta} editable={esDueno} error={errorNombre} />
+            <Input label={tx("Nombre *")} value={etiqueta} onChangeText={setEtiqueta} editable={esDueno} error={errorNombre} />
             <View className="flex-row items-center justify-between gap-3">
-              <Text className="flex-1 text-sm text-gray-700">Se ofrece</Text>
-              <Toggle value={activo} onChange={setActivo} disabled={!esDueno} accessibilityLabel="Se ofrece" />
+              <Text className="flex-1 text-sm text-gray-700">{tx("Se ofrece")}</Text>
+              <Toggle value={activo} onChange={setActivo} disabled={!esDueno} accessibilityLabel={tx("Se ofrece")} />
             </View>
             <Input
-              label="Orden *"
-              explicacion="El lugar de la opción en la lista: la del número más bajo sale primero."
+              label={tx("Orden *")}
+              explicacion={tx("El lugar de la opción en la lista: la del número más bajo sale primero.")}
               value={orden}
               onChangeText={setOrden}
               soloCifras
@@ -148,7 +149,7 @@ export function EditarOpcion({ lista, opcion, esDueno, onClose }: Props) {
             )}
             {lista.riesgo === "alto" ? (
               <Text className="text-xs text-warning">
-                Esta lista tiene que ver con lo legal o con lo que se manda al gobierno.
+                {tx("Esta lista tiene que ver con lo legal o con lo que se manda al gobierno.")}
               </Text>
             ) : null}
             {esDueno ? (
@@ -157,7 +158,7 @@ export function EditarOpcion({ lista, opcion, esDueno, onClose }: Props) {
                 onPress={() => setConfirmando(true)}
                 disabled={resumen.length === 0 || Boolean(extraMalo || errorNombre || errorOrden)}
               >
-                Guardar
+                {tx("Guardar")}
               </Button>
             ) : null}
           </>

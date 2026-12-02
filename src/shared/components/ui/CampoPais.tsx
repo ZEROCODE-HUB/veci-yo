@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { EtiquetaDelCampo } from "./EtiquetaDelCampo";
@@ -44,7 +45,7 @@ export function CampoPais({
   onChange,
   error,
   ayuda,
-  placeholder = "Elige el país",
+  placeholder = tx("Elige el país"),
   codigos,
 }: Props) {
   const [abierto, setAbierto] = useState(false);
@@ -68,7 +69,7 @@ export function CampoPais({
         ref={campo}
         onPress={abrir}
         accessibilityRole="button"
-        accessibilityLabel={`País: ${elegido?.nombre ?? "sin elegir"}`}
+        accessibilityLabel={tx`País: ${elegido?.nombre ?? tx("sin elegir")}`}
         className={`flex-row items-center gap-2 rounded-xl border bg-white px-3 py-3 active:opacity-70 ${
           error ? "border-red-400" : "border-gray-200"
         }`}
@@ -91,7 +92,7 @@ export function CampoPais({
         visible={abierto}
         ancla={ancla}
         codigo={elegido?.codigo ?? paisPorDefecto()}
-        titulo="¿En qué país está?"
+        titulo={tx("¿En qué país está?")}
         onElegir={onChange}
         onClose={() => setAbierto(false)}
         codigos={codigos}

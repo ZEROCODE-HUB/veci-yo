@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, haciaLaBase } from "@/shared/utils/reloj.util";
 import { paisPorDefecto } from "@/shared/constants";
@@ -323,7 +324,7 @@ export async function crearTorre(
         .slice(0, 6)
         .join(", ");
       throw new Error(
-        `Ya hay viviendas con esos números en el edificio (${lista}${
+        tx`Ya hay viviendas con esos números en el edificio (${lista}${
           ocupados.length > 6 ? "…" : ""
         }). Elige otros pisos o la otra numeración.`,
       );
@@ -546,7 +547,7 @@ export async function crearUnidad(
   if (errorExistente) throw errorExistente;
 
   if (existente && !existente.deleted_at) {
-    throw new Error(`Ya existe un departamento ${codigo} en el edificio.`);
+    throw new Error(tx`Ya existe un departamento ${codigo} en el edificio.`);
   }
   if (existente) {
     const { error } = await supabase
@@ -618,7 +619,7 @@ export async function eliminarUnidad(uuid: string) {
   if (errorConteo) throw errorConteo;
   if ((count ?? 0) > 0) {
     throw new Error(
-      "Esta vivienda tiene residentes. Dalos de baja antes de eliminarla.",
+      tx("Esta vivienda tiene residentes. Dalos de baja antes de eliminarla."),
     );
   }
 
@@ -628,7 +629,7 @@ export async function eliminarUnidad(uuid: string) {
     .eq("id", uuid)
     .select("id");
   if (error) throw error;
-  if (!data?.length) throw new Error("No tienes permiso para eliminar esa vivienda.");
+  if (!data?.length) throw new Error(tx("No tienes permiso para eliminar esa vivienda."));
 }
 
 // ---------------------------------------------------------------------------
@@ -788,7 +789,7 @@ export async function crearEstacionamiento(
     unidadId?: string;
   },
 ) {
-  if (!datos.nivelId) throw new Error("Elige el nivel del estacionamiento.");
+  if (!datos.nivelId) throw new Error(tx("Elige el nivel del estacionamiento."));
   const { error } = await supabase.from("estacionamiento").insert({
     condominio_id: condominioId,
     codigo: datos.codigo,
@@ -855,7 +856,7 @@ export async function crearNiveles(condominioId: string, niveles: DatosNivel[]) 
     })),
   );
   if (error?.code === "23505") {
-    throw new Error("Ya hay un nivel con esa nomenclatura en el edificio.");
+    throw new Error(tx("Ya hay un nivel con esa nomenclatura en el edificio."));
   }
   if (error) throw error;
 }
@@ -870,7 +871,7 @@ export async function actualizarNivel(uuid: string, datos: DatosNivel) {
     })
     .eq("id", uuid);
   if (error?.code === "23505") {
-    throw new Error("Ya hay un nivel con esa nomenclatura en el edificio.");
+    throw new Error(tx("Ya hay un nivel con esa nomenclatura en el edificio."));
   }
   if (error) throw error;
 }
@@ -884,7 +885,7 @@ export async function eliminarNivel(uuid: string) {
   if (errorConteo) throw errorConteo;
   if ((count ?? 0) > 0) {
     throw new Error(
-      `Este nivel tiene ${count} ${count === 1 ? "estacionamiento" : "estacionamientos"}. Muévelos o elimínalos antes.`,
+      tx`Este nivel tiene ${count} ${count === 1 ? tx("estacionamiento") : tx("estacionamientos")}. Muévelos o elimínalos antes.`,
     );
   }
   const { data, error } = await supabase
@@ -893,7 +894,7 @@ export async function eliminarNivel(uuid: string) {
     .eq("id", uuid)
     .select("id");
   if (error) throw error;
-  if (!data?.length) throw new Error("No tienes permiso para quitar ese nivel.");
+  if (!data?.length) throw new Error(tx("No tienes permiso para quitar ese nivel."));
 }
 
 export async function eliminarEstacionamiento(uuid: string) {
@@ -906,7 +907,7 @@ export async function eliminarEstacionamiento(uuid: string) {
     .is("liberado_en", null);
   if (errorConteo) throw errorConteo;
   if ((count ?? 0) > 0) {
-    throw new Error("Esa cochera está ocupada ahora. Libérala antes de eliminarla.");
+    throw new Error(tx("Esa cochera está ocupada ahora. Libérala antes de eliminarla."));
   }
 
   const { error } = await supabase

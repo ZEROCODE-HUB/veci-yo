@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -7,7 +8,7 @@ import { z } from "zod";
  * que vivienda son claves foraneas y no se reasignan desde aqui.
  */
 export const reservaZonaEditSchema = z.object({
-  fecha: z.string().min(1, "Elige la fecha"),
+  fecha: z.string().min(1, tx("Elige la fecha")),
   horaInicio: z.string(),
   horaFin: z.string(),
   comentarios: z.string(),

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import {Text, View } from "react-native";
 import { UbicacionForm } from "../ubicacion";
 import { useAdministradorUbicacion } from "../../hooks";
@@ -38,7 +39,7 @@ export function CondominioTab() {
   // Si la lectura falla, se dice y se ofrece reintentar: no «no encontramos».
   if (estado.cargando || estado.fallo) {
     return (
-      <SegunLaCarga estado={estado} texto="los datos del edificio" forma="formulario" enLinea>
+      <SegunLaCarga estado={estado} texto={tx("los datos del edificio")} forma="formulario" enLinea>
         {null}
       </SegunLaCarga>
     );
@@ -48,7 +49,7 @@ export function CondominioTab() {
     return (
       <View className="items-center justify-center py-10 px-6">
         <Text className="text-base text-gray-500 text-center">
-          No encontramos los datos de tu condominio.
+          {tx("No encontramos los datos de tu condominio.")}
         </Text>
       </View>
     );
@@ -60,7 +61,7 @@ export function CondominioTab() {
         initialValues={valores}
         onSubmit={guardar}
         guardando={guardando}
-        ayuda="Con el condominio configurado, pasa a la pestaña Torres para registrar torres, pisos y unidades."
+        ayuda={tx("Con el condominio configurado, pasa a la pestaña Torres para registrar torres, pisos y unidades.")}
       />
       {/* Debajo de la del condominio (Para Claude 193, 30/10/2026). */}
       <InformacionDeConstructora />

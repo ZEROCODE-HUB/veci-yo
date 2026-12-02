@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { ContactoDeLaVivienda } from "../services/contactos.repo";
 import { PAPEL_EN_LA_VIVIENDA as PAPEL } from "./contactos";
 
@@ -31,9 +32,9 @@ type SinOrden<T> = T extends unknown ? Omit<T, "orden"> : never;
 function papelDe(p: ContactoDeLaVivienda): string {
   const base = PAPEL[p.rol] ?? p.rol;
   if (p.esAnfitrionPrimario) {
-    return p.rol === "huesped_temporal" ? base : `Anfitrión primario · ${base}`;
+    return p.rol === "huesped_temporal" ? base : tx`Anfitrión primario · ${base}`;
   }
-  return p.esAdminPrimario ? `${base} · Administrador de la vivienda` : base;
+  return p.esAdminPrimario ? tx`${base} · Administrador de la vivienda` : base;
 }
 
 function emergenciaDe(p: ContactoDeLaVivienda, papel: string): SinOrden<TarjetaDeContacto>[] {
@@ -52,14 +53,14 @@ export function ordenDeContactacion(personas: ContactoDeLaVivienda[]): TarjetaDe
     ...(anfitrion
       ? [
           { tipo: "persona" as const, papel: papelDe(anfitrion), persona: anfitrion },
-          ...emergenciaDe(anfitrion, "Contacto de emergencia del anfitrión"),
+          ...emergenciaDe(anfitrion, tx("Contacto de emergencia del anfitrión")),
         ]
       : []),
     ...resto.flatMap((p) => [
       { tipo: "persona" as const, papel: papelDe(p), persona: p },
-      ...emergenciaDe(p, `Contacto de emergencia de ${p.nombre}`),
+      ...emergenciaDe(p, tx`Contacto de emergencia de ${p.nombre}`),
     ]),
-    ...huespedes.flatMap((p) => emergenciaDe(p, `Contacto de emergencia de ${p.nombre}`)),
+    ...huespedes.flatMap((p) => emergenciaDe(p, tx`Contacto de emergencia de ${p.nombre}`)),
   ];
   return tarjetas.map((t, i) => ({ ...t, orden: i + 1 }) as TarjetaDeContacto);
 }

@@ -10,6 +10,7 @@
  * importes variables y una columna vacía para el monto pagado--, se rellena y
  * se sube. Ya no se escriben los códigos a mano.
  */
+import { tx } from "@/shared/idioma";
 import { Platform } from "react-native";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
@@ -21,8 +22,8 @@ export const COLUMNA_CODIGO = "Código";
   uno (Para Claude 218, 04/11/2026). Se sigue leyendo el título viejo, por las
   plantillas ya descargadas.
 */
-export const COLUMNA_PAGADO = "Monto a pagar";
-const COLUMNA_PAGADO_ANTES = "Monto pagado";
+export const COLUMNA_PAGADO = tx("Monto a pagar");
+const COLUMNA_PAGADO_ANTES = tx("Monto pagado");
 
 export interface FilaDePlantilla {
   codigo: string;
@@ -89,7 +90,7 @@ export async function descargarPlantillaDePagos(
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(archivo.uri, {
       mimeType: MIME,
-      dialogTitle: "Guardar o enviar la plantilla de pagos",
+      dialogTitle: tx("Guardar o enviar la plantilla de pagos"),
       UTI: "org.openxmlformats.spreadsheetml.sheet",
     });
   }
@@ -114,12 +115,12 @@ export async function filasDeArchivo(uri: string): Promise<FilaLeida[]> {
       .trim()
       .toLowerCase();
   const encabezado = filas.findIndex((f) => f.some((c) => normal(c) === normal(COLUMNA_CODIGO)));
-  if (encabezado < 0) throw new Error(`Al archivo le falta la columna «${COLUMNA_CODIGO}».`);
+  if (encabezado < 0) throw new Error(tx`Al archivo le falta la columna «${COLUMNA_CODIGO}».`);
   const titulos = filas[encabezado].map(normal);
   const iCodigo = titulos.indexOf(normal(COLUMNA_CODIGO));
   const iNueva = titulos.indexOf(normal(COLUMNA_PAGADO));
   const iPagado = iNueva >= 0 ? iNueva : titulos.indexOf(normal(COLUMNA_PAGADO_ANTES));
-  if (iPagado < 0) throw new Error(`Al archivo le falta la columna «${COLUMNA_PAGADO}».`);
+  if (iPagado < 0) throw new Error(tx`Al archivo le falta la columna «${COLUMNA_PAGADO}».`);
   return filas
     .slice(encabezado + 1)
     .map((f) => ({

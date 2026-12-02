@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -19,7 +20,7 @@ export function DirectorioResidenteFila({
       onPress={onPress}
       className="active:opacity-80"
       accessibilityRole="button"
-      accessibilityLabel={`${item.nombre}, ${item.papel}, Torre ${item.torreNumero} · Depto ${item.codigo}`}
+      accessibilityLabel={tx`${item.nombre}, ${item.papel}, Torre ${item.torreNumero} · Depto ${item.codigo}`}
       style={{
         backgroundColor: theme.colors.bgCard,
         borderRadius: 16,
@@ -32,7 +33,7 @@ export function DirectorioResidenteFila({
         <View className="flex-1" style={{ gap: 2 }}>
           <Text className="text-sm font-bold text-gray-900">{item.nombre}</Text>
           <Text className="text-xs text-gray-500">
-            {`${item.papel} · Torre ${item.torreNumero} · Depto ${item.codigo}`}
+            {tx`${item.papel} · Torre ${item.torreNumero} · Depto ${item.codigo}`}
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />

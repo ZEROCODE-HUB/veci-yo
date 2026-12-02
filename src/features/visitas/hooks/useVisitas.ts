@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores/ui-store";
 import { useAuthStore } from "@/stores";
@@ -132,7 +133,7 @@ export function useVisitas() {
 
   const alFallar = (error: unknown) => {
     addToast(
-      mensajeDeError(error, "No se pudo guardar el cambio"),
+      mensajeDeError(error, tx("No se pudo guardar el cambio")),
       "error",
     );
   };
@@ -204,7 +205,7 @@ export function useVisitas() {
       momento: "ingreso" | "salida";
     }) => adjuntarFotosVisita(uuid, uris, momento),
     // Que se vea que está subiendo (Para Claude 156, 29/10/2026).
-    onMutate: () => addToast("Subiendo archivo…", "info"),
+    onMutate: () => addToast(tx("Subiendo archivo…"), "info"),
     onSuccess: invalidar,
     onError: alFallar,
   });
@@ -237,7 +238,7 @@ export function useVisitas() {
       const { desde, hasta } = await horarioDeCheckin(visita.unidadId);
       if (fueraDeLaFranja(formatTime(ahora()), desde, hasta)) {
         addToast(
-          `Llega fuera del horario de check-in de esta vivienda (de ${desde!.slice(0, 5)} a ${hasta!.slice(0, 5)})`,
+          tx`Llega fuera del horario de check-in de esta vivienda (de ${desde!.slice(0, 5)} a ${hasta!.slice(0, 5)})`,
           "error",
         );
       }
@@ -303,7 +304,7 @@ export function useVisitas() {
         !tocaEseDia(variables.visita.diasTrabajo, ahora())
       ) {
         addToast(
-          `Hoy no es uno de sus días (viene ${textoDeDias(variables.visita.diasTrabajo)}). Queda anotado.`,
+          tx`Hoy no es uno de sus días (viene ${textoDeDias(variables.visita.diasTrabajo)}). Queda anotado.`,
           "info",
         );
       }
@@ -383,7 +384,7 @@ export function useVisitas() {
       porExcepcion?: boolean;
     }) => aceptarTerminosHuesped({ invitadoUuid, porExcepcion }),
     onSuccess: (_dato, { porExcepcion }) => {
-      if (porExcepcion) addToast("Términos aprobados por excepción, bajo tu responsabilidad.", "success");
+      if (porExcepcion) addToast(tx("Términos aprobados por excepción, bajo tu responsabilidad."), "success");
       invalidar();
     },
     onError: alFallar,

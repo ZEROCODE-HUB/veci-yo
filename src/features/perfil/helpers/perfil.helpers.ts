@@ -1,3 +1,4 @@
+import { trValor, tx } from "@/shared/idioma";
 import { ahora as ahoraEnElEdificio, formatDateInput, formatRangoHoras, minutosDeHora } from "@/shared/utils";
 import type { Usuario } from "@/shared/types";
 import type { GuardiaPerfil } from "../types/perfil";
@@ -99,8 +100,8 @@ export const resumenDelHorario = (
   if (ajuste) {
     lineas.push(
       ajuste.horaInicio && ajuste.horaFin
-        ? `Hoy · ${formatRangoHoras(ajuste.horaInicio, ajuste.horaFin)}`
-        : "Hoy no tienes turno",
+        ? tx`Hoy · ${formatRangoHoras(ajuste.horaInicio, ajuste.horaFin)}`
+        : tx("Hoy no tienes turno"),
     );
   }
   const rangoDe = (dia: number) =>
@@ -108,7 +109,7 @@ export const resumenDelHorario = (
       .filter((t) => normalizarTexto(t.dia) === normalizarTexto(DIAS_SEMANA_ES[dia]))
       .map((t) => formatRangoHoras(t.horaInicio, t.horaFin))
       .sort()
-      .join(" y ");
+      .join(tx(" y "));
   let desde: number | null = null;
   let hasta: number | null = null;
   let rango = "";
@@ -116,8 +117,8 @@ export const resumenDelHorario = (
     if (desde === null || hasta === null || !rango) return;
     const dias =
       desde === hasta
-        ? DIAS_SEMANA_ES[desde]
-        : `${DIAS_SEMANA_ES[desde]} a ${DIAS_SEMANA_ES[hasta]}`;
+        ? trValor(DIAS_SEMANA_ES[desde])
+        : tx`${trValor(DIAS_SEMANA_ES[desde])} a ${trValor(DIAS_SEMANA_ES[hasta])}`;
     lineas.push(`${dias} · ${rango}`);
   };
   for (const dia of ORDEN_DE_LA_SEMANA) {

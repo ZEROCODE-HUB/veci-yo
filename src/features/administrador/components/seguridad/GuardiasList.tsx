@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
@@ -46,15 +47,14 @@ export function GuardiasList({
               </Text>
               <Text className="text-sm text-gray-500">{invitacion.correo}</Text>
               <Text className="mt-1 text-xs font-semibold text-amber-700">
-                Invitación pendiente · vence el{" "}
-                {formatDate(desdeLaBase(invitacion.expiraEn))}
+                {tx`Invitación pendiente · vence el ${formatDate(desdeLaBase(invitacion.expiraEn))}`}
               </Text>
             </View>
           </View>
           {onRevocar && porRevocar === invitacion.uuid ? (
             <ConfirmacionEnLinea
-              pregunta={`¿Revocar la invitación de ${invitacion.nombre || invitacion.correo}? Su enlace dejará de valer y no podrá entrar con él.`}
-              confirmar="Sí, revocar"
+              pregunta={tx`¿Revocar la invitación de ${invitacion.nombre || invitacion.correo}? Su enlace dejará de valer y no podrá entrar con él.`}
+              confirmar={tx("Sí, revocar")}
               onCancelar={() => setPorRevocar(null)}
               // Espera a la base: un segundo toque mandaba otra revocación.
               ocupado={revocando === invitacion.uuid}
@@ -70,7 +70,7 @@ export function GuardiasList({
               variant="ghost"
               onPress={() => setPorRevocar(invitacion.uuid)}
             >
-              <Text>Revocar invitación</Text>
+              <Text>{tx("Revocar invitación")}</Text>
             </Button>
           ) : null}
         </View>
@@ -98,7 +98,7 @@ export function GuardiasList({
               {guardia.cedula ? (
                 <Text className="text-sm text-gray-500">🪪 {guardia.cedula}</Text>
               ) : (
-                <Text className="text-sm text-gray-400">Sin documento cargado</Text>
+                <Text className="text-sm text-gray-400">{tx("Sin documento cargado")}</Text>
               )}
               {/* Pintaba `turnos[0]`: un guardia con tres turnos mostraba uno,
                   y el administrador no podia ver cuando trabaja su personal.
@@ -107,7 +107,7 @@ export function GuardiasList({
                 /* Sin horario cuenta como de turno siempre: los vecinos
                    pueden escribirle a cualquier hora (17/11/2026). */
                 <Text className="mt-1 text-sm text-gray-500">
-                  Sin horario cargado: recibe mensajes a cualquier hora
+                  {tx("Sin horario cargado: recibe mensajes a cualquier hora")}
                 </Text>
               ) : (
                 guardia.turnos.map((turno) => (
@@ -122,7 +122,7 @@ export function GuardiasList({
             </View>
             <Pressable
               hitSlop={10}
-              accessibilityLabel={`Opciones de ${guardia.nombre}`}
+              accessibilityLabel={tx`Opciones de ${guardia.nombre}`}
               onPress={() => onMenu(guardia)}
               className="p-1"
             >
@@ -135,11 +135,11 @@ export function GuardiasList({
               enabled={guardia.permisoChat ?? true}
             />
             <CommunicationBadge
-              label="Llamadas"
+              label={tx("Llamadas")}
               enabled={guardia.permisoLlamadas ?? true}
             />
             <CommunicationBadge
-              label="Aprueba reservas"
+              label={tx("Aprueba reservas")}
               enabled={guardia.permisoReservas ?? false}
             />
           </View>
@@ -147,7 +147,7 @@ export function GuardiasList({
       ))}
       {!guardias.length && !invitaciones.length && (
         <Text className="py-8 text-center text-sm text-gray-500">
-          No hay guardias que coincidan con los filtros.
+          {tx("No hay guardias que coincidan con los filtros.")}
         </Text>
       )}
     </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
@@ -30,12 +31,12 @@ export function useAdministradorReportes() {
       setResultado(res);
       setSolicitud({ ...datos, condominioId });
       if (res.total === 0) {
-        addToast("El reporte no devolvió resultados en ese rango", "info");
+        addToast(tx("El reporte no devolvió resultados en ese rango"), "info");
       }
     },
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo generar el reporte"),
+        mensajeDeError(error, tx("No se pudo generar el reporte")),
         "error",
       ),
   });
@@ -49,18 +50,18 @@ export function useAdministradorReportes() {
    */
   const exportar = useMutation({
     mutationFn: async () => {
-      if (!resultado || !solicitud) throw new Error("No hay reporte generado");
+      if (!resultado || !solicitud) throw new Error(tx("No hay reporte generado"));
       return reporteAArchivo(solicitud, resultado, condominio);
     },
     onSuccess: ({ nombre, compartido }) => {
       addToast(
-        compartido ? "Reporte listo para guardar o enviar" : `Descargado: ${nombre}`,
+        compartido ? tx("Reporte listo para guardar o enviar") : tx`Descargado: ${nombre}`,
         "success",
       );
     },
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo crear el archivo"),
+        mensajeDeError(error, tx("No se pudo crear el archivo")),
         "error",
       ),
   });

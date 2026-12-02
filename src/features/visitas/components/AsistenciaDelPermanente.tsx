@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { VisitaItem } from "@/shared/types";
@@ -54,7 +55,7 @@ export function AsistenciaDelPermanente({
   return (
     <View className="rounded-xl bg-gray-50 p-3 gap-1.5">
       <Text className="text-xs font-semibold text-gray-500">
-        Registro permanente
+        {tx("Registro permanente")}
       </Text>
 
       {editando ? (
@@ -67,7 +68,7 @@ export function AsistenciaDelPermanente({
                 fullWidth
                 onPress={() => setEditando(false)}
               >
-                Cancelar
+                {tx("Cancelar")}
               </Button>
             </View>
             <View className="flex-1">
@@ -77,7 +78,7 @@ export function AsistenciaDelPermanente({
                 loading={guardando}
                 onPress={() => void guardar()}
               >
-                Guardar días
+                {tx("Guardar días")}
               </Button>
             </View>
           </View>
@@ -85,35 +86,33 @@ export function AsistenciaDelPermanente({
       ) : (
         <View className="flex-row items-center justify-between gap-3">
           <Text className="flex-1 text-sm text-gray-900">
-            Viene: {textoDeDias(item.diasTrabajo)}
+            {tx`Viene: ${textoDeDias(item.diasTrabajo)}`}
           </Text>
           {onCambiarDias ? (
             <Pressable
               onPress={abrir}
               accessibilityRole="button"
-              accessibilityLabel="Cambiar los días en que viene"
+              accessibilityLabel={tx("Cambiar los días en que viene")}
               className="rounded-full border border-gray-200 px-2.5 py-1 active:opacity-70"
             >
-              <Text className="text-xs text-gray-600">Cambiar días</Text>
+              <Text className="text-xs text-gray-600">{tx("Cambiar días")}</Text>
             </Pressable>
           ) : null}
         </View>
       )}
 
       <Text className="mt-1 text-xs font-semibold text-gray-500">
-        Asistencia
+        {tx("Asistencia")}
       </Text>
       {jornadas.length ? (
         jornadas.map((jornada) => (
           <Text key={jornada.id} className="text-xs leading-5 text-gray-700">
-            {jornada.fecha} · entró {jornada.entrada}
-            {jornada.salida ? ` · salió ${jornada.salida}` : " · sigue dentro"}
-            {jornada.fueraDeDia ? " · no era su día" : ""}
+            {tx`${jornada.fecha} · entró ${jornada.entrada}${jornada.salida ? tx` · salió ${jornada.salida}` : ` ${tx("· sigue dentro")}`}${jornada.fueraDeDia ? ` ${tx("· no era su día")}` : ""}`}
           </Text>
         ))
       ) : (
         <Text className="text-xs leading-5 text-gray-500">
-          Todavía no hay ninguna entrada registrada.
+          {tx("Todavía no hay ninguna entrada registrada.")}
         </Text>
       )}
     </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * El profesional permanente de la vivienda (17/11/2026). Desde el 18/11/2026
  * se registra en Visitas › Profesional permanente: aquí queda cómo se
@@ -13,6 +14,6 @@ export function detalleDelTrabajador(t: {
     ? "sin app"
     : t.tieneCuenta
       ? "con app"
-      : "con app: falta que acepte la invitación";
+      : tx("con app: falta que acepte la invitación");
   return `${t.oficio?.trim() || "Profesional permanente"} · ${app}`;
 }

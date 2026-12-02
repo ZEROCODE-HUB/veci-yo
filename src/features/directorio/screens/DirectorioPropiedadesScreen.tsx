@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Linking, ScrollView, Text, View } from "react-native";
 import { useAuthStore } from "@/stores";
@@ -106,7 +107,7 @@ export function DirectorioPropiedadesScreen() {
         keyboardShouldPersistTaps="handled"
       >
         {esAdmin && <DirectorioAdminTabs tab={tab} onChange={setTab} />}
-        <SegunLaCarga estado={carga} texto="el directorio" forma="filas" enLinea>
+        <SegunLaCarga estado={carga} texto={tx("el directorio")} forma="filas" enLinea>
           {esAdmin && tab === "pagos" ? (
             <DirectorioAdminPagos
               unidades={unidades}
@@ -193,7 +194,7 @@ export function DirectorioPropiedadesScreen() {
                   ))}
                 {cuantos === 0 && (
                   <View style={{ alignItems: "center", padding: 24 }}>
-                    <Text className="text-gray-400 text-sm">Sin resultados</Text>
+                    <Text className="text-gray-400 text-sm">{tx("Sin resultados")}</Text>
                   </View>
                 )}
               </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -58,14 +59,14 @@ export function TarjetaDelPropietario({
             <View className="flex-row flex-wrap items-center gap-1.5 mb-2">
               {anfitrionPrimario ? (
                 <Etiqueta
-                  texto="Contacto de huéspedes"
+                  texto={tx("Contacto de huéspedes")}
                   fondo={theme.colors.primaryLight}
                   color={theme.colors.primary}
                 />
               ) : null}
               {administradorPrimario ? (
                 <Etiqueta
-                  texto="Contacto principal"
+                  texto={tx("Contacto principal")}
                   fondo={theme.colors.accentPink}
                   color={theme.colors.accentPinkText}
                 />
@@ -76,7 +77,7 @@ export function TarjetaDelPropietario({
                 color={ROL_COLORES["Propietario"].color}
               />
               <Etiqueta
-                texto={esResidente ? "Residente" : "No residente"}
+                texto={esResidente ? "Residente" : tx("No residente")}
                 fondo={ROL_COLORES[rolResidencia].bg}
                 color={ROL_COLORES[rolResidencia].color}
               />
@@ -95,7 +96,7 @@ export function TarjetaDelPropietario({
             ) : (
               <View className="flex-row items-center gap-2 mt-1">
                 <Text className="shrink text-xs" style={{ color: theme.colors.textSecondary }}>
-                  Vive aquí:
+                  {tx("Vive aquí:")}
                 </Text>
                 <Toggle
                   value={esResidente}

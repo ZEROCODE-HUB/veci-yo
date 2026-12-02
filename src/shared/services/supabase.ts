@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import "react-native-url-polyfill/auto";
 import { AppState, Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
@@ -16,7 +17,7 @@ const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 if (!url || !anonKey) {
   throw new Error(
     "Faltan EXPO_PUBLIC_SUPABASE_URL o EXPO_PUBLIC_SUPABASE_ANON_KEY. " +
-      "Copiá .env.example a .env.local y completá los valores.",
+      tx("Copiá .env.example a .env.local y completá los valores."),
   );
 }
 

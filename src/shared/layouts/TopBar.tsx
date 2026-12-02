@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable, Modal, FlatList, useWindowDimensions } from "react-native";
@@ -95,7 +96,7 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
       return nombreEdificio ? `Guardia · ${nombreEdificio}` : "Portería";
     if (rolActivo === "administrador")
       return nombreEdificio ? `Admin · ${nombreEdificio}` : "Administración";
-    if (sinUbicaciones) return "Mis viviendas";
+    if (sinUbicaciones) return tx("Mis viviendas");
     // El edificio y la vivienda, no solo la vivienda: es el texto que se pulsa
     // para cambiar de sitio. REVISAR-A-OJO 81.
     if (!ubicacionActiva) return "";
@@ -162,7 +163,7 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
         <View className="flex-row items-center gap-2" style={{ flexShrink: 0 }}>
           <Logo size={30} />
           {compacta ? null : (
-            <Text className="text-xl font-bold text-gray-900">Veciyo</Text>
+            <Text className="text-xl font-bold text-gray-900">{tx("Veciyo")}</Text>
           )}
         </View>
 
@@ -196,11 +197,11 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
           */}
           {esRolDeCondominio ? (
             <InfoButton
-              titulo={rolActivo === "guardia" ? "Tu puesto" : "Tu condominio"}
+              titulo={rolActivo === "guardia" ? tx("Tu puesto") : tx("Tu condominio")}
               descripcion={
                 rolActivo === "guardia"
-                  ? "Trabajas en este edificio. La porteria no tiene viviendas propias: lo que ves son las del condominio donde estas de turno."
-                  : "Administras este condominio. Lo que ves son sus viviendas, no viviendas tuyas."
+                  ? tx("Trabajas en este edificio. La porteria no tiene viviendas propias: lo que ves son las del condominio donde estas de turno.")
+                  : tx("Administras este condominio. Lo que ves son sus viviendas, no viviendas tuyas.")
               }
             />
           ) : (
@@ -215,7 +216,7 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
         <Pressable
           onPress={() => navigateToActiveTab(navigation, "Notificaciones")}
           accessibilityRole="button"
-          accessibilityLabel="Notificaciones"
+          accessibilityLabel={tx("Notificaciones")}
           className="relative"
           style={{ flexShrink: 0 }}
         >

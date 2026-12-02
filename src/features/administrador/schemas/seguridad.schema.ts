@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 import { errorDeDocumento } from "@/features/visitas/helpers/validarVisita";
 
@@ -9,7 +10,7 @@ const turnoSchema = z.object({
 });
 
 const base = z.object({
-    nombre: z.string().trim().min(1, "Escribe el nombre"),
+    nombre: z.string().trim().min(1, tx("Escribe el nombre")),
     cargo: z.string().optional(),
     correo: z.string().trim(),
     cedula: z
@@ -58,8 +59,8 @@ export function guardiaSchemaPara(esAlta: boolean) {
           code: z.ZodIssueCode.custom,
           path: ["correo"],
           message: data.correo
-            ? "Ese correo no parece válido"
-            : "Escribe el correo",
+            ? tx("Ese correo no parece válido")
+            : tx("Escribe el correo"),
         });
       }
       return;
@@ -69,7 +70,7 @@ export function guardiaSchemaPara(esAlta: boolean) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["turnos"],
-        message: "A cada horario le falta el día o la hora.",
+        message: tx("A cada horario le falta el día o la hora."),
       });
     }
     const claves = completos.map((t) => `${t.dia} ${t.horaInicio}`);
@@ -77,7 +78,7 @@ export function guardiaSchemaPara(esAlta: boolean) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["turnos"],
-        message: "Hay un día y hora repetidos.",
+        message: tx("Hay un día y hora repetidos."),
       });
     }
   });
@@ -97,7 +98,7 @@ export const turnoOverrideSchema = z
   .object({
     fecha: z
       .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, "Elige la fecha"),
+      .regex(/^\d{4}-\d{2}-\d{2}$/, tx("Elige la fecha")),
     horaInicio: z.string(),
     horaFin: z.string(),
   })
@@ -108,7 +109,7 @@ export const turnoOverrideSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["horaFin"],
-        message: "Elige las dos horas, o ninguna si ese día no trabaja",
+        message: tx("Elige las dos horas, o ninguna si ese día no trabaja"),
       });
       return;
     }
@@ -116,15 +117,15 @@ export const turnoOverrideSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["horaFin"],
-        message: "La salida no puede ser a la misma hora que la entrada",
+        message: tx("La salida no puede ser a la misma hora que la entrada"),
       });
     }
   });
 
 export const recurringScheduleSchema = z
   .object({
-    horaInicio: z.string().min(1, "Elige la hora de entrada"),
-    horaFin: z.string().min(1, "Elige la hora de salida"),
+    horaInicio: z.string().min(1, tx("Elige la hora de entrada")),
+    horaFin: z.string().min(1, tx("Elige la hora de salida")),
     tipoRotacion: z.string(),
   })
   /*
@@ -138,5 +139,5 @@ export const recurringScheduleSchema = z
   */
   .refine((datos) => datos.horaInicio !== datos.horaFin, {
     path: ["horaFin"],
-    message: "La salida no puede ser a la misma hora que la entrada",
+    message: tx("La salida no puede ser a la misma hora que la entrada"),
   });

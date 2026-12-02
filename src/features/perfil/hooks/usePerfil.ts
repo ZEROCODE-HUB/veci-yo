@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores";
 import { useUIStore } from "@/stores/ui-store";
@@ -41,10 +42,10 @@ export function usePerfil() {
       void cliente.invalidateQueries({ queryKey: MI_PUESTO });
       // Sin prometer lo que no pasa: decía «tus privilegios de seguridad se
       // han deshabilitado», y no se deshabilitaba nada.
-      addToast(`Turno terminado a las ${hora}.`, "success");
+      addToast(tx`Turno terminado a las ${hora}.`, "success");
     },
     onError: (fallo) =>
-      addToast(mensajeDeError(fallo, "No se pudo terminar el turno"), "error"),
+      addToast(mensajeDeError(fallo, tx("No se pudo terminar el turno")), "error"),
   });
 
   return {

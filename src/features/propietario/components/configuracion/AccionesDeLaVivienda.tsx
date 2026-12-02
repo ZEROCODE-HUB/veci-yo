@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -30,8 +31,8 @@ export function AccionesDeLaVivienda({
     ...(puedeConfigurarElAlojamiento
       ? [
           {
-            texto: "Renta corta (huéspedes)",
-            detalle: "Alquilar por noches: reglas, aforo, wifi y llegada",
+            texto: tx("Renta corta (huéspedes)"),
+            detalle: tx("Alquilar por noches: reglas, aforo, wifi y llegada"),
             icono: "bed-outline" as const,
             ir: onFuncionalidades,
           },
@@ -45,14 +46,14 @@ export function AccionesDeLaVivienda({
     ...(puedeGestionarLaVivienda
       ? [
           {
-            texto: "Contratos de arrendamiento",
-            detalle: "Los contratos de quien alquila la vivienda",
+            texto: tx("Contratos de arrendamiento"),
+            detalle: tx("Los contratos de quien alquila la vivienda"),
             icono: "document-text-outline" as const,
             ir: onContratos,
           },
           {
-            texto: "Servicios contratados",
-            detalle: "Luz, agua, internet y sus recordatorios",
+            texto: tx("Servicios contratados"),
+            detalle: tx("Luz, agua, internet y sus recordatorios"),
             icono: "flash-outline" as const,
             ir: onServicios,
           },
@@ -63,7 +64,7 @@ export function AccionesDeLaVivienda({
 
   return (
     <View className="gap-2">
-      <Text className="text-base font-bold text-gray-900 mt-2">Más de tu vivienda</Text>
+      <Text className="text-base font-bold text-gray-900 mt-2">{tx("Más de tu vivienda")}</Text>
       <View className="rounded-2xl overflow-hidden" style={ESTILO_DE_TARJETA}>
         {filas.map((f, i) => (
           <Pressable

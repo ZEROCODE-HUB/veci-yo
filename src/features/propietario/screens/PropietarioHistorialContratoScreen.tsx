@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
@@ -54,7 +55,7 @@ export function PropietarioHistorialContratoScreen() {
   if (carga.cargando || carga.fallo) {
     return (
       <View className="flex-1 bg-gray-50">
-        <SegunLaCarga estado={carga} texto="los contratos" forma="tarjetas">
+        <SegunLaCarga estado={carga} texto={tx("los contratos")} forma="tarjetas">
           {null}
         </SegunLaCarga>
       </View>
@@ -65,7 +66,7 @@ export function PropietarioHistorialContratoScreen() {
     return (
       <View className="flex-1 bg-gray-50 p-6 gap-4">
         <Text className="text-sm text-center text-gray-500">
-          Esta vivienda todavía no tiene ningún contrato registrado.
+          {tx("Esta vivienda todavía no tiene ningún contrato registrado.")}
         </Text>
         <Pressable
           onPress={() => setAltaAbierta(true)}
@@ -76,7 +77,7 @@ export function PropietarioHistorialContratoScreen() {
             className="text-sm font-semibold"
             style={{ color: theme.colors.primary }}
           >
-            Registrar un contrato
+            {tx("Registrar un contrato")}
           </Text>
         </Pressable>
         {alta}
@@ -106,7 +107,7 @@ export function PropietarioHistorialContratoScreen() {
           className="text-sm font-semibold"
           style={{ color: theme.colors.primary }}
         >
-          Registrar un contrato
+          {tx("Registrar un contrato")}
         </Text>
       </Pressable>
 
@@ -117,7 +118,7 @@ export function PropietarioHistorialContratoScreen() {
       <Modal
         visible={!!contratoActivo}
         onClose={() => setContratoActivo(null)}
-        title={contratoActivo ? `Contrato N°: ${contratoActivo.numero}` : ""}
+        title={contratoActivo ? tx`Contrato N°: ${contratoActivo.numero}` : ""}
       >
         {contratoActivo && (
           <View className="flex-col gap-3">
@@ -126,19 +127,19 @@ export function PropietarioHistorialContratoScreen() {
                 className="text-xs"
                 style={{ color: theme.colors.textSecondary }}
               >
-                Fecha inicio: {contratoActivo.fechaInicio}
+                {tx`Fecha inicio: ${contratoActivo.fechaInicio}`}
               </Text>
               <Text
                 className="text-xs"
                 style={{ color: theme.colors.textSecondary }}
               >
-                Fecha fin: {contratoActivo.fechaFin}
+                {tx`Fecha fin: ${contratoActivo.fechaFin}`}
               </Text>
             </View>
 
             {!!contratoActivo.monto && (
               <Text className="text-sm font-semibold text-gray-900">
-                {contratoActivo.monto} de alquiler
+                {tx`${contratoActivo.monto} de alquiler`}
               </Text>
             )}
 
@@ -178,7 +179,7 @@ export function PropietarioHistorialContratoScreen() {
                   className="text-sm"
                   style={{ color: theme.colors.textSecondary }}
                 >
-                  Este condominio todavía no tiene cargado su reglamento.
+                  {tx("Este condominio todavía no tiene cargado su reglamento.")}
                 </Text>
               )}
             </ScrollView>
@@ -201,7 +202,7 @@ export function PropietarioHistorialContratoScreen() {
                     )
                   }
                 >
-                  <Text>Finalizar el contrato</Text>
+                  <Text>{tx("Finalizar el contrato")}</Text>
                 </Button>
                 <Button
                   variant="ghost"
@@ -214,12 +215,12 @@ export function PropietarioHistorialContratoScreen() {
                     )
                   }
                 >
-                  <Text className="text-danger">Cancelarlo: no llegó a empezar</Text>
+                  <Text className="text-danger">{tx("Cancelarlo: no llegó a empezar")}</Text>
                 </Button>
               </View>
             ) : (
               <Text className="text-xs text-center text-gray-500">
-                Este contrato está {contratoActivo.estado.toLowerCase()}.
+                {tx`Este contrato está ${contratoActivo.estado.toLowerCase()}.`}
               </Text>
             )}
           </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { estadoDe } from "@/shared/components";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
@@ -29,11 +30,11 @@ export function useAdministradorUbicacion() {
       actualizarCondominio(condominioId, valores),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: condominioQueryKey });
-      addToast("Datos del condominio actualizados", "success");
+      addToast(tx("Datos del condominio actualizados"), "success");
     },
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo guardar"),
+        mensajeDeError(error, tx("No se pudo guardar")),
         "error",
       ),
   });

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -9,8 +10,8 @@ import { z } from "zod";
  * sin decirle por qué. Quien decide si es correcta es Supabase.
  */
 export const esquemaLogin = z.object({
-  correo: z.string().min(1, "El correo es requerido").email("Correo inválido"),
-  password: z.string().min(1, "La contraseña es requerida"),
+  correo: z.string().min(1, tx("El correo es requerido")).email(tx("Correo inválido")),
+  password: z.string().min(1, tx("La contraseña es requerida")),
 });
 
 export type LoginFormData = z.infer<typeof esquemaLogin>;

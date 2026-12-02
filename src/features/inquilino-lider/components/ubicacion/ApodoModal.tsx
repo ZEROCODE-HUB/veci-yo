@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { View, Text } from "react-native";
 import { Button, Cargando, Input, Modal } from "@/shared/components";
@@ -45,7 +46,7 @@ export function ApodoModal({
 
   if (!parametros.listo) {
     return (
-      <Modal visible={visible} onClose={onClose} title="Ponle nombre">
+      <Modal visible={visible} onClose={onClose} title={tx("Ponle nombre")}>
         <Cargando variante="enLinea" />
       </Modal>
     );
@@ -53,19 +54,18 @@ export function ApodoModal({
   const tope = parametros.numero("apodo_largo_maximo");
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Ponle nombre">
+    <Modal visible={visible} onClose={onClose} title={tx("Ponle nombre")}>
       <View className="gap-3">
         <Text className="text-sm text-gray-500 leading-5">
-          Así la verás tú en la barra de arriba y en esta lista, en vez de{" "}
-          <Text className="font-medium text-gray-700">{vivienda}</Text>. Solo la
-          ves tú: quien comparta la vivienda puede llamarla de otra forma.
+          {tx("Así la verás tú en la barra de arriba y en esta lista, en vez de")}{" "}
+          <Text className="font-medium text-gray-700">{vivienda}</Text>{tx(". Solo la ves tú: quien comparta la vivienda puede llamarla de otra forma.")}
         </Text>
 
         <Input
-          label="Nombre (opcional)"
+          label={tx("Nombre (opcional)")}
           value={texto}
           onChangeText={(valor) => setTexto(valor.slice(0, tope))}
-          placeholder="La playa"
+          placeholder={tx("La playa")}
         />
 
         <Button
@@ -74,7 +74,7 @@ export function ApodoModal({
           onPress={() => onGuardar(texto)}
           disabled={guardando}
         >
-          {guardando ? "Guardando..." : "Guardar"}
+          {guardando ? tx("Guardando...") : tx("Guardar")}
         </Button>
 
         {/*
@@ -89,7 +89,7 @@ export function ApodoModal({
             onPress={() => onGuardar("")}
             disabled={guardando}
           >
-            Quitar el nombre
+            {tx("Quitar el nombre")}
           </Button>
         )}
       </View>

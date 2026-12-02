@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +12,7 @@ const QUE_PASO: Record<string, string> = {
   aprobada: "La aprobó",
   rechazada: "La rechazó",
   cancelada: "La canceló",
-  adjunto: "Adjuntó un documento",
+  adjunto: tx("Adjuntó un documento"),
   terminada: "Terminó",
 };
 
@@ -29,14 +30,14 @@ export function BitacoraDeReserva({ reservaId }: { reservaId: string }) {
   const acciones = consulta.data ?? [];
   return (
     <View className="gap-1">
-      <Text className="mb-1 text-sm text-gray-500">Historial</Text>
-      <SegunLaCarga estado={estadoDe(consulta)} texto="el historial" forma="lineas" cuantos={2} enLinea>
+      <Text className="mb-1 text-sm text-gray-500">{tx("Historial")}</Text>
+      <SegunLaCarga estado={estadoDe(consulta)} texto={tx("el historial")} forma="lineas" cuantos={2} enLinea>
         {acciones.length === 0 ? (
-          <Text className="text-sm text-gray-500">Sin movimientos.</Text>
+          <Text className="text-sm text-gray-500">{tx("Sin movimientos.")}</Text>
         ) : (
           acciones.map((a) => (
             <Text key={a.id} className="text-xs leading-4 text-gray-700">
-              {formatDateTime(a.cuando)} · {a.quien ?? "La base"}: {QUE_PASO[a.accion] ?? a.accion}
+              {formatDateTime(a.cuando)} · {a.quien ?? tx("La base")}: {QUE_PASO[a.accion] ?? a.accion}
               {a.cambio ? ` (${a.cambio})` : ""}
             </Text>
           ))

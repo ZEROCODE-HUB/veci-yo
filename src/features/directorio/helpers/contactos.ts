@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { PAISES } from "@/shared/constants";
 
 /** El papel de alguien en su vivienda, como se lee en el directorio. */
@@ -18,11 +19,11 @@ export const PAPEL_EN_LA_VIVIENDA: Record<string, string> = {
  * aceptado»). Habla del propietario, que es lo que ese estado cuenta.
  */
 export const ESTADO_EN_EL_DIRECTORIO: Record<string, string> = {
-  disponible: "Sin propietario asignado",
-  invitado: "Propietario invitado, sin aceptar todavía",
+  disponible: tx("Sin propietario asignado"),
+  invitado: tx("Propietario invitado, sin aceptar todavía"),
   aceptado: "Propietario confirmado",
-  config_pendiente: "Propietario confirmado, configuración pendiente",
-  config_completado: "Propietario confirmado y vivienda configurada",
+  config_pendiente: tx("Propietario confirmado, configuración pendiente"),
+  config_completado: tx("Propietario confirmado y vivienda configurada"),
 };
 
 /** Solo las cifras del número, sin espacios ni guiones. */

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { NavegacionApp } from "@/shared/types/navigation";
 
 /**
@@ -58,37 +59,37 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
   return [
     {
       id: "torres",
-      texto: "Crea las torres y sus departamentos",
+      texto: tx("Crea las torres y sus departamentos"),
       hecho: d.torres > 0 && d.viviendas > 0,
       destino: arquitectura("Torres"),
     },
     {
       id: "estacionamientos",
-      texto: "Crea los niveles y los estacionamientos",
+      texto: tx("Crea los niveles y los estacionamientos"),
       hecho: d.estacionamientos > 0,
       destino: arquitectura("Estacionamientos"),
     },
     {
       id: "garitas",
-      texto: "Registra las garitas",
+      texto: tx("Registra las garitas"),
       hecho: d.garitas > 0,
       destino: arquitectura("Porterías"),
     },
     {
       id: "zonas",
-      texto: "Crea las zonas comunes",
+      texto: tx("Crea las zonas comunes"),
       hecho: d.zonas > 0,
       destino: { ruta: "GestionZonas" },
     },
     {
       id: "reglamento",
-      texto: "Sube el reglamento",
+      texto: tx("Sube el reglamento"),
       hecho: d.reglamentos > 0,
       destino: { ruta: "AdministradorPermisos" },
     },
     {
       id: "guardias",
-      texto: "Invita a los conserjes y guardias",
+      texto: tx("Invita a los conserjes y guardias"),
       hecho: d.guardias > 0,
       destino: { ruta: "AdministradorSeguridad" },
     },
@@ -98,9 +99,9 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
         que hay» (cero) tengan propietario.
       */
       id: "propietarios",
-      texto: "Asigna los propietarios",
+      texto: tx("Asigna los propietarios"),
       hecho: d.viviendas > 0 && d.viviendasConPropietario >= d.viviendas,
-      nota: d.viviendas > 0 ? `${d.viviendasConPropietario} de ${d.viviendas} departamentos` : undefined,
+      nota: d.viviendas > 0 ? tx`${d.viviendasConPropietario} de ${d.viviendas} departamentos` : undefined,
       destino: arquitectura("Torres"),
     },
   ];
@@ -128,7 +129,7 @@ function pasoDeAvisos(avisos: AvisosDelCelular): PasoParaEmpezar[] {
   return [
     {
       id: "avisos",
-      texto: "Activa los avisos en este celular",
+      texto: tx("Activa los avisos en este celular"),
       hecho: avisos.permiso,
       // Ya activados, tocar no hace nada útil: sin acción.
       accion: avisos.permiso ? undefined : avisos.activar,
@@ -171,8 +172,8 @@ export function pasosDelPropietario(d: DatosDelPropietario): PasoParaEmpezar[] {
   if (gestiona && d.tieneVivienda && !d.enAlquiler) {
     pasos.push({
       id: "residentes",
-      texto: "Agrega tu grupo familiar",
-      nota: "Quiénes viven contigo, con o sin app.",
+      texto: tx("Agrega tu grupo familiar"),
+      nota: tx("Quiénes viven contigo, con o sin app."),
       hecho: d.hayQuienViva,
       destino: { ruta: "PropietarioConfiguracion" },
     });
@@ -180,8 +181,8 @@ export function pasosDelPropietario(d: DatosDelPropietario): PasoParaEmpezar[] {
   if (gestiona && d.tieneVivienda && d.tieneContacto !== undefined) {
     pasos.push({
       id: "contacto",
-      texto: "Agrega un contacto de emergencia",
-      nota: "A quién llamar si pasa algo y no se te puede ubicar.",
+      texto: tx("Agrega un contacto de emergencia"),
+      nota: tx("A quién llamar si pasa algo y no se te puede ubicar."),
       hecho: d.tieneContacto,
       destino: { ruta: "PropietarioConfiguracion" },
     });
@@ -190,7 +191,7 @@ export function pasosDelPropietario(d: DatosDelPropietario): PasoParaEmpezar[] {
   if (d.tieneVivienda && d.cocheras > 0) {
     pasos.push({
       id: "vehiculos",
-      texto: "Registra las placas de tus vehículos",
+      texto: tx("Registra las placas de tus vehículos"),
       hecho: d.vehiculos > 0,
       destino: { ruta: "PropietarioConfiguracion" },
     });
@@ -221,20 +222,20 @@ export interface DatosDelGuardia {
 }
 
 /** La garita y el turno los pone la administración: el guardia no puede hacerlo. */
-const PEDIRSELO = "Pídeselo a la administración";
+const PEDIRSELO = tx("Pídeselo a la administración");
 
 export function pasosDelGuardia(d: DatosDelGuardia): PasoParaEmpezar[] {
   const garita = d.garita.trim();
   return [
     {
       id: "garita",
-      texto: garita ? `Tu garita: ${garita}` : "Tu garita asignada",
+      texto: garita ? tx`Tu garita: ${garita}` : tx("Tu garita asignada"),
       hecho: garita !== "",
       nota: garita ? undefined : PEDIRSELO,
     },
     {
       id: "turno",
-      texto: "Tu turno de trabajo",
+      texto: tx("Tu turno de trabajo"),
       hecho: d.turnos > 0,
       nota: d.turnos > 0 ? undefined : PEDIRSELO,
     },

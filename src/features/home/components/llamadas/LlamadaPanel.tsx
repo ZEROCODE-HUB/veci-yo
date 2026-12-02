@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useNombreDelCitofono } from "@/shared/hooks";
 import { theme } from "@/config";
 import React from "react";
@@ -79,7 +80,7 @@ export function LlamadaPanel({
           <Text className="text-base font-bold text-gray-900">{aQuien}</Text>
           {nombreDelContacto ? (
             <Text className="text-sm text-gray-500">
-              Contesta {nombreDelContacto}
+              {tx`Contesta ${nombreDelContacto}`}
             </Text>
           ) : null}
           {numero ? (
@@ -98,7 +99,7 @@ export function LlamadaPanel({
 
       {listo && porInternet ? (
         <Button variant="primary" fullWidth loading={buscando} onPress={onLlamarPorLaApp}>
-          {`📞 Llamar por el ${citofono}`}
+          {tx`📞 Llamar por el ${citofono}`}
         </Button>
       ) : null}
 
@@ -109,14 +110,14 @@ export function LlamadaPanel({
           loading={anotando}
           onPress={onLlamarPorTelefono}
         >
-          ☎️ Llamar por teléfono
+          {tx("☎️ Llamar por teléfono")}
         </Button>
       ) : null}
 
       {/* Mientras se elige o se busca, un botón apagado que dice que espera. */}
       {!listo ? (
         <Button variant="primary" fullWidth loading={buscando} disabled onPress={onLlamarPorLaApp}>
-          📞 Llamar
+          {tx("📞 Llamar")}
         </Button>
       ) : null}
     </View>

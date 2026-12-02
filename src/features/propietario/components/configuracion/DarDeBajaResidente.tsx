@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -17,17 +18,17 @@ export function DarDeBajaResidente({
   onCancelar: () => void;
 }) {
   return (
-    <Modal visible={!!residente} onClose={onCancelar} title="Eliminar residente">
+    <Modal visible={!!residente} onClose={onCancelar} title={tx("Eliminar residente")}>
       <View className="flex-col gap-4">
         <Text className="text-base text-center text-gray-900">
-          ¿Seguro que deseas eliminar a{" "}
+          {tx("¿Seguro que deseas eliminar a")}{" "}
           <Text className="font-bold">{residente?.nombre}</Text>?
         </Text>
         <Button variant="danger" onPress={onConfirmar} loading={eliminando}>
-          Eliminar
+          {tx("Eliminar")}
         </Button>
         <Button variant="ghost" onPress={onCancelar} disabled={eliminando}>
-          Cancelar
+          {tx("Cancelar")}
         </Button>
       </View>
     </Modal>

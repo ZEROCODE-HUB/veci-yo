@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Linking, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -64,7 +65,7 @@ export function ContactosDeLaVivienda({ unidadId, onAbrirChat }: Props) {
       onAbrirChat();
       navigation.navigate("ChatConversacion", { conversationId: conversacionId });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo abrir el chat"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo abrir el chat")), "error"),
   });
 
   const iniciarLlamada = useIntercomStore((s) => s.iniciar);
@@ -81,27 +82,27 @@ export function ContactosDeLaVivienda({ unidadId, onAbrirChat }: Props) {
     },
     onError: (e) => {
       const { mensaje, detalle } = describirError(e);
-      void anotarEnLaBase("error", "llamar", `a la vivienda desde el directorio: ${mensaje}`, detalle);
-      addToast(mensajeDeError(e, "No se pudo llamar"), "error");
+      void anotarEnLaBase("error", "llamar", tx`a la vivienda desde el directorio: ${mensaje}`, detalle);
+      addToast(mensajeDeError(e, tx("No se pudo llamar")), "error");
     },
   });
 
-  if (contactos.isLoading) return <Cargando variante="enLinea" texto="los contactos" />;
+  if (contactos.isLoading) return <Cargando variante="enLinea" texto={tx("los contactos")} />;
   if (contactos.isError) {
     return (
       <Text className="text-sm text-gray-500">
-        {mensajeDeError(contactos.error, "No se pudieron cargar los contactos")}
+        {mensajeDeError(contactos.error, tx("No se pudieron cargar los contactos"))}
       </Text>
     );
   }
   const tarjetas = ordenDeContactacion(contactos.data ?? []);
   if (tarjetas.length === 0) {
-    return <Text className="text-sm text-center text-gray-500">Esta vivienda no tiene a nadie registrado.</Text>;
+    return <Text className="text-sm text-center text-gray-500">{tx("Esta vivienda no tiene a nadie registrado.")}</Text>;
   }
 
   return (
     <View className="gap-3">
-      <Text className="text-sm font-semibold text-gray-900">Orden de contactación</Text>
+      <Text className="text-sm font-semibold text-gray-900">{tx("Orden de contactación")}</Text>
       {tarjetas.map((t) =>
         t.tipo === "persona" ? (
           <Persona
@@ -150,7 +151,7 @@ function Copiar({ valor, nombre }: { valor: string; nombre: string }) {
             setCopiado(true);
             setTimeout(() => setCopiado(false), 1500);
           })
-          .catch(() => addToast("No se pudo copiar", "error"));
+          .catch(() => addToast(tx("No se pudo copiar"), "error"));
       }}
     />
   );
@@ -161,9 +162,9 @@ function WhatsApp({ enlace }: { enlace: string }) {
   return (
     <BotonDeContacto
       icono="logo-whatsapp"
-      nombre="Escribir por WhatsApp"
+      nombre={tx("Escribir por WhatsApp")}
       onPress={() => {
-        Linking.openURL(enlace).catch(() => addToast("No se pudo abrir WhatsApp", "error"));
+        Linking.openURL(enlace).catch(() => addToast(tx("No se pudo abrir WhatsApp"), "error"));
       }}
     />
   );
@@ -220,11 +221,11 @@ function Persona({
       {numero ? <NumeroGrande numero={numero} /> : null}
       {numero || porLaApp || p.chat ? (
         <View className="flex-row flex-wrap gap-3">
-          {numero ? <Copiar valor={numero} nombre="Copiar el número" /> : null}
+          {numero ? <Copiar valor={numero} nombre={tx("Copiar el número")} /> : null}
           {porLaApp ? (
             <BotonDeContacto
               icono="call-outline"
-              nombre={`Llamar por el ${citofono}`}
+              nombre={tx`Llamar por el ${citofono}`}
               onPress={onLlamarPorLaApp}
               cargando={llamandoPorLaApp}
             />
@@ -233,7 +234,7 @@ function Persona({
           {p.chat ? (
             <BotonDeContacto
               icono="chatbubble-ellipses-outline"
-              nombre="Abrir el chat"
+              nombre={tx("Abrir el chat")}
               onPress={onChat}
               cargando={abriendoChat}
             />
@@ -241,26 +242,26 @@ function Persona({
         </View>
       ) : null}
       {p.tieneCuenta && !p.recibeLlamadasApp ? (
-        <Text className="text-xs text-gray-500">{`Desactivó las llamadas por el ${citofono}.`}</Text>
+        <Text className="text-xs text-gray-500">{tx`Desactivó las llamadas por el ${citofono}.`}</Text>
       ) : null}
       {p.recibeLlamadasApp && !puedeLlamarPorLaApp ? (
         <Text className="text-xs text-gray-500">
-          {`La administración no te habilitó las llamadas por el ${citofono}.`}
+          {tx`La administración no te habilitó las llamadas por el ${citofono}.`}
         </Text>
       ) : null}
       {p.tieneCuenta && !p.telefono && !p.chat && !p.recibeLlamadasApp ? (
-        <Text className="text-xs text-gray-500">No dejó teléfono ni aceptó el chat.</Text>
+        <Text className="text-xs text-gray-500">{tx("No dejó teléfono ni aceptó el chat.")}</Text>
       ) : null}
       {p.alterno ? (
         <View className="gap-2 rounded-lg bg-gray-100 px-3 py-2">
-          <Text className="text-xs font-semibold text-gray-700">Contacto alternativo</Text>
+          <Text className="text-xs font-semibold text-gray-700">{tx("Contacto alternativo")}</Text>
           {alterno ? (
             <>
               <Text className="text-base font-bold text-gray-900" selectable>
                 {alterno}
               </Text>
               <View className="flex-row flex-wrap gap-3">
-                <Copiar valor={alterno} nombre="Copiar el número alternativo" />
+                <Copiar valor={alterno} nombre={tx("Copiar el número alternativo")} />
                 {whatsappAlterno ? <WhatsApp enlace={whatsappAlterno} /> : null}
               </View>
             </>
@@ -270,7 +271,7 @@ function Persona({
               <Text className="flex-1 text-sm text-gray-700" selectable>
                 {p.alterno.correo}
               </Text>
-              <Copiar valor={p.alterno.correo} nombre="Copiar el correo alternativo" />
+              <Copiar valor={p.alterno.correo} nombre={tx("Copiar el correo alternativo")} />
             </View>
           ) : null}
         </View>
@@ -288,13 +289,13 @@ function Emergencia({ tarjeta }: { tarjeta: Extract<TarjetaDeContacto, { tipo: "
       <View className="flex-row items-start gap-2">
         <Orden orden={tarjeta.orden} />
         <View className="flex-1">
-          <Text className="text-sm font-bold text-gray-900">{e.nombre ?? "Contacto de emergencia"}</Text>
+          <Text className="text-sm font-bold text-gray-900">{e.nombre ?? tx("Contacto de emergencia")}</Text>
           <Text className="text-xs text-gray-500">{tarjeta.papel}</Text>
         </View>
       </View>
       <NumeroGrande numero={numero} />
       <View className="flex-row flex-wrap gap-3">
-        <Copiar valor={numero} nombre="Copiar el número" />
+        <Copiar valor={numero} nombre={tx("Copiar el número")} />
         {whatsapp ? <WhatsApp enlace={whatsapp} /> : null}
       </View>
     </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
 import { useUIStore } from "@/stores/ui-store";
@@ -31,7 +32,7 @@ export function useAdministradorCoadministradores() {
 
   const alFallar = (error: unknown) =>
     addToast(
-      mensajeDeError(error, "No se pudo guardar el cambio"),
+      mensajeDeError(error, tx("No se pudo guardar el cambio")),
       "error",
     );
 
@@ -58,7 +59,7 @@ export function useAdministradorCoadministradores() {
     // pulsar, y un segundo después llegaba el error.
     onSuccess: () => {
       invalidar();
-      addToast("Coadministrador actualizado", "success");
+      addToast(tx("Coadministrador actualizado"), "success");
     },
     onError: alFallar,
   });
@@ -69,7 +70,7 @@ export function useAdministradorCoadministradores() {
     onSuccess: (_resultado, { esInvitacion }) => {
       invalidar();
       addToast(
-        esInvitacion ? "Invitación revocada" : "Coadministrador dado de baja",
+        esInvitacion ? tx("Invitación revocada") : tx("Coadministrador dado de baja"),
         "success",
       );
     },

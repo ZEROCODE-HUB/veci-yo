@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -25,12 +26,12 @@ export function AmigosEnLaEstancia({
   const lista = visitas ?? [];
 
   return (
-    <Modal visible={lista.length > 0} onClose={onCerrar} title="Hay visitas en esas fechas">
+    <Modal visible={lista.length > 0} onClose={onCerrar} title={tx("Hay visitas en esas fechas")}>
       <View className="gap-3">
         <Text className="text-sm text-gray-700">
           {lista.length === 1
-            ? "Tienes una visita de amigos o familia anunciada dentro de esta reserva. Con un huésped alojado, las visitas las anuncia él."
-            : `Tienes ${lista.length} visitas de amigos o familia anunciadas dentro de esta reserva. Con un huésped alojado, las visitas las anuncia él.`}
+            ? tx("Tienes una visita de amigos o familia anunciada dentro de esta reserva. Con un huésped alojado, las visitas las anuncia él.")
+            : tx`Tienes ${lista.length} visitas de amigos o familia anunciadas dentro de esta reserva. Con un huésped alojado, las visitas las anuncia él.`}
         </Text>
         {lista.map((v) => (
           <View
@@ -56,15 +57,15 @@ export function AmigosEnLaEstancia({
                 }
               }}
             >
-              Cancelar visita
+              {tx("Cancelar visita")}
             </Button>
           </View>
         ))}
         <Button fullWidth onPress={onGuardarIgual}>
-          Guardar la reserva igual
+          {tx("Guardar la reserva igual")}
         </Button>
         <Button variant="secondary" fullWidth onPress={onCerrar}>
-          Elegir otras fechas
+          {tx("Elegir otras fechas")}
         </Button>
       </View>
     </Modal>

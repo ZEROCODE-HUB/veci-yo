@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import {
   Controller,
@@ -42,11 +43,11 @@ export function PropietarioServicioForm({
         name="nombreServicio"
         render={({ field }) => (
           <Input
-            label="Servicio *"
+            label={tx("Servicio *")}
             value={field.value || ""}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
-            placeholder="Luz, agua, internet…"
+            placeholder={tx("Luz, agua, internet…")}
             error={errors.nombreServicio?.message}
           />
         )}
@@ -56,11 +57,11 @@ export function PropietarioServicioForm({
         name="nombreEmpresa"
         render={({ field, fieldState }) => (
           <Input
-            label="Empresa (opcional)"
+            label={tx("Empresa (opcional)")}
             value={field.value || ""}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
-            placeholder="Quién presta el servicio"
+            placeholder={tx("Quién presta el servicio")}
             error={fieldState.error?.message}
           />
         )}
@@ -72,7 +73,7 @@ export function PropietarioServicioForm({
             name="numeroCliente"
             render={({ field, fieldState }) => (
               <Input
-                label="N.º de cliente (opcional)"
+                label={tx("N.º de cliente (opcional)")}
                 value={field.value || ""}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -87,7 +88,7 @@ export function PropietarioServicioForm({
             name="numeroMedidor"
             render={({ field, fieldState }) => (
               <Input
-                label="N.º de medidor (opcional)"
+                label={tx("N.º de medidor (opcional)")}
                 value={field.value || ""}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -108,12 +109,12 @@ export function PropietarioServicioForm({
             name="primerAviso"
             render={({ field }) => (
               <Input
-                label="Primer aviso (opcional)"
-                explicacion="El día del mes, del 1 al 31, en que llega el recordatorio de este servicio."
+                label={tx("Primer aviso (opcional)")}
+                explicacion={tx("El día del mes, del 1 al 31, en que llega el recordatorio de este servicio.")}
                 value={field.value || ""}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
-                placeholder="Día: 10"
+                placeholder={tx("Día: 10")}
                 soloCifras
                 error={errors.primerAviso?.message}
               />
@@ -126,12 +127,12 @@ export function PropietarioServicioForm({
             name="segundoAviso"
             render={({ field }) => (
               <Input
-                label="Segundo aviso (opcional)"
-                explicacion="Otro día del mes, del 1 al 31, para un segundo recordatorio."
+                label={tx("Segundo aviso (opcional)")}
+                explicacion={tx("Otro día del mes, del 1 al 31, para un segundo recordatorio.")}
                 value={field.value || ""}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
-                placeholder="Día: 25"
+                placeholder={tx("Día: 25")}
                 soloCifras
                 error={errors.segundoAviso?.message}
               />
@@ -141,18 +142,18 @@ export function PropietarioServicioForm({
       </View>
       {/* A quién le llega, que no se decía (hueco 12). */}
       <Text className="text-xs text-gray-500">
-        Esos días les llega un recordatorio a quienes viven en la vivienda.
+        {tx("Esos días les llega un recordatorio a quienes viven en la vivienda.")}
       </Text>
       <Controller
         control={control}
         name="correoFactura"
         render={({ field }) => (
           <Input
-            label="Correo para la factura (opcional)"
+            label={tx("Correo para la factura (opcional)")}
             value={field.value || ""}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
-            placeholder="correo@ejemplo.com"
+            placeholder={tx("correo@ejemplo.com")}
             type="email"
             error={errors.correoFactura?.message}
           />
@@ -164,7 +165,7 @@ export function PropietarioServicioForm({
         salía un número que no se puede marcar desde fuera.
       */}
       <CampoTelefono
-        label="Teléfono de atención (opcional)"
+        label={tx("Teléfono de atención (opcional)")}
         error={errors.numeroTelefono?.message ?? errors.codigoPais?.message}
         codigoPais={watch("codigoPais") ?? ""}
         onCodigoPaisChange={(codigo) =>
@@ -174,11 +175,11 @@ export function PropietarioServicioForm({
         onTelefonoChange={(numero) =>
           setValue("numeroTelefono", numero, { shouldValidate: true })
         }
-        ayuda="El de la empresa, para llamar cuando algo falla."
+        ayuda={tx("El de la empresa, para llamar cuando algo falla.")}
       />
       <View className="h-3" />
       <Button variant="primary" loading={guardando} onPress={onSubmit}>
-        Agregar servicio
+        {tx("Agregar servicio")}
       </Button>
       <View className="h-6" />
     </>

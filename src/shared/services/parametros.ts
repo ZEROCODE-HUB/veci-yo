@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Leer un parámetro de la base (18/10/2026).
  *
@@ -33,7 +34,7 @@ export function parametroTexto(mapa: MapaDeParametros, clave: string): string {
 export function parametroNumero(mapa: MapaDeParametros, clave: string): number {
   const valor = Number(crudo(mapa, clave));
   if (!Number.isFinite(valor)) {
-    throw new Error(`El parámetro "${clave}" no es un número: "${mapa[clave]}".`);
+    throw new Error(tx`El parámetro "${clave}" no es un número: "${mapa[clave]}".`);
   }
   return valor;
 }
@@ -41,7 +42,7 @@ export function parametroNumero(mapa: MapaDeParametros, clave: string): number {
 export function parametroBooleano(mapa: MapaDeParametros, clave: string): boolean {
   const valor = crudo(mapa, clave).trim().toLowerCase();
   if (valor !== "true" && valor !== "false") {
-    throw new Error(`El parámetro "${clave}" no es true/false: "${mapa[clave]}".`);
+    throw new Error(tx`El parámetro "${clave}" no es true/false: "${mapa[clave]}".`);
   }
   return valor === "true";
 }
@@ -49,7 +50,7 @@ export function parametroBooleano(mapa: MapaDeParametros, clave: string): boolea
 export function parametroLista<T = unknown>(mapa: MapaDeParametros, clave: string): T[] {
   const valor: unknown = JSON.parse(crudo(mapa, clave));
   if (!Array.isArray(valor)) {
-    throw new Error(`El parámetro "${clave}" no es una lista: "${mapa[clave]}".`);
+    throw new Error(tx`El parámetro "${clave}" no es una lista: "${mapa[clave]}".`);
   }
   return valor as T[];
 }
