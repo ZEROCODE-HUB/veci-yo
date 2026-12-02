@@ -207,7 +207,7 @@ export const HELP: Record<string, HelpModule> = {
         tx("Instrucciones y notas del anfitrión para tu llegada."),
       ],
       ejemplo:
-        'Ej.: "Casa Amorcito — Wi-Fi Veciyo_5G / Código 4829 / Instrucciones de check-in".',
+        tx("Ej.: \"Casa Amorcito — Wi-Fi Veciyo_5G / Código 4829 / Instrucciones de check-in\"."),
     },
     bloqueo: {
       titulo: tx("Mi alojamiento"),

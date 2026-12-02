@@ -26,6 +26,14 @@ const MESES_CORTOS = [
  */
 export const DIAS_INICIALES: readonly string[] = tx("D,L,M,M,J,V,S").split(",");
 
+/**
+ * Los dias abreviados, de domingo a sabado, y los meses abreviados con
+ * mayuscula. Van en una sola clave cada lista porque «Mar» es martes y marzo:
+ * suelto no se sabe cual es, y en ingles son dos palabras (Tue, Mar).
+ */
+export const DIAS_CORTOS: readonly string[] = tx("Dom,Lun,Mar,Mié,Jue,Vie,Sáb").split(",");
+export const MESES_ABREVIADOS: readonly string[] = tx("Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic").split(",");
+
 const MESES_LARGOS = [
   tx("enero"), tx("febrero"), tx("marzo"), tx("abril"), tx("mayo"), tx("junio"),
   tx("julio"), tx("agosto"), tx("septiembre"), tx("octubre"), tx("noviembre"), tx("diciembre"),

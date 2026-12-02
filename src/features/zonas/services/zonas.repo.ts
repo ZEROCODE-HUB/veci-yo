@@ -1171,7 +1171,7 @@ export async function subirImagenDeZona(
   const contentType = tipoDeArchivo(tipoRecibido);
   // Los tipos, de la lista `archivo_formatos` (29/10/2026): se dicen antes
   // de elegir (`useFormatoDeArchivo`) y se comprueban aquí.
-  await comprobarFormato("foto_zona", contentType, "La imagen");
+  await comprobarFormato("foto_zona", contentType, tx("La imagen"));
   // El tope es el de la plataforma (`archivo_tamano_maximo_mb`); aquí había
   // un 5 propio (Parametrización, 25/10/2026).
   await comprobarTamano(archivo.byteLength);

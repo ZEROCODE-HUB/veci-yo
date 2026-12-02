@@ -170,7 +170,7 @@ export function fraseDeAvance(r: ResultadoDeEncuesta): string {
     return `${total}: ${quienes} ${r.participantes}. ${estadoDelResultado(r)}`;
   }
   const cuenta = recuento(r);
-  return `${total}: ${cuenta || "sin votos"}. ${estadoDelResultado(r)}`;
+  return `${total}: ${cuenta || tx("sin votos")}. ${estadoDelResultado(r)}`;
 }
 
 export interface TramoDeBarra {

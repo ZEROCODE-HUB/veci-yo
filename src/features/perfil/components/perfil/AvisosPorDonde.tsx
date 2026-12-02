@@ -85,7 +85,7 @@ export function AvisosPorDonde() {
                 />
                 <Fila
                   etiqueta={tx("Notificación push")}
-                  nombre={`${aviso.etiqueta}: notificación push`}
+                  nombre={tx`${aviso.etiqueta}: notificación push`}
                   valor={aviso.porPush}
                   cargando={girando(aviso, "porPush")}
                   onChange={(v) => guardar({ ...aviso, porPush: v })}

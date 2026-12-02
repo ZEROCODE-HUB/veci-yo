@@ -318,7 +318,7 @@ export function InquilinoLiderHome() {
                           : theme.colors.textSecondary,
                     }}
                   >
-                    {dia}
+                    {tx(dia)}
                   </Text>
                 </Pressable>
               ))}

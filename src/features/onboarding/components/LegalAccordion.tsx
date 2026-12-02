@@ -1,4 +1,4 @@
-import { tx } from "@/shared/idioma";
+import { tr, tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -62,7 +62,7 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
               }}
             >
               <Text className="flex-1 text-base font-semibold text-gray-900">
-                {doc.titulo}
+                {tr(doc.titulo)}
               </Text>
               <Ionicons
                 name={isOpen ? "chevron-up" : "chevron-down"}
@@ -73,7 +73,7 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
             {isOpen && (
               <View className="px-4 pb-4">
                 <Text className="text-sm text-gray-900 leading-5">
-                  {doc.contenido}
+                  {tr(doc.contenido)}
                 </Text>
               </View>
             )}

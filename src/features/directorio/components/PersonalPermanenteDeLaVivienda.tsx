@@ -55,7 +55,7 @@ export function PersonalPermanenteDeLaVivienda({ unidadId }: { unidadId: string 
             <View key={p.visitaId} className="gap-0.5">
               <Text className="text-sm font-semibold text-gray-900">{p.nombre}</Text>
               <Text className="text-xs text-gray-500">
-                {`${p.profesion ?? "Oficio sin indicar"} · ${textoDeDias(p.diasTrabajo)}`}
+                {`${p.profesion ?? tx("Oficio sin indicar")} · ${textoDeDias(p.diasTrabajo)}`}
               </Text>
               <Text className="text-xs text-gray-500">{p.documento ?? tx("Sin documento")}</Text>
               <Text className="text-xs text-gray-500">

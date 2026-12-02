@@ -102,7 +102,9 @@ export function CuantosVienen({
               ? tx`${registradas} de ${previstas} personas`
               : tx`Sin número fijado · ${registradas} ${registradas === 1 ? tx("registrada") : tx("registradas")}`}
             {menores > 0
-              ? tx` · ${menores} menor${menores === 1 ? "" : "es"}`
+              ? menores === 1
+                ? tx` · ${menores} menor`
+                : tx` · ${menores} menores`
               : ""}
           </Text>
           <Pressable

@@ -134,13 +134,13 @@ function FormularioDeReserva({
   */
   const importes = [
     zonaConfig.costoReserva
-      ? `Costo de reserva: ${formatAmount(zonaConfig.costoReserva)} ${moneda}`
+      ? tx`Costo de reserva: ${formatAmount(zonaConfig.costoReserva)} ${moneda}`
       : null,
     zonaConfig.costoLimpieza
-      ? `Costo de limpieza: ${formatAmount(zonaConfig.costoLimpieza)} ${moneda}`
+      ? tx`Costo de limpieza: ${formatAmount(zonaConfig.costoLimpieza)} ${moneda}`
       : null,
     zonaConfig.montoGarantia
-      ? `Monto de garantía: ${formatAmount(zonaConfig.montoGarantia)} ${moneda}`
+      ? tx`Monto de garantía: ${formatAmount(zonaConfig.montoGarantia)} ${moneda}`
       : null,
   ].filter((texto): texto is string => !!texto);
 

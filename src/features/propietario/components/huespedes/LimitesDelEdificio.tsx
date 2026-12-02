@@ -66,13 +66,13 @@ export function LimitesDelEdificio({ limites, avisos }: Props) {
   const partes: string[] = [];
   if (limites.estanciaMinimaNoches !== null) {
     partes.push(
-      `un mínimo de ${limites.estanciaMinimaNoches} ${
+      tx`un mínimo de ${limites.estanciaMinimaNoches} ${
         limites.estanciaMinimaNoches === 1 ? "noche" : "noches"
       }`,
     );
   }
   if (limites.capacidadMaxima !== null) {
-    partes.push(`un aforo máximo de ${limites.capacidadMaxima} huéspedes`);
+    partes.push(tx`un aforo máximo de ${limites.capacidadMaxima} huéspedes`);
   }
 
   return (

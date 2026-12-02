@@ -148,7 +148,7 @@ export function ZonaReservarScreen() {
               icono="people-outline"
               etiqueta={tx("Personas")}
               valor={
-                successReservation?.personas === 1 ? "Solo tú" : `${successReservation?.personas ?? 1} personas, contigo`
+                successReservation?.personas === 1 ? tx("Solo tú") : `${successReservation?.personas ?? 1} personas, contigo`
               }
             />
             <Text className="text-xs text-gray-400">{tx("N° de reserva:")}{" "}{successReservation?.reservaNum}</Text>

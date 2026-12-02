@@ -62,13 +62,13 @@ export function DatosDelEnvio({ control, errors, categorias }: Props) {
         )}
       />
 
-      <EmpresaDeMensajeria control={control} campoLibre={texto("logistica", "Escribe la empresa")} />
-      {texto("nombre", "Nombre de quien lo recibe", { label: tx("Destinatario (opcional)") })}
+      <EmpresaDeMensajeria control={control} campoLibre={texto("logistica", tx("Escribe la empresa"))} />
+      {texto("nombre", tx("Nombre de quien lo recibe"), { label: tx("Destinatario (opcional)") })}
 
       {texto("ci", "Número de documento", {
         label: tx("Identificación del destinatario (opcional)"),
       })}
-      {texto("instrucciones", "Ej.: frágil, entregar en mano", {
+      {texto("instrucciones", tx("Ej.: frágil, entregar en mano"), {
         label: tx("Instrucciones adicionales (opcional)"),
         multiline: true,
         showEditIcon: true,

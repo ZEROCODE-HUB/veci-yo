@@ -185,7 +185,7 @@ export function ConfirmarIdentidad({
       // Cuántas cifras y palabras casaron, sin datos de la persona (225).
       anotarEnLaBase(
         "rastro",
-        tx("escaneo: no coincide"),
+        "escaneo: no coincide",
         `${diagnosticoDeLaComparacion(texto, ficha)}${mrz ? "; con MRZ" : ""}`,
       );
       setMotivoDelFallo(

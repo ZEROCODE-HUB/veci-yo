@@ -32,7 +32,7 @@ export function AlojamientoInfoChips({
         icon="👥"
         label={tx("Huéspedes")}
         // Sin capacidad puesta se dice, igual que en el formulario del anfitrión.
-        value={config.maxHuespedes ? `Hasta ${config.maxHuespedes}` : "Sin fijar"}
+        value={config.maxHuespedes ? `Hasta ${config.maxHuespedes}` : tx("Sin fijar")}
       />
       <AlojamientoInfoChip icon="🏷️" label={tx("Tipología")} value={tipologia?.nombre} />
       <AlojamientoInfoChip
@@ -44,7 +44,7 @@ export function AlojamientoInfoChips({
         <AlojamientoInfoChip
           icon="👶"
           label={tx("Niños")}
-          value={config.aptoNinos ? "Apto" : "No apto"}
+          value={config.aptoNinos ? "Apto" : tx("No apto")}
         />
       )}
       <AlojamientoInfoChip

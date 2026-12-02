@@ -354,7 +354,7 @@ export function GestionZonaForm({
                 */
                 helperText={`${IMAGEN_ZONA.extensiones}${topeMb ? `, hasta ${topeMb} MB` : ""}.${
                   !isNew && defaultSource
-                    ? " Si no subes ninguna, se usa la del tipo de zona."
+                    ? tx(" Si no subes ninguna, se usa la del tipo de zona.")
                     : ""
                 }`}
                 tiposAceptados={IMAGEN_ZONA.tiposMime}

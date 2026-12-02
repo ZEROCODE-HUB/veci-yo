@@ -14,8 +14,8 @@ import {
 
 /** Cómo se llama cada día en la pastilla: hoy, mañana, y luego su fecha. */
 function nombreDelDia(dia: DiaDeAnfitrion): string {
-  if (dia === 0) return "Hoy";
-  if (dia === 1) return "Mañana";
+  if (dia === 0) return tx("Hoy");
+  if (dia === 1) return tx("Mañana");
   const fecha = ahora();
   fecha.setDate(fecha.getDate() + dia);
   return formatDateShortMonth(fecha);

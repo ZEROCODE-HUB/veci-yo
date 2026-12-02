@@ -3,23 +3,10 @@ import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { ahora, DIAS_INICIALES } from "@/shared/utils";
+import { ahora, DIAS_INICIALES, MESES_ABREVIADOS } from "@/shared/utils";
 
 const DAYS = DIAS_INICIALES;
-const MONTHS = [
-  "Ene",
-  "Feb",
-  "Mar",
-  "Abr",
-  "May",
-  "Jun",
-  "Jul",
-  "Ago",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dic",
-];
+const MONTHS = MESES_ABREVIADOS;
 
 interface CalendarProps {
   /**

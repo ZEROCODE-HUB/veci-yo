@@ -22,6 +22,8 @@ const ESPANOL = /[áéíóúñ¿¡«]|(^|[\s(])(de|del|la|el|los|las|no|se|para|
 function poner(k, minimo = 6) {
   const t = k.trim();
   if (letras(t) < minimo || !ESPANOL.test(t)) return;
+  // Las listas de letras de un `translate()` no son textos.
+  if (!/[a-z]/i.test(t)) return;
   if (/^(select|insert|update|delete|with|begin|create|alter)\b/i.test(t) || /^https?:/.test(t)) return;
   claves.add(t);
 }

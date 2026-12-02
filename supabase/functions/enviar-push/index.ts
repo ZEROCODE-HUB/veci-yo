@@ -21,6 +21,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { CORS, responderPreflight } from "../_compartido/cors.ts";
 import { parametro } from "../_compartido/parametros.ts";
 import { armarPush, leerRespuestaOneSignal, URL_ONESIGNAL } from "../_compartido/onesignal.ts";
+import { traducir } from "../_compartido/idioma/index.ts";
 
 const json = (cuerpo: unknown, status: number) =>
   new Response(JSON.stringify(cuerpo), {
@@ -92,6 +93,10 @@ Deno.serve(async (req: Request) => {
     return json({ enviado: false, motivo: detalle }, 200);
   }
 
+  // En el idioma de quien lo recibe (01/12/2026). Hoy todos están en español.
+  const { data: perfil } = await admin.from("perfil").select("idioma").eq("id", aviso.usuario_id).maybeSingle();
+  const idioma = perfil?.idioma ?? "es";
+
   let resultado;
   try {
     const respuesta = await fetch(URL_ONESIGNAL, {
@@ -103,8 +108,8 @@ Deno.serve(async (req: Request) => {
             id: aviso.id,
             usuarioId: aviso.usuario_id,
             tipo: aviso.tipo,
-            titulo: aviso.titulo,
-            mensaje: aviso.mensaje,
+            titulo: traducir(aviso.titulo, idioma),
+            mensaje: traducir(aviso.mensaje, idioma),
             entidadTipo: aviso.entidad_tipo,
             entidadId: aviso.entidad_id,
           },

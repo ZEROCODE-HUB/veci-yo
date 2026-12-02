@@ -19,7 +19,7 @@ interface Props {
 /** «Mínimo 3 noches · máximo 10», o nada si no hay ningún límite. */
 export function limitesDeNoches(min = 1, max: number | null = null): string {
   const partes: string[] = [];
-  if (min > 1) partes.push(`mínimo ${min} noches`);
+  if (min > 1) partes.push(tx`mínimo ${min} noches`);
   if (max != null) partes.push(`máximo ${max} ${max === 1 ? "noche" : "noches"}`);
   const texto = partes.join(" · ");
   return texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : "";

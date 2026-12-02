@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { correoPorConfirmar, olvidarCorreoPorConfirmar } from "@/shared/services/correoPorConfirmar";
 import { CodigoDeConfirmacion } from "../components/registro/CodigoDeConfirmacion";
-import { ElegirIdioma } from "@/shared/components/ElegirIdioma";
 import { ScreenLayout } from "@/shared/layouts";
 import { OnboardingHeader } from "@/features/onboarding/components";
 import {
@@ -55,7 +54,6 @@ export function LoginScreen() {
           onRecuperar={() => recuperacion.setVisible(true)}
           correoInicial={correoInicial}
         />
-        <ElegirIdioma />
         {/* Para saber con qué versión se entra antes de abrir sesión (22/10/2026). */}
         <Text className="text-center text-xs text-gray-400">
           {tx`Versión ${VERSION}${ACTUALIZACION ? tx` · actualización ${ACTUALIZACION}` : ""}`}

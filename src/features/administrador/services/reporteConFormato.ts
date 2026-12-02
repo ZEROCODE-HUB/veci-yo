@@ -64,7 +64,7 @@ export function lineaDeContexto(c: CabeceraDeReporte): string {
     c.desde && c.hasta
       ? tx`Del ${valorDeCelda(c.desde)} al ${valorDeCelda(c.hasta)}`
       : tx("Todo el historial");
-  const partes = [periodo, c.condominio, `Generado el ${formatDateTime(c.generadoEn)}`];
+  const partes = [periodo, c.condominio, tx`Generado el ${formatDateTime(c.generadoEn)}`];
   return partes.filter(Boolean).join(" · ");
 }
 

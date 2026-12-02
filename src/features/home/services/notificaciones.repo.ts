@@ -1,4 +1,4 @@
-import { tx } from "@/shared/idioma";
+import { tr, tx } from "@/shared/idioma";
 import type { Audiencia } from "@/shared/utils/audienciaPorRol";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, desdeLaBase, formatDate, formatTime, haciaLaBase } from "@/shared/utils";
@@ -103,8 +103,8 @@ export async function obtenerNotificaciones(): Promise<Notificacion[]> {
       ...origen.get(fila.id),
       id: fila.id,
       emoji: EMOJI[fila.tipo] ?? "🔔",
-      titulo: fila.titulo,
-      mensaje: fila.mensaje,
+      titulo: tr(fila.titulo),
+      mensaje: tr(fila.mensaje),
       hora: formatTime(creada),
       fecha: etiquetaFecha(creada),
       leida: fila.leida_en !== null,
@@ -145,8 +145,8 @@ export async function obtenerAvisosDeEstancia(cuantos = 5): Promise<Notificacion
     return {
       id: fila.id,
       emoji: EMOJI[fila.tipo] ?? "🔔",
-      titulo: fila.titulo,
-      mensaje: fila.mensaje,
+      titulo: tr(fila.titulo),
+      mensaje: tr(fila.mensaje),
       hora: formatTime(creada),
       fecha: etiquetaFecha(creada),
       leida: fila.leida_en !== null,

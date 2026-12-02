@@ -1,5 +1,13 @@
 [
   {
+    "fecha": "2026-12-01",
+    "puntos": [
+      "Renta corta: la suscripción trae un cupo de TRA y otro de SIRE cada mes. En Visitas › Huéspedes se ve cuántos quedan y se pueden comprar extra, que no vencen y se usan solo cuando se acaba el cupo del mes.",
+      "Verificaciones de antecedentes: ahora también son un cupo del mes (se renueva el día 1). Las extra no vencen y se usan cuando se acaba el cupo; el botón para comprarlas está siempre a la vista y pide confirmar.",
+      "Una verificación que falló en el proveedor ya no descuenta del cupo."
+    ]
+  },
+  {
     "fecha": "2026-11-26",
     "puntos": [
       "Huéspedes y residentes: ya no sale el aviso rojo «No se pudieron cargar los datos: Esa vivienda no es tuya» al abrir Visitas.",

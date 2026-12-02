@@ -54,9 +54,12 @@ export function PlataformaPaisesScreen() {
               <View className="flex-1">
                 <Text className="text-sm font-semibold text-gray-900">{p.nombre}</Text>
                 <Text className="text-xs text-gray-500">
-                  {tx`${estado} · ${documentos} documento${documentos === 1 ? "" : "s"}${
-                    p.edificios > 0 ? ` · ${p.edificios} edificio${p.edificios === 1 ? "" : "s"}` : ""
-                  }`}
+                  {estado}
+                  {" · "}
+                  {documentos === 1 ? tx`${documentos} documento` : tx`${documentos} documentos`}
+                  {p.edificios > 0
+                    ? ` · ${p.edificios === 1 ? tx`${p.edificios} edificio` : tx`${p.edificios} edificios`}`
+                    : ""}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={16} color={theme.colors.textMuted} />

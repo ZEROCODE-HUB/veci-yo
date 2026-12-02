@@ -244,7 +244,7 @@ export function advertencias(
     configurado.estanciaMinima < limites.estanciaMinimaNoches
   ) {
     avisos.push(
-      `El edificio pide un mínimo de ${limites.estanciaMinimaNoches} ${
+      tx`El edificio pide un mínimo de ${limites.estanciaMinimaNoches} ${
         limites.estanciaMinimaNoches === 1 ? "noche" : "noches"
       } y estás configurando ${configurado.estanciaMinima}.`,
     );
@@ -255,7 +255,7 @@ export function advertencias(
     configurado.capacidad > limites.capacidadMaxima
   ) {
     avisos.push(
-      `El aforo máximo del edificio es de ${limites.capacidadMaxima} personas y estás configurando ${configurado.capacidad}.`,
+      tx`El aforo máximo del edificio es de ${limites.capacidadMaxima} personas y estás configurando ${configurado.capacidad}.`,
     );
   }
 

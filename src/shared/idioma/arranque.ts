@@ -4,8 +4,8 @@
  */
 import { ponerIdioma } from ".";
 import { catalogoDe } from "./catalogos";
-import { elegirIdioma, idiomaDelTelefono } from "./elegir";
+import { elegirIdioma } from "./elegir";
 import { idiomaGuardado } from "./guardado";
 
-const codigo = elegirIdioma(idiomaGuardado(), idiomaDelTelefono());
+const codigo = elegirIdioma(idiomaGuardado());
 ponerIdioma(codigo, catalogoDe(codigo));

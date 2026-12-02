@@ -1,4 +1,4 @@
-import { IDIOMAS, tx } from "@/shared/idioma";
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useLayoutEffect } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -13,7 +13,6 @@ import {
   Toggle,
   juntarCargas,
 } from "@/shared/components";
-import { ElegirIdioma } from "@/shared/components/ElegirIdioma";
 import { useConfiguracion } from "../hooks/useConfiguracion";
 import { useAlias } from "../hooks/useAlias";
 import {
@@ -85,14 +84,6 @@ export function ConfiguracionScreen() {
     <View className="flex-1 bg-gray-50">
       <DesplazableConTeclado className="flex-1" contentContainerClassName="p-4 gap-4">
         {esGuardia && <TurnoActual />}
-
-        {IDIOMAS.length > 1 ? (<View
-          className="rounded-2xl p-4 gap-3"
-          style={{ backgroundColor: theme.colors.bgCard, boxShadow: theme.shadows.card }}
-        >
-          <Text className="text-base font-bold text-gray-900 text-center">{tx("Idioma")}</Text>
-          <ElegirIdioma />
-        </View>) : null}
 
         {/* Información Personal — solo lectura */}
         <View

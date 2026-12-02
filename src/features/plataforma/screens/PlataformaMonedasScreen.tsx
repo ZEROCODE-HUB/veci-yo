@@ -48,7 +48,7 @@ export function PlataformaMonedasScreen() {
               </Text>
             </View>
             <Text className="mt-0.5 text-xs text-gray-500">
-              {`${m.decimales === 0 ? "Sin decimales" : `${m.decimales} decimales`}${m.enUso ? ` · ${m.enUso}` : ""}`}
+              {`${m.decimales === 0 ? tx("Sin decimales") : tx`${m.decimales} decimales`}${m.enUso ? ` · ${m.enUso}` : ""}`}
             </Text>
           </Pressable>
         ))}

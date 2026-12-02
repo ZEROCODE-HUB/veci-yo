@@ -96,7 +96,7 @@ export function useHuespedesTemporales() {
         const partes = [
           resultado.nuevas > 0 ? `${resultado.nuevas} reserva(s) nueva(s)` : null,
           resultado.actualizadas > 0
-            ? `${resultado.actualizadas} con fechas corregidas`
+            ? tx`${resultado.actualizadas} con fechas corregidas`
             : null,
         ].filter(Boolean);
         addToast(partes.join(" y "), "success");

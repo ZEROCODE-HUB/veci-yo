@@ -25,7 +25,7 @@ const fecha = (valor: string) =>
 export function mensajeDePreregistro(d: DatosDelMensaje & { enlace: string }): string {
   const saludo = d.nombre?.trim() ? `Hola, ${d.nombre.trim()}.` : "Hola.";
   const donde = [
-    d.vivienda ? `en el alojamiento ${d.vivienda}` : "",
+    d.vivienda ? tx`en el alojamiento ${d.vivienda}` : "",
     d.torre ? `torre ${d.torre}` : "",
     d.condominio ? `de ${d.condominio}` : "",
     d.ciudad ? `en ${d.ciudad}` : "",

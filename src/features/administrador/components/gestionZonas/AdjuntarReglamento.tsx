@@ -44,7 +44,7 @@ export function AdjuntarReglamento({ nombreGuardado, elegido, onCambiar }: Adjun
       <Text className="text-sm font-semibold text-gray-900">{tx("Documento del reglamento (opcional)")}</Text>
       <Text className="text-xs leading-4 text-gray-500">
         {nombre
-          ? `${nombre}${elegido ? " · se sube al guardar" : ""}`
+          ? `${nombre}${elegido ? tx(" · se sube al guardar") : ""}`
           : tx`Sin documento. Puedes adjuntar un ${tipos.extensiones}.`}
       </Text>
       <View className="flex-row flex-wrap gap-2">

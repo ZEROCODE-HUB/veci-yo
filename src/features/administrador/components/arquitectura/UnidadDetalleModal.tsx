@@ -102,7 +102,7 @@ export function UnidadDetalleModal({
             etiqueta={tx("Tipología")}
             valor={
               tipologia
-                ? `${tipologia.nombre} · ${tipologia.habitaciones} hab. · ${tipologia.banos} baños · ${tipologia.metrosCuadrados} m²`
+                ? tx`${tipologia.nombre} · ${tipologia.habitaciones} hab. · ${tipologia.banos} baños · ${tipologia.metrosCuadrados} m²`
                 : "Sin tipología"
             }
           />
@@ -158,7 +158,7 @@ export function UnidadDetalleModal({
               <Dato
                 key={p.membresiaId}
                 etiqueta={PAPEL_EN_LA_VIVIENDA[p.rol] ?? p.rol}
-                valor={p.tieneCuenta ? p.nombre : `${p.nombre} · Sin app`}
+                valor={p.tieneCuenta ? p.nombre : tx`${p.nombre} · Sin app`}
               />
             ))}
           </Seccion>

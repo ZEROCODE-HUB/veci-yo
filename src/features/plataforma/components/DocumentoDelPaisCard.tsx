@@ -87,12 +87,12 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
           })
         }
         disabled={!esDueno || guardando}
-        nombre={`Se pide ${d.etiqueta}`}
+        nombre={tx`Se pide ${d.etiqueta}`}
       />
       <Text className="text-xs text-gray-500">
-        {`${d.activo ? `Para ${aQuien || "nadie"}` : "No se pide"} · ${numero}${
-          d.dosCaras ? " · dos caras" : " · una cara"
-        }${d.pideFechaExpedicion ? " · pide fecha de expedición" : ""}`}
+        {`${d.activo ? tx`Para ${aQuien || tx("nadie")}` : tx("No se pide")} · ${numero}${
+          d.dosCaras ? tx(" · dos caras") : tx(" · una cara")
+        }${d.pideFechaExpedicion ? tx(" · pide fecha de expedición") : ""}`}
       </Text>
 
       {porConfirmar ? (

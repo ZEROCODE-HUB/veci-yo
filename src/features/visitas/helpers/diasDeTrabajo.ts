@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { DIAS_CORTOS } from "@/shared/utils/date.util";
 /**
  * Los días de la semana en que viene un profesional permanente.
  *
@@ -11,14 +12,14 @@ import { tx } from "@/shared/idioma";
 
 /** En el orden en que se leen en una semana laboral: de lunes a domingo. */
 export const DIAS_DE_LA_SEMANA = [
-  { valor: 1, letra: "L", corto: "Lun", nombre: "lunes" },
-  { valor: 2, letra: "M", corto: "Mar", nombre: "martes" },
-  { valor: 3, letra: "X", corto: "Mié", nombre: "miércoles" },
-  { valor: 4, letra: "J", corto: "Jue", nombre: "jueves" },
-  { valor: 5, letra: "V", corto: "Vie", nombre: "viernes" },
-  { valor: 6, letra: "S", corto: "Sáb", nombre: "sábado" },
-  { valor: 0, letra: "D", corto: "Dom", nombre: "domingo" },
-] as const;
+  { valor: 1, letra: "L", corto: DIAS_CORTOS[1], nombre: "lunes" },
+  { valor: 2, letra: "M", corto: DIAS_CORTOS[2], nombre: "martes" },
+  { valor: 3, letra: "X", corto: DIAS_CORTOS[3], nombre: "miércoles" },
+  { valor: 4, letra: "J", corto: DIAS_CORTOS[4], nombre: "jueves" },
+  { valor: 5, letra: "V", corto: DIAS_CORTOS[5], nombre: "viernes" },
+  { valor: 6, letra: "S", corto: DIAS_CORTOS[6], nombre: "sábado" },
+  { valor: 0, letra: "D", corto: DIAS_CORTOS[0], nombre: "domingo" },
+];
 
 /** «Lun a Vie», «Lun, Mié y Vie», «Todos los días» o que no hay ninguno. */
 export function textoDeDias(dias?: number[] | null): string {
@@ -36,13 +37,13 @@ export function textoDeDias(dias?: number[] | null): string {
     (posicion, i) => i === 0 || posicion === posiciones[i - 1] + 1,
   );
   if (seguidos && elegidos.length >= 3) {
-    return `${elegidos[0].corto} a ${elegidos[elegidos.length - 1].corto}`;
+    return tx`${elegidos[0].corto} a ${elegidos[elegidos.length - 1].corto}`;
   }
 
   const cortos = elegidos.map((dia) => dia.corto);
   return cortos.length === 1
     ? cortos[0]
-    : `${cortos.slice(0, -1).join(", ")} y ${cortos[cortos.length - 1]}`;
+    : tx`${cortos.slice(0, -1).join(", ")} y ${cortos[cortos.length - 1]}`;
 }
 
 /**

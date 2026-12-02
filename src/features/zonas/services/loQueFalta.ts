@@ -24,9 +24,9 @@ export interface EstadoDelFormulario {
 
 export function loQueFalta(estado: EstadoDelFormulario): string[] {
   const falta: string[] = [];
-  if (!estado.hora) falta.push("elegir una hora");
-  if (estado.pideNumero && !estado.numero) falta.push("elegir el número");
-  if (!estado.aceptaReglamento) falta.push("aceptar el reglamento");
+  if (!estado.hora) falta.push(tx("elegir una hora"));
+  if (estado.pideNumero && !estado.numero) falta.push(tx("elegir el número"));
+  if (!estado.aceptaReglamento) falta.push(tx("aceptar el reglamento"));
   return falta;
 }
 

@@ -63,7 +63,7 @@ export function useLlamadaDesdeFuera(
         .rpc("apuntar_dispositivo_voip", { p_token: token, p_entorno: __DEV__ ? "desarrollo" : "produccion" })
         .then(({ error }) => {
           // Sin el token el iPhone recibe la llamada como aviso: no es para cortar nada.
-          if (error) console.warn("No se pudo guardar el token de llamadas", error.message);
+          if (error) console.warn(tx("No se pudo guardar el token de llamadas"), error.message);
         });
     };
     const atender = (e: EventoNativo) => {

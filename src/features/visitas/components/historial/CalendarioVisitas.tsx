@@ -8,7 +8,7 @@ import {
   fechaComparable,
 } from "../../helpers/visitas.helpers";
 import { Ionicons } from "@expo/vector-icons";
-import { ahora, formatDateIso, formatMonthYear } from "@/shared/utils";
+import { ahora, DIAS_CORTOS, formatDateIso, formatMonthYear } from "@/shared/utils";
 
 interface CalendarioVisitasProps {
   items: VisitaItem[];
@@ -32,7 +32,7 @@ export function CalendarioVisitas({ items, onSelect }: CalendarioVisitasProps) {
   const monthIndex = month.getMonth();
   const firstDay = new Date(year, monthIndex, 1).getDay();
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-  const weekDays = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const weekDays = DIAS_CORTOS;
   const monthLabel = formatMonthYear(month);
 
   const cambiarMes = (delta: number) => {

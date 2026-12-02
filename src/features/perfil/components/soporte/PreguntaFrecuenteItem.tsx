@@ -1,4 +1,4 @@
-import { tx } from "@/shared/idioma";
+import { tr, tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
 import type { PreguntaFrecuente } from "../../services";
@@ -33,7 +33,7 @@ export function PreguntaFrecuenteItem({
         className="flex-row items-center justify-between gap-2.5 py-3.5 px-4"
       >
         <Text className="flex-1 text-base font-medium text-gray-900">
-          · {item.pregunta}
+          · {tr(item.pregunta)}
         </Text>
         <Text
           style={{
@@ -48,7 +48,7 @@ export function PreguntaFrecuenteItem({
       {open && (
         <View className="px-4 pb-4">
           <Text className="text-sm text-gray-500" style={{ lineHeight: 22 }}>
-            {item.respuesta}
+            {tr(item.respuesta)}
           </Text>
           {onEdit ? (
             <Pressable onPress={onEdit} accessibilityRole="button" className="mt-3">
