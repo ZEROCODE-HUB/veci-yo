@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Las cuentas de la arquitectura que se pueden hacer sin la base (16/11/2026):
  * qué departamentos salen de una torre, qué códigos llevan los
@@ -55,13 +56,13 @@ export function planDeTorre(
   const fin = Number(hasta);
   const cuantos = Number(porPiso);
   if (vacio(desde) || vacio(hasta) || vacio(porPiso)) {
-    return { viviendas: [], motivo: "Completa los tres datos: desde qué piso, hasta qué piso y cuántos por piso." };
+    return { viviendas: [], motivo: tx("Completa los tres datos: desde qué piso, hasta qué piso y cuántos por piso.") };
   }
   if (![inicio, fin, cuantos].every(Number.isInteger) || inicio < 1 || cuantos < 1) {
-    return { viviendas: [], motivo: "Los pisos y la cantidad van con números enteros, desde 1." };
+    return { viviendas: [], motivo: tx("Los pisos y la cantidad van con números enteros, desde 1.") };
   }
   if (fin < inicio) {
-    return { viviendas: [], motivo: "El último piso no puede ser menor que el primero." };
+    return { viviendas: [], motivo: tx("El último piso no puede ser menor que el primero.") };
   }
   const maximoPorPiso = Math.min(numeracion === "letra" ? LETRAS.length : 99, topePorPiso);
   if (cuantos > maximoPorPiso) {
@@ -69,15 +70,15 @@ export function planDeTorre(
       viviendas: [],
       motivo:
         maximoPorPiso === topePorPiso
-          ? `Caben ${topePorPiso} departamentos por piso como mucho.`
-          : `Con letras caben ${LETRAS.length} por piso (de la A a la Z).`,
+          ? tx`Caben ${topePorPiso} departamentos por piso como mucho.`
+          : tx`Con letras caben ${LETRAS.length} por piso (de la A a la Z).`,
     };
   }
   const total = (fin - inicio + 1) * cuantos;
   if (total > tope) {
     return {
       viviendas: [],
-      motivo: `Son demasiados departamentos de una vez (${total}; máximo ${tope}). Revisa los pisos.`,
+      motivo: tx`Son demasiados departamentos de una vez (${total}; máximo ${tope}). Revisa los pisos.`,
     };
   }
 
@@ -112,7 +113,7 @@ export function resumenDeTorre(viviendas: ViviendaPlaneada[]): string {
   const deLosPisos =
     pisos.length === 1 ? `piso ${pisos[0]}` : `pisos ${pisos[0]} a ${pisos[pisos.length - 1]}`;
   const palabra = viviendas.length === 1 ? "departamento" : "departamentos";
-  return `Se crearán ${viviendas.length} ${palabra}: ${deLosPisos}, ${cuantos} por piso (${tramos.join(", ")})`;
+  return tx`Se crearán ${viviendas.length} ${palabra}: ${deLosPisos}, ${cuantos} por piso (${tramos.join(", ")})`;
 }
 
 // ---------------------------------------------------------------------------
@@ -213,7 +214,7 @@ export function resumenDeEstacionamientos(plan: NivelPlaneado[]): string {
     [n.codigosPrivados, n.codigosVisita].filter((c) => c.length).map(rango),
   );
   const palabra = total === 1 ? "estacionamiento" : "estacionamientos";
-  return `Se crearán ${total} ${palabra}: ${tramos.join(", ")}`;
+  return tx`Se crearán ${total} ${palabra}: ${tramos.join(", ")}`;
 }
 
 /**
@@ -228,7 +229,7 @@ export function nivelesSugeridos(
   const n = Number.isInteger(sotanos) && sotanos > 0 ? Math.min(sotanos, 20) : 0;
   const todos = [
     ...Array.from({ length: n }, (_, i) => ({
-      nombre: `Sótano ${i + 1}`,
+      nombre: tx`Sótano ${i + 1}`,
       nomenclatura: `S${i + 1}`,
       orden: i + 1,
     })),

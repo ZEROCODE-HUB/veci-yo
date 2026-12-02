@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { VisitaItem } from "@/shared/types";
 import { toComparableDate } from "./visitas.helpers";
 
@@ -12,9 +13,9 @@ export type FilaDePorteria =
   todos los que vienen después de hoy.
 */
 function tituloDelGrupo(grupo: GrupoDePorteria, diasALaVista: number): string {
-  if (grupo === "hoy") return "Hoy";
-  if (grupo === "dentro") return "Dentro";
-  return diasALaVista === 2 ? "Mañana" : "Próximos días";
+  if (grupo === "hoy") return tx("Hoy");
+  if (grupo === "dentro") return tx("Dentro");
+  return diasALaVista === 2 ? tx("Mañana") : tx("Próximos días");
 }
 
 /** `yyyy-MM-dd` más `dias` días, en `yyyy-MM-dd`. */

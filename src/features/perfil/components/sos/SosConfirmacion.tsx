@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import { Button } from "@/shared/components";
@@ -39,21 +40,20 @@ export function SosConfirmacion({ onConfirmar, onCancelar }: Props) {
           className="text-lg font-extrabold text-center text-gray-900"
           style={{ lineHeight: 24 }}
         >
-          ¿Activar la alarma de emergencia?
+          {tx("¿Activar la alarma de emergencia?")}
         </Text>
         <Text className="text-base text-center text-gray-600">
-          Sonará en el teléfono de todos los guardias de turno con tu nombre y
-          tu departamento.
+          {tx("Sonará en el teléfono de todos los guardias de turno con tu nombre y tu departamento.")}
         </Text>
       </View>
 
       <IlustracionSos />
 
       <Button variant="danger" onPress={onConfirmar}>
-        🚨 Sí, pedir auxilio ahora
+        {tx("🚨 Sí, pedir auxilio ahora")}
       </Button>
       <Button variant="secondary" onPress={onCancelar}>
-        Volver sin avisar
+        {tx("Volver sin avisar")}
       </Button>
     </View>
   );

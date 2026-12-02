@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Text, View } from "react-native";
@@ -50,14 +51,14 @@ export function CalendarioDePlataforma({
         )}
       </View>
       <Text className="text-sm font-medium" style={{ color: theme.colors.textSecondary }}>
-        {`Enlace de iCal de ${nombre}`}
+        {tx`Enlace de iCal de ${nombre}`}
       </Text>
       <Input value={valor} onChangeText={onCambiar} placeholder={ejemplo} />
       {estado ? (
         <Text className="text-xs text-gray-500">
           {estado.sincronizadoEn
-            ? `Última lectura: ${estado.sincronizadoEn}`
-            : "Todavía no se ha leído ninguna vez."}
+            ? tx`Última lectura: ${estado.sincronizadoEn}`
+            : tx("Todavía no se ha leído ninguna vez.")}
         </Text>
       ) : null}
       {estado?.error ? (

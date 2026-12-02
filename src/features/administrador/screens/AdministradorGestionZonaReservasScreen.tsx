@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View } from "react-native";
 import { PageHeader } from "@/shared/layouts";
 import { useZonas } from "@/features/zonas/hooks";
@@ -11,7 +12,7 @@ export function AdministradorGestionZonaReservasScreen() {
   const zona = gestionZonas[id];
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title={`Reservas - ${zona?.nombre || id}`} onBack={() => navigation.goBack()} />
+      <PageHeader title={tx`Reservas - ${zona?.nombre || id}`} onBack={() => navigation.goBack()} />
       <GestionZonaReservasView
         id={id}
         onCreate={(depto) =>

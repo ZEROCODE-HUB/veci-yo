@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { z } from "zod";
@@ -52,35 +53,35 @@ export function ContactoForm({
   return (
     <View className="gap-3">
       <Input
-        label={esEquipo ? "Nombre completo *" : "Nombre de la empresa *"}
+        label={esEquipo ? tx("Nombre completo *") : tx("Nombre de la empresa *")}
         value={nombre}
         onChangeText={setNombre}
-        placeholder={esEquipo ? "Nombre completo" : "Ej: Seguridad Total S.A."}
-        error={intento && faltaNombre ? (esEquipo ? "Escribe el nombre" : "Escribe el nombre de la empresa") : ""}
+        placeholder={esEquipo ? tx("Nombre completo") : tx("Ej: Seguridad Total S.A.")}
+        error={intento && faltaNombre ? (esEquipo ? tx("Escribe el nombre") : tx("Escribe el nombre de la empresa")) : ""}
       />
       {esEquipo ? (
         <Select
-          label="Cargo (opcional)"
+          label={tx("Cargo (opcional)")}
           value={cargo || null}
           options={opcionesDeCargo}
           onChange={(v) => setCargo(String(v))}
-          placeholder="Seleccionar cargo"
+          placeholder={tx("Seleccionar cargo")}
         />
       ) : null}
       <CampoTelefono
-        label="Teléfono (opcional)"
+        label={tx("Teléfono (opcional)")}
         codigoPais={codigoPais}
         onCodigoPaisChange={setCodigoPais}
         telefono={telefono}
         onTelefonoChange={setTelefono}
       />
       <Input
-        label="Correo (opcional)"
+        label={tx("Correo (opcional)")}
         value={correo}
         onChangeText={setCorreo}
-        placeholder={esEquipo ? "correo@ejemplo.com" : "correo@empresa.com"}
+        placeholder={esEquipo ? tx("correo@ejemplo.com") : tx("correo@empresa.com")}
         type="email"
-        error={correoMalo ? "Escribe un correo válido, como nombre@dominio.com" : ""}
+        error={correoMalo ? tx("Escribe un correo válido, como nombre@dominio.com") : ""}
       />
       <View className="flex-row gap-2">
         <View className="flex-1">
@@ -103,11 +104,11 @@ export function ContactoForm({
               });
             }}
           >
-            {guardando ? "Guardando…" : "Guardar"}
+            {guardando ? tx("Guardando…") : tx("Guardar")}
           </Button>
         </View>
         <Button variant="secondary" onPress={onCancelar}>
-          Cancelar
+          {tx("Cancelar")}
         </Button>
       </View>
     </View>

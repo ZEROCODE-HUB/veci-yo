@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -68,18 +69,18 @@ export function ModalesConfiguracion({
 <Modal
   visible={showAgregarVehiculo}
   onClose={() => setShowAgregarVehiculo(false)}
-  title="Agregar vehículo"
+  title={tx("Agregar vehículo")}
 >
   <View className="flex-col gap-4">
     <Input
-      label="Placa del vehículo *"
+      label={tx("Placa del vehículo *")}
       value={formVehiculo.placa}
       onChangeText={(v) => setFormVehiculo((p) => ({ ...p, placa: v }))}
-      placeholder="Ej: ABC-1234"
+      placeholder={tx("Ej: ABC-1234")}
       error={erroresVehiculo?.placa}
     />
     <Select
-      label="Tipo de vehículo *"
+      label={tx("Tipo de vehículo *")}
       value={formVehiculo.tipo}
       options={tiposDeVehiculo}
       error={erroresVehiculo?.tipo}
@@ -95,8 +96,7 @@ export function ModalesConfiguracion({
         className="text-xs"
         style={{ color: theme.colors.secondary, lineHeight: 18 }}
       >
-        Puedes registrar hasta {maxEstacionamientos} vehículo(s). Ya
-        tienes {cantidadVehiculos} registrado(s).
+        {tx`Puedes registrar hasta ${maxEstacionamientos} vehículo(s). Ya tienes ${cantidadVehiculos} registrado(s).`}
       </Text>
     </View>
     <Button
@@ -104,10 +104,10 @@ export function ModalesConfiguracion({
       onPress={handleAgregarVehiculo}
       disabled={guardandoVehiculo}
     >
-      {guardandoVehiculo ? "Registrando..." : "Registrar vehículo"}
+      {guardandoVehiculo ? tx("Registrando...") : tx("Registrar vehículo")}
     </Button>
     <Button variant="ghost" onPress={() => setShowAgregarVehiculo(false)}>
-      Cancelar
+      {tx("Cancelar")}
     </Button>
   </View>
 </Modal>

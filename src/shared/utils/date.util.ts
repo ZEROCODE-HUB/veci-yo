@@ -9,13 +9,14 @@
  * Formato canónico de fecha en Veciyo: `dd/MM/yyyy` con ceros a la izquierda.
  */
 
+import { tx } from "@/shared/idioma";
 import { ahora } from "./reloj.util";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
 const MESES_CORTOS = [
-  "ene", "feb", "mar", "abr", "may", "jun",
-  "jul", "ago", "sep", "oct", "nov", "dic",
+  tx("ene"), tx("feb"), tx("mar"), tx("abr"), tx("may"), tx("jun"),
+  tx("jul"), tx("ago"), tx("sep"), tx("oct"), tx("nov"), tx("dic"),
 ];
 
 /**
@@ -23,11 +24,19 @@ const MESES_CORTOS = [
  * porque son el mismo vocabulario: el calendario los tenia escritos a mano y
  * en ingles ("S M T W T F S") mientras los meses ya estaban en espanol.
  */
-export const DIAS_INICIALES = ["D", "L", "M", "M", "J", "V", "S"] as const;
+export const DIAS_INICIALES: readonly string[] = tx("D,L,M,M,J,V,S").split(",");
+
+/**
+ * Los dias abreviados, de domingo a sabado, y los meses abreviados con
+ * mayuscula. Van en una sola clave cada lista porque «Mar» es martes y marzo:
+ * suelto no se sabe cual es, y en ingles son dos palabras (Tue, Mar).
+ */
+export const DIAS_CORTOS: readonly string[] = tx("Dom,Lun,Mar,Mié,Jue,Vie,Sáb").split(",");
+export const MESES_ABREVIADOS: readonly string[] = tx("Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic").split(",");
 
 const MESES_LARGOS = [
-  "enero", "febrero", "marzo", "abril", "mayo", "junio",
-  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  tx("enero"), tx("febrero"), tx("marzo"), tx("abril"), tx("mayo"), tx("junio"),
+  tx("julio"), tx("agosto"), tx("septiembre"), tx("octubre"), tx("noviembre"), tx("diciembre"),
 ];
 
 /** `dd/MM/yyyy` — el formato canónico en que se almacenan las fechas. */

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -21,7 +22,7 @@ export function AdministradorGestionZonasScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title="Gestión de Zonas Comunes" />
+      <PageHeader title={tx("Gestión de Zonas Comunes")} />
       <ScrollView
         className="flex-1"
         contentContainerClassName="p-4 gap-3.5"
@@ -29,17 +30,17 @@ export function AdministradorGestionZonasScreen() {
         <View className="flex-row items-start justify-between gap-3">
           <View className="flex-1">
             <Text className="text-xl font-bold text-gray-900 leading-7">
-              Gestión de Zonas Comunes
+              {tx("Gestión de Zonas Comunes")}
             </Text>
             <Text className="text-sm text-gray-500 mt-1 leading-5">
-              Administra las zonas comunes disponibles para los residentes.
+              {tx("Administra las zonas comunes disponibles para los residentes.")}
             </Text>
           </View>
           <Button
             size="sm"
             onPress={() => navigation.navigate("GestionZonaForm", { id: undefined })}
           >
-            Crear Zona Común
+            {tx("Crear Zona Común")}
           </Button>
         </View>
 
@@ -52,8 +53,8 @@ export function AdministradorGestionZonasScreen() {
           <View className="items-center px-4 py-10">
             <Text className="text-base text-gray-500 text-center">
               {isLoading
-                ? "Buscando las zonas del edificio..."
-                : "No hay zonas comunes configuradas. Crea la primera."}
+                ? tx("Buscando las zonas del edificio...")
+                : tx("No hay zonas comunes configuradas. Crea la primera.")}
             </Text>
           </View>
         ) : (
@@ -68,15 +69,15 @@ export function AdministradorGestionZonasScreen() {
       <Modal
         visible={!!deleteId}
         onClose={() => setDeleteId(null)}
-        title="Eliminar zona común"
+        title={tx("Eliminar zona común")}
       >
         <View className="gap-4">
           <Text className="text-base text-gray-900 text-center leading-6">
-            ¿Deseas eliminar esta zona común?{"\n"}
+            {tx("¿Deseas eliminar esta zona común?")}{"\n"}
             <Text className="font-bold">{zonaAEliminar?.nombre}</Text>
           </Text>
           <Text className="text-sm text-gray-500 text-center">
-            Esta acción no puede deshacerse.
+            {tx("Esta acción no puede deshacerse.")}
           </Text>
           <View className="flex-row gap-2.5">
             <View className="flex-1">
@@ -85,12 +86,12 @@ export function AdministradorGestionZonasScreen() {
                 fullWidth
                 onPress={() => setDeleteId(null)}
               >
-                Cancelar
+                {tx("Cancelar")}
               </Button>
             </View>
             <View className="flex-1">
               <Button variant="danger" fullWidth onPress={handleDelete}>
-                Eliminar
+                {tx("Eliminar")}
               </Button>
             </View>
           </View>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -80,7 +81,7 @@ export function PropietarioHuespedesTemporalesScreen() {
             ? renta.cargaDeLaSuscripcion
             : juntarCargas(renta.cargaDeLaSuscripcion, renta.cargaDeLimites)
         }
-        texto="tu suscripción"
+        texto={tx("tu suscripción")}
         forma="tarjetas"
         cuantos={1}
         enLinea
@@ -109,7 +110,7 @@ export function PropietarioHuespedesTemporalesScreen() {
         {renta.tieneSuscripcion ? (
           <SegunLaCarga
             estado={renta.cargaDelFormulario}
-            texto="la configuración del alojamiento"
+            texto={tx("la configuración del alojamiento")}
             forma="formulario"
             enLinea
           >
@@ -131,7 +132,7 @@ export function PropietarioHuespedesTemporalesScreen() {
                   onPress={handleGuardar}
                   loading={renta.guardando}
                 >
-                  {renta.guardando ? "Guardando…" : "Guardar configuración"}
+                  {renta.guardando ? tx("Guardando…") : tx("Guardar configuración")}
                 </Button>
 
               </>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import type { ContactoSoporte } from "../../services";
@@ -9,10 +10,10 @@ export function ContactoSoporteCard({
 }) {
   // Un dato que la administración no cargó no se muestra vacío: se omite.
   const filas = [
-    { label: "Administra:", value: contacto.nombre },
-    { label: "Teléfono:", value: contacto.telefono },
-    { label: "Email:", value: contacto.email },
-    { label: "Ubicación:", value: contacto.ubicacion },
+    { label: tx("Administra:"), value: contacto.nombre },
+    { label: tx("Teléfono:"), value: contacto.telefono },
+    { label: tx("Email:"), value: contacto.email },
+    { label: tx("Ubicación:"), value: contacto.ubicacion },
   ].filter((fila): fila is { label: string; value: string } => !!fila.value);
   return (
     <View

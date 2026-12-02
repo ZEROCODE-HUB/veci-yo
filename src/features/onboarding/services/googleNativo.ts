@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { supabase } from "@/shared/services/supabase";
@@ -46,7 +47,7 @@ export async function iniciarSesionConGoogleNativo() {
     options: { redirectTo: volverA, skipBrowserRedirect: true },
   });
   if (error) throw error;
-  if (!data.url) throw new Error("Google no devolvió a dónde ir");
+  if (!data.url) throw new Error(tx("Google no devolvió a dónde ir"));
 
   const resultado = await WebBrowser.openAuthSessionAsync(data.url, volverA);
 
@@ -87,6 +88,6 @@ export async function iniciarSesionConGoogleNativo() {
   const motivo =
     vuelta.searchParams.get("error_description") ??
     fragmento.get("error_description") ??
-    "Google no devolvió la sesión";
+    tx("Google no devolvió la sesión");
   throw new Error(motivo);
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Image, Pressable, Text, View } from "react-native";
 import zonaIcons from "@/assets/icons/zonas";
@@ -24,7 +25,7 @@ const ICONOS: { clave: string; nombre: string }[] = [
   { clave: "gym", nombre: "Gimnasio" },
   { clave: "coworking", nombre: "Coworking" },
   { clave: "tenis", nombre: "Tenis" },
-  { clave: "sala-juegos", nombre: "Sala de juegos" },
+  { clave: "sala-juegos", nombre: tx("Sala de juegos") },
   { clave: "lavanderia", nombre: "Lavandería" },
 ];
 
@@ -38,10 +39,9 @@ export function GaleriaDeIconos({
 }) {
   return (
     <View>
-      <Text className="text-sm font-medium text-gray-500">Icono</Text>
+      <Text className="text-sm font-medium text-gray-500">{tx("Icono")}</Text>
       <Text className="mt-1 text-xs leading-5 text-gray-400">
-        El que se ve en la lista de zonas. Si no eliges ninguno, se usa el que
-        corresponda al tipo.
+        {tx("El que se ve en la lista de zonas. Si no eliges ninguno, se usa el que corresponda al tipo.")}
       </Text>
 
       <View className="mt-3 flex-row flex-wrap gap-2.5">
@@ -51,7 +51,7 @@ export function GaleriaDeIconos({
             <Pressable
               key={icono.clave}
               accessibilityRole="radio"
-              accessibilityLabel={`Icono de ${icono.nombre}`}
+              accessibilityLabel={tx`Icono de ${icono.nombre}`}
               /*
                 Los dos: react-native-web no traduce `accessibilityState` a
                 ningún atributo del DOM. Está documentado en `Checkbox.tsx` y

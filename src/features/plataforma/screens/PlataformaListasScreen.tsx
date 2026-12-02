@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -27,13 +28,13 @@ export function PlataformaListasScreen() {
   const [editando, setEditando] = useState<{ lista: ListaDelPanel; opcion: OpcionDelPanel } | null>(null);
   const [agregandoA, setAgregandoA] = useState<ListaDelPanel | null>(null);
 
-  if (cargando) return <Cargando texto="las listas" />;
+  if (cargando) return <Cargando texto={tx("las listas")} />;
 
   return (
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar las listas")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar las listas"))}</Text>
         </Card>
       ) : null}
 
@@ -53,7 +54,7 @@ export function PlataformaListasScreen() {
               <View className="flex-1">
                 <Text className="text-base font-semibold text-gray-900">{lista.titulo}</Text>
                 <Text className="text-xs text-gray-500">
-                  {`${encendidas} de ${lista.opciones.length} se ofrecen${lista.riesgo === "alto" ? " · Riesgo alto" : ""}`}
+                  {tx`${encendidas} de ${lista.opciones.length} se ofrecen${lista.riesgo === "alto" ? ` ${tx("· Riesgo alto")}` : ""}`}
                 </Text>
               </View>
               <Ionicons
@@ -81,14 +82,14 @@ export function PlataformaListasScreen() {
                       <Text className="text-2xs text-gray-400">{o.codigo}</Text>
                     </View>
                     <Text className={`text-xs ${o.activo ? "text-success" : "text-gray-400"}`}>
-                      {o.activo ? "Se ofrece" : "Apagada"}
+                      {o.activo ? tx("Se ofrece") : tx("Apagada")}
                     </Text>
                   </Pressable>
                 ))}
                 {esDueno && lista.admiteNuevas ? (
                   <View className="p-4 pt-1">
                     <Button variant="secondary" size="sm" onPress={() => setAgregandoA(lista)}>
-                      Agregar una opción
+                      {tx("Agregar una opción")}
                     </Button>
                   </View>
                 ) : null}

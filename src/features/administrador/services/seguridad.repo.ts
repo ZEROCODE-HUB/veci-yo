@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, haciaLaBase } from "@/shared/utils/reloj.util";
 import type { Guardia, Turno, TurnoOverride } from "@/shared/types";
@@ -257,7 +258,7 @@ export async function revocarInvitacionDeGuardia(invitacionUuid: string) {
   if (error) throw error;
   // Un `update` de cero filas no es un error, y tampoco es haberla revocado.
   if (!data?.length) {
-    throw new Error("Esa invitación ya no estaba pendiente.");
+    throw new Error(tx("Esa invitación ya no estaba pendiente."));
   }
 }
 

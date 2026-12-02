@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { Linking } from "react-native";
@@ -90,19 +91,19 @@ export function useHuespedesTemporales() {
       void queryClient.invalidateQueries({ queryKey: ["visitas"] });
 
       if (resultado.nuevas === 0 && resultado.actualizadas === 0) {
-        addToast("El calendario ya estaba al día", "success");
+        addToast(tx("El calendario ya estaba al día"), "success");
       } else {
         const partes = [
           resultado.nuevas > 0 ? `${resultado.nuevas} reserva(s) nueva(s)` : null,
           resultado.actualizadas > 0
-            ? `${resultado.actualizadas} con fechas corregidas`
+            ? tx`${resultado.actualizadas} con fechas corregidas`
             : null,
         ].filter(Boolean);
         addToast(partes.join(" y "), "success");
       }
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No se pudo leer el calendario"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo leer el calendario")), "error"),
   });
 
   const calendario = {
@@ -173,13 +174,13 @@ export function useHuespedesTemporales() {
       refrescarTra();
       addToast(
         token.trim()
-          ? "Token guardado"
-          : "Token borrado. Los reportes a la TRA quedan apagados.",
+          ? tx("Token guardado")
+          : tx("Token borrado. Los reportes a la TRA quedan apagados."),
         "success",
       );
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No se pudo guardar el token"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo guardar el token")), "error"),
   });
 
   const armarReportes = useMutation({
@@ -188,8 +189,8 @@ export function useHuespedesTemporales() {
       refrescarTra();
       addToast(
         armado
-          ? "Los reportes a la TRA están activos"
-          : "Los reportes a la TRA quedan apagados",
+          ? tx("Los reportes a la TRA están activos")
+          : tx("Los reportes a la TRA quedan apagados"),
         armado ? "success" : "info",
       );
     },
@@ -200,7 +201,7 @@ export function useHuespedesTemporales() {
     */
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo cambiar el reporte a la TRA"),
+        mensajeDeError(error, tx("No se pudo cambiar el reporte a la TRA")),
         "error",
       ),
   });
@@ -378,7 +379,7 @@ export function useHuespedesTemporales() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["suscripcion", unidadId] });
-      addToast("Suscripción activada", "success");
+      addToast(tx("Suscripción activada"), "success");
     },
     /*
       El motivo se sacaba con `error instanceof Error`, y lo que lanza el
@@ -391,8 +392,8 @@ export function useHuespedesTemporales() {
     onError: (error) =>
       addToast(
         /no autoriza/i.test(mensajeDeError(error, ""))
-          ? "Este edificio no autoriza la renta corta en esta vivienda"
-          : mensajeDeError(error, "No se pudo activar la suscripción"),
+          ? tx("Este edificio no autoriza la renta corta en esta vivienda")
+          : mensajeDeError(error, tx("No se pudo activar la suscripción")),
         "error",
       ),
   });
@@ -422,13 +423,13 @@ export function useHuespedesTemporales() {
       // Lo que importa saber es hasta cuándo sigue funcionando.
       addToast(
         inmediata
-          ? "Renta corta dada de baja"
-          : `Dada de baja. Sigue funcionando hasta el ${formatDateIso(terminaEn)}`,
+          ? tx("Renta corta dada de baja")
+          : tx`Dada de baja. Sigue funcionando hasta el ${formatDateIso(terminaEn)}`,
         "success",
       );
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No se pudo dar de baja"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo dar de baja")), "error"),
   });
 
   const guardado_ = useMutation({
@@ -441,7 +442,7 @@ export function useHuespedesTemporales() {
       */
       if (falloLaLectura || leyendoLoGuardado) {
         throw new Error(
-          "No pudimos leer lo que ya tenías guardado. Recarga la pantalla antes de guardar, para no perderlo.",
+          tx("No pudimos leer lo que ya tenías guardado. Recarga la pantalla antes de guardar, para no perderlo."),
         );
       }
       // Lo que la pantalla dejaba pasar y la base rechazaba sin explicar.
@@ -449,31 +450,31 @@ export function useHuespedesTemporales() {
         const enlace = enlaces[p].trim();
         if (enlace && !/^https?:\/\/\S+\.\S+/.test(enlace)) {
           throw new Error(
-            "El enlace del calendario tiene que empezar por http:// o https://.",
+            tx("El enlace del calendario tiene que empezar por http:// o https://."),
           );
         }
       }
       const errores = {
-        minDias: minDias < 1 ? "Escribe el mínimo de noches: al menos 1." : undefined,
-        maxHuespedes: maxHuespedes < 1 ? "Escribe la capacidad: al menos 1 persona." : undefined,
+        minDias: minDias < 1 ? tx("Escribe el mínimo de noches: al menos 1.") : undefined,
+        maxHuespedes: maxHuespedes < 1 ? tx("Escribe la capacidad: al menos 1 persona.") : undefined,
         maxDias:
           maxDias > 0 && maxDias < minDias
-            ? "No puede ser menor que el mínimo de noches."
+            ? tx("No puede ser menor que el mínimo de noches.")
             : undefined,
         checkinHasta:
           !checkin.todoElDia && checkin.desde && checkin.hasta && checkin.desde >= checkin.hasta
-            ? "Tiene que ser después de la hora «Desde»."
+            ? tx("Tiene que ser después de la hora «Desde».")
             : undefined,
       };
       setErroresConfig(errores);
       if (minDias < 1 || maxHuespedes < 1) {
-        throw new Error("El mínimo de noches y la capacidad son al menos 1.");
+        throw new Error(tx("El mínimo de noches y la capacidad son al menos 1."));
       }
       if (errores.maxDias) {
-        throw new Error("El máximo de noches no puede ser menor que el mínimo.");
+        throw new Error(tx("El máximo de noches no puede ser menor que el mínimo."));
       }
       if (errores.checkinHasta) {
-        throw new Error("El horario de entrada termina antes de empezar.");
+        throw new Error(tx("El horario de entrada termina antes de empezar."));
       }
       await guardarAlojamiento(unidadId, {
         descripcion,
@@ -525,12 +526,12 @@ export function useHuespedesTemporales() {
       queryClient.invalidateQueries({ queryKey: ["alojamiento", unidadId] });
       queryClient.invalidateQueries({ queryKey: ["recordatorios-precheckin", unidadId] });
       queryClient.invalidateQueries({ queryKey: ["calendario", unidadId] });
-      addToast("Configuración guardada", "success");
+      addToast(tx("Configuración guardada"), "success");
     },
     // El motivo, que la base sabe decir: se tiraba y quedaba «no se pudo».
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo guardar la configuración"),
+        mensajeDeError(error, tx("No se pudo guardar la configuración")),
         "error",
       ),
   });
@@ -565,7 +566,7 @@ export function useHuespedesTemporales() {
     try {
       await Linking.openURL(urlDePago);
     } catch {
-      addToast("No se pudo abrir la página de pago", "error");
+      addToast(tx("No se pudo abrir la página de pago"), "error");
     }
   };
 
@@ -703,14 +704,14 @@ export function useHuespedesTemporales() {
           enteraba al final, con «No se pudo activar la suscripción».
         */
         if (!(await edificioAutorizaRentaCorta(unidadId))) {
-          return "Este edificio todavía no permite la renta corta en esta vivienda. Pídele a la administración que la habilite en Permisos de viviendas.";
+          return tx("Este edificio todavía no permite la renta corta en esta vivienda. Pídele a la administración que la habilite en Permisos de viviendas.");
         }
         await prepararParaAlquilar(unidadId);
         void queryClient.invalidateQueries({ queryKey: ["propietario"] });
         setShowPayment(true);
         return null;
       } catch (e) {
-        return (e as { message?: string } | null)?.message ?? "No se pudo preparar la vivienda para alquilar";
+        return (e as { message?: string } | null)?.message ?? tx("No se pudo preparar la vivienda para alquilar");
       }
     },
     codigoDescuento,
@@ -728,7 +729,7 @@ export function useHuespedesTemporales() {
         setDescuento({ codigo: codigoDescuento.trim().toUpperCase(), porcentaje });
       } catch (e) {
         setDescuento(null);
-        addToast(mensajeDeError(e, "Ese código no vale"), "error");
+        addToast(mensajeDeError(e, tx("Ese código no vale")), "error");
       } finally {
         setAplicandoCodigo(false);
       }

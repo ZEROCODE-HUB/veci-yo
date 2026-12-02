@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { ScrollView, Text } from "react-native";
 import { Card } from "@/shared/components/ui";
@@ -22,7 +23,7 @@ export function PlataformaBitacoraScreen() {
 
   if (cargando) {
     return (
-      <Cargando texto="la bitácora" />
+      <Cargando texto={tx("la bitácora")} />
     );
   }
 
@@ -34,7 +35,7 @@ export function PlataformaBitacoraScreen() {
       {error ? (
         <Card className="p-4">
           <Text className="text-sm text-danger">
-            {mensajeDeError(error, "No se pudo cargar la bitácora")}
+            {mensajeDeError(error, tx("No se pudo cargar la bitácora"))}
           </Text>
         </Card>
       ) : null}
@@ -42,7 +43,7 @@ export function PlataformaBitacoraScreen() {
       {lineas.length === 0 ? (
         <Card className="p-4">
           <Text className="text-sm text-gray-500">
-            Todavía no se ha hecho nada desde el panel.
+            {tx("Todavía no se ha hecho nada desde el panel.")}
           </Text>
         </Card>
       ) : null}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
@@ -52,7 +53,7 @@ function Marca({ plataforma, alto, color }: { plataforma: PlataformaReserva; alt
 export function DistintivoDePlataforma({ plataforma, origen, conDetalle }: DistintivoProps) {
   const { etiquetaDe } = useLista("plataformas_de_reserva");
   if (!plataforma) return null;
-  const metodo = origen === "calendario" ? "Calendario (automático)" : "A mano";
+  const metodo = origen === "calendario" ? tx("Calendario (automático)") : tx("A mano");
   const conLogo = plataforma === "airbnb" || plataforma === "booking";
   return (
     <View className="flex-row flex-wrap items-center gap-2">
@@ -72,7 +73,7 @@ export function DistintivoDePlataforma({ plataforma, origen, conDetalle }: Disti
       </View>
       {conDetalle ? (
         <Text className="text-2xs text-gray-500">
-          Fuente: {etiquetaDe(plataforma)} · Ingreso: {metodo}
+          {tx`Fuente: ${etiquetaDe(plataforma)} · Ingreso: ${metodo}`}
         </Text>
       ) : null}
     </View>
@@ -95,7 +96,7 @@ export function SelectorDePlataforma({ valor, onCambiar }: SelectorProps) {
   return (
     <View className="gap-2">
       <Text className="text-sm font-semibold text-gray-900">
-        ¿De dónde viene la reserva?
+        {tx("¿De dónde viene la reserva?")}
       </Text>
       <View className="flex-row gap-2" accessibilityRole="radiogroup">
         {opciones.map((opcion) => {

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import {
@@ -150,7 +151,7 @@ export function Modal({
                   <Pressable
                     onPress={onClose}
                     accessibilityRole="button"
-                    accessibilityLabel="Cerrar"
+                    accessibilityLabel={tx("Cerrar")}
                     className="mr-3 p-1"
                     hitSlop={8}
                   >

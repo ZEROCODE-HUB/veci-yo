@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input, Modal, Select } from "@/shared/components/ui";
@@ -29,16 +30,16 @@ export function AgregarOpcion({ lista, onClose }: { lista: ListaDelPanel; onClos
   const confirmar = async () => {
     try {
       await agregar.mutateAsync({ catalogo: lista.catalogo, etiqueta: etiqueta.trim(), pais });
-      addToast("Opción agregada", "success");
+      addToast(tx("Opción agregada"), "success");
       onClose();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo agregar la opción"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo agregar la opción")), "error");
       setConfirmando(false);
     }
   };
 
   return (
-    <Modal visible onClose={onClose} title={`Agregar a ${lista.titulo}`}>
+    <Modal visible onClose={onClose} title={tx`Agregar a ${lista.titulo}`}>
       <View className="gap-3 p-4">
         {confirmando ? (
           <ConfirmarCambio
@@ -51,23 +52,23 @@ export function AgregarOpcion({ lista, onClose }: { lista: ListaDelPanel; onClos
         ) : (
           <>
             <Input
-              label="Nombre *"
+              label={tx("Nombre *")}
               value={etiqueta}
               onChangeText={setEtiqueta}
-              error={intento && faltaNombre ? "Escribe el nombre de la opción" : undefined}
+              error={intento && faltaNombre ? tx("Escribe el nombre de la opción") : undefined}
             />
             {lista.porPais ? (
               <Select
-                label="País *"
-                explicacion="Esta lista cambia según el país: la opción solo aparece en los edificios de ese país."
+                label={tx("País *")}
+                explicacion={tx("Esta lista cambia según el país: la opción solo aparece en los edificios de ese país.")}
                 value={pais}
                 options={paisesDondeOpera.map((c) => ({ value: c, label: c }))}
                 onChange={(v) => setPais(String(v))}
-                placeholder="Elige el país"
-                error={intento && faltaPais ? "Elige el país" : undefined}
+                placeholder={tx("Elige el país")}
+                error={intento && faltaPais ? tx("Elige el país") : undefined}
               />
             ) : null}
-            <Text className="text-xs text-gray-500">Sale encendida y al final de la lista.</Text>
+            <Text className="text-xs text-gray-500">{tx("Sale encendida y al final de la lista.")}</Text>
             <Button
               fullWidth
               onPress={() => {
@@ -78,7 +79,7 @@ export function AgregarOpcion({ lista, onClose }: { lista: ListaDelPanel; onClos
                 setConfirmando(true);
               }}
             >
-              Agregar
+              {tx("Agregar")}
             </Button>
           </>
         )}

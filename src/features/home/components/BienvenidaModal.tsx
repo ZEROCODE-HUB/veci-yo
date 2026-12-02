@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -18,10 +19,10 @@ export function BienvenidaModal({
       <View className="items-center gap-4 py-2">
         <Text style={{ fontSize: 48 }}>🎉</Text>
         <Text className="text-xl font-bold text-gray-900 text-center">
-          ¡Bienvenido{nombre ? `, ${nombre}` : ""}!
+          {tx`¡Bienvenido${nombre ? `, ${nombre}` : ""}!`}
         </Text>
         <Text className="text-sm text-gray-500 text-center leading-5">
-          Tu cuenta fue creada con éxito. Ya puedes usar Veciyo.
+          {tx("Tu cuenta fue creada con éxito. Ya puedes usar Veciyo.")}
         </Text>
         {/*
           Llevaba a «Verificación de identidad», que pedía el documento y una
@@ -31,7 +32,7 @@ export function BienvenidaModal({
           04/07/2026 es que la primera acción sea una invitación, no un trámite.
         */}
         <Button variant="blue" onPress={onClose}>
-          Comencemos
+          {tx("Comencemos")}
         </Button>
       </View>
     </Modal>

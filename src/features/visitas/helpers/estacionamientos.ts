@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Los vehículos de una reserva de huésped y los estacionamientos del
  * alojamiento.
@@ -27,9 +28,9 @@ export function sinEstacionamiento(estacionamientos: number | null | undefined):
 export function ayudaDeEstacionamientos(estacionamientos: number | null | undefined): string | null {
   if (estacionamientos === null || estacionamientos === undefined) return null;
   if (estacionamientos === 0) {
-    return "Tu alojamiento no tiene estacionamiento para huéspedes: no se pueden registrar vehículos. Lo cambias en Configuración › Huéspedes temporales.";
+    return tx("Tu alojamiento no tiene estacionamiento para huéspedes: no se pueden registrar vehículos. Lo cambias en Configuración › Huéspedes temporales.");
   }
   const plazas =
     estacionamientos === 1 ? "1 estacionamiento" : `${estacionamientos} estacionamientos`;
-  return `Máximo ${estacionamientos}: tu alojamiento ofrece ${plazas} para huéspedes.`;
+  return tx`Máximo ${estacionamientos}: tu alojamiento ofrece ${plazas} para huéspedes.`;
 }

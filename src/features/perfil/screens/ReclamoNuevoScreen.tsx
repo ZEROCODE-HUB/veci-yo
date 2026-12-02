@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { DesplazableConTeclado } from "@/shared/layouts";
 
@@ -85,7 +86,7 @@ export function ReclamoNuevoScreen({
       if (archivo) setAdjuntos((previos) => [...previos, archivo]);
     } catch (error) {
       addToast(
-        mensajeDeError(error, "No se pudo elegir el archivo"),
+        mensajeDeError(error, tx("No se pudo elegir el archivo")),
         "error",
       );
     }
@@ -99,7 +100,7 @@ export function ReclamoNuevoScreen({
       // La PQRS ya está creada y no se deshace por un adjunto: se dice cuántos
       // quedaron fuera y desde el detalle se pueden volver a colgar.
       addToast(
-        `La PQRS se creó, pero ${resultado.adjuntosFallidos} adjunto(s) no se pudieron subir.`,
+        tx`La PQRS se creó, pero ${resultado.adjuntosFallidos} adjunto(s) no se pudieron subir.`,
         "error",
       );
     }
@@ -112,7 +113,7 @@ export function ReclamoNuevoScreen({
   };
 
   // Los largos que valida el formulario vienen de la base.
-  if (!form.listo) return <Cargando texto="el formulario" />;
+  if (!form.listo) return <Cargando texto={tx("el formulario")} />;
 
   return (
     <DesplazableConTeclado

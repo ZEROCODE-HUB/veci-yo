@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -50,7 +51,7 @@ export function AdminRow({
         {onDelete && (
           <Pressable
             hitSlop={10}
-            accessibilityLabel={`Eliminar ${title}`}
+            accessibilityLabel={tx`Eliminar ${title}`}
             onPress={(event) => {
               event.stopPropagation();
               setConfirmando(true);
@@ -76,11 +77,11 @@ export function AdminRow({
         <Modal
           visible={confirmando}
           onClose={() => setConfirmando(false)}
-          title="Eliminar"
+          title={tx("Eliminar")}
         >
           <View className="gap-4">
             <Text className="text-base text-center text-gray-900">
-              ¿Eliminar <Text className="font-bold">{title}</Text>?
+              {tx("¿Eliminar")}{" "}<Text className="font-bold">{title}</Text>?
             </Text>
             <Button
               variant="danger"
@@ -88,14 +89,14 @@ export function AdminRow({
               loading={borrando}
               onPress={() => void borrar()}
             >
-              <Text>Eliminar</Text>
+              <Text>{tx("Eliminar")}</Text>
             </Button>
             <Button
               variant="ghost"
               fullWidth
               onPress={() => setConfirmando(false)}
             >
-              <Text>Cancelar</Text>
+              <Text>{tx("Cancelar")}</Text>
             </Button>
           </View>
         </Modal>

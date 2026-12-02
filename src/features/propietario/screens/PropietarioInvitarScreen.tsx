@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -55,7 +56,7 @@ export function PropietarioInvitarScreen() {
     return (
       <View className="flex-1 bg-gray-50 p-4">
         <Text className="text-sm text-gray-500">
-          Elige primero la vivienda sobre la que quieres invitar.
+          {tx("Elige primero la vivienda sobre la que quieres invitar.")}
         </Text>
       </View>
     );
@@ -75,7 +76,7 @@ export function PropietarioInvitarScreen() {
         */}
         <SegunLaCarga
           estado={cargaDePendientes}
-          texto="las invitaciones"
+          texto={tx("las invitaciones")}
           forma="filas"
           cuantos={1}
           enLinea
@@ -113,9 +114,9 @@ export function PropietarioInvitarScreen() {
           style={{ backgroundColor: theme.colors.bgMuted }}
         >
           <Text className="text-sm text-gray-700">
-            ¿Es la empleada, el chofer, la niñera o el profesor?{" "}
+            {tx("¿Es la empleada, el chofer, la niñera o el profesor?")}{" "}
             <Text className="font-semibold" style={{ color: theme.colors.secondary }}>
-              Regístralo como profesional permanente ›
+              {tx("Regístralo como profesional permanente ›")}
             </Text>
           </Text>
         </Pressable>
@@ -129,18 +130,17 @@ export function PropietarioInvitarScreen() {
       <Modal
         visible={Boolean(enlace)}
         onClose={cerrarEnlace}
-        title="Enlace de la invitación"
+        title={tx("Enlace de la invitación")}
       >
         <View className="gap-3">
           <Text className="text-sm text-gray-500">
-            El envío de correo está apagado en este entorno. Copia este enlace y
-            pásaselo a la persona: es de un solo uso y solo sirve para su correo.
+            {tx("El envío de correo está apagado en este entorno. Copia este enlace y pásaselo a la persona: es de un solo uso y solo sirve para su correo.")}
           </Text>
           <Text selectable className="text-xs text-gray-900">
             {enlace}
           </Text>
           <Button variant="primary" onPress={cerrarEnlace}>
-            Listo
+            {tx("Listo")}
           </Button>
         </View>
       </Modal>

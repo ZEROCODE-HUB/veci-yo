@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Image } from "react-native";
 import type { Ubicacion } from "@/shared/types";
@@ -63,11 +64,11 @@ export function AlojamientoHero({
         </View>
         <View className="flex-1">
           <Text className="text-xl font-bold text-gray-900 leading-tight">
-            Bienvenido a {ubicacion?.alias || "tu alojamiento"} ✨
+            {tx`Bienvenido a ${ubicacion?.alias || tx("tu alojamiento")} ✨`}
           </Text>
           <Text className="text-sm text-gray-600 mt-1 leading-5">
             {ubicacion?.direccion ||
-              "Tu hogar temporal, preparado con dedicación por el propietario"}
+              tx("Tu hogar temporal, preparado con dedicación por el propietario")}
           </Text>
           {ubicacion?.alias ? (
             <View
@@ -81,7 +82,7 @@ export function AlojamientoHero({
               <Text className="text-xs font-semibold text-gray-900">
                 🏠 {ubicacion.alias}
                 {/* El alias ya trae la torre («Torre 1 · 102»): solo falta el piso. */}
-                {unidad ? ` · Piso ${unidad.piso}` : ""}
+                {unidad ? tx` · Piso ${unidad.piso}` : ""}
               </Text>
             </View>
           ) : null}

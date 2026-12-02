@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pressable, Text, View } from "react-native";
@@ -29,20 +30,20 @@ import {
 const OPCIONES: { valor: VisibilidadCuotas; titulo: string; detalle: string }[] = [
   {
     valor: "porcentaje",
-    titulo: "Solo el porcentaje",
-    detalle: "Cuánto se ha recaudado este mes, sin nombres. Lo más discreto.",
+    titulo: tx("Solo el porcentaje"),
+    detalle: tx("Cuánto se ha recaudado este mes, sin nombres. Lo más discreto."),
   },
   {
     valor: "quien_pago",
-    titulo: "Quién está al día",
+    titulo: tx("Quién está al día"),
     detalle:
-      "Además, los nombres de quienes ya pagaron. Los morosos no aparecen de ninguna forma.",
+      tx("Además, los nombres de quienes ya pagaron. Los morosos no aparecen de ninguna forma."),
   },
   {
     valor: "quien_debe",
-    titulo: "Quién está al día y los morosos",
+    titulo: tx("Quién está al día y los morosos"),
     detalle:
-      "La lista completa, con los nombres de quienes no han pagado. Piénsalo: es público para todo el edificio.",
+      tx("La lista completa, con los nombres de quienes no han pagado. Piénsalo: es público para todo el edificio."),
   },
 ];
 
@@ -61,7 +62,7 @@ export function VisibilidadDeCuotas({ condominioId }: { condominioId: string }) 
     mutationFn: (valor: VisibilidadCuotas) =>
       guardarVisibilidadCuotas(condominioId, valor),
     onSuccess: () => {
-      addToast("Guardado", "success");
+      addToast(tx("Guardado"), "success");
       cliente.invalidateQueries({ queryKey: ["visibilidad-cuotas", condominioId] });
       cliente.invalidateQueries({ queryKey: ["detalle-cuotas", condominioId] });
     },
@@ -73,11 +74,11 @@ export function VisibilidadDeCuotas({ condominioId }: { condominioId: string }) 
   return (
     <View className="gap-2.5">
       <Text className="text-xs leading-5 text-gray-500">
-        Lo que los vecinos ven del estado de las cuotas. Tú lo ves todo siempre.
+        {tx("Lo que los vecinos ven del estado de las cuotas. Tú lo ves todo siempre.")}
       </Text>
 
       {/* Ninguna marcada mientras cargaba parecía «nada elegido» (13/11/2026). */}
-      <SegunLaCarga estado={estadoDe(consulta)} texto="la visibilidad de las cuotas" forma="filas" cuantos={3} enLinea>
+      <SegunLaCarga estado={estadoDe(consulta)} texto={tx("la visibilidad de las cuotas")} forma="filas" cuantos={3} enLinea>
       {OPCIONES.map((opcion) => {
         const puesta = elegida === opcion.valor;
         const guardandoEsta = guardar.isPending && guardar.variables === opcion.valor;
@@ -108,7 +109,7 @@ export function VisibilidadDeCuotas({ condominioId }: { condominioId: string }) 
                 {puesta ? "● " : "○ "}
                 {opcion.titulo}
               </Text>
-              {guardandoEsta ? <Cargando variante="control" texto="la opción" /> : null}
+              {guardandoEsta ? <Cargando variante="control" texto={tx("la opción")} /> : null}
             </View>
             <Text className="mt-0.5 text-xs leading-5 text-gray-500">
               {opcion.detalle}

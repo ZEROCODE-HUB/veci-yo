@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Constantes de presentacion del Home: los modulos de la cuadricula y las
  * opciones del panel de administracion.
@@ -11,22 +12,22 @@
 
 
 export const MODULOS_CONFIG = [
-  { id: 'correspondencia', label: 'Correspondencia', icon: require('@/assets/icons/home/correspondencia.png'), screen: 'Correspondencia', helpKey: 'correspondencia' },
+  { id: 'correspondencia', label: tx("Correspondencia"), icon: require('@/assets/icons/home/correspondencia.png'), screen: 'Correspondencia', helpKey: 'correspondencia' },
   { id: 'visitas', label: 'Visitas', icon: require('@/assets/icons/home/finales/visitas-porteria.png'), screen: 'Visitas', helpKey: 'visitas' },
-  { id: 'zonas-comunes', label: 'Zonas Comunes', icon: require('@/assets/icons/home/zonascomunes.png'), screen: 'ZonasComunes', helpKey: 'zonas' },
-  { id: 'anuncios', label: 'Anuncios y encuestas', icon: require('@/assets/icons/home/anuncios.png'), screen: 'Anuncios', helpKey: 'anuncios' },
-  { id: 'ranking', label: 'Cuadro de Honor', icon: require('@/assets/icons/home/finales/ranking-final-final.png'), screen: 'CuadroHonor', helpKey: 'ranking' },
-  { id: 'reglas', label: 'Gestión y Renta Corta', icon: require('@/assets/icons/home/reglas.png'), screen: 'Reglas', helpKey: 'reglas' },
+  { id: 'zonas-comunes', label: tx("Zonas Comunes"), icon: require('@/assets/icons/home/zonascomunes.png'), screen: 'ZonasComunes', helpKey: 'zonas' },
+  { id: 'anuncios', label: tx("Anuncios y encuestas"), icon: require('@/assets/icons/home/anuncios.png'), screen: 'Anuncios', helpKey: 'anuncios' },
+  { id: 'ranking', label: tx("Cuadro de Honor"), icon: require('@/assets/icons/home/finales/ranking-final-final.png'), screen: 'CuadroHonor', helpKey: 'ranking' },
+  { id: 'reglas', label: tx("Gestión y Renta Corta"), icon: require('@/assets/icons/home/reglas.png'), screen: 'Reglas', helpKey: 'reglas' },
 ];
 
-export const GUESTBOOK_MODULE = { id: 'mi-alojamiento', label: 'Mi alojamiento', icon: require('@/assets/icons/home/finales/alojamiento-casa.png'), screen: 'MiAlojamiento', helpKey: 'mi-alojamiento' };
+export const GUESTBOOK_MODULE = { id: 'mi-alojamiento', label: tx("Mi alojamiento"), icon: require('@/assets/icons/home/finales/alojamiento-casa.png'), screen: 'MiAlojamiento', helpKey: 'mi-alojamiento' };
 
 export const CONFIG_ADMIN_OPCIONES = [
   { key: 'arquitectura', label: 'ARQUITECTURA', screen: 'AdministradorArquitectura' },
   { key: 'permisos', label: 'PERMISOS', screen: 'AdministradorPermisos' },
   { key: 'seguridad', label: 'SEGURIDAD', screen: 'AdministradorSeguridad' },
   { key: 'coadministradores', label: 'COADMINISTRADORES', screen: 'Coadministradores' },
-  { key: 'canales', label: 'CANALES DEL CHAT', screen: 'AdministradorCanales' },
+  { key: 'canales', label: tx("CANALES DEL CHAT"), screen: 'AdministradorCanales' },
   { key: 'reportes', label: 'REPORTES', screen: 'AdministradorReportes' },
-  { key: 'reclamos', label: 'CENTRO DE ATENCIÓN', screen: 'Reclamos' },
+  { key: 'reclamos', label: tx("CENTRO DE ATENCIÓN"), screen: 'Reclamos' },
 ];

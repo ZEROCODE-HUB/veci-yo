@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { VisitaItem } from "@/shared/types";
 
 export type TonoDeEstado = "bien" | "espera" | "mal";
@@ -24,7 +25,7 @@ export function estadoParaPorteria(visita: VisitaItem): EstadoParaPorteria {
   const personas = visita.invitados ?? [];
 
   if (personas.some((p) => p.verificacion === "rechazada")) {
-    return { texto: "No autorizado por el anfitrión", tono: "mal" };
+    return { texto: tx("No autorizado por el anfitrión"), tono: "mal" };
   }
 
   if (
@@ -33,7 +34,7 @@ export function estadoParaPorteria(visita: VisitaItem): EstadoParaPorteria {
       (p) => p.verificacion === "revision" || p.revisionMenor === "no_se_parece_revisar",
     )
   ) {
-    return { texto: "Falta aprobación del anfitrión", tono: "espera" };
+    return { texto: tx("Falta aprobación del anfitrión"), tono: "espera" };
   }
 
   const cerrado = personas.some((p) => Boolean(p.timeline?.precheckinCerrado));
@@ -42,10 +43,10 @@ export function estadoParaPorteria(visita: VisitaItem): EstadoParaPorteria {
       (p) => !p.esMenor && !p.timeline?.terminosAceptados && !p.timeline?.terminosAprobadoPor,
     );
     if (adultosSinTerminos) {
-      return { texto: "Incompleto · falta aceptar términos y condiciones", tono: "espera" };
+      return { texto: tx("Incompleto · falta aceptar términos y condiciones"), tono: "espera" };
     }
-    return { texto: "Incompleto · preregistro sin terminar", tono: "espera" };
+    return { texto: tx("Incompleto · preregistro sin terminar"), tono: "espera" };
   }
 
-  return { texto: "Preregistro completo", tono: "bien" };
+  return { texto: tx("Preregistro completo"), tono: "bien" };
 }

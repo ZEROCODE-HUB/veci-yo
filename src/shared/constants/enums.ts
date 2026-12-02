@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { Database } from "@/shared/types/database.types";
 
 /**
@@ -18,12 +19,12 @@ import type { Database } from "@/shared/types/database.types";
 type Enums = Database["public"]["Enums"];
 
 export const TIPO_DOCUMENTO: Record<Enums["tipo_documento"], string> = {
-  cedula_ciudadania: "Cédula de ciudadanía",
-  cedula_extranjeria: "Cédula de extranjería",
+  cedula_ciudadania: tx("Cédula de ciudadanía"),
+  cedula_extranjeria: tx("Cédula de extranjería"),
   dni: "DNI",
-  carne_extranjeria: "Carné de extranjería",
-  ppt: "PPT (Permiso por Protección Temporal)",
-  pep: "PEP (ya no vigente)",
+  carne_extranjeria: tx("Carné de extranjería"),
+  ppt: tx("PPT (Permiso por Protección Temporal)"),
+  pep: tx("PEP (ya no vigente)"),
   pasaporte: "Pasaporte",
   /*
     Los dos de un menor en Colombia. Faltaban: al decidir el 09/10/2026 que a
@@ -32,8 +33,8 @@ export const TIPO_DOCUMENTO: Record<Enums["tipo_documento"], string> = {
     marcar uno falso. Registro civil hasta los siete; tarjeta de identidad de
     los siete a los diecisiete.
   */
-  registro_civil: "Registro civil de nacimiento",
-  tarjeta_identidad: "Tarjeta de identidad",
+  registro_civil: tx("Registro civil de nacimiento"),
+  tarjeta_identidad: tx("Tarjeta de identidad"),
 };
 
 /*
@@ -115,7 +116,7 @@ export const TIPO_PORTERIA: Record<Enums["tipo_porteria"], string> = {
   entrada_principal: "Entrada peatonal",
   acceso_vehicular: "Acceso vehicular",
   // La garita de una torre, con su torre (16/11/2026).
-  garita_torre: "Garita de torre",
+  garita_torre: tx("Garita de torre"),
 };
 
 /*

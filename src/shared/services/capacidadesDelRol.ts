@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { Database } from "@/shared/types/database.types";
 import type { RolActivo } from "@/shared/types";
 
@@ -51,18 +52,18 @@ type Capacidad = CapacidadFija | AccionConfigurable;
 
 /** Cómo se dice cada capacidad, en el orden en que se enseña. */
 const TEXTO: { clave: Capacidad; texto: string }[] = [
-  { clave: "entrar_a_la_app", texto: "Entrar a la app con su cuenta" },
-  { clave: "contestar_intercomunicador", texto: "Contestar el citófono y autorizar la visita que anuncia la portería" },
-  { clave: "figurar_en_el_directorio", texto: "Figurar en el directorio de la vivienda, para que la portería lo llame" },
-  { clave: "ver_visitas", texto: "Ver las visitas de la vivienda" },
-  { clave: "registrar_visitas", texto: "Registrar visitas" },
-  { clave: "ver_correspondencia", texto: "Ver la correspondencia" },
-  { clave: "ver_zonas_comunes", texto: "Ver las zonas comunes" },
-  { clave: "reservar_zonas", texto: "Reservar zonas comunes" },
-  { clave: "ver_anuncios", texto: "Ver los anuncios de la administración" },
-  { clave: "cuadro_de_honor", texto: "Participar en el Cuadro de Honor" },
-  { clave: "invitar_a_la_vivienda", texto: "Invitar a otras personas a la vivienda" },
-  { clave: "configurar_renta_corta", texto: "Configurar la renta corta" },
+  { clave: "entrar_a_la_app", texto: tx("Entrar a la app con su cuenta") },
+  { clave: "contestar_intercomunicador", texto: tx("Contestar el citófono y autorizar la visita que anuncia la portería") },
+  { clave: "figurar_en_el_directorio", texto: tx("Figurar en el directorio de la vivienda, para que la portería lo llame") },
+  { clave: "ver_visitas", texto: tx("Ver las visitas de la vivienda") },
+  { clave: "registrar_visitas", texto: tx("Registrar visitas") },
+  { clave: "ver_correspondencia", texto: tx("Ver la correspondencia") },
+  { clave: "ver_zonas_comunes", texto: tx("Ver las zonas comunes") },
+  { clave: "reservar_zonas", texto: tx("Reservar zonas comunes") },
+  { clave: "ver_anuncios", texto: tx("Ver los anuncios de la administración") },
+  { clave: "cuadro_de_honor", texto: tx("Participar en el Cuadro de Honor") },
+  { clave: "invitar_a_la_vivienda", texto: tx("Invitar a otras personas a la vivienda") },
+  { clave: "configurar_renta_corta", texto: tx("Configurar la renta corta") },
 ];
 
 const VECINO: Record<CapacidadFija, boolean> = {

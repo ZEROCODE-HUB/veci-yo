@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -24,8 +25,7 @@ export function TipoDeNotificacion({ alta: v }: { alta: AltaDeVisita }) {
       style={{ backgroundColor: theme.colors.borderLight, borderWidth: 1, borderColor: theme.colors.border }}
     >
       <Text className="text-sm text-gray-600 text-center">
-        Ingreso mediante <Text className="font-bold">anuncio</Text>: se
-        notificará en la app y se anunciará al residente con una llamada.
+        {tx("Ingreso mediante")}{" "}<Text className="font-bold">{tx("anuncio")}</Text>{tx(": se notificará en la app y se anunciará al residente con una llamada.")}
       </Text>
     </View>
   );

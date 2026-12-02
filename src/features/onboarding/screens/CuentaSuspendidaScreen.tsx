@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -35,28 +36,28 @@ export function CuentaSuspendidaScreen() {
         <View className="h-16 w-16 items-center justify-center rounded-full bg-red-50">
           <Ionicons name="lock-closed-outline" size={32} color={theme.colors.danger} />
         </View>
-        <Text className="text-center text-xl font-bold text-gray-900">Tu cuenta está suspendida</Text>
+        <Text className="text-center text-xl font-bold text-gray-900">{tx("Tu cuenta está suspendida")}</Text>
 
         {suspension?.motivo ? (
-          <Text className="text-center text-sm text-gray-700">{`Motivo: ${suspension.motivo}`}</Text>
+          <Text className="text-center text-sm text-gray-700">{tx`Motivo: ${suspension.motivo}`}</Text>
         ) : (
           <Text className="text-center text-sm text-gray-700">
-            Mientras siga suspendida no puedes entrar en Veciyo. Te enviamos el motivo a tu correo.
+            {tx("Mientras siga suspendida no puedes entrar en Veciyo. Te enviamos el motivo a tu correo.")}
           </Text>
         )}
 
         {esperandoParametros ? (
-          <Cargando variante="enLinea" texto="el contacto de soporte" forma="lineas" cuantos={1} />
+          <Cargando variante="enLinea" texto={tx("el contacto de soporte")} forma="lineas" cuantos={1} />
         ) : (
           <Text className="text-center text-sm text-gray-500">
             {correoSoporte
-              ? `Si crees que es un error, escríbenos a ${correoSoporte}.`
-              : "Si crees que es un error, habla con la administración de tu edificio."}
+              ? tx`Si crees que es un error, escríbenos a ${correoSoporte}.`
+              : tx("Si crees que es un error, habla con la administración de tu edificio.")}
           </Text>
         )}
 
         <Button fullWidth onPress={() => void cerrarAvisoDeSuspension()}>
-          Entendido
+          {tx("Entendido")}
         </Button>
       </Card>
     </ScrollView>

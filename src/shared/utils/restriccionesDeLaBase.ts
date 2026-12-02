@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Lo que una persona tiene que leer cuando la base rechaza algo.
  *
@@ -24,69 +25,68 @@
 const RESTRICCIONES: Record<string, string> = {
   // Estancias de huésped.
   visita_sin_estancias_solapadas:
-    "Esa vivienda ya tiene una reserva en esos días. Quien sale un día y " +
-    "quien entra ese mismo día no se pisan; el resto, sí.",
+    tx("Esa vivienda ya tiene una reserva en esos días. Quien sale un día y quien entra ese mismo día no se pisan; el resto, sí."),
   visita_huespedes_previstos_positivo:
-    "Una reserva es de al menos una persona.",
+    tx("Una reserva es de al menos una persona."),
   visita_menores_previstos_coherente:
-    "No pueden ser todos menores: quien reserva tiene que ser mayor de edad.",
+    tx("No pueden ser todos menores: quien reserva tiene que ser mayor de edad."),
 
   // Zonas comunes.
   reserva_zona_horario_coherente:
-    "La hora de fin tiene que ser posterior a la de inicio.",
+    tx("La hora de fin tiene que ser posterior a la de inicio."),
   reserva_zona_numero_recurso_positivo:
-    "El puesto elegido no es válido.",
+    tx("El puesto elegido no es válido."),
   zona_comun_horario_coherente:
-    "La zona no puede cerrar antes de abrir.",
+    tx("La zona no puede cerrar antes de abrir."),
   zona_comun_duracion_coherente:
-    "La duración máxima no puede ser menor que la mínima.",
+    tx("La duración máxima no puede ser menor que la mínima."),
 
   // Estancias y viviendas.
   membresia_unidad_vigencia_coherente:
-    "La fecha de salida no puede ser anterior a la de entrada.",
+    tx("La fecha de salida no puede ser anterior a la de entrada."),
   membresia_unidad_apodo_con_texto:
-    "El nombre de la vivienda no puede quedar vacío, y son 40 caracteres como mucho.",
+    tx("El nombre de la vivienda no puede quedar vacío, y son 40 caracteres como mucho."),
   membresia_unidad_menor_sin_acceso:
-    "Un menor de edad no puede tener acceso a la aplicación.",
+    tx("Un menor de edad no puede tener acceso a la aplicación."),
   invitacion_vigencia_coherente:
-    "La fecha de salida no puede ser anterior a la de entrada.",
+    tx("La fecha de salida no puede ser anterior a la de entrada."),
   permiso_vivienda_umbral_positivo:
-    "El umbral de noches tiene que ser mayor que cero.",
+    tx("El umbral de noches tiene que ser mayor que cero."),
   permiso_vivienda_corta_coherente:
-    "En la estancia corta, la estancia máxima no puede ser menor que la mínima.",
+    tx("En la estancia corta, la estancia máxima no puede ser menor que la mínima."),
   permiso_vivienda_larga_coherente:
-    "En la estancia larga, la estancia máxima no puede ser menor que la mínima.",
+    tx("En la estancia larga, la estancia máxima no puede ser menor que la mínima."),
 
   // Renta corta.
   suscripcion_max_huespedes_positivo:
-    "El número de huéspedes tiene que ser mayor que cero.",
+    tx("El número de huéspedes tiene que ser mayor que cero."),
   suscripcion_estacionamientos_no_negativos:
-    "El número de estacionamientos no puede ser negativo.",
+    tx("El número de estacionamientos no puede ser negativo."),
   suscripcion_estancia_coherente:
-    "La estancia máxima no puede ser menor que la mínima.",
+    tx("La estancia máxima no puede ser menor que la mínima."),
 
   // Contratos y pagos.
   contrato_fechas_coherentes:
-    "La fecha de fin del contrato no puede ser anterior a la de inicio.",
+    tx("La fecha de fin del contrato no puede ser anterior a la de inicio."),
   contrato_arrendamiento_monto_check:
-    "El monto del contrato tiene que ser mayor que cero.",
+    tx("El monto del contrato tiene que ser mayor que cero."),
   contrato_arrendamiento_duracion_meses_check:
-    "La duración del contrato tiene que ser de al menos un mes.",
+    tx("La duración del contrato tiene que ser de al menos un mes."),
   cuota_administracion_periodo_es_mes:
-    "El periodo de la cuota tiene que ser un mes con formato aaaa-mm.",
+    tx("El periodo de la cuota tiene que ser un mes con formato aaaa-mm."),
 
   // Perfil y contacto.
-  perfil_correo_alt_valido: "El correo alternativo no parece válido.",
+  perfil_correo_alt_valido: tx("El correo alternativo no parece válido."),
 
   // Comunidad.
-  mensaje_con_texto: "El mensaje no puede ir vacío.",
+  mensaje_con_texto: tx("El mensaje no puede ir vacío."),
   reconocimiento_no_autootorgado:
-    "No puedes darte un reconocimiento a ti mismo.",
+    tx("No puedes darte un reconocimiento a ti mismo."),
   reclamo_modelo_solo_para_app:
-    "El modelo del dispositivo solo se pide en los reportes sobre la aplicación.",
+    tx("El modelo del dispositivo solo se pide en los reportes sobre la aplicación."),
   publicacion_vigencia:
-    "La fecha de cierre no puede ser anterior a la de publicación.",
-  vehiculo_residente_placa_no_vacia: "La placa no puede ir vacía.",
+    tx("La fecha de cierre no puede ser anterior a la de publicación."),
+  vehiculo_residente_placa_no_vacia: tx("La placa no puede ir vacía."),
 };
 
 /** La forma en que Postgres nombra lo que se rompió. */

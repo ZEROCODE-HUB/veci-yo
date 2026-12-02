@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -29,7 +30,7 @@ export function SinSuscripcion({
   return (
     <View className="rounded-2xl p-5 gap-3" style={ESTILO_DE_SECCION}>
       <Text className="text-base text-gray-900 text-center">
-        Esta propiedad no tiene una suscripción activa para Huéspedes Temporales.
+        {tx("Esta propiedad no tiene una suscripción activa para Huéspedes Temporales.")}
       </Text>
       {/*
         La autorizacion del edificio SI bloquea —la base rechaza el alta— asi
@@ -39,22 +40,21 @@ export function SinSuscripcion({
       {!autorizada ? (
         <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.warningSoft }}>
           <Text className="text-xs text-center" style={{ color: theme.colors.badgeAmberText, lineHeight: 18 }}>
-            Este edificio no autoriza la renta corta en esta vivienda. La
-            excepción la concede la administración del condominio.
+            {tx("Este edificio no autoriza la renta corta en esta vivienda. La excepción la concede la administración del condominio.")}
           </Text>
         </View>
       ) : !esPropietario ? (
         <View className="rounded-xl p-3" style={{ backgroundColor: theme.colors.warningSoft }}>
           <Text className="text-xs text-center" style={{ color: theme.colors.badgeAmberText, lineHeight: 18 }}>
-            La renta corta solo la activa el propietario, y solo si nadie vive en la vivienda: o se vive en ella o se alquila por noches.
+            {tx("La renta corta solo la activa el propietario, y solo si nadie vive en la vivienda: o se vive en ella o se alquila por noches.")}
           </Text>
         </View>
       ) : (
         <>
           <Text className="text-xs text-gray-500" style={{ lineHeight: 18 }}>
-            Una vivienda o es para vivir o es para alquilar por noches. Para activarla, nadie puede figurar como que vive en ella: tú dejas de ser residente y quedas como anfitrión primario.
+            {tx("Una vivienda o es para vivir o es para alquilar por noches. Para activarla, nadie puede figurar como que vive en ella: tú dejas de ser residente y quedas como anfitrión primario.")}
           </Text>
-          <Checkbox checked={noVivo} onChange={setNoVivo} label="Confirmo que no vivo en esta vivienda" />
+          <Checkbox checked={noVivo} onChange={setNoVivo} label={tx("Confirmo que no vivo en esta vivienda")} />
           {motivo ? <Text className="text-sm text-danger">{motivo}</Text> : null}
           <Button
             variant="primary"
@@ -66,7 +66,7 @@ export function SinSuscripcion({
               setPreparando(false);
             }}
           >
-            Suscribirse
+            {tx("Suscribirse")}
           </Button>
         </>
       )}

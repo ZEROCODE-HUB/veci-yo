@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -100,7 +101,7 @@ export function usePropietarioRol(editData?: ResidenteAEditar) {
   const edicion = useMutation({
     mutationFn: async (valores: CrearRolFormData) => {
       const membresiaId = String(editData?.id ?? "");
-      if (!membresiaId) throw new Error("No se sabe a quién editar.");
+      if (!membresiaId) throw new Error(tx("No se sabe a quién editar."));
 
       await cambiarVisibilidad(membresiaId, {
         datosVisibles: valores.datosVisibles,
@@ -117,11 +118,11 @@ export function usePropietarioRol(editData?: ResidenteAEditar) {
         (telefono.length < telefonoMin || telefono.length > telefonoMax)
       ) {
         throw new Error(
-          `Revisa el teléfono del contacto de emergencia: entre ${telefonoMin} y ${telefonoMax} cifras.`,
+          tx`Revisa el teléfono del contacto de emergencia: entre ${telefonoMin} y ${telefonoMax} cifras.`,
         );
       }
       if (telefono && !(valores.contactoNombre ?? "").trim()) {
-        throw new Error("Escribe el nombre del contacto de emergencia.");
+        throw new Error(tx("Escribe el nombre del contacto de emergencia."));
       }
       await guardarContactoDeEmergencia(membresiaId, {
         nombre: valores.contactoNombre ?? "",
@@ -145,7 +146,7 @@ export function usePropietarioRol(editData?: ResidenteAEditar) {
     },
     onError: (error) =>
       addToast(
-        mensajeDeError(error, "No se pudo guardar"),
+        mensajeDeError(error, tx("No se pudo guardar")),
         "error",
       ),
   });

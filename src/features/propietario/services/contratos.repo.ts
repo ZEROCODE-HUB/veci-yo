@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { formatDate, formatDateInput, formatMoney } from "@/shared/utils";
 
@@ -62,7 +63,7 @@ export async function obtenerContratos(unidadId: string): Promise<Contrato[]> {
       id: fila.id,
       numero: fila.numero ?? "",
       estado: HACIA_ETIQUETA[fila.estado] ?? fila.estado,
-      rango: fin ? `${inicio} a ${fin}` : `${inicio} · sin fecha de fin`,
+      rango: fin ? `${inicio} a ${fin}` : tx`${inicio} · sin fecha de fin`,
       fechaInicio: inicio,
       fechaFin: fin || "Indefinido",
       monto:
@@ -97,7 +98,7 @@ function aISO(fecha: string): string {
     const [dia, mes, anio] = fecha.split("/");
     return `${anio}-${mes}-${dia}`;
   }
-  throw new Error("La fecha de inicio no es válida.");
+  throw new Error(tx("La fecha de inicio no es válida."));
 }
 
 export async function crearContrato(
@@ -151,6 +152,6 @@ export async function cerrarContrato(
     .select("id");
   if (error) throw error;
   if (!data?.length) {
-    throw new Error("No tienes permiso para cerrar ese contrato.");
+    throw new Error(tx("No tienes permiso para cerrar ese contrato."));
   }
 }

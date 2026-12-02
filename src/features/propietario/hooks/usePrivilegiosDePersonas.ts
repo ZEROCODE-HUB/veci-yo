@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores";
@@ -25,9 +26,9 @@ export function usePrivilegiosDePersonas() {
     onSuccess: () => {
       setPrivilegiosDe(null);
       refrescar();
-      addToast("Privilegios guardados", "success");
+      addToast(tx("Privilegios guardados"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudieron guardar los privilegios"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudieron guardar los privilegios")), "error"),
   });
 
   const rentaCorta = useMutation({
@@ -36,12 +37,12 @@ export function usePrivilegiosDePersonas() {
       refrescar();
       addToast(
         r.puedeRentaCorta
-          ? `${r.nombre} ya no maneja la renta corta`
-          : `${r.nombre} ya puede manejar la renta corta. Queda como no residente: mientras se alquila por noches, nadie vive en la vivienda.`,
+          ? tx`${r.nombre} ya no maneja la renta corta`
+          : tx`${r.nombre} ya puede manejar la renta corta. Queda como no residente: mientras se alquila por noches, nadie vive en la vivienda.`,
         "success",
       );
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo cambiar la renta corta"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo cambiar la renta corta")), "error"),
   });
 
   return {

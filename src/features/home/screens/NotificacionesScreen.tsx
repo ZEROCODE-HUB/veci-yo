@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Text, FlatList, Pressable, View } from "react-native";
@@ -75,9 +76,9 @@ export function NotificacionesScreen() {
           className="self-end flex-row items-center gap-1.5 px-3 py-1 rounded-full mb-3"
           style={{ backgroundColor: theme.colors.primaryLight, opacity: marcandoTodas ? 0.6 : 1 }}
         >
-          {marcandoTodas ? <Cargando variante="control" texto="marcando como leídas" /> : null}
+          {marcandoTodas ? <Cargando variante="control" texto={tx("marcando como leídas")} /> : null}
           <Text className="text-xs font-semibold" style={{ color: theme.colors.iconAmberDark }}>
-            Marcar todas como leídas
+            {tx("Marcar todas como leídas")}
           </Text>
         </Pressable>
       )}
@@ -87,7 +88,7 @@ export function NotificacionesScreen() {
         una afirmacion: quien la lee deja de esperar y se va. Y si falla, se
         dice que falló, no que no hay ninguna (13/11/2026).
       */}
-      <SegunLaCarga estado={carga} texto="tus notificaciones" forma="lista">
+      <SegunLaCarga estado={carga} texto={tx("tus notificaciones")} forma="lista">
         <FlatList
           data={notificaciones}
           keyExtractor={(item) => item.id}
@@ -115,7 +116,7 @@ export function NotificacionesScreen() {
           }}
           ListEmptyComponent={
             <Text className="text-center text-gray-400 py-8">
-              No tienes notificaciones por el momento
+              {tx("No tienes notificaciones por el momento")}
             </Text>
           }
         />
@@ -123,19 +124,19 @@ export function NotificacionesScreen() {
       <Modal
         visible={Boolean(porCambiar)}
         onClose={() => setPorCambiar(null)}
-        title={porCambiar?.pertenece.rol === rolActivo ? "Este aviso es de otra vivienda" : "Este aviso es de otro rol"}
+        title={porCambiar?.pertenece.rol === rolActivo ? tx("Este aviso es de otra vivienda") : tx("Este aviso es de otro rol")}
       >
         <View className="gap-3">
           <Text className="text-sm text-gray-700">
             {porCambiar
-              ? `Es de ${porCambiar.pertenece.etiqueta}. Para verlo, cambiarás a ${porCambiar.pertenece.rol === rolActivo ? "esa vivienda" : "ese rol"}.`
+              ? tx`Es de ${porCambiar.pertenece.etiqueta}. Para verlo, cambiarás a ${porCambiar.pertenece.rol === rolActivo ? tx("esa vivienda") : tx("ese rol")}.`
               : ""}
           </Text>
           <Button onPress={cambiarYAbrir} fullWidth>
-            Cambiar y ver
+            {tx("Cambiar y ver")}
           </Button>
           <Button variant="secondary" onPress={() => setPorCambiar(null)} fullWidth>
-            Ahora no
+            {tx("Ahora no")}
           </Button>
         </View>
       </Modal>

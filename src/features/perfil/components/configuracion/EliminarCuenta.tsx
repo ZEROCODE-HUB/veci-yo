@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -52,14 +53,14 @@ export function EliminarCuenta() {
     setEliminando(true);
     try {
       await eliminarMiCuenta(motivo);
-      addToast("Tu cuenta quedó eliminada.", "success");
+      addToast(tx("Tu cuenta quedó eliminada."), "success");
       // La cuenta ya no existe: la sesión se cierra aquí.
       cerrarSesion();
     } catch (fallo) {
       // El motivo viene de la base y dice qué hacer: «nombra a otra persona
       // antes», «cierra tus estancias».
       addToast(
-        mensajeDeError(fallo, "No se pudo eliminar la cuenta"),
+        mensajeDeError(fallo, tx("No se pudo eliminar la cuenta")),
         "error",
       );
       setEliminando(false);
@@ -69,18 +70,16 @@ export function EliminarCuenta() {
   return (
     <>
       <Button variant="danger" onPress={() => setAbierta(true)}>
-        <Text>Eliminar cuenta</Text>
+        <Text>{tx("Eliminar cuenta")}</Text>
       </Button>
 
-      <Modal visible={abierta} onClose={cerrar} title="Eliminar cuenta">
+      <Modal visible={abierta} onClose={cerrar} title={tx("Eliminar cuenta")}>
         <View className="gap-3.5">
           <Text className="text-sm text-gray-900">
-            Se borran tu perfil, tus avisos y tus preferencias, y dejas de
-            pertenecer a tus viviendas. Lo que quedó registrado --visitas,
-            paquetes, reservas-- se conserva sin tu nombre.
+            {tx("Se borran tu perfil, tus avisos y tus preferencias, y dejas de pertenecer a tus viviendas. Lo que quedó registrado --visitas, paquetes, reservas-- se conserva sin tu nombre.")}
           </Text>
           <Text className="text-sm font-semibold text-gray-900">
-            ¿Por qué te vas?
+            {tx("¿Por qué te vas?")}
           </Text>
           <View className="gap-2">
             {razones.map(({ codigo: opcion, etiqueta }) => (
@@ -111,12 +110,12 @@ export function EliminarCuenta() {
           </View>
           {razon === OTRO && (
             <Input
-              label="Cuéntanos la razón *"
+              label={tx("Cuéntanos la razón *")}
               value={otra}
               onChangeText={setOtra}
               // El botón sigue apagado sin la razón; esto dice por qué.
-              error={entendido && otra.trim() === "" ? "Escribe la razón para continuar." : ""}
-              placeholder="Escribe tu razón"
+              error={entendido && otra.trim() === "" ? tx("Escribe la razón para continuar.") : ""}
+              placeholder={tx("Escribe tu razón")}
               multiline
               rows={2}
             />
@@ -124,7 +123,7 @@ export function EliminarCuenta() {
           <Checkbox
             checked={entendido}
             onChange={setEntendido}
-            label="Entiendo que no se puede deshacer"
+            label={tx("Entiendo que no se puede deshacer")}
           />
           <Button
             variant="danger"
@@ -133,10 +132,10 @@ export function EliminarCuenta() {
             loading={eliminando}
             onPress={() => void eliminar()}
           >
-            <Text>Eliminar mi cuenta</Text>
+            <Text>{tx("Eliminar mi cuenta")}</Text>
           </Button>
           <Button variant="ghost" fullWidth onPress={cerrar}>
-            <Text>Cancelar</Text>
+            <Text>{tx("Cancelar")}</Text>
           </Button>
         </View>
       </Modal>

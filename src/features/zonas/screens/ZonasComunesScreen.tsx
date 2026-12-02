@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, Text } from "react-native";
 import { Button, Modal, SegunLaCarga } from "@/shared/components";
@@ -42,12 +43,11 @@ export function ZonasComunesScreen() {
   if (accesoBloqueado)
     return (
       <View className="flex-1 bg-white">
-        <PageHeader title="Zonas Comunes" />
+        <PageHeader title={tx("Zonas Comunes")} />
         <View className="flex-1 items-center justify-center px-6 gap-4">
         <Text className="text-5xl">🚫</Text>
         <Text className="text-base text-gray-500 text-center">
-          No tienes acceso a Zonas Comunes. Solo los Residentes pueden usar esta
-          función.
+          {tx("No tienes acceso a Zonas Comunes. Solo los Residentes pueden usar esta función.")}
         </Text>
         </View>
       </View>
@@ -62,7 +62,7 @@ export function ZonasComunesScreen() {
           // Sin permiso de aprobar, la misma lista solo para consultar, con
           // otro nombre (13/11/2026, cliente).
           <Button variant="secondary" fullWidth onPress={() => navigation.navigate("ReservasPorteria")}>
-            {puedeAprobarReservas ? "Aprobaciones de Zonas Comunes" : "Reservas de Zonas Comunes"}
+            {puedeAprobarReservas ? tx("Aprobaciones de Zonas Comunes") : tx("Reservas de Zonas Comunes")}
           </Button>
         ) : (
           <MisReservas collapsible />
@@ -73,10 +73,10 @@ export function ZonasComunesScreen() {
           Si la carga falla, se dice: antes se leía «Todavía no hay zonas
           comunes» con la red caída (13/11/2026).
         */}
-        <SegunLaCarga estado={estadoZonas} texto="las zonas" forma="tarjetas" enLinea>
+        <SegunLaCarga estado={estadoZonas} texto={tx("las zonas")} forma="tarjetas" enLinea>
         {zonas.length === 0 && (
           <Text className="text-sm text-gray-500">
-            Todavia no hay zonas comunes configuradas en tu edificio.
+            {tx("Todavia no hay zonas comunes configuradas en tu edificio.")}
           </Text>
         )}
         <View className="flex-row flex-wrap gap-3">
@@ -100,34 +100,31 @@ export function ZonasComunesScreen() {
       <Modal
         visible={avisoHuesped}
         onClose={() => setAvisoHuesped(false)}
-        title="Aviso importante"
+        title={tx("Aviso importante")}
       >
         <View className="items-center gap-3.5">
-          <Text className="text-5xl">ℹ️</Text>
+          <Text className="text-5xl">{tx("ℹ️")}</Text>
           <Text className="text-sm text-gray-700 text-center leading-6">
-            Algunas zonas comunes pueden estar restringidas para huéspedes de
-            renta corta por la administración.
+            {tx("Algunas zonas comunes pueden estar restringidas para huéspedes de renta corta por la administración.")}
           </Text>
           <Button fullWidth onPress={() => setAvisoHuesped(false)}>
-            Aceptar
+            {tx("Aceptar")}
           </Button>
         </View>
       </Modal>
       <Modal
         visible={!!zonaRestringida}
         onClose={() => setZonaRestringida(null)}
-        title="Zona restringida"
+        title={tx("Zona restringida")}
       >
         <View className="items-center gap-3.5">
           <Text className="text-5xl">🚫</Text>
           <Text className="text-sm text-gray-700 text-center leading-6">
-            La zona <Text className="font-bold">{zonaRestringida?.nombre}</Text>{" "}
-            no está disponible para Huéspedes Temporales. Es una regla del
-            edificio que restringe el acceso a esta zona común para estancias
-            temporales.
+            {tx("La zona")}{" "}<Text className="font-bold">{zonaRestringida?.nombre}</Text>{" "}
+            {tx("no está disponible para Huéspedes Temporales. Es una regla del edificio que restringe el acceso a esta zona común para estancias temporales.")}
           </Text>
           <Button fullWidth onPress={() => setZonaRestringida(null)}>
-            Entendido
+            {tx("Entendido")}
           </Button>
         </View>
       </Modal>

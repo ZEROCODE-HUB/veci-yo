@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import {
@@ -56,7 +57,7 @@ export function BarraDeResultado({ resultado }: { resultado: ResultadoDeEncuesta
           <View className="flex-row items-center gap-1">
             <View className="h-2.5 rounded-sm" style={{ width: 2, backgroundColor: theme.colors.text }} />
             <Text className="text-xs text-gray-600">
-              {`Umbral ${formatearCantidad(resultado.umbralPorcentaje ?? 0)} %`}
+              {tx`Umbral ${formatearCantidad(resultado.umbralPorcentaje ?? 0)} %`}
             </Text>
           </View>
         ) : null}

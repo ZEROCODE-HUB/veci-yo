@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Controller, type Control, type FieldErrors } from "react-hook-form";
 import { Input, Select } from "@/shared/components";
@@ -25,7 +26,7 @@ export function EstadoYDescripcion({
         name="estadoEncomienda"
         render={({ field: { onChange, value } }) => (
           <Select
-            label={informando ? "Estado de encomienda (opcional)" : "Estado de encomienda *"}
+            label={informando ? tx("Estado de encomienda (opcional)") : tx("Estado de encomienda *")}
             value={value || null}
             options={[...ESTADOS_ENCOMIENDA]}
             onChange={(v) => onChange(String(v))}
@@ -39,11 +40,11 @@ export function EstadoYDescripcion({
         name="descripcion"
         render={({ field: { onChange, onBlur, value }, fieldState }) => (
           <Input
-            label={informando ? "Qué pasó con el envío *" : "Descripción (opcional)"}
+            label={informando ? tx("Qué pasó con el envío *") : tx("Descripción (opcional)")}
             value={value || ""}
             onChangeText={onChange}
             onBlur={onBlur}
-            placeholder="Descripción de la encomienda"
+            placeholder={tx("Descripción de la encomienda")}
             multiline
             showEditIcon
             error={fieldState.error?.message}

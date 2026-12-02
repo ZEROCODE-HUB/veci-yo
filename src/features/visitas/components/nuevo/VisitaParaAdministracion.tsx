@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -19,7 +20,7 @@ export function VisitaParaAdministracion({
       <View className="flex-row items-center gap-2">
         <Pressable
           accessibilityRole="checkbox"
-          accessibilityLabel="Visita para administración"
+          accessibilityLabel={tx("Visita para administración")}
           accessibilityState={{ checked: valor }}
           aria-checked={valor}
           onPress={() => onCambiar(!valor)}
@@ -33,7 +34,7 @@ export function VisitaParaAdministracion({
           {valor && <Ionicons name="checkmark" size={14} color="white" />}
         </Pressable>
         <Pressable onPress={() => onCambiar(!valor)} className="flex-1">
-          <Text className="text-sm text-gray-900 font-medium">Visita para administración</Text>
+          <Text className="text-sm text-gray-900 font-medium">{tx("Visita para administración")}</Text>
         </Pressable>
       </View>
     </View>

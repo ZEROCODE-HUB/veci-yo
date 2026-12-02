@@ -1,3 +1,4 @@
+import { tr, tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -32,14 +33,14 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
 
   if (cargando) {
     return (
-      <Cargando variante="enLinea" texto="los documentos" />
+      <Cargando variante="enLinea" texto={tx("los documentos")} />
     );
   }
 
   if (docs.length === 0) {
     return (
       <Text className="text-sm text-center text-gray-500">
-        No se pudieron cargar los documentos legales.
+        {tx("No se pudieron cargar los documentos legales.")}
       </Text>
     );
   }
@@ -61,7 +62,7 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
               }}
             >
               <Text className="flex-1 text-base font-semibold text-gray-900">
-                {doc.titulo}
+                {tr(doc.titulo)}
               </Text>
               <Ionicons
                 name={isOpen ? "chevron-up" : "chevron-down"}
@@ -72,7 +73,7 @@ export function LegalAccordion({ docs, cargando }: LegalAccordionProps) {
             {isOpen && (
               <View className="px-4 pb-4">
                 <Text className="text-sm text-gray-900 leading-5">
-                  {doc.contenido}
+                  {tr(doc.contenido)}
                 </Text>
               </View>
             )}

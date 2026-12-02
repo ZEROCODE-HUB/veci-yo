@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect } from "react";
 import type { ArchivoElegido } from "@/shared/services/archivos";
 import { mensajeDeError } from "@/shared/utils/error.util";
@@ -89,7 +90,7 @@ export function useChatConversacion(conversacionId: string) {
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: CHAT_QUERY_KEY }),
     onError: (error: Error) =>
-      addToast(mensajeDeError(error, "No se pudo retirar el mensaje"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo retirar el mensaje")), "error"),
   });
 
   const enviar = useMutation({
@@ -98,7 +99,7 @@ export function useChatConversacion(conversacionId: string) {
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: CHAT_QUERY_KEY }),
     onError: (error: Error) =>
-      addToast(mensajeDeError(error, "No se pudo enviar el mensaje"), "error"),
+      addToast(mensajeDeError(error, tx("No se pudo enviar el mensaje")), "error"),
   });
 
   return {

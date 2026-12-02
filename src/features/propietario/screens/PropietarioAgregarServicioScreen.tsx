@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { ScrollView, Text, View } from "react-native";
 import { Button, Card, SegunLaCarga } from "@/shared/components";
 import { useUIStore } from "@/stores";
@@ -29,7 +30,7 @@ export function PropietarioAgregarServicioScreen() {
 
   const handleAgregar = form.handleSubmit(async (values) => {
     await form.agregar.mutateAsync(values);
-    addToast("Servicio agregado", "success");
+    addToast(tx("Servicio agregado"), "success");
     form.reset();
   });
 
@@ -41,8 +42,7 @@ export function PropietarioAgregarServicioScreen() {
       {form.hayVivienda ? null : (
         <Card className="p-4">
           <Text className="text-sm text-gray-700">
-            Primero hay que elegir una vivienda: los servicios son de una
-            vivienda, no de la cuenta.
+            {tx("Primero hay que elegir una vivienda: los servicios son de una vivienda, no de la cuenta.")}
           </Text>
         </Card>
       )}
@@ -52,11 +52,11 @@ export function PropietarioAgregarServicioScreen() {
         reintentar. Antes un fallo dejaba la pantalla como si no hubiera
         ningún servicio (13/11/2026).
       */}
-      <SegunLaCarga estado={form.carga} texto="los servicios" forma="tarjetas" cuantos={1} enLinea>
+      <SegunLaCarga estado={form.carga} texto={tx("los servicios")} forma="tarjetas" cuantos={1} enLinea>
         {form.servicios.length > 0 && (
           <Card className="gap-3 p-4">
             <Text className="text-base font-semibold text-gray-900">
-              Servicios de esta vivienda
+              {tx("Servicios de esta vivienda")}
             </Text>
             {form.servicios.map((servicio) => (
               <View
@@ -75,15 +75,15 @@ export function PropietarioAgregarServicioScreen() {
                     disabled={form.borrar.isPending}
                     onPress={() => form.borrar.mutate(servicio.id)}
                   >
-                    <Text>Eliminar</Text>
+                    <Text>{tx("Eliminar")}</Text>
                   </Button>
                 </View>
 
                 {Boolean(servicio.numeroCliente) && (
                   <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
-                    Cliente {servicio.numeroCliente}
+                    {tx("Cliente")}{" "}{servicio.numeroCliente}
                     {Boolean(servicio.numeroMedidor) &&
-                      ` · medidor ${servicio.numeroMedidor}`}
+                      tx` · medidor ${servicio.numeroMedidor}`}
                   </Text>
                 )}
 
@@ -98,9 +98,9 @@ export function PropietarioAgregarServicioScreen() {
                       25/10/2026 el aviso sale de verdad (antes no lo mandaba
                       nada).
                     */}
-                    Te avisamos el {servicio.diaPrimerAviso} de cada mes
+                    {tx("Te avisamos el")}{" "}{servicio.diaPrimerAviso}{" "}{tx("de cada mes")}
                     {servicio.diaSegundoAviso !== null &&
-                      ` y otra vez el ${servicio.diaSegundoAviso}`}
+                      tx` y otra vez el ${servicio.diaSegundoAviso}`}
                   </Text>
                 )}
 
@@ -112,7 +112,7 @@ export function PropietarioAgregarServicioScreen() {
 
                 {Boolean(servicio.correoFactura) && (
                   <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
-                    Factura a {servicio.correoFactura}
+                    {tx`Factura a ${servicio.correoFactura}`}
                   </Text>
                 )}
               </View>
@@ -123,7 +123,7 @@ export function PropietarioAgregarServicioScreen() {
 
       <Card className="gap-3 p-4">
         <Text className="text-base font-semibold text-gray-900">
-          Agregar un servicio
+          {tx("Agregar un servicio")}
         </Text>
         <PropietarioServicioForm
           control={form.control}

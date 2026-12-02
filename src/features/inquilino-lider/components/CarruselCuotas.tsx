@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useRef, useState } from "react";
 import { View, Text, ScrollView, Pressable,
@@ -105,12 +106,12 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
       }}
     >
       <Text className="text-lg font-bold text-gray-900 px-0.5">
-        Cuota de administración por mes
+        {tx("Cuota de administración por mes")}
       </Text>
       {/* Sin meses, el carrusel se quedaba en blanco (13/11/2026). */}
       {historial.length === 0 ? (
         <Text className="text-sm text-gray-500 px-0.5">
-          Todavía no hay meses de cuota.
+          {tx("Todavía no hay meses de cuota.")}
         </Text>
       ) : null}
 
@@ -134,7 +135,7 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
           {historial.map((h, i) => (
             <View
               key={h.mes}
-              accessibilityLabel={`Cuota de ${h.mes}, ${i + 1} de ${historial.length}`}
+              accessibilityLabel={tx`Cuota de ${h.mes}, ${i + 1} de ${historial.length}`}
               className="bg-white rounded-2xl p-5 gap-4"
               style={{
                 width: anchoTarjeta,
@@ -154,9 +155,9 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
                 */}
                 {h.tieneCuota === false ? (
                   <>
-                    <Text className="text-[22px] font-bold text-gray-400">Sin cuota</Text>
+                    <Text className="text-[22px] font-bold text-gray-400">{tx("Sin cuota")}</Text>
                     <Text className="text-center text-sm text-gray-500">
-                      Este mes todavía no tiene cuota definida.
+                      {tx("Este mes todavía no tiene cuota definida.")}
                     </Text>
                   </>
                 ) : (
@@ -167,9 +168,9 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
                     >
                       {h.porcentaje} %
                     </Text>
-                    <Text className="text-xs text-gray-500">recaudado</Text>
+                    <Text className="text-xs text-gray-500">{tx("recaudado")}</Text>
                     <Text className="text-sm text-gray-600 text-center">
-                      {dinero(h.recibido, h.moneda)} de {dinero(h.esperado, h.moneda)}
+                      {tx`${dinero(h.recibido, h.moneda)} de ${dinero(h.esperado, h.moneda)}`}
                     </Text>
                   </>
                 )}
@@ -184,7 +185,7 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
               ) : (
                 <View>
                   <View className="flex-row justify-between mb-1">
-                    <Text className="text-xs text-gray-500">Al día</Text>
+                    <Text className="text-xs text-gray-500">{tx("Al día")}</Text>
                     <Text className="text-xs text-gray-500">
                       {h.alDia} / {h.alDia + h.atrasados}
                     </Text>
@@ -220,7 +221,7 @@ export function CarruselCuotas({ historial, sangria = 16 }: CarruselCuotasProps)
                 punto; el punto no decía siquiera a qué lleva.
               */
               accessibilityRole="tab"
-              accessibilityLabel={`Ver la cuota de ${h.mes}`}
+              accessibilityLabel={tx`Ver la cuota de ${h.mes}`}
               accessibilityState={{ selected: i === activo }}
               aria-selected={i === activo}
               hitSlop={8}

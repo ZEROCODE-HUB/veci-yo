@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useEffect } from "react";
 import { Controller, useFieldArray, useFormState, useWatch, type Control, type UseFormSetValue } from "react-hook-form";
@@ -63,9 +64,9 @@ export function SeccionesDeEncuesta({
   return (
     <View className="gap-3">
       <SeccionDelFormulario
-        titulo="Opciones"
+        titulo={tx("Opciones")}
         obligatorio
-        ayuda={`Lo que se puede votar, al menos ${opcionesMin}. Para aprobar o rechazar algo, «Sí» y «No».`}
+        ayuda={tx`Lo que se puede votar, al menos ${opcionesMin}. Para aprobar o rechazar algo, «Sí» y «No».`}
         error={errorDeOpciones}
       >
         {fields.map((field, index) => (
@@ -78,14 +79,14 @@ export function SeccionesDeEncuesta({
                   <Input
                     value={campo.value}
                     onChangeText={campo.onChange}
-                    placeholder={index === 0 ? "Ej. Sí" : index === 1 ? "Ej. No" : `Opción ${index + 1}`}
+                    placeholder={index === 0 ? tx("Ej. Sí") : index === 1 ? tx("Ej. No") : tx`Opción ${index + 1}`}
                     error={fieldState.error?.message}
                   />
                 )}
               />
             </View>
             {fields.length > opcionesMin ? (
-              <Pressable accessibilityLabel="Quitar esta opción" onPress={() => remove(index)}>
+              <Pressable accessibilityLabel={tx("Quitar esta opción")} onPress={() => remove(index)}>
                 <Text style={{ fontSize: 18, color: theme.colors.danger }}>×</Text>
               </Pressable>
             ) : null}
@@ -96,47 +97,47 @@ export function SeccionesDeEncuesta({
           className="items-center py-2 rounded-lg"
           style={{ borderWidth: 1, borderColor: theme.colors.borderStrong, borderStyle: "dashed" }}
         >
-          <Text className="text-sm text-gray-500">+ Agregar opción</Text>
+          <Text className="text-sm text-gray-500">{tx("+ Agregar opción")}</Text>
         </Pressable>
         <EleccionEnTarjetas
           valor={votacionMultiple ? "multiple" : "unica"}
           onCambiar={(v) => setValue("votacionMultiple", v === "multiple")}
           opciones={[
-            { valor: "unica", titulo: "Se elige una", detalle: "Cada voto marca una sola opción." },
-            { valor: "multiple", titulo: "Se eligen varias", detalle: "Cada voto puede marcar más de una opción." },
+            { valor: "unica", titulo: tx("Se elige una"), detalle: tx("Cada voto marca una sola opción.") },
+            { valor: "multiple", titulo: tx("Se eligen varias"), detalle: tx("Cada voto puede marcar más de una opción.") },
           ]}
         />
       </SeccionDelFormulario>
 
-      <SeccionDelFormulario titulo="Quién vota">
+      <SeccionDelFormulario titulo={tx("Quién vota")}>
         <EleccionEnTarjetas
           valor={quienVota}
           onCambiar={(v) => setValue("quienVota", v)}
           opciones={[
             {
               valor: "vivienda",
-              titulo: "Una vez por vivienda",
-              detalle: "Vota el departamento. Quien tiene dos, vota por cada uno.",
+              titulo: tx("Una vez por vivienda"),
+              detalle: tx("Vota el departamento. Quien tiene dos, vota por cada uno."),
             },
             {
               valor: "residente",
-              titulo: "Cada residente",
-              detalle: "Cada persona con derecho a voto vale 1, viva donde viva.",
+              titulo: tx("Cada residente"),
+              detalle: tx("Cada persona con derecho a voto vale 1, viva donde viva."),
             },
           ]}
         />
       </SeccionDelFormulario>
 
       {quienVota === "vivienda" ? (
-        <SeccionDelFormulario titulo="Cómo se cuenta">
+        <SeccionDelFormulario titulo={tx("Cómo se cuenta")}>
           <EleccionEnTarjetas
             valor={comoSeCuenta}
             onCambiar={(v) => setValue("comoSeCuenta", v)}
             opciones={[
-              { valor: "igual", titulo: "Un voto igual por vivienda", detalle: "Todos los departamentos valen lo mismo." },
+              { valor: "igual", titulo: tx("Un voto igual por vivienda"), detalle: tx("Todos los departamentos valen lo mismo.") },
               {
                 valor: "indice",
-                titulo: "Según el índice de votación",
+                titulo: tx("Según el índice de votación"),
                 detalle: porIndice.detalle,
                 deshabilitada: !porIndice.sePuede,
               },
@@ -145,16 +146,16 @@ export function SeccionesDeEncuesta({
         </SeccionDelFormulario>
       ) : null}
 
-      <SeccionDelFormulario titulo="Cuándo se aprueba">
+      <SeccionDelFormulario titulo={tx("Cuándo se aprueba")}>
         <EleccionEnTarjetas
           valor={reglaAprobacion}
           onCambiar={(v) => setValue("reglaAprobacion", v, { shouldValidate: false })}
           opciones={[
-            { valor: "mayoria", titulo: "Mayoría simple", detalle: "Gana la opción con más votos entre los que votaron." },
+            { valor: "mayoria", titulo: tx("Mayoría simple"), detalle: tx("Gana la opción con más votos entre los que votaron.") },
             {
               valor: "umbral",
-              titulo: "Umbral mínimo",
-              detalle: "Hace falta un porcentaje del total, no solo de los que votaron.",
+              titulo: tx("Umbral mínimo"),
+              detalle: tx("Hace falta un porcentaje del total, no solo de los que votaron."),
             },
           ]}
         />
@@ -165,11 +166,11 @@ export function SeccionesDeEncuesta({
             render={({ field, fieldState }) => (
               <View className="gap-1">
                 <Input
-                  label="Umbral para aprobar, en % *"
+                  label={tx("Umbral para aprobar, en % *")}
                   soloCifras
                   value={field.value}
                   onChangeText={(texto) => field.onChange(texto.replace(/[^0-9]/g, ""))}
-                  placeholder="Ej. 70"
+                  placeholder={tx("Ej. 70")}
                   error={fieldState.error?.message}
                 />
                 <Text className="text-xs leading-4 text-gray-500">
@@ -181,27 +182,27 @@ export function SeccionesDeEncuesta({
         ) : null}
       </SeccionDelFormulario>
 
-      <SeccionDelFormulario titulo="Resultados y fechas">
+      <SeccionDelFormulario titulo={tx("Resultados y fechas")}>
         <Controller
           control={control}
           name="ocultarResultados"
           render={({ field }) => (
-            <Toggle value={field.value} onChange={field.onChange} labelRight="Ocultar resultados hasta el cierre" />
+            <Toggle value={field.value} onChange={field.onChange} labelRight={tx("Ocultar resultados hasta el cierre")} />
           )}
         />
         <CampoFecha
           enLinea
-          label="Fecha de publicación (opcional)"
+          label={tx("Fecha de publicación (opcional)")}
           value={fechaPublicada ? formatDateInput(fechaPublicada) : ""}
           onChange={(iso) => setValue("fechaPublicada", parseFechaIso(iso), { shouldValidate: true })}
-          placeholder="Hoy, si no eliges otra"
+          placeholder={tx("Hoy, si no eliges otra")}
         />
         <CampoFecha
           enLinea
-          label="Fecha de finalización (opcional)"
+          label={tx("Fecha de finalización (opcional)")}
           value={fechaFinalizacion ? formatDateInput(fechaFinalizacion) : ""}
           onChange={(iso) => setValue("fechaFinalizacion", parseFechaIso(iso), { shouldValidate: true })}
-          placeholder="Elegir fecha"
+          placeholder={tx("Elegir fecha")}
           error={errorDeFinalizacion}
         />
       </SeccionDelFormulario>

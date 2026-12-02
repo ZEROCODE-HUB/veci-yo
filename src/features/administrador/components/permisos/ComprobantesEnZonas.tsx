@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Text, View } from "react-native";
 import { SegunLaCarga, Toggle, estadoDe } from "@/shared/components";
@@ -26,7 +27,7 @@ export function ComprobantesEnZonas({ condominioId }: { condominioId: string }) 
   const guardar = useMutation({
     mutationFn: (valor: boolean) => guardarComprobantesEnZonas(condominioId, valor),
     onSuccess: () => {
-      addToast("Guardado", "success");
+      addToast(tx("Guardado"), "success");
       cliente.invalidateQueries({ queryKey: ["comprobantes-en-zonas", condominioId] });
     },
     onError: (e: Error) => addToast(e.message, "error"),
@@ -34,19 +35,19 @@ export function ComprobantesEnZonas({ condominioId }: { condominioId: string }) 
 
   return (
     // Apagado mientras cargaba se leía como «no se pide» (13/11/2026).
-    <SegunLaCarga estado={estadoDe(consulta)} texto="la opción de comprobantes" enLinea>
+    <SegunLaCarga estado={estadoDe(consulta)} texto={tx("la opción de comprobantes")} enLinea>
     <View className="gap-2">
       <Toggle
         value={Boolean(permitir)}
         disabled={permitir === undefined}
         cargando={guardar.isPending}
         onChange={(valor) => guardar.mutate(valor)}
-        labelRight="Permitir subir comprobantes de pago en Zonas Comunes"
+        labelRight={tx("Permitir subir comprobantes de pago en Zonas Comunes")}
       />
       <Text className="text-xs leading-5 text-gray-500">
         {permitir
-          ? "Al reservar una zona de pago se pide adjuntar el comprobante: sin él no se puede enviar la reserva."
-          : "Al reservar no se pide comprobante de pago."}
+          ? tx("Al reservar una zona de pago se pide adjuntar el comprobante: sin él no se puede enviar la reserva.")
+          : tx("Al reservar no se pide comprobante de pago.")}
       </Text>
     </View>
     </SegunLaCarga>

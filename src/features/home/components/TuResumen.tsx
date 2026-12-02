@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -43,22 +44,22 @@ function DelTrabajador() {
 
   return (
     <View className="bg-white rounded-xl p-5 gap-1" style={{ boxShadow: theme.shadows.card }}>
-      <Text className="text-xl font-bold text-gray-900 mb-1">Tu resumen</Text>
+      <Text className="text-xl font-bold text-gray-900 mb-1">{tx("Tu resumen")}</Text>
       <Fila
         icono="megaphone-outline"
-        texto="Anuncios del edificio"
+        texto={tx("Anuncios del edificio")}
         onPress={() => navigateToRoute(navigation, "Anuncios")}
       />
       {puedeCrearVisitas ? (
         <>
           <Fila
             icono="people-outline"
-            texto="Las visitas que registraste"
+            texto={tx("Las visitas que registraste")}
             onPress={() => navigateToRoute(navigation, "Visitas")}
           />
           <View className="mt-2">
             <Button variant="secondary" fullWidth onPress={() => navigateToRoute(navigation, "VisitasNuevo")}>
-              Registrar una visita
+              {tx("Registrar una visita")}
             </Button>
           </View>
         </>
@@ -104,17 +105,17 @@ function DeLaVivienda({ residente }: Props) {
 
   return (
     <View className="bg-white rounded-xl p-5 gap-1" style={{ boxShadow: theme.shadows.card }}>
-      <Text className="text-xl font-bold text-gray-900 mb-1">Tu resumen</Text>
+      <Text className="text-xl font-bold text-gray-900 mb-1">{tx("Tu resumen")}</Text>
 
       {residente ? (
         <Fila
           icono="cube-outline"
           texto={
             enPorteria === 0
-              ? "No tienes correspondencia en portería"
+              ? tx("No tienes correspondencia en portería")
               : enPorteria === 1
-                ? "Tienes 1 paquete en portería"
-                : `Tienes ${enPorteria} paquetes en portería`
+                ? tx("Tienes 1 paquete en portería")
+                : tx`Tienes ${enPorteria} paquetes en portería`
           }
           onPress={() => navigateToRoute(navigation, "Correspondencia")}
           cargando={cargandoPaquetes}
@@ -126,8 +127,8 @@ function DeLaVivienda({ residente }: Props) {
           icono="calendar-outline"
           texto={
             proxima
-              ? `Tu próxima reserva: ${proxima.nombre}, ${proxima.fecha ?? ""} ${proxima.horario}`.trim()
-              : "No tienes reservas de zonas comunes"
+              ? tx`Tu próxima reserva: ${proxima.nombre}, ${proxima.fecha ?? ""} ${proxima.horario}`.trim()
+              : tx("No tienes reservas de zonas comunes")
           }
           onPress={() => navigateToRoute(navigation, "ZonasComunes")}
           cargando={cargandoReservas}
@@ -138,10 +139,10 @@ function DeLaVivienda({ residente }: Props) {
         icono="people-outline"
         texto={
           visitasDeHoy === 0
-            ? "Hoy no tienes visitas"
+            ? tx("Hoy no tienes visitas")
             : visitasDeHoy === 1
-              ? "Hoy tienes 1 visita"
-              : `Hoy tienes ${visitasDeHoy} visitas`
+              ? tx("Hoy tienes 1 visita")
+              : tx`Hoy tienes ${visitasDeHoy} visitas`
         }
         onPress={() => navigateToRoute(navigation, "Visitas")}
         cargando={cargandoVisitas}
@@ -151,7 +152,7 @@ function DeLaVivienda({ residente }: Props) {
       {permisos.puede("registrar_visitas") ? (
         <View className="mt-2">
           <Button variant="secondary" fullWidth onPress={() => navigateToRoute(navigation, "VisitasNuevo")}>
-            Registrar una visita
+            {tx("Registrar una visita")}
           </Button>
         </View>
       ) : null}
@@ -175,7 +176,7 @@ function Fila({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={cargando ? "Cargando" : texto}
+      accessibilityLabel={cargando ? tx("Cargando") : texto}
       aria-busy={cargando}
       className="flex-row items-center gap-3 py-3"
       style={{ borderBottomWidth: 1, borderBottomColor: theme.colors.borderLight }}

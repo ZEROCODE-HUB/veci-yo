@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import { useLista } from "@/shared/hooks/useLista";
@@ -32,7 +33,7 @@ export function AnuncioResumenCard({ anuncio }: { anuncio: Anuncio }) {
       <View className="flex-row justify-between mb-3.5">
         <View>
           <Text className="text-xs font-bold text-gray-900">
-            Fecha publicada
+            {tx("Fecha publicada")}
           </Text>
           <Text className="text-sm text-gray-500">
             {anuncio.fechaPublicada}
@@ -41,7 +42,7 @@ export function AnuncioResumenCard({ anuncio }: { anuncio: Anuncio }) {
         {anuncio.fechaFinalizacion ? (
           <View className="items-end">
             <Text className="text-xs font-bold text-gray-900">
-              Fecha de cierre
+              {tx("Fecha de cierre")}
             </Text>
             <Text className="text-sm text-gray-500">
               {anuncio.fechaFinalizacion}
@@ -52,7 +53,7 @@ export function AnuncioResumenCard({ anuncio }: { anuncio: Anuncio }) {
 
       <View className="items-center mb-3">
         <Text className="text-sm font-bold text-gray-900 underline mb-1.5">
-          Título:
+          {tx("Título:")}
         </Text>
         <Text className="text-lg font-bold text-gray-900 text-center">
           {anuncio.titulo}
@@ -62,7 +63,7 @@ export function AnuncioResumenCard({ anuncio }: { anuncio: Anuncio }) {
       {anuncio.descripcion ? (
         <View className="items-center mb-3">
           <Text className="text-sm font-bold text-gray-900 underline mb-1.5">
-            Descripción:
+            {tx("Descripción:")}
           </Text>
           <Text className="text-base text-gray-900 text-center">
             {anuncio.descripcion}
@@ -76,7 +77,7 @@ export function AnuncioResumenCard({ anuncio }: { anuncio: Anuncio }) {
 
       {destinatarios ? (
         <Text className="mt-1 text-sm text-gray-500">
-          <Text className="font-bold text-gray-900">Dirigido a: </Text>
+          <Text className="font-bold text-gray-900">{tx("Dirigido a: ")}</Text>
           {destinatarios}
         </Text>
       ) : null}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -92,9 +93,9 @@ export function CoadministradorForm({
         name="nombre"
         render={({ field, fieldState }) => (
           <Input
-            label="Nombre *"
+            label={tx("Nombre *")}
             soloLetras
-            placeholder="Nombre"
+            placeholder={tx("Nombre")}
             value={field.value}
             onChangeText={field.onChange}
           error={fieldState.error?.message}
@@ -106,9 +107,9 @@ export function CoadministradorForm({
         name="apellido"
         render={({ field, fieldState }) => (
           <Input
-            label="Apellido (opcional)"
+            label={tx("Apellido (opcional)")}
             soloLetras
-            placeholder="Apellido"
+            placeholder={tx("Apellido")}
             value={field.value}
             onChangeText={field.onChange}
           error={fieldState.error?.message}
@@ -121,8 +122,8 @@ export function CoadministradorForm({
           name="correo"
           render={({ field, fieldState }) => (
             <Input
-              label="Correo electrónico *"
-              placeholder="correo@ejemplo.com"
+              label={tx("Correo electrónico *")}
+              placeholder={tx("correo@ejemplo.com")}
               type="email"
               value={field.value}
               onChangeText={field.onChange}
@@ -141,7 +142,7 @@ export function CoadministradorForm({
             con el prefijo dentro, que es lo que no se puede volver a separar.
           */
           <CampoTelefono
-            label="Celular (opcional)"
+            label={tx("Celular (opcional)")}
             codigoPais={watch("codigoPais")}
             onCodigoPaisChange={(codigo) =>
               setValue("codigoPais", codigo, { shouldValidate: true })
@@ -159,17 +160,16 @@ export function CoadministradorForm({
             ayuda={
               editing
                 ? undefined
-                : "Se guarda al aceptar la invitación."
+                : tx("Se guarda al aceptar la invitación.")
             }
           error={fieldState.error?.message}
           />
         )}
       />
       <View className="rounded-xl border border-gray-200 bg-gray-50 p-3 gap-2">
-        <Text className="text-sm font-bold text-gray-900">Permisos</Text>
+        <Text className="text-sm font-bold text-gray-900">{tx("Permisos")}</Text>
         <Text className="text-xs leading-4 text-gray-500">
-          Activa o desactiva cada acceso. Los de visualización son solo lectura;
-          los de gestión permiten crear y editar.
+          {tx("Activa o desactiva cada acceso. Los de visualización son solo lectura; los de gestión permiten crear y editar.")}
         </Text>
         {PERMISOS_COADMIN.map(([key, label, description]) => (
           <View
@@ -199,7 +199,7 @@ export function CoadministradorForm({
         loading={guardando}
         onPress={() => void handleSubmit(onSave)()}
       >
-        {editing ? "Guardar cambios" : "Agregar coadministrador"}
+        {editing ? tx("Guardar cambios") : tx("Agregar coadministrador")}
       </Button>
     </View>
   );

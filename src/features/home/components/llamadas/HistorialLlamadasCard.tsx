@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -29,15 +30,15 @@ export function HistorialLlamadasCard({
       }}
     >
       <Text className="text-sm font-semibold text-gray-900 mb-2.5">
-        Historial de llamadas
+        {tx("Historial de llamadas")}
       </Text>
-      <SegunLaCarga estado={carga} texto="el historial de llamadas" forma="lineas" enLinea>
+      <SegunLaCarga estado={carga} texto={tx("el historial de llamadas")} forma="lineas" enLinea>
         {historial.length === 0 ? (
           <Text
             className="text-xs text-center py-2"
             style={{ color: theme.colors.textMuted }}
           >
-            Sin llamadas registradas
+            {tx("Sin llamadas registradas")}
           </Text>
         ) : (
           historial.map((llamada) => (
@@ -72,7 +73,7 @@ export function HistorialLlamadasCard({
                       : theme.colors.success,
                 }}
               >
-                {llamada.tipo === "perdida" ? "Perdida" : "Saliente"}
+                {llamada.tipo === "perdida" ? tx("Perdida") : tx("Saliente")}
               </Text>
             </View>
           ))

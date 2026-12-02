@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -78,12 +79,12 @@ export function GestionZonasList({
               */}
               {zona.costoReserva > 0 && (
                 <Text className="text-xs text-gray-400">
-                  Reserva {zona.moneda} {formatAmount(zona.costoReserva)}
+                  {tx`Reserva ${zona.moneda} ${formatAmount(zona.costoReserva)}`}
                 </Text>
               )}
               {zona.montoGarantia > 0 && (
                 <Text className="text-xs text-gray-400">
-                  Garantía {zona.moneda} {formatAmount(zona.montoGarantia)}
+                  {tx`Garantía ${zona.moneda} ${formatAmount(zona.montoGarantia)}`}
                 </Text>
               )}
             </View>
@@ -97,7 +98,7 @@ export function GestionZonasList({
                   navigation.navigate("GestionZonaReservas", { id: zona.id })
                 }
               >
-                Ver reservas
+                {tx("Ver reservas")}
               </Button>
               <Button
                 variant="secondary"
@@ -105,14 +106,14 @@ export function GestionZonasList({
                 style={{ flex: 1 }}
                 onPress={() => onEdit(zona.id)}
               >
-                Editar
+                {tx("Editar")}
               </Button>
               <Pressable
                 hitSlop={10}
                 onPress={() => onDelete(zona.id)}
                 className="p-2 rounded-full items-center justify-center"
                 accessibilityRole="button"
-                accessibilityLabel={`Eliminar ${zona.nombre}`}
+                accessibilityLabel={tx`Eliminar ${zona.nombre}`}
               >
                 <Ionicons
                   name="trash-outline"

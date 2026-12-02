@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -31,8 +32,8 @@ export function PuntualidadDelMes({ puntualidad }: { puntualidad: PuntualidadMes
   return (
     <View className="gap-2.5">
       <View className="flex-row justify-between">
-        <Text className="text-xs font-semibold text-gray-700">Puntualidad</Text>
-        <Text className="text-xs text-gray-500">Vence el {formatDateIso(puntualidad.venceEn)}</Text>
+        <Text className="text-xs font-semibold text-gray-700">{tx("Puntualidad")}</Text>
+        <Text className="text-xs text-gray-500">{tx`Vence el ${formatDateIso(puntualidad.venceEn)}`}</Text>
       </View>
 
       {/* Una sola barra con los tres trozos: se lee de un vistazo. */}

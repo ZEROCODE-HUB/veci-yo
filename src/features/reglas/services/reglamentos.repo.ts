@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import {
   borrarArchivo,
@@ -39,7 +40,7 @@ const HACIA_BASE: Record<TipoRegla, TipoReglaDB> = {
 const TITULO_INICIAL: Record<TipoRegla, string> = {
   "residente-permanente": "Residente Permanente",
   "huesped-temporal": "Huéspedes Temporales",
-  "guardia-seguridad": "Guardia de Seguridad",
+  "guardia-seguridad": tx("Guardia de Seguridad"),
 };
 
 export async function obtenerReglamento(
@@ -91,7 +92,7 @@ export async function subirReglamento(
   tipo: TipoRegla,
   archivo: ArchivoElegido,
 ): Promise<string> {
-  if (!condominioId) throw new Error("No hay condominio activo.");
+  if (!condominioId) throw new Error(tx("No hay condominio activo."));
   // Los tipos, de la lista `archivo_formatos` (29/10/2026).
   await comprobarFormato("reglamento", tipoDeArchivo(archivo.tipoMime, archivo.nombre), "El reglamento");
 

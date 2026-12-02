@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -109,7 +110,7 @@ export function Contador({
         </Text>
         <Boton
           icono="add"
-          nombre={`Añadir uno a ${label}`}
+          nombre={tx`Añadir uno a ${label}`}
           apagado={enElMaximo}
           alPulsar={() => onCambiar(Math.min(maximo, valor + 1))}
         />

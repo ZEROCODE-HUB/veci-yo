@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { estadoDe } from "@/shared/components";
 import {
@@ -42,7 +43,7 @@ export function useNotificaciones() {
   // Las dos fallaban en silencio: el aviso seguía sin leer y nadie decía por
   // qué (13/10/2026).
   const alFallar = (fallo: unknown) =>
-    addToast(mensajeDeError(fallo, "No se pudo marcar como leída"), "error");
+    addToast(mensajeDeError(fallo, tx("No se pudo marcar como leída")), "error");
 
   const marcar = useMutation({
     mutationFn: marcarNotificacionLeida,

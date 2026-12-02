@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import {
@@ -147,23 +148,23 @@ export function AdministradorPermisosScreen() {
   const selector = (
         <AdminSectionCard>
           <Select
-            label="Qué se está configurando"
+            label={tx("Qué se está configurando")}
             value={unidadId}
             onChange={(valor) =>
               setUnidadId(String(valor ?? TODO_EL_EDIFICIO))
             }
             options={[
-              { value: TODO_EL_EDIFICIO, label: "Todo el edificio" },
+              { value: TODO_EL_EDIFICIO, label: tx("Todo el edificio") },
               ...unidades.map((u) => ({
                 value: u.unidadId,
-                label: `Vivienda ${u.codigo}`,
+                label: tx`Vivienda ${u.codigo}`,
               })),
             ]}
           />
           <Text className="mt-2 text-sm leading-5 text-gray-500">
             {unidadId
-              ? "Lo que dejes sin tocar sigue la regla del edificio: una excepción se combina campo a campo, no reemplaza el resto."
-              : "La regla general. Cada vivienda puede tener su excepción."}
+              ? tx("Lo que dejes sin tocar sigue la regla del edificio: una excepción se combina campo a campo, no reemplaza el resto.")
+              : tx("La regla general. Cada vivienda puede tener su excepción.")}
           </Text>
         </AdminSectionCard>
   );
@@ -176,12 +177,12 @@ export function AdministradorPermisosScreen() {
   if (!form || !listo) {
     return (
       <View className="flex-1 bg-bg-app">
-        <PageHeader title="Editar permisos viviendas" />
+        <PageHeader title={tx("Editar permisos viviendas")} />
         <DesplazableConTeclado className="flex-1" contentContainerClassName="p-4 gap-5">
           {selector}
           <SegunLaCarga
             estado={{ ...cargaDePermisos, cargando: !cargaDePermisos.fallo }}
-            texto="los permisos"
+            texto={tx("los permisos")}
             forma="formulario"
             enLinea
           >
@@ -194,27 +195,23 @@ export function AdministradorPermisosScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title="Editar permisos viviendas" />
+      <PageHeader title={tx("Editar permisos viviendas")} />
       <DesplazableConTeclado className="flex-1" contentContainerClassName="p-4 gap-5">
         {selector}
         {documento.fallo ? (
           <ErrorAlCargar
-            texto="la verificación del documento"
+            texto={tx("la verificación del documento")}
             reintentar={documento.reintentar}
             enLinea
           />
         ) : (
         <PermisoConInterruptor
           seccion="Visitas"
-          etiqueta="La portería verifica el documento de los profesionales"
+          etiqueta={tx("La portería verifica el documento de los profesionales")}
           ayuda={{
-            titulo: "Verificación del documento",
+            titulo: tx("Verificación del documento"),
             descripcion:
-              "Vale para los profesionales (temporales y permanentes): si está activo, la portería " +
-                "escribe el número del documento que le enseñan; si coincide con el registrado, la " +
-                "entrada se marca sola, y si no, no puede marcarla. Viene activo. En amigos y " +
-                "familiares lo decide quien invita al registrar la visita (por defecto no se " +
-                "verifica). A los huéspedes de renta corta se les verifica siempre, con su escáner.",
+              tx("Vale para los profesionales (temporales y permanentes): si está activo, la portería escribe el número del documento que le enseñan; si coincide con el registrado, la entrada se marca sola, y si no, no puede marcarla. Viene activo. En amigos y familiares lo decide quien invita al registrar la visita (por defecto no se verifica). A los huéspedes de renta corta se les verifica siempre, con su escáner."),
           }}
           valor={documento.verificar}
           onCambiar={documento.setVerificar}
@@ -227,20 +224,18 @@ export function AdministradorPermisosScreen() {
         */}
         {documentoDeAmigos.fallo ? (
           <ErrorAlCargar
-            texto="la regla del documento de amigos y familiares"
+            texto={tx("la regla del documento de amigos y familiares")}
             reintentar={documentoDeAmigos.reintentar}
             enLinea
           />
         ) : (
           <PermisoConInterruptor
-            seccion="Visitas registradas en portería"
-            etiqueta="La portería pide documento a amigos y familiares"
+            seccion={tx("Visitas registradas en portería")}
+            etiqueta={tx("La portería pide documento a amigos y familiares")}
             ayuda={{
-              titulo: "Documento de amigos y familiares",
+              titulo: tx("Documento de amigos y familiares"),
               descripcion:
-                "Vale cuando la portería registra a un amigo o familiar que llega sin anunciar. " +
-                "Si está activo, tiene que escribir su documento para registrarlo; si no, basta " +
-                "el nombre. Viene desactivado. Al profesional temporal se le pide siempre.",
+                tx("Vale cuando la portería registra a un amigo o familiar que llega sin anunciar. Si está activo, tiene que escribir su documento para registrarlo; si no, basta el nombre. Viene desactivado. Al profesional temporal se le pide siempre."),
             }}
             valor={documentoDeAmigos.obligatorio}
             onCambiar={documentoDeAmigos.setObligatorio}
@@ -249,28 +244,28 @@ export function AdministradorPermisosScreen() {
         )}
         <PermisoConInterruptor
           seccion="Correspondencia"
-          etiqueta="Permitir entrega directa en vivienda"
+          etiqueta={tx("Permitir entrega directa en vivienda")}
           ayuda={{
-            titulo: "Entrega directa en vivienda",
+            titulo: tx("Entrega directa en vivienda"),
             descripcion:
-              "Si esta activo, el repartidor puede subir directamente al departamento a entregar. Si esta desactivado, el residente debe bajar a porteria a recibir.",
+              tx("Si esta activo, el repartidor puede subir directamente al departamento a entregar. Si esta desactivado, el residente debe bajar a porteria a recibir."),
           }}
           valor={form.entregaDirecta}
           onCambiar={(value) => setFlag("entregaDirecta", value)}
         />
         <View className="gap-3">
           <Text className="text-base font-bold text-gray-900">
-            Huespedes Temporales
+            {tx("Huespedes Temporales")}
           </Text>
           <AdminSectionCard>
             <View className="flex-row items-center justify-between gap-3">
               <Text className="flex-1 text-base font-semibold text-gray-900">
-                Habilitar funcionalidad de renta corta
+                {tx("Habilitar funcionalidad de renta corta")}
               </Text>
               <Toggle
                 value={form.huespedesTemporales}
                 onChange={(value) => setFlag("huespedesTemporales", value)}
-                accessibilityLabel="Habilitar funcionalidad de renta corta"
+                accessibilityLabel={tx("Habilitar funcionalidad de renta corta")}
               />
             </View>
             {/* Los límites son del edificio entero, no de una vivienda. */}
@@ -284,7 +279,7 @@ export function AdministradorPermisosScreen() {
         <AdminSectionCard>
           <View className="flex-row items-center justify-between gap-3">
             <Text className="flex-1 text-base font-semibold text-gray-900">
-              ¿Su edificio diferencia estancia corta de estancia larga?
+              {tx("¿Su edificio diferencia estancia corta de estancia larga?")}
             </Text>
             <Toggle
               value={difference}
@@ -294,12 +289,11 @@ export function AdministradorPermisosScreen() {
                   diferenciaEstancia: value,
                 }))
               }
-              accessibilityLabel="Diferenciar estancia corta de estancia larga"
+              accessibilityLabel={tx("Diferenciar estancia corta de estancia larga")}
             />
           </View>
           <Text className="text-xs text-gray-400 leading-5">
-            Este edificio adapta privilegios para las estadias de corta y larga
-            estancia.
+            {tx("Este edificio adapta privilegios para las estadias de corta y larga estancia.")}
           </Text>
           {/*
             Donde esta la frontera. Sin este numero, los dos bloques de reglas
@@ -314,7 +308,7 @@ export function AdministradorPermisosScreen() {
           {difference && (
             <View className="mt-3 gap-1">
               <Input
-                label="Hasta cuántas noches cuenta como estancia corta (opcional)"
+                label={tx("Hasta cuántas noches cuenta como estancia corta (opcional)")}
                 soloCifras
                 placeholder="30"
                 value={
@@ -332,14 +326,14 @@ export function AdministradorPermisosScreen() {
               />
               <Text className="text-xs text-gray-400 leading-5">
                 {form.cortaHastaNoches
-                  ? `Hasta ${form.cortaHastaNoches} noches se aplican las reglas de estancia corta; a partir de ${form.cortaHastaNoches + 1}, las de larga.`
-                  : "Mientras no lo digas, todas las estancias se tratan como cortas, que es lo más restrictivo."}
+                  ? tx`Hasta ${form.cortaHastaNoches} noches se aplican las reglas de estancia corta; a partir de ${form.cortaHastaNoches + 1}, las de larga.`
+                  : tx("Mientras no lo digas, todas las estancias se tratan como cortas, que es lo más restrictivo.")}
               </Text>
             </View>
           )}
         </AdminSectionCard>
         {!difference && (
-          <AdminSectionCard title="Configuracion de estancia">
+          <AdminSectionCard title={tx("Configuracion de estancia")}>
             <StayFieldsView
               values={form.estanciaCorta}
               onChange={(field, value) => setShortStay(field, value)}
@@ -348,13 +342,13 @@ export function AdministradorPermisosScreen() {
         )}
         {difference && (
           <>
-            <AdminSectionCard title="Estancia corta">
+            <AdminSectionCard title={tx("Estancia corta")}>
               <StayFieldsView
                 values={form.estanciaCorta}
                 onChange={(field, value) => setShortStay(field, value)}
               />
             </AdminSectionCard>
-            <AdminSectionCard title="Estancia larga">
+            <AdminSectionCard title={tx("Estancia larga")}>
               <StayFieldsView
                 values={form.estanciaLarga}
                 onChange={(field, value) =>
@@ -370,27 +364,27 @@ export function AdministradorPermisosScreen() {
           de quienes pagaron también. Lo pidió el cliente parametrizable, y con
           razón: enseñar quién debe es señalar a un vecino por su nombre.
         */}
-        <AdminSectionCard title="Cuota de administración">
+        <AdminSectionCard title={tx("Cuota de administración")}>
           <ConfiguracionDeCuotas condominioId={condominioId} />
         </AdminSectionCard>
 
-        <AdminSectionCard title="Qué se publica de las cuotas">
+        <AdminSectionCard title={tx("Qué se publica de las cuotas")}>
           <VisibilidadDeCuotas condominioId={condominioId} />
         </AdminSectionCard>
 
-        <AdminSectionCard title="Cuadro de Honor">
+        <AdminSectionCard title={tx("Cuadro de Honor")}>
           <MesDelCuadroDeHonor condominioId={condominioId} />
         </AdminSectionCard>
 
         {/* Para Claude 202 (01/11/2026). */}
-        <AdminSectionCard title="Zonas Comunes">
+        <AdminSectionCard title={tx("Zonas Comunes")}>
           <ComprobantesEnZonas condominioId={condominioId} />
         </AdminSectionCard>
 
         <View className="gap-3">
-          <Text className="text-base font-bold text-gray-900">Reglamentos</Text>
+          <Text className="text-base font-bold text-gray-900">{tx("Reglamentos")}</Text>
           <Text className="text-xs text-gray-500 leading-5">
-            Administra los reglamentos para cada tipo de residente.
+            {tx("Administra los reglamentos para cada tipo de residente.")}
           </Text>
           <View className="flex-row gap-3">
             <RegulationCardView
@@ -405,13 +399,13 @@ export function AdministradorPermisosScreen() {
             />
             <RegulationCardView
               image={require("@/assets/icons/reglas/guardia-seguridad-1.png")}
-              label="Guardia de Seguridad"
+              label={tx("Guardia de Seguridad")}
               onPress={() => openRegulations("guardia-seguridad")}
             />
           </View>
         </View>
         {!unidadId ? (
-          <AdminSectionCard title="Términos y condiciones del edificio">
+          <AdminSectionCard title={tx("Términos y condiciones del edificio")}>
             <TerminosDelEdificio condominioId={condominioId} />
           </AdminSectionCard>
         ) : null}
@@ -422,7 +416,7 @@ export function AdministradorPermisosScreen() {
           // La rueda del botón: mientras llega lo guardado, o mientras se guarda.
           loading={!listo || guardando}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
         {unidadId ? (
           <Button
@@ -436,25 +430,25 @@ export function AdministradorPermisosScreen() {
               })
             }
           >
-            Volver a la regla del edificio
+            {tx("Volver a la regla del edificio")}
           </Button>
         ) : null}
       </DesplazableConTeclado>
       <Modal
         visible={showSuccess}
         onClose={() => setShowSuccess(false)}
-        title="Editar Permisos"
+        title={tx("Editar Permisos")}
       >
         <View className="gap-4">
           <Text className="text-base text-gray-900 text-center">
-            Sus permisos se guardaron con éxito
+            {tx("Sus permisos se guardaron con éxito")}
           </Text>
           <Button
             variant="secondary"
             fullWidth
             onPress={() => setShowSuccess(false)}
           >
-            Entendido
+            {tx("Entendido")}
           </Button>
         </View>
       </Modal>

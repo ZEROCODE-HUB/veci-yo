@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -51,18 +52,18 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
       addToast(ok, "success");
       return true;
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo guardar el documento"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo guardar el documento")), "error");
       return false;
     }
   };
 
   // Lo mismo que exige la base (documento_del_pais_largo), dicho bajo cada campo.
-  const errorEtiqueta = etiqueta.trim() === "" ? "Escribe cómo se llama el documento" : undefined;
+  const errorEtiqueta = etiqueta.trim() === "" ? tx("Escribe cómo se llama el documento") : undefined;
   const nMin = Number(minimo);
   const nMax = Number(maximo);
-  const errorMinimo = minimo === "" || nMin < 1 ? "Al menos 1" : undefined;
+  const errorMinimo = minimo === "" || nMin < 1 ? tx("Al menos 1") : undefined;
   const errorMaximo =
-    maximo === "" || nMax > 30 ? "Como mucho 30" : !errorMinimo && nMax < nMin ? "No puede ser menor que el mínimo" : undefined;
+    maximo === "" || nMax > 30 ? tx("Como mucho 30") : !errorMinimo && nMax < nMin ? tx("No puede ser menor que el mínimo") : undefined;
   const hayErrores = Boolean(errorEtiqueta || errorMinimo || errorMaximo);
 
   const aQuien = [d.paraAdultos ? "adultos" : null, d.paraMenores ? "menores" : null]
@@ -70,7 +71,7 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
     .join(" y ");
   const numero = d.soloCifras
     ? `${d.largoMinimo} a ${d.largoMaximo} cifras`
-    : `${d.largoMinimo} a ${d.largoMaximo} letras o cifras`;
+    : tx`${d.largoMinimo} a ${d.largoMaximo} letras o cifras`;
 
   return (
     <View className={`gap-2 px-4 py-3 ${primero ? "" : "border-t border-gray-100"}`}>
@@ -81,17 +82,17 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
         onChange={(v) =>
           setPorConfirmar({
             cambios: { activo: v },
-            ok: v ? `Se pide «${d.etiqueta}»` : `Ya no se pide «${d.etiqueta}»`,
-            resumen: [{ que: `Se pide ${d.etiqueta}`, antes: d.activo ? "Sí" : "No", despues: v ? "Sí" : "No" }],
+            ok: v ? tx`Se pide «${d.etiqueta}»` : tx`Ya no se pide «${d.etiqueta}»`,
+            resumen: [{ que: tx`Se pide ${d.etiqueta}`, antes: d.activo ? "Sí" : "No", despues: v ? "Sí" : "No" }],
           })
         }
         disabled={!esDueno || guardando}
-        nombre={`Se pide ${d.etiqueta}`}
+        nombre={tx`Se pide ${d.etiqueta}`}
       />
       <Text className="text-xs text-gray-500">
-        {`${d.activo ? `Para ${aQuien || "nadie"}` : "No se pide"} · ${numero}${
-          d.dosCaras ? " · dos caras" : " · una cara"
-        }${d.pideFechaExpedicion ? " · pide fecha de expedición" : ""}`}
+        {`${d.activo ? tx`Para ${aQuien || tx("nadie")}` : tx("No se pide")} · ${numero}${
+          d.dosCaras ? tx(" · dos caras") : tx(" · una cara")
+        }${d.pideFechaExpedicion ? tx(" · pide fecha de expedición") : ""}`}
       </Text>
 
       {porConfirmar ? (
@@ -112,56 +113,56 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
         <Pressable
           onPress={() => setAbierto((a) => !a)}
           accessibilityRole="button"
-          accessibilityLabel={`Ajustar ${d.etiqueta}`}
+          accessibilityLabel={tx`Ajustar ${d.etiqueta}`}
           aria-expanded={abierto}
           accessibilityState={{ expanded: abierto }}
           hitSlop={8}
           className="flex-row items-center gap-1 self-start active:opacity-70"
         >
-          <Text className="text-xs font-semibold text-primary">{abierto ? "Cerrar" : "Ajustar"}</Text>
+          <Text className="text-xs font-semibold text-primary">{abierto ? tx("Cerrar") : tx("Ajustar")}</Text>
           <Ionicons name={abierto ? "chevron-up" : "chevron-down"} size={14} color={theme.colors.primary} />
         </Pressable>
       ) : null}
 
       {abierto ? (
         <View className="gap-3 pt-1">
-          <Input label="Cómo se llama en este país *" value={etiqueta} onChangeText={setEtiqueta} error={errorEtiqueta} />
-          <FilaConInterruptor texto="Se le pide a un adulto" value={adultos} onChange={setAdultos} />
-          <FilaConInterruptor texto="Se le pide a un menor" value={menores} onChange={setMenores} />
-          <FilaConInterruptor texto="El número lleva solo cifras" value={cifras} onChange={setCifras} />
+          <Input label={tx("Cómo se llama en este país *")} value={etiqueta} onChangeText={setEtiqueta} error={errorEtiqueta} />
+          <FilaConInterruptor texto={tx("Se le pide a un adulto")} value={adultos} onChange={setAdultos} />
+          <FilaConInterruptor texto={tx("Se le pide a un menor")} value={menores} onChange={setMenores} />
+          <FilaConInterruptor texto={tx("El número lleva solo cifras")} value={cifras} onChange={setCifras} />
           <FilaDeCampos gap={12}>
             <Input
-              label="Largo mínimo *"
-              explicacion="Cuántos caracteres tiene como mínimo el número, sin puntos, guiones ni espacios."
+              label={tx("Largo mínimo *")}
+              explicacion={tx("Cuántos caracteres tiene como mínimo el número, sin puntos, guiones ni espacios.")}
               value={minimo}
               onChangeText={setMinimo}
               soloCifras
               error={errorMinimo}
             />
             <Input
-              label="Largo máximo *"
-              explicacion="Cuántos caracteres tiene como máximo el número, sin puntos, guiones ni espacios. Hasta 30."
+              label={tx("Largo máximo *")}
+              explicacion={tx("Cuántos caracteres tiene como máximo el número, sin puntos, guiones ni espacios. Hasta 30.")}
               value={maximo}
               onChangeText={setMaximo}
               soloCifras
               error={errorMaximo}
             />
           </FilaDeCampos>
-          <FilaConInterruptor texto="Tiene dos caras (se fotografía el reverso)" value={caras} onChange={setCaras} />
-          <FilaConInterruptor texto="Pide la fecha de expedición" value={fecha} onChange={setFecha} />
+          <FilaConInterruptor texto={tx("Tiene dos caras (se fotografía el reverso)")} value={caras} onChange={setCaras} />
+          <FilaConInterruptor texto={tx("Pide la fecha de expedición")} value={fecha} onChange={setFecha} />
           <Button
             onPress={() => {
               const si = (b: boolean) => (b ? "Sí" : "No");
               const resumen: CambioAConfirmar[] = [];
               if (etiqueta.trim() !== d.etiqueta) resumen.push({ que: "Nombre", antes: d.etiqueta, despues: etiqueta.trim() });
-              if (adultos !== d.paraAdultos) resumen.push({ que: "A un adulto", antes: si(d.paraAdultos), despues: si(adultos) });
-              if (menores !== d.paraMenores) resumen.push({ que: "A un menor", antes: si(d.paraMenores), despues: si(menores) });
+              if (adultos !== d.paraAdultos) resumen.push({ que: tx("A un adulto"), antes: si(d.paraAdultos), despues: si(adultos) });
+              if (menores !== d.paraMenores) resumen.push({ que: tx("A un menor"), antes: si(d.paraMenores), despues: si(menores) });
               if (cifras !== d.soloCifras) resumen.push({ que: "Solo cifras", antes: si(d.soloCifras), despues: si(cifras) });
               if (minimo !== String(d.largoMinimo)) resumen.push({ que: "Largo mínimo", antes: String(d.largoMinimo), despues: minimo });
               if (maximo !== String(d.largoMaximo)) resumen.push({ que: "Largo máximo", antes: String(d.largoMaximo), despues: maximo });
               if (caras !== d.dosCaras) resumen.push({ que: "Dos caras", antes: si(d.dosCaras), despues: si(caras) });
               if (fecha !== d.pideFechaExpedicion) {
-                resumen.push({ que: "Fecha de expedición", antes: si(d.pideFechaExpedicion), despues: si(fecha) });
+                resumen.push({ que: tx("Fecha de expedición"), antes: si(d.pideFechaExpedicion), despues: si(fecha) });
               }
               if (resumen.length === 0) {
                 setAbierto(false);
@@ -186,7 +187,7 @@ export function DocumentoDelPaisCard({ documento: d, esDueno, guardando, guardar
             disabled={hayErrores}
             fullWidth
           >
-            Guardar documento
+            {tx("Guardar documento")}
           </Button>
         </View>
       ) : null}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { View, Text } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -33,7 +34,7 @@ export function PreguntasFrecuentesScreen() {
 
       {puedeEditar ? (
         <Button size="sm" variant="secondary" onPress={() => setEditando(null)}>
-          + Agregar pregunta
+          {tx("+ Agregar pregunta")}
         </Button>
       ) : null}
 
@@ -51,7 +52,7 @@ export function PreguntasFrecuentesScreen() {
         Mientras carga, la silueta; si falla, el aviso con «Reintentar»: antes
         un fallo se leía como «No hay preguntas frecuentes todavía».
       */}
-      <SegunLaCarga estado={carga} texto="las preguntas frecuentes" enLinea>
+      <SegunLaCarga estado={carga} texto={tx("las preguntas frecuentes")} enLinea>
         <View className="gap-2.5">
           {filtered.map((item) => (
             <PreguntaFrecuenteItem
@@ -68,7 +69,7 @@ export function PreguntasFrecuentesScreen() {
 
         {filtered.length === 0 && (
           <Text className="text-center text-gray-400 py-8">
-            No hay preguntas frecuentes todavía.
+            {tx("No hay preguntas frecuentes todavía.")}
           </Text>
         )}
       </SegunLaCarga>

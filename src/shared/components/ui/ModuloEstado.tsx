@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -50,12 +51,12 @@ export function ModuloBloqueado({
       */}
       <Text className="text-sm text-gray-500 text-center leading-5">
         {onAgregar
-          ? `${descripcion} Esta función se habilita al registrar una propiedad.`
+          ? tx`${descripcion} Esta función se habilita al registrar una propiedad.`
           : descripcion}
       </Text>
       {onAgregar && (
         <Button variant="primary" fullWidth onPress={onAgregar}>
-          Agregar propiedad
+          {tx("Agregar propiedad")}
         </Button>
       )}
     </View>

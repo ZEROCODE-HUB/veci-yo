@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 
@@ -20,7 +21,7 @@ export function EtiquetaVivienda({ codigo }: { codigo?: string | null }) {
     <View
       // Se lee entero: un lector de pantalla diria «301» a secas, que no dice
       // de que es ese numero.
-      accessibilityLabel={`Departamento ${donde}`}
+      accessibilityLabel={tx`Departamento ${donde}`}
       className="rounded-full px-1.5 py-0.5"
       style={{ backgroundColor: theme.colors.borderLight }}
     >

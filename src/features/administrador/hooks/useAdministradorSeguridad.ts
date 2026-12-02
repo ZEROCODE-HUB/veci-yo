@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { estadoDe } from "@/shared/components";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
@@ -46,7 +47,7 @@ export function useAdministradorSeguridad() {
 
   const alFallar = (error: unknown) =>
     addToast(
-      mensajeDeError(error, "No se pudo guardar el cambio"),
+      mensajeDeError(error, tx("No se pudo guardar el cambio")),
       "error",
     );
 
@@ -114,7 +115,7 @@ export function useAdministradorSeguridad() {
     mutationFn: (uuid: string) => revocarInvitacionDeGuardia(uuid),
     onSuccess: () => {
       invalidar();
-      addToast("Invitación revocada", "success");
+      addToast(tx("Invitación revocada"), "success");
     },
     onError: alFallar,
   });

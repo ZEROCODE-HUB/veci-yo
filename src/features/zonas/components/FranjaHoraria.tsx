@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
@@ -71,8 +72,8 @@ function Insignia({
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : undefined}
-      accessibilityLabel={onPress ? `${titulo}, ${horario}. Ver opciones` : undefined}
-      accessibilityHint={onPress ? "Abre las opciones de la reserva, como cancelarla" : undefined}
+      accessibilityLabel={onPress ? tx`${titulo}, ${horario}. Ver opciones` : undefined}
+      accessibilityHint={onPress ? tx("Abre las opciones de la reserva, como cancelarla") : undefined}
       className="mb-1 flex-row items-center rounded-lg px-2 py-1.5"
       style={{
         backgroundColor: atenuada ? theme.colors.borderLight : `${color}18`,
@@ -119,7 +120,7 @@ export function FranjaHoraria({
             className="items-center rounded-lg border border-dashed border-gray-300 px-2 py-2"
           >
             <Text className="text-xs font-semibold text-green-600">
-              + Reservar
+              {tx("+ Reservar")}
             </Text>
           </Pressable>
         ) : (
@@ -133,7 +134,7 @@ export function FranjaHoraria({
                     ? `${reserva.depto}${reserva.solicitante ? ` · ${reserva.solicitante}` : ""}`
                     : // Sin el número de reserva (18/11/2026, pedido del cliente):
                       // «Tu reserva», con cuántas personas.
-                      `Tu reserva · ${(reserva.acompanantes ?? 0) + 1} ${(reserva.acompanantes ?? 0) === 0 ? "persona" : "personas"}`
+                      tx`Tu reserva · ${(reserva.acompanantes ?? 0) + 1} ${(reserva.acompanantes ?? 0) === 0 ? tx("persona") : tx("personas")}`
                 }
                 /*
                   Y cual toco. El puesto se guardaba y no se releia en ninguna
@@ -156,7 +157,7 @@ export function FranjaHoraria({
               <Insignia
                 color={theme.colors.textSecondary}
                 atenuada
-                titulo="Ocupado"
+                titulo={tx("Ocupado")}
                 // De los vecinos no se dice nada más (18/11/2026): solo que está ocupado.
                 horario={ajenas === 1 ? "Reservado" : `${ajenas} reservados`}
               />
@@ -166,11 +167,11 @@ export function FranjaHoraria({
               <Insignia
                 color={theme.colors.textSecondary}
                 atenuada
-                titulo="Ocupado"
+                titulo={tx("Ocupado")}
                 horario={
                   deTuVivienda === 1
-                    ? "Reservada por tu vivienda"
-                    : `${deTuVivienda} reservas de tu vivienda`
+                    ? tx("Reservada por tu vivienda")
+                    : tx`${deTuVivienda} reservas de tu vivienda`
                 }
               />
             )}
@@ -183,8 +184,7 @@ export function FranjaHoraria({
                 className="items-center rounded-lg border border-dashed border-gray-300 px-2 py-1.5"
               >
                 <Text className="text-xs font-semibold text-green-600">
-                  + Reservar
-                  {cupos > 1 ? ` · quedan ${libres} de ${cupos}` : ""}
+                  {tx`+ Reservar${cupos > 1 ? tx` · quedan ${libres} de ${cupos}` : ""}`}
                 </Text>
               </Pressable>
             )}

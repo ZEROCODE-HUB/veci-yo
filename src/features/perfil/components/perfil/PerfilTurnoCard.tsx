@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { formatRangoHoras } from "@/shared/utils";
 import type { Turno } from "@/shared/types";
@@ -28,46 +29,45 @@ export function PerfilTurnoCard({
     >
       <View className="flex-row items-center gap-2">
         <Text style={{ fontSize: 20 }}>🕐</Text>
-        <Text className="text-base font-bold text-gray-900">Mi Turno</Text>
+        <Text className="text-base font-bold text-gray-900">{tx("Mi Turno")}</Text>
       </View>
       {turno ? (
         <View className="gap-1.5">
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-gray-500">Estado:</Text>
+            <Text className="text-sm text-gray-500">{tx("Estado:")}</Text>
             <Text className="text-sm font-semibold text-green-600">
-              En turno activo
+              {tx("En turno activo")}
             </Text>
           </View>
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-gray-500">Horario:</Text>
+            <Text className="text-sm text-gray-500">{tx("Horario:")}</Text>
             <Text className="text-sm font-medium text-gray-900">
               {formatRangoHoras(turno.horaInicio, turno.horaFin)}
             </Text>
           </View>
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-gray-500">Garita:</Text>
+            <Text className="text-sm text-gray-500">{tx("Garita:")}</Text>
             <Text className="text-sm text-gray-900">{guardia.garita}</Text>
           </View>
         </View>
       ) : (
         <View className="gap-1.5">
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-gray-500">Estado:</Text>
+            <Text className="text-sm text-gray-500">{tx("Estado:")}</Text>
             <Text className="text-sm font-medium text-gray-400">
-              Sin turno activo
+              {tx("Sin turno activo")}
             </Text>
           </View>
         </View>
       )}
       {guardia.turnos?.length ? (
         <Text className="text-xs text-gray-500">
-          Tus turnos configurados:{" "}
-          {guardia.turnos
+          {tx`Tus turnos configurados: ${guardia.turnos
             .map(
               (item) =>
                 `${item.dia} ${formatRangoHoras(item.horaInicio, item.horaFin)}`,
             )
-            .join(" · ")}
+            .join(" · ")}`}
         </Text>
       ) : null}
     </View>

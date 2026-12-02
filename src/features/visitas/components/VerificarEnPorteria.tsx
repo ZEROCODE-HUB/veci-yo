@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Text, TextInput, View } from "react-native";
@@ -17,7 +18,7 @@ import { mensajeDeError } from "@/shared/utils/error.util";
 const TOPE_SUBIDA_MS = 60_000;
 const TOPE_VERIFICAR_MS = 20_000;
 const rastro = (donde: string, mensaje: string) =>
-  void anotarEnLaBase("rastro", `foto de portería: ${donde}`, mensaje);
+  void anotarEnLaBase("rastro", tx`foto de portería: ${donde}`, mensaje);
 
 interface Props {
   nombre: string;
@@ -84,7 +85,7 @@ export function VerificarEnPorteria({
     */
     const permiso = await ImagePicker.requestCameraPermissionsAsync();
     if (!permiso.granted) {
-      setAviso("Hace falta permiso para usar la cámara.");
+      setAviso(tx("Hace falta permiso para usar la cámara."));
       return;
     }
     rastro("abrir cámara", "");
@@ -106,7 +107,7 @@ export function VerificarEnPorteria({
       const ruta = await comoMuchoOFalla(
         onTomarFoto(foto.uri),
         TOPE_SUBIDA_MS,
-        "La foto tardó demasiado en subir. Revisa la conexión y tómala de nuevo.",
+        tx("La foto tardó demasiado en subir. Revisa la conexión y tómala de nuevo."),
       );
       rastro("subida", `${Date.now() - inicio} ms`);
       setFotoLista(true);
@@ -117,10 +118,10 @@ export function VerificarEnPorteria({
         );
       }
     } catch (e) {
-      const motivo = mensajeDeError(e, "sin motivo");
+      const motivo = mensajeDeError(e, tx("sin motivo"));
       rastro("falló", `${Date.now() - inicio} ms: ${motivo}`);
       setAviso(
-        motivo.startsWith("La foto tardó") ? motivo : "La foto no se guardó. Tómala de nuevo.",
+        motivo.startsWith("La foto tardó") ? motivo : tx("La foto no se guardó. Tómala de nuevo."),
       );
     } finally {
       setSubiendo(false);
@@ -136,7 +137,7 @@ export function VerificarEnPorteria({
       const coincide = await comoMuchoOFalla(
         onVerificar(numero.trim()),
         TOPE_VERIFICAR_MS,
-        "La verificación tardó demasiado",
+        tx("La verificación tardó demasiado"),
       );
       rastro("número verificado", `${Date.now() - inicio} ms, ${coincide ? "coincide" : "no coincide"}`);
       if (coincide) {
@@ -144,11 +145,11 @@ export function VerificarEnPorteria({
         return;
       }
       setAviso(
-        "El número no coincide con el registrado y queda anotado. Revísalo y vuelve a escribirlo: mientras no coincida, esta persona no puede ingresar.",
+        tx("El número no coincide con el registrado y queda anotado. Revísalo y vuelve a escribirlo: mientras no coincida, esta persona no puede ingresar."),
       );
     } catch (e) {
-      rastro("número sin verificar", `${Date.now() - inicio} ms: ${mensajeDeError(e, "sin motivo")}`);
-      setAviso("No se pudo comprobar. Revisa la conexión e inténtalo de nuevo.");
+      rastro("número sin verificar", `${Date.now() - inicio} ms: ${mensajeDeError(e, tx("sin motivo"))}`);
+      setAviso(tx("No se pudo comprobar. Revisa la conexión e inténtalo de nuevo."));
     } finally {
       setVerificando(false);
     }
@@ -159,11 +160,10 @@ export function VerificarEnPorteria({
       {pedirFoto ? (
       <View className="gap-2">
         <Text className="text-xs font-semibold text-gray-500">
-          1. FOTO DEL DOCUMENTO
+          {tx("1. FOTO DEL DOCUMENTO")}
         </Text>
         <Text className="text-sm text-gray-700">
-          Queda guardada con tu nombre, el edificio y la hora. No se queda en
-          este teléfono.
+          {tx("Queda guardada con tu nombre, el edificio y la hora. No se queda en este teléfono.")}
         </Text>
         {comoQuedo ? null : (
           <Button
@@ -172,7 +172,7 @@ export function VerificarEnPorteria({
             onPress={tomarFoto}
             loading={subiendo}
           >
-            <Text>{fotoLista ? "📷 Tomar otra foto" : "📷 Tomar foto"}</Text>
+            <Text>{fotoLista ? tx("📷 Tomar otra foto") : tx("📷 Tomar foto")}</Text>
           </Button>
         )}
         {comoQuedo ? (
@@ -186,7 +186,7 @@ export function VerificarEnPorteria({
           />
         ) : fotoLista ? (
           <Text className="text-xs font-semibold text-green-700">
-            ✓ Foto guardada
+            {tx("✓ Foto guardada")}
           </Text>
         ) : null}
       </View>
@@ -194,12 +194,12 @@ export function VerificarEnPorteria({
 
       <View className="gap-2">
         <Text className="text-xs font-semibold text-gray-500">
-          {numeroDePaso}. NÚMERO DEL DOCUMENTO
+          {tx`${numeroDePaso}. NÚMERO DEL DOCUMENTO`}
         </Text>
         {tieneDocumento ? (
           <>
             <Text className="text-sm text-gray-700">
-              Escribe el número que lees en el documento de{" "}
+              {tx("Escribe el número que lees en el documento de")}{" "}
               <Text className="font-bold">{nombre}</Text>.
             </Text>
             <TextInput
@@ -208,7 +208,7 @@ export function VerificarEnPorteria({
                 setNumero(valor);
                 setAviso("");
               }}
-              placeholder="Número de identificación"
+              placeholder={tx("Número de identificación")}
               placeholderTextColor={theme.colors.textMuted}
               className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-base text-gray-900 text-center"
             />
@@ -219,13 +219,12 @@ export function VerificarEnPorteria({
               loading={verificando}
               disabled={!numero.trim()}
             >
-              <Text>Verificar</Text>
+              <Text>{tx("Verificar")}</Text>
             </Button>
           </>
         ) : (
           <Text className="text-sm text-gray-700">
-            {nombre} no tiene un documento anotado, así que no hay con qué
-            compararlo. Queda como no verificado.
+            {tx`${nombre} no tiene un documento anotado, así que no hay con qué compararlo. Queda como no verificado.`}
           </Text>
         )}
       </View>
@@ -235,7 +234,7 @@ export function VerificarEnPorteria({
       )}
 
       <Button variant="secondary" fullWidth onPress={onCerrar}>
-        <Text>Cerrar</Text>
+        <Text>{tx("Cerrar")}</Text>
       </Button>
     </View>
   );

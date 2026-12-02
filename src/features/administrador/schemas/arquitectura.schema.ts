@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 import { Constants } from "@/shared/types/database.types";
 import { problemaDelIndice } from "../helpers/indiceDeVotacion";
@@ -13,7 +14,7 @@ const teamMemberSchema = contactSchema.extend({
 });
 
 export const condominioSchema = z.object({
-  nombre: z.string().min(1, "El nombre es requerido"),
+  nombre: z.string().min(1, tx("El nombre es requerido")),
   direccion: z.string(),
   ruc: z.string(),
   foto: z.string().nullable(),
@@ -28,10 +29,10 @@ export const condominioSchema = z.object({
 });
 
 // Un conteo de la torre: vacío o un número entero, sin letras.
-const conteo = z.string().regex(/^\d{0,3}$/, "Escribe solo un número");
+const conteo = z.string().regex(/^\d{0,3}$/, tx("Escribe solo un número"));
 
 export const towerSchema = z.object({
-  nombre: z.string().min(1, "El nombre es requerido"),
+  nombre: z.string().min(1, tx("El nombre es requerido")),
   depto: conteo,
   penthouse: conteo,
   tipo: z.string(),
@@ -57,8 +58,8 @@ export const towerSchema = z.object({
 });
 
 export const unitSchema = z.object({
-  codigo: z.string().min(1, "El codigo es requerido"),
-  piso: z.string().min(1, "El piso es requerido"),
+  codigo: z.string().min(1, tx("El codigo es requerido")),
+  piso: z.string().min(1, tx("El piso es requerido")),
   estado: z.enum(Constants.public.Enums.estado_unidad),
   tipologiaId: z.string(),
   // Índice de votación en % del edificio (18/11/2026): vacío, o de más de 0 a 100.
@@ -69,23 +70,23 @@ export const unitSchema = z.object({
 });
 
 export const depositSchema = z.object({
-  codigo: z.string().min(1, "El codigo es requerido"),
+  codigo: z.string().min(1, tx("El codigo es requerido")),
   ubicacion: z.string(),
   unidadId: z.string(),
 });
 
 export const estacionamientoSchema = z.object({
-  codigo: z.string().min(1, "El codigo es requerido"),
+  codigo: z.string().min(1, tx("El codigo es requerido")),
   tipo: z.enum(["visitante", "privado"]),
   // «Ubicación obligatoria al crear Estacionamiento» (16/11/2026): el nivel.
-  nivelId: z.string().min(1, "Elige el nivel"),
+  nivelId: z.string().min(1, tx("Elige el nivel")),
   ubicacion: z.string(),
   unidadId: z.string(),
 });
 
 export const porteriaSchema = z
   .object({
-    nombre: z.string().min(1, "El nombre es requerido"),
+    nombre: z.string().min(1, tx("El nombre es requerido")),
     tipo: z.enum(Constants.public.Enums.tipo_porteria),
     ubicacion: z.string(),
     telefono: z.string(),
@@ -94,6 +95,6 @@ export const porteriaSchema = z
   })
   // Una garita de torre sin torre no dice de dónde es (16/11/2026).
   .refine((v) => v.tipo !== "garita_torre" || v.torreId !== "", {
-    message: "Elige la torre",
+    message: tx("Elige la torre"),
     path: ["torreId"],
   });

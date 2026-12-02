@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, ScrollView, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -146,7 +147,7 @@ export function PropietarioConfiguracionScreen() {
             */
             <SegunLaCarga
               estado={cargaDelPropietario}
-              texto="tus datos en la vivienda"
+              texto={tx("tus datos en la vivienda")}
               forma="ficha"
               enLinea
             >
@@ -170,7 +171,7 @@ export function PropietarioConfiguracionScreen() {
         {/* «Residentes actuales (0)» mientras la lista no había llegado. */}
         <SegunLaCarga
           estado={cargaDeLaLista}
-          texto="los residentes"
+          texto={tx("los residentes")}
           forma="tarjetas"
           cuantos={2}
           enLinea
@@ -188,7 +189,7 @@ export function PropietarioConfiguracionScreen() {
 
         {puedeInvitar ? (
           <Button variant="primary" onPress={() => navigation.navigate("InvitarAUnidad")}>
-            <Text>+ Invitar a alguien a la vivienda</Text>
+            <Text>{tx("+ Invitar a alguien a la vivienda")}</Text>
           </Button>
         ) : null}
 
@@ -199,7 +200,7 @@ export function PropietarioConfiguracionScreen() {
         {esSoloResidente ? null : (
           <ContactosPrincipales
             personas={[
-              ...(yo ? [{ id: yo.id, nombre: `${usuario?.nombre ?? ""} ${usuario?.apellido ?? ""}`.trim() + " (tú)" }] : []),
+              ...(yo ? [{ id: yo.id, nombre: tx`${`${usuario?.nombre ?? ""} ${usuario?.apellido ?? ""}`.trim()} (tú)` }] : []),
               ...deHoy
                 .filter((r) => r.rol !== "Huesped Temporal" && !r.esMenor && r.id !== yo?.id)
                 .map((r) => ({ id: r.id, nombre: r.nombre })),
@@ -235,7 +236,7 @@ export function PropietarioConfiguracionScreen() {
               variant="secondary"
               onPress={() => navigation.navigate("VisitasNuevo", { tipoPreseleccionado: "permanente" })}
             >
-              <Text>+ Agregar profesional permanente</Text>
+              <Text>{tx("+ Agregar profesional permanente")}</Text>
             </Button>
           </View>
         ) : null}
@@ -274,7 +275,7 @@ export function PropietarioConfiguracionScreen() {
           navigation.navigate("ReclamoNuevo", {
             categoriaPreseleccionada: "Denuncia entre departamentos",
             tituloPreseleccionado: `Denuncia: ${r.nombre || ""}`,
-            descripcionPreseleccionada: `Reporte desde Configuración contra: ${r.nombre || ""} (CI: ${r.ci || ""})`,
+            descripcionPreseleccionada: tx`Reporte desde Configuración contra: ${r.nombre || ""} (CI: ${r.ci || ""})`,
           })
         }
       />

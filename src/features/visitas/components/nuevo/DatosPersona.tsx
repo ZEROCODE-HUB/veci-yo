@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { theme } from "@/config";
 import { View, Text, Pressable } from "react-native";
@@ -134,20 +135,18 @@ export function DatosPersona({
       >
         <View>
           <Text className="text-sm font-semibold text-gray-900">
-            {esEstancia ? "Datos del huésped" : "Nombre y Apellido"}
+            {esEstancia ? tx("Datos del huésped") : tx("Nombre y Apellido")}
             {/* Obligatorio: asterisco rojo (Para Claude 148 y 150, 29/10/2026). */}
             {!esEstancia ? <Text style={{ color: theme.colors.danger }}> *</Text> : null}
             {esEstancia ? (
               <Text className="text-sm font-normal text-gray-400">
-                {" "}
-                · opcional
+                {tx(" · opcional")}
               </Text>
             ) : null}
           </Text>
           {esEstancia ? (
             <Text className="text-xs text-gray-500 mt-1 leading-5">
-              Los completa el huésped desde el enlace que le vas a enviar. Si ya
-              los tienes a mano, puedes adelantarlos.
+              {tx("Los completa el huésped desde el enlace que le vas a enviar. Si ya los tienes a mano, puedes adelantarlos.")}
             </Text>
           ) : null}
         </View>
@@ -157,12 +156,12 @@ export function DatosPersona({
           rótulo encima, que el campo es opcional (observaciones del tester).
         */}
         <Input
-          label={esEstancia ? "Nombre y Apellido (opcional)" : undefined}
+          label={esEstancia ? tx("Nombre y Apellido (opcional)") : undefined}
           soloLetras
           value={nombre}
           onChangeText={setNombre}
           placeholder={
-            esEstancia ? "Lo completa el huésped" : "Nombre completo"
+            esEstancia ? tx("Lo completa el huésped") : tx("Nombre completo")
           }
           error={errores.nombre}
         />
@@ -170,7 +169,7 @@ export function DatosPersona({
         {sePuedePlegar && !mostrarExtras ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Añadir documento y contacto"
+            accessibilityLabel={tx("Añadir documento y contacto")}
             accessibilityState={{ expanded: false }}
             aria-expanded={false}
             onPress={() => setAbierto(true)}
@@ -186,7 +185,7 @@ export function DatosPersona({
               className="text-sm font-medium"
               style={{ color: theme.colors.secondary }}
             >
-              Añadir documento y contacto
+              {tx("Añadir documento y contacto")}
             </Text>
           </Pressable>
         ) : null}
@@ -200,20 +199,20 @@ export function DatosPersona({
             */}
             <View className="gap-1.5">
               <Text className="text-sm font-medium text-gray-700">
-                {documentoObligatorio ? "Documento" : "Documento (opcional)"}
+                {documentoObligatorio ? tx("Documento") : tx("Documento (opcional)")}
                 {documentoObligatorio ? <Text style={{ color: theme.colors.danger }}> *</Text> : null}
               </Text>
               <FilaDeCampos gap={12}>
                 <Select
                   value={tipoId}
-                  placeholder="Tipo"
+                  placeholder={tx("Tipo")}
                   options={tiposDocumento}
                   onChange={(v) => setTipoId(String(v))}
                 />
                 <Input
                   value={identificacion}
                   onChangeText={setIdentificacion}
-                  placeholder="Número"
+                  placeholder={tx("Número")}
                   error={errores.documento}
                   // Un documento puede llevar letras (pasaporte, cédula de extranjería).
                   // «N° de documento» no cabía en media fila (Correcciones,
@@ -224,10 +223,10 @@ export function DatosPersona({
 
             {!esGuardia && (
               <Input
-                label="Correo electrónico (opcional)"
+                label={tx("Correo electrónico (opcional)")}
                 value={email}
                 onChangeText={setEmail}
-                placeholder="email@ejemplo.com"
+                placeholder={tx("email@ejemplo.com")}
                 type="email"
                 error={errores.correo}
               />
@@ -235,10 +234,10 @@ export function DatosPersona({
 
             {(!esGuardia || tipoSeleccionado === "temporal") && (
               <Input
-                label={`Teléfono${telefonoObligatorio ? " *" : " (opcional)"}`}
+                label={tx`Teléfono${telefonoObligatorio ? " *" : ` ${tx("(opcional)")}`}`}
                 value={telefono}
                 onChangeText={setTelefono}
-                placeholder={telefonoObligatorio ? "Obligatorio" : "Opcional"}
+                placeholder={telefonoObligatorio ? tx("Obligatorio") : tx("Opcional")}
                 soloCifras
                 error={errores.telefono}
               />
@@ -256,7 +255,7 @@ export function DatosPersona({
           <Checkbox
             checked={verificaDocumento}
             onChange={setVerificaDocumento}
-            label="Que la portería verifique su documento al llegar"
+            label={tx("Que la portería verifique su documento al llegar")}
           />
         ) : null}
 
@@ -266,8 +265,7 @@ export function DatosPersona({
             style={{ backgroundColor: theme.colors.secondaryLight }}
           >
             <Text className="text-xs text-gray-500 leading-5">
-              Recuerda indicar a tu invitado que debe presentar su documento
-              (cédula, pasaporte o DNI) en portería al ingresar al edificio.
+              {tx("Recuerda indicar a tu invitado que debe presentar su documento (cédula, pasaporte o DNI) en portería al ingresar al edificio.")}
             </Text>
           </View>
         )}
@@ -275,18 +273,18 @@ export function DatosPersona({
         {esProfesional && (
           <View className="gap-2">
             <Select
-              label="Profesión *"
+              label={tx("Profesión *")}
               value={profesion || null}
               options={oficios}
               onChange={(v) => setProfesion(String(v))}
-              placeholder="Elige la profesión"
+              placeholder={tx("Elige la profesión")}
               error={pideOtraProfesion ? undefined : errores.profesion}
             />
             {pideOtraProfesion && (
               <Input
                 value={profesionOtro}
                 onChangeText={setProfesionOtro}
-                placeholder="Especifique la profesión"
+                placeholder={tx("Especifique la profesión")}
                 error={errores.profesion}
               />
             )}

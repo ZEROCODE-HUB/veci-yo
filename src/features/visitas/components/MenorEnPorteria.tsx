@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useContext, useEffect, useState } from "react";
 import { Linking, Text, View } from "react-native";
 import { QueryClientContext } from "@tanstack/react-query";
@@ -63,44 +64,39 @@ export function MenorEnPorteria({
       await cliente?.invalidateQueries({ queryKey: ["visitas"] });
       addToast(
         resultado === "se_parece"
-          ? "Confirmado: ya puedes registrar su llegada"
+          ? tx("Confirmado: ya puedes registrar su llegada")
           : resultado === "no_se_parece_seguro"
-            ? "Anotado. Puede entrar; se avisó al anfitrión"
-            : "Anotado. No entra hasta que el anfitrión lo revise",
+            ? tx("Anotado. Puede entrar; se avisó al anfitrión")
+            : tx("Anotado. No entra hasta que el anfitrión lo revise"),
         "success",
       );
       setComentario("");
       onClose();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo anotar"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo anotar")), "error");
     } finally {
       setEnviando(null);
     }
   };
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Confirma al menor">
+    <Modal visible={visible} onClose={onClose} title={tx("Confirma al menor")}>
       <View className="gap-3">
         <Text className="text-sm font-semibold text-gray-900">
           {nombre}
-          {adulto ? ` · entra con ${adulto}` : ""}
+          {adulto ? tx` · entra con ${adulto}` : ""}
         </Text>
         <Text className="text-sm leading-5 text-gray-700">
-          Es entendible que el rostro del niño no coincida del todo con su
-          documento: los menores cambian de apariencia al crecer. Sin embargo,
-          confirma que el niño se sienta cómodo junto al adulto con quien
-          ingresa, y reporta a las autoridades si sospechas que puede estar en
-          peligro.
+          {tx("Es entendible que el rostro del niño no coincida del todo con su documento: los menores cambian de apariencia al crecer. Sin embargo, confirma que el niño se sienta cómodo junto al adulto con quien ingresa, y reporta a las autoridades si sospechas que puede estar en peligro.")}
         </Text>
         <Text className="text-sm font-semibold leading-5 text-gray-900">
-          Protejamos a los menores: en tus manos puede estar su vida y su
-          seguridad.
+          {tx("Protejamos a los menores: en tus manos puede estar su vida y su seguridad.")}
         </Text>
         <Input
-          label="Comentarios (opcional)"
+          label={tx("Comentarios (opcional)")}
           value={comentario}
           onChangeText={setComentario}
-          placeholder="Lo que viste"
+          placeholder={tx("Lo que viste")}
           multiline
           showEditIcon={false}
         />
@@ -110,7 +106,7 @@ export function MenorEnPorteria({
           disabled={enviando !== null}
           onPress={() => anotar("se_parece")}
         >
-          Sí se parece
+          {tx("Sí se parece")}
         </Button>
         <Button
           fullWidth
@@ -119,7 +115,7 @@ export function MenorEnPorteria({
           disabled={enviando !== null}
           onPress={() => anotar("no_se_parece_seguro")}
         >
-          No se parece, pero parece estar seguro
+          {tx("No se parece, pero parece estar seguro")}
         </Button>
         <Button
           fullWidth
@@ -128,7 +124,7 @@ export function MenorEnPorteria({
           disabled={enviando !== null}
           onPress={() => anotar("no_se_parece_revisar")}
         >
-          No se parece: avisar al anfitrión
+          {tx("No se parece: avisar al anfitrión")}
         </Button>
         <View className="flex-row gap-2.5">
           {telefonoAnfitrion ? (
@@ -138,7 +134,7 @@ export function MenorEnPorteria({
                 variant="secondary"
                 onPress={() => Linking.openURL(`tel:${telefonoAnfitrion}`)}
               >
-                Llamar al anfitrión
+                {tx("Llamar al anfitrión")}
               </Button>
             </View>
           ) : null}
@@ -149,7 +145,7 @@ export function MenorEnPorteria({
                 variant="secondary"
                 onPress={() => Linking.openURL(`tel:${policia}`)}
               >
-                {`Llamar a la policía (${policia})`}
+                {tx`Llamar a la policía (${policia})`}
               </Button>
             </View>
           ) : null}

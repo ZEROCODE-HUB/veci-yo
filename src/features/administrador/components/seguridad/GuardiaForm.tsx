@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useEffect, useState } from "react";
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
@@ -56,15 +57,14 @@ export function GuardiaForm({
   return (
     <View className="flex-1 bg-bg-app">
       <LayoutPageHeader
-        title={editing ? "Editar seguridad" : "Agregar seguridad"}
+        title={editing ? tx("Editar seguridad") : tx("Agregar seguridad")}
         onBack={onBack}
       />
       <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
         {esAlta && (
           <View className="rounded-2xl bg-white p-4">
             <Text className="text-sm leading-5 text-gray-500">
-              El guardia recibe una invitación para crear su cuenta. Sus turnos
-              se configuran cuando la acepte, desde «Gestionar turnos».
+              {tx("El guardia recibe una invitación para crear su cuenta. Sus turnos se configuran cuando la acepte, desde «Gestionar turnos».")}
             </Text>
           </View>
         )}
@@ -81,9 +81,9 @@ export function GuardiaForm({
                 name="nombre"
                 render={({ field, fieldState }) => (
                   <Input
-                    label="Nombre completo *"
+                    label={tx("Nombre completo *")}
                     soloLetras
-                    placeholder="Nombre y apellido"
+                    placeholder={tx("Nombre y apellido")}
                     value={field.value}
                     onChangeText={field.onChange}
                     error={fieldState.error?.message}
@@ -95,8 +95,8 @@ export function GuardiaForm({
                 name="correo"
                 render={({ field, fieldState }) => (
                   <Input
-                    label="Correo *"
-                    placeholder="correo@ejemplo.com"
+                    label={tx("Correo *")}
+                    placeholder={tx("correo@ejemplo.com")}
                     type="email"
                     value={field.value}
                     onChangeText={field.onChange}
@@ -107,7 +107,7 @@ export function GuardiaForm({
             </>
           ) : (
             <View>
-              <Text className="text-xs text-gray-500">Guardia</Text>
+              <Text className="text-xs text-gray-500">{tx("Guardia")}</Text>
               <Text className="text-base font-bold text-gray-900">
                 {editing.nombre}
               </Text>
@@ -125,7 +125,7 @@ export function GuardiaForm({
               name="cargo"
               render={({ field }) => (
                 <Select
-                  label="Cargo (opcional)"
+                  label={tx("Cargo (opcional)")}
                   placeholder="Seguridad"
                   value={field.value || "seguridad"}
                   options={cargos.opciones.map((o) => ({ value: o.codigo, label: o.etiqueta }))}
@@ -139,8 +139,8 @@ export function GuardiaForm({
             name="cedula"
             render={({ field, fieldState }) => (
               <Input
-                label="Cédula (opcional)"
-                placeholder="N° de identificación"
+                label={tx("Cédula (opcional)")}
+                placeholder={tx("N° de identificación")}
                 value={field.value}
                 onChangeText={field.onChange}
               error={fieldState.error?.message}
@@ -153,10 +153,10 @@ export function GuardiaForm({
         <View className="rounded-2xl bg-white p-4 gap-3">
           <View className="flex-row items-center justify-between">
             <Text className="text-base font-bold text-gray-900">
-              Día y hora de la semana
+              {tx("Día y hora de la semana")}
             </Text>
             <Pressable
-              accessibilityLabel="Agregar un dia y hora"
+              accessibilityLabel={tx("Agregar un dia y hora")}
               onPress={() => append({ dia: "", horaInicio: "", horaFin: "" })}
               className="p-1"
             >
@@ -170,7 +170,7 @@ export function GuardiaForm({
           */}
           {!turnosCargados ? (
             <Text className="text-sm text-gray-500">
-              Sin horario cargado: los vecinos le pueden escribir a cualquier hora.
+              {tx("Sin horario cargado: los vecinos le pueden escribir a cualquier hora.")}
             </Text>
           ) : null}
           {fields.map((field, index) => (
@@ -181,8 +181,8 @@ export function GuardiaForm({
                   name={`turnos.${index}.dia`}
                   render={({ field: controllerField }) => (
                     <Select
-                      label={index === 0 ? "Día" : undefined}
-                      placeholder="Seleccionar"
+                      label={index === 0 ? tx("Día") : undefined}
+                      placeholder={tx("Seleccionar")}
                       value={controllerField.value}
                       options={weekDays}
                       onChange={controllerField.onChange}
@@ -202,8 +202,8 @@ export function GuardiaForm({
                   name={`turnos.${index}`}
                   render={({ field: controllerField }) => (
                     <Select
-                      label={index === 0 ? "Hora" : undefined}
-                      placeholder="Seleccionar"
+                      label={index === 0 ? tx("Hora") : undefined}
+                      placeholder={tx("Seleccionar")}
                       value={formatRangoHoras(
                         controllerField.value?.horaInicio ?? "",
                         controllerField.value?.horaFin ?? "",
@@ -225,7 +225,7 @@ export function GuardiaForm({
               {fields.length > 1 && (
                 <Pressable
                   hitSlop={10}
-                  accessibilityLabel="Quitar este dia y hora"
+                  accessibilityLabel={tx("Quitar este dia y hora")}
                   onPress={() => remove(index)}
                   className="p-3"
                 >
@@ -243,19 +243,19 @@ export function GuardiaForm({
 
         <View className="rounded-2xl bg-white p-4 gap-4">
           <Text className="text-base font-bold text-gray-900">
-            Ubicación de puesto de seguridad
+            {tx("Ubicación de puesto de seguridad")}
           </Text>
           <Controller
             control={control}
             name="garita"
             render={({ field }) => (
               <Select
-                label="Garita (opcional)"
-                placeholder="Seleccionar"
+                label={tx("Garita (opcional)")}
+                placeholder={tx("Seleccionar")}
                 value={field.value}
                 options={[
                   ...porterias.map((item) => item.nombre),
-                  "Ubicación no fija / rotatorio",
+                  tx("Ubicación no fija / rotatorio"),
                 ]}
                 onChange={field.onChange}
               />
@@ -265,14 +265,14 @@ export function GuardiaForm({
 
         <View className="rounded-2xl bg-white p-4 gap-4">
           <Text className="text-base font-bold text-gray-900">
-            Permisos de comunicación
+            {tx("Permisos de comunicación")}
           </Text>
           <Controller
             control={control}
             name="permisoChat"
             render={({ field }) => (
               <View className="flex-row items-center justify-between">
-                <Text className="shrink text-sm text-gray-700">Acceso a Chat</Text>
+                <Text className="shrink text-sm text-gray-700">{tx("Acceso a Chat")}</Text>
                 <Toggle value={field.value ?? true} onChange={field.onChange} />
               </View>
             )}
@@ -282,7 +282,7 @@ export function GuardiaForm({
             name="permisoLlamadas"
             render={({ field }) => (
               <View className="flex-row items-center justify-between">
-                <Text className="shrink text-sm text-gray-700">Acceso a Llamadas</Text>
+                <Text className="shrink text-sm text-gray-700">{tx("Acceso a Llamadas")}</Text>
                 <Toggle value={field.value ?? true} onChange={field.onChange} />
               </View>
             )}
@@ -296,19 +296,19 @@ export function GuardiaForm({
           tiene que adjuntar el comprobante (la base lo exige).
         */}
         <View className="rounded-2xl bg-white p-4 gap-4">
-          <Text className="text-base font-bold text-gray-900">Reservas de zonas comunes</Text>
+          <Text className="text-base font-bold text-gray-900">{tx("Reservas de zonas comunes")}</Text>
           <Controller
             control={control}
             name="permisoReservas"
             render={({ field }) => (
               <View className="flex-row items-center justify-between">
-                <Text className="shrink text-sm text-gray-700">Puede aprobar o rechazar reservas</Text>
+                <Text className="shrink text-sm text-gray-700">{tx("Puede aprobar o rechazar reservas")}</Text>
                 <Toggle value={field.value ?? false} onChange={field.onChange} />
               </View>
             )}
           />
           <Text className="text-xs text-gray-500">
-            Siempre puede ver las reservas. Si la zona es de pago, para aprobar tiene que adjuntar el comprobante.
+            {tx("Siempre puede ver las reservas. Si la zona es de pago, para aprobar tiene que adjuntar el comprobante.")}
           </Text>
         </View>
 
@@ -326,12 +326,12 @@ export function GuardiaForm({
               setValidationError(
                 (errores.turnos?.message as string | undefined) ??
                   (errores.turnos?.root?.message as string | undefined) ??
-                  "Revisa los campos marcados.",
+                  tx("Revisa los campos marcados."),
               ),
             )()
           }
         >
-          {editing ? "Continuar" : "Invitar guardia"}
+          {editing ? tx("Continuar") : tx("Invitar guardia")}
         </Button>
       </ScrollView>
     </View>

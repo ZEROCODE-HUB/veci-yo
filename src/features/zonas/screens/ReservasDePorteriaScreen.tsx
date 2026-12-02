@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Linking, RefreshControl, ScrollView, Text, View } from "react-native";
@@ -48,7 +49,7 @@ export function ReservasDePorteriaScreen() {
   const navegacion = useNavegacion();
   useLayoutEffect(() => {
     navegacion.setOptions({
-      title: puedeAprobar ? "Aprobaciones de Zonas Comunes" : "Reservas de Zonas Comunes",
+      title: puedeAprobar ? tx("Aprobaciones de Zonas Comunes") : tx("Reservas de Zonas Comunes"),
     });
   }, [navegacion, puedeAprobar]);
 
@@ -105,32 +106,32 @@ export function ReservasDePorteriaScreen() {
     },
     onSuccess: () => {
       refrescar();
-      addToast("Reserva ampliada 30 minutos", "success");
+      addToast(tx("Reserva ampliada 30 minutos"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo ampliar la reserva"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo ampliar la reserva")), "error"),
   });
   const cancelar = useMutation({
     mutationFn: (r: ReservaZona) => cancelarReserva(r.uuid ?? ""),
     onSuccess: () => {
       refrescar();
-      addToast("Reserva cancelada", "success");
+      addToast(tx("Reserva cancelada"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo cancelar la reserva"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo cancelar la reserva")), "error"),
   });
   const resolver = useMutation({
     mutationFn: (d: { id: string; estado: "Aprobado" | "Rechazado"; motivo?: string }) =>
       resolverReserva(d.id, d.estado, d.motivo),
     onSuccess: (_r, d) => {
       refrescar();
-      addToast(d.estado === "Aprobado" ? "Reserva aprobada" : "Reserva rechazada", "success");
+      addToast(d.estado === "Aprobado" ? tx("Reserva aprobada") : tx("Reserva rechazada"), "success");
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo resolver la reserva"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo resolver la reserva")), "error"),
   });
   const verComprobante = async (ruta: string) => {
     try {
       await Linking.openURL(await urlComprobante(ruta));
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo abrir el comprobante"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo abrir el comprobante")), "error");
     }
   };
 
@@ -139,7 +140,7 @@ export function ReservasDePorteriaScreen() {
   // Pulsó «Rechazar» sin motivo: se dice debajo del campo.
   const [faltaMotivo, setFaltaMotivo] = useState(false);
 
-  if (reservas.isLoading) return <Cargando texto="las reservas" />;
+  if (reservas.isLoading) return <Cargando texto={tx("las reservas")} />;
 
   return (
     <ScrollView
@@ -150,18 +151,18 @@ export function ReservasDePorteriaScreen() {
       {/* Sin el texto de «adjunta el comprobante» (Correcciones fila 11). */}
       {puedeAprobar ? null : (
         <Text className="text-xs text-gray-500">
-          Puedes ver las reservas. Aprobarlas o rechazarlas lo hace la administración (te lo puede habilitar en Seguridad).
+          {tx("Puedes ver las reservas. Aprobarlas o rechazarlas lo hace la administración (te lo puede habilitar en Seguridad).")}
         </Text>
       )}
       {reservas.isError && reservas.data === undefined ? (
         // Sin lista no se puede decir que no hay reservas (13/11/2026).
-        <ErrorAlCargar texto="las reservas" reintentar={() => void reservas.refetch()} enLinea />
+        <ErrorAlCargar texto={tx("las reservas")} reintentar={() => void reservas.refetch()} enLinea />
       ) : reservas.isError ? (
-        <Text className="text-sm text-danger">{mensajeDeError(reservas.error, "No se pudieron cargar las reservas")}</Text>
+        <Text className="text-sm text-danger">{mensajeDeError(reservas.error, tx("No se pudieron cargar las reservas"))}</Text>
       ) : null}
       {enCurso.length > 0 ? (
         <View className="gap-2 rounded-xl p-3" style={{ backgroundColor: theme.colors.successSoft }}>
-          <Text className="text-sm font-bold text-gray-900">Ahora en las zonas comunes</Text>
+          <Text className="text-sm font-bold text-gray-900">{tx("Ahora en las zonas comunes")}</Text>
           {enCurso.map((r) => (
             <View key={`ahora-${r.uuid ?? r.id}`} className="gap-1.5 rounded-lg bg-white p-2.5">
               <Text className="text-sm font-semibold text-gray-900">{r.nombre}</Text>
@@ -181,7 +182,7 @@ export function ReservasDePorteriaScreen() {
                   loading={ampliar.isPending && ampliar.variables?.uuid === r.uuid}
                   onPress={() => ampliar.mutate(r)}
                 >
-                  Ampliar 30 min
+                  {tx("Ampliar 30 min")}
                 </Button>
                 <Button
                   size="sm"
@@ -189,7 +190,7 @@ export function ReservasDePorteriaScreen() {
                   loading={cancelar.isPending && cancelar.variables?.uuid === r.uuid}
                   onPress={() => cancelar.mutate(r)}
                 >
-                  Cancelar
+                  {tx("Cancelar")}
                 </Button>
               </View>
             </View>
@@ -197,7 +198,7 @@ export function ReservasDePorteriaScreen() {
         </View>
       ) : null}
       {proximas.length === 0 && reservas.data !== undefined ? (
-        <Text className="py-8 text-center text-sm text-gray-500">No hay reservas de hoy en adelante.</Text>
+        <Text className="py-8 text-center text-sm text-gray-500">{tx("No hay reservas de hoy en adelante.")}</Text>
       ) : null}
       {proximas.map((r) => (
         <View key={r.uuid ?? r.id} className="gap-2 rounded-xl border border-gray-200 bg-white p-3">
@@ -215,11 +216,11 @@ export function ReservasDePorteriaScreen() {
               .filter(Boolean)
               .join(" · ")}
           </Text>
-          {r.solicitante ? <Text className="text-xs text-gray-500">{`Reservó: ${r.solicitante}`}</Text> : null}
+          {r.solicitante ? <Text className="text-xs text-gray-500">{tx`Reservó: ${r.solicitante}`}</Text> : null}
           <View className="flex-row flex-wrap gap-2">
             {r.comprobante ? (
               <Button size="sm" variant="secondary" onPress={() => void verComprobante(r.comprobante ?? "")}>
-                Ver documento adjunto
+                {tx("Ver documento adjunto")}
               </Button>
             ) : null}
             {puedeAprobar && r.estado === "Pendiente" && r.uuid ? (
@@ -229,7 +230,7 @@ export function ReservasDePorteriaScreen() {
                   loading={resolver.isPending && resolver.variables?.id === r.uuid}
                   onPress={() => resolver.mutate({ id: r.uuid ?? "", estado: "Aprobado" })}
                 >
-                  Aprobar
+                  {tx("Aprobar")}
                 </Button>
                 <Button
                   size="sm"
@@ -241,7 +242,7 @@ export function ReservasDePorteriaScreen() {
                     setPorRechazar(r);
                   }}
                 >
-                  Rechazar
+                  {tx("Rechazar")}
                 </Button>
               </>
             ) : null}
@@ -249,14 +250,14 @@ export function ReservasDePorteriaScreen() {
         </View>
       ))}
 
-      <Modal visible={Boolean(porRechazar)} onClose={() => setPorRechazar(null)} title="Rechazar reserva">
+      <Modal visible={Boolean(porRechazar)} onClose={() => setPorRechazar(null)} title={tx("Rechazar reserva")}>
         <View className="gap-3">
           <Input
-            label="Motivo *"
+            label={tx("Motivo *")}
             value={motivo}
             onChangeText={setMotivo}
-            placeholder="Ej: el comprobante no corresponde"
-            error={faltaMotivo && !motivo.trim() ? "Escribe por qué la rechazas" : undefined}
+            placeholder={tx("Ej: el comprobante no corresponde")}
+            error={faltaMotivo && !motivo.trim() ? tx("Escribe por qué la rechazas") : undefined}
           />
           <Button
             variant="danger"
@@ -279,7 +280,7 @@ export function ReservasDePorteriaScreen() {
                 .catch(() => {});
             }}
           >
-            Rechazar
+            {tx("Rechazar")}
           </Button>
         </View>
       </Modal>

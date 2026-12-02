@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
@@ -59,7 +60,7 @@ export function ChatScreen() {
         >
           <View style={CENTRADO}>
             <Button variant="primary" onPress={handleNewChat}>
-              + Nuevo chat
+              {tx("+ Nuevo chat")}
             </Button>
           </View>
         </View>
@@ -96,7 +97,7 @@ export function ChatScreen() {
                     : theme.colors.textSecondary,
                 }}
               >
-                {soloNoLeidos ? `● No leídos (${totalNoLeidos})` : "○ No leídos"}
+                {soloNoLeidos ? tx`● No leídos (${totalNoLeidos})` : tx("○ No leídos")}
               </Text>
             </Pressable>
             {totalNoLeidos > 0 && (
@@ -112,7 +113,7 @@ export function ChatScreen() {
                 aria-busy={marcandoLeidos}
                 className="flex-row items-center gap-1.5"
               >
-                {marcandoLeidos ? <Cargando variante="control" texto="marcando como leídos" /> : null}
+                {marcandoLeidos ? <Cargando variante="control" texto={tx("marcando como leídos")} /> : null}
                 <Text
                   className="text-xs font-medium"
                   style={{
@@ -120,7 +121,7 @@ export function ChatScreen() {
                     opacity: marcandoLeidos ? 0.5 : 1,
                   }}
                 >
-                  Marcar todos leídos
+                  {tx("Marcar todos leídos")}
                 </Text>
               </Pressable>
             )}
@@ -130,9 +131,9 @@ export function ChatScreen() {
             <>
               <View className="flex-row gap-1 mt-1.5 pb-1">
                 {[
-                  { key: "torres" as const, label: " Torres" },
-                  { key: "seguridad" as const, label: " Seguridad" },
-                  { key: "admin" as const, label: " Admin" },
+                  { key: "torres" as const, label: ` ${tx("Torres")}` },
+                  { key: "seguridad" as const, label: ` ${tx("Seguridad")}` },
+                  { key: "admin" as const, label: ` ${tx("Admin")}` },
                 ].map((tab) => (
                   <Pressable
                     key={tab.key}
@@ -182,7 +183,7 @@ export function ChatScreen() {
                     <Select
                       value={filtroTorre || null}
                       options={[
-                        { value: "", label: "Todas las torres" },
+                        { value: "", label: tx("Todas las torres") },
                         ...torres.map((t) => ({ value: t, label: t })),
                       ]}
                       onChange={(value) => {
@@ -196,7 +197,7 @@ export function ChatScreen() {
                       <Select
                         value={filtroDepto || null}
                         options={[
-                          { value: "", label: "Todos los deptos" },
+                          { value: "", label: tx("Todos los deptos") },
                           ...codigosDe(filtroTorre).map((d) => ({
                             value: d,
                             label: d,
@@ -213,7 +214,7 @@ export function ChatScreen() {
             <View className="flex-row gap-1.5 mt-1.5 pb-1">
               {[
                 { key: "todos" as const, label: "Todos" },
-                { key: "grupos" as const, label: "Grupos" },
+                { key: "grupos" as const, label: tx("Grupos") },
               ].map((filter) => (
                 <Pressable
                   key={filter.key}
@@ -248,7 +249,7 @@ export function ChatScreen() {
         </View>
       </View>
 
-      <SegunLaCarga estado={carga} texto="tus conversaciones" forma="lista">
+      <SegunLaCarga estado={carga} texto={tx("tus conversaciones")} forma="lista">
         <ChatConversationList
           conversations={convFiltradas}
           onSelect={handleSelectConversation}
@@ -267,10 +268,10 @@ export function ChatScreen() {
           */
           emptyMessage={
             soloNoLeidos
-              ? "No hay conversaciones sin leer"
+              ? tx("No hay conversaciones sin leer")
               : esGuardia && tabActiva === "torres"
-                ? "Aquí van los chats con una vivienda. Los hilos de seguridad y de administración están en sus pestañas."
-                : "No hay conversaciones"
+                ? tx("Aquí van los chats con una vivienda. Los hilos de seguridad y de administración están en sus pestañas.")
+                : tx("No hay conversaciones")
           }
         />
       </SegunLaCarga>

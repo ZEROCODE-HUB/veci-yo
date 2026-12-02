@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useLayoutEffect, useState } from "react";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
@@ -82,7 +83,7 @@ export function CorrespondenciaScreen() {
           />
           {puedeCrear && (
             <Pressable
-              accessibilityLabel="Agregar correspondencia"
+              accessibilityLabel={tx("Agregar correspondencia")}
               onPress={() => navigation.navigate("CorrespondenciaAgregar")}
               accessibilityRole="button"
               className="w-9 h-9 rounded-xl bg-primary items-center justify-center"
@@ -185,8 +186,7 @@ export function CorrespondenciaScreen() {
       <View className="flex-1 bg-bg-app items-center justify-center px-4">
         <Text style={{ fontSize: 48, marginBottom: 16 }}>🚫</Text>
         <Text className="text-base text-gray-500 text-center">
-          No tienes acceso a Correspondencia. Solo los Residentes pueden usar
-          esta función.
+          {tx("No tienes acceso a Correspondencia. Solo los Residentes pueden usar esta función.")}
         </Text>
       </View>
     );
@@ -208,7 +208,7 @@ export function CorrespondenciaScreen() {
           // Mientras carga, la silueta; si falla, «No se pudo cargar · Reintentar».
           <SegunLaCarga
             estado={carga}
-            texto="la correspondencia"
+            texto={tx("la correspondencia")}
             forma="tarjetas"
             enLinea
           >
@@ -219,8 +219,8 @@ export function CorrespondenciaScreen() {
               */}
               <Text className="text-sm text-center text-gray-500">
                 {items.length > 0
-                  ? "Ningún envío coincide con la búsqueda o los filtros."
-                  : "No hay correspondencia registrada."}
+                  ? tx("Ningún envío coincide con la búsqueda o los filtros.")
+                  : tx("No hay correspondencia registrada.")}
               </Text>
             </View>
           </SegunLaCarga>

@@ -23,6 +23,7 @@
  *     temporal del archivo, que caduca sola.
  * Si la ventana no se puede abrir, queda el camino de antes (compartir).
  */
+import { tx } from "@/shared/idioma";
 import { Linking, Platform } from "react-native";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
@@ -70,6 +71,6 @@ export async function abrirArchivoDelReglamento(params: {
   await Sharing.shareAsync(archivo.uri, {
     mimeType: tipo.mime,
     UTI: tipo.uti,
-    dialogTitle: "Abrir el reglamento con…",
+    dialogTitle: tx("Abrir el reglamento con…"),
   });
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore, useUIStore } from "@/stores";
@@ -45,7 +46,7 @@ export function useChatScreen() {
     // qué (13/10/2026).
     onError: (fallo) =>
       addToast(
-        mensajeDeError(fallo, "No se pudieron marcar como leídos"),
+        mensajeDeError(fallo, tx("No se pudieron marcar como leídos")),
         "error",
       ),
   });
@@ -66,7 +67,7 @@ export function useChatScreen() {
       queryClient.invalidateQueries({ queryKey: CHAT_QUERY_KEY }),
     onError: (fallo) =>
       addToast(
-        mensajeDeError(fallo, "No se pudo cambiar el silencio del chat"),
+        mensajeDeError(fallo, tx("No se pudo cambiar el silencio del chat")),
         "error",
       ),
   });

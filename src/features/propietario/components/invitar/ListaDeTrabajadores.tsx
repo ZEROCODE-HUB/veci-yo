@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -41,13 +42,13 @@ interface Props {
 function textoDelEstado(estado: EstadoDelProfesional, correo: string | null): string {
   switch (estado) {
     case "activo":
-      return "Activo: entra con su cuenta";
+      return tx("Activo: entra con su cuenta");
     case "cuenta_creada":
-      return "Ya creó su cuenta; le falta aceptar la invitación en Inicio";
+      return tx("Ya creó su cuenta; le falta aceptar la invitación en Inicio");
     case "invitado":
-      return correo ? `Invitación enviada a ${correo}` : "Invitación enviada";
+      return correo ? tx`Invitación enviada a ${correo}` : tx("Invitación enviada");
     default:
-      return "Sin app: solo figura en el directorio";
+      return tx("Sin app: solo figura en el directorio");
   }
 }
 
@@ -105,7 +106,7 @@ export function ListaDeTrabajadores({
               <Text className="text-base font-semibold text-gray-900" numberOfLines={1}>
                 {t.nombre}
               </Text>
-              <Text className="text-xs text-gray-500">{t.oficio?.trim() || "Profesional permanente"}</Text>
+              <Text className="text-xs text-gray-500">{t.oficio?.trim() || tx("Profesional permanente")}</Text>
               <Text
                 className="text-xs font-medium"
                 style={{ color: estado ? colorDelEstado(estado) : theme.colors.textSecondary }}
@@ -118,7 +119,7 @@ export function ListaDeTrabajadores({
             <Pressable
               hitSlop={10}
               accessibilityRole="button"
-              accessibilityLabel={`Opciones de ${t.nombre}`}
+              accessibilityLabel={tx`Opciones de ${t.nombre}`}
               onPress={() => setAMenu(t)}
               className="h-10 w-10 items-center justify-center rounded-full"
               style={{ backgroundColor: theme.colors.bgMuted }}
@@ -132,7 +133,7 @@ export function ListaDeTrabajadores({
       <BottomSheet visible={Boolean(aMenu)} onClose={() => setAMenu(null)}>
         {aMenu && aMenu.conApp && situacion[aMenu.id] && onCambiarPermisos ? (
           <BottomSheetOption
-            label="Editar privilegios"
+            label={tx("Editar privilegios")}
             onPress={() => {
               const t = aMenu;
               setAMenu(null);
@@ -147,7 +148,7 @@ export function ListaDeTrabajadores({
         onReenviar &&
         (situacion[aMenu.id]?.estado ?? "invitado") === "invitado" ? (
           <BottomSheetOption
-            label={reenviandoId === aMenu.id ? "Reenviando…" : "Reenviar invitación"}
+            label={reenviandoId === aMenu.id ? tx("Reenviando…") : tx("Reenviar invitación")}
             disabled={Boolean(reenviandoId)}
             onPress={() => {
               const t = aMenu;
@@ -157,7 +158,7 @@ export function ListaDeTrabajadores({
           />
         ) : null}
         <BottomSheetOption
-          label={aMenu && dandoDeBajaId === aMenu.id ? "Dando de baja…" : "Dar de baja"}
+          label={aMenu && dandoDeBajaId === aMenu.id ? tx("Dando de baja…") : tx("Dar de baja")}
           variant="danger"
           disabled={Boolean(dandoDeBajaId)}
           onPress={() => {
@@ -171,17 +172,17 @@ export function ListaDeTrabajadores({
       <Modal
         visible={Boolean(aEditar)}
         onClose={() => setAEditar(null)}
-        title="Editar privilegios"
+        title={tx("Editar privilegios")}
       >
         <View className="gap-4">
           <Text className="text-sm text-gray-500">
-            {aEditar ? `Qué puede hacer ${aEditar.nombre} en la vivienda.` : ""}
+            {aEditar ? tx`Qué puede hacer ${aEditar.nombre} en la vivienda.` : ""}
           </Text>
           <View className="flex-row items-center justify-between gap-3">
             <View className="flex-1 gap-0.5">
-              <Text className="text-sm text-gray-900">Contestar el citófono</Text>
+              <Text className="text-sm text-gray-900">{tx("Contestar el citófono")}</Text>
               <Text className="text-xs leading-4 text-gray-500">
-                Le suena cuando la portería llama a tu vivienda.
+                {tx("Le suena cuando la portería llama a tu vivienda.")}
               </Text>
             </View>
             <Toggle
@@ -189,15 +190,14 @@ export function ListaDeTrabajadores({
               onChange={(v) =>
                 setBorrador((b) => ({ ...b, puedeContestarCitofono: v }))
               }
-              accessibilityLabel="Contestar el citófono"
+              accessibilityLabel={tx("Contestar el citófono")}
             />
           </View>
           <View className="flex-row items-center justify-between gap-3">
             <View className="flex-1 gap-0.5">
-              <Text className="text-sm text-gray-900">Registrar visitas</Text>
+              <Text className="text-sm text-gray-900">{tx("Registrar visitas")}</Text>
               <Text className="text-xs leading-4 text-gray-500">
-                Anunciar a amigos o profesionales que vienen. Solo ve las que
-                registra él.
+                {tx("Anunciar a amigos o profesionales que vienen. Solo ve las que registra él.")}
               </Text>
             </View>
             <Toggle
@@ -205,7 +205,7 @@ export function ListaDeTrabajadores({
               onChange={(v) =>
                 setBorrador((b) => ({ ...b, puedeCrearVisitas: v }))
               }
-              accessibilityLabel="Registrar visitas"
+              accessibilityLabel={tx("Registrar visitas")}
             />
           </View>
           <Button
@@ -221,10 +221,10 @@ export function ListaDeTrabajadores({
               }
             }}
           >
-            Guardar
+            {tx("Guardar")}
           </Button>
           <Button variant="ghost" onPress={() => setAEditar(null)}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       </Modal>
@@ -232,12 +232,12 @@ export function ListaDeTrabajadores({
       <Modal
         visible={Boolean(aConfirmar)}
         onClose={() => setAConfirmar(null)}
-        title="Dar de baja"
+        title={tx("Dar de baja")}
       >
         <View className="gap-3">
           <Text className="text-sm text-gray-700">
             {aConfirmar
-              ? `${aConfirmar.nombre} dejará de figurar en el directorio de la vivienda${aConfirmar.tieneCuenta ? " y ya no le sonará el intercomunicador" : ""}.`
+              ? tx`${aConfirmar.nombre} dejará de figurar en el directorio de la vivienda${aConfirmar.tieneCuenta ? ` ${tx("y ya no le sonará el intercomunicador")}` : ""}.`
               : ""}
           </Text>
           <Button
@@ -247,10 +247,10 @@ export function ListaDeTrabajadores({
               setAConfirmar(null);
             }}
           >
-            Dar de baja
+            {tx("Dar de baja")}
           </Button>
           <Button variant="ghost" onPress={() => setAConfirmar(null)}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       </Modal>

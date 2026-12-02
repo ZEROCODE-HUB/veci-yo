@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 import type { Anuncio } from "../../types/anuncios";
@@ -51,9 +52,9 @@ function restanDespues(
   const resto = viviendas.slice(1);
   if (resto.length === 0) return "";
   if (resto.length <= 2) {
-    return `, y después la ${resto.map((v) => v.codigo).join(" y la ")}`;
+    return tx`, y después la ${resto.map((v) => v.codigo).join(" y la ")}`;
   }
-  return `, y después otras ${resto.length}`;
+  return tx`, y después otras ${resto.length}`;
 }
 
 export function AnuncioVotacionCard({
@@ -102,7 +103,7 @@ export function AnuncioVotacionCard({
       }}
     >
       <Text className="text-base font-bold text-gray-900 text-center mb-3">
-        Encuesta en curso
+        {tx("Encuesta en curso")}
       </Text>
       {/*
         La barra mide el avance hacia el umbral, asi que solo se pinta si el
@@ -114,7 +115,7 @@ export function AnuncioVotacionCard({
         <View className="mb-4">
           <View className="flex-row justify-between mb-1">
             <Text className="text-sm text-gray-500">
-              {`Participación de las viviendas · meta ${anuncio.umbral}%`}
+              {tx`Participación de las viviendas · meta ${anuncio.umbral}%`}
             </Text>
             <Text className="text-sm text-gray-500">{anuncio.progreso}%</Text>
           </View>
@@ -141,8 +142,8 @@ export function AnuncioVotacionCard({
         */
         <Text className="text-sm text-center text-gray-500 mb-3">
           {laQueVota
-            ? `Votas por la ${laQueVota.codigo}${restanDespues(viviendasPorVotar)}`
-            : "Ya votaste por todas tus viviendas"}
+            ? tx`Votas por la ${laQueVota.codigo}${restanDespues(viviendasPorVotar)}`
+            : tx("Ya votaste por todas tus viviendas")}
         </Text>
       )}
 
@@ -212,7 +213,7 @@ export function AnuncioVotacionCard({
                 </Text>
                 {votando && (
                   <View className="ml-2">
-                    <Cargando variante="control" texto="tu voto" />
+                    <Cargando variante="control" texto={tx("tu voto")} />
                   </View>
                 )}
               </Pressable>
@@ -227,7 +228,7 @@ export function AnuncioVotacionCard({
           que es peor que decirlo--.
         */
         <Text className="text-sm text-center mb-3" style={{ color: theme.colors.textMuted }}>
-          Esta encuesta no tiene opciones para votar.
+          {tx("Esta encuesta no tiene opciones para votar.")}
         </Text>
       )}
 
@@ -237,8 +238,8 @@ export function AnuncioVotacionCard({
           style={{ color: theme.colors.success }}
         >
           {anuncio.votacionMultiple
-            ? "Tu voto quedó registrado. Puedes elegir más de una opción."
-            : "Tu voto quedó registrado."}
+            ? tx("Tu voto quedó registrado. Puedes elegir más de una opción.")
+            : tx("Tu voto quedó registrado.")}
         </Text>
       )}
 
@@ -257,13 +258,13 @@ export function AnuncioVotacionCard({
       {anuncio.ocultarResultados && !anuncio.resultadosPublicados ? (
         <Text className="text-sm text-gray-400 text-center mt-2">
           {cerrada
-            ? "La administración todavía no ha publicado los resultados."
-            : "Los resultados se publican cuando cierre la encuesta, si la administración lo decide."}
+            ? tx("La administración todavía no ha publicado los resultados.")
+            : tx("Los resultados se publican cuando cierre la encuesta, si la administración lo decide.")}
         </Text>
       ) : (
         <View className="mt-3">
           <Text className="text-sm text-gray-500">
-            Votos emitidos: {anuncio.totalVotos ?? 0}
+            {tx`Votos emitidos: ${anuncio.totalVotos ?? 0}`}
           </Text>
         </View>
       )}

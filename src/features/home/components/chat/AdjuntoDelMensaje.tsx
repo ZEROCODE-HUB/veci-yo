@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Linking, Pressable, Text } from "react-native";
@@ -26,13 +27,13 @@ export function AdjuntoDelMensaje({
         try {
           await Linking.openURL(await abrirAdjuntoDelChat(adjunto.ruta));
         } catch (e) {
-          addToast(mensajeDeError(e, "No se pudo abrir el archivo"), "error");
+          addToast(mensajeDeError(e, tx("No se pudo abrir el archivo")), "error");
         } finally {
           setAbriendo(false);
         }
       }}
       accessibilityRole="button"
-      accessibilityLabel={`Abrir ${adjunto.nombre}`}
+      accessibilityLabel={tx`Abrir ${adjunto.nombre}`}
       accessibilityState={{ busy: abriendo }}
       className="flex-row items-center gap-2 rounded-lg px-2.5 py-2 mb-1 active:opacity-70"
       style={{ backgroundColor: theme.colors.bgMuted }}
@@ -43,7 +44,7 @@ export function AdjuntoDelMensaje({
         color={theme.colors.textSecondary}
       />
       <Text className="shrink text-sm font-semibold text-gray-900" numberOfLines={1}>
-        {abriendo ? "Abriendo…" : adjunto.nombre}
+        {abriendo ? tx("Abriendo…") : adjunto.nombre}
       </Text>
     </Pressable>
   );

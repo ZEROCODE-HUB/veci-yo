@@ -1,6 +1,7 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { Button } from "@/shared/components";
+import { Cargando, Button } from "@/shared/components";
 import type { PersonalDePorteria } from "../../services/personalDePorteria.repo";
 import {
   etiquetaDelPersonal,
@@ -57,11 +58,11 @@ export function ElegirAQuienEscribir({
   );
   return (
     <ScrollView className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-4">
-      <Text className="text-base font-semibold text-gray-900">¿Con quién quieres hablar?</Text>
+      <Text className="text-base font-semibold text-gray-900">{tx("¿Con quién quieres hablar?")}</Text>
 
       {viviendas.length > 1 ? (
         <View className="gap-2">
-          <Text className="text-sm text-gray-600">Desde tu vivienda</Text>
+          <Text className="text-sm text-gray-600">{tx("Desde tu vivienda")}</Text>
           <View className="flex-row flex-wrap gap-2">
             {viviendas.map((v) => {
               const activa = v.unidadId === viviendaId;
@@ -83,12 +84,12 @@ export function ElegirAQuienEscribir({
       ) : null}
 
       <View className="gap-2">
-        <Text className="text-sm font-semibold text-gray-700">Portería</Text>
+        <Text className="text-sm font-semibold text-gray-700">{tx("Portería")}</Text>
         {cargandoPersonal ? (
-          <Text className="text-sm text-gray-500">Cargando quién está de turno…</Text>
+          <Cargando texto={tx("quién está de turno")} variante="enLinea" />
         ) : personal.length === 0 ? (
           <Text className="text-sm text-gray-500">
-            Nadie de la portería tiene el chat habilitado. Puedes escribir a la Administración.
+            {tx("Nadie de la portería tiene el chat habilitado. Puedes escribir a la Administración.")}
           </Text>
         ) : (
           personal.map((p) => (
@@ -111,7 +112,7 @@ export function ElegirAQuienEscribir({
       ) : null}
 
       <View className="gap-2">
-        <Text className="text-sm font-semibold text-gray-700">Oficina</Text>
+        <Text className="text-sm font-semibold text-gray-700">{tx("Oficina")}</Text>
         <Opcion
           titulo="Administración"
           elegida={elegido === "administracion"}
@@ -120,8 +121,7 @@ export function ElegirAQuienEscribir({
       </View>
 
       <Text className="text-xs leading-4 text-gray-500">
-        Cada persona de la portería tiene su propio chat contigo. La administración también
-        puede leerlo, para que ningún mensaje se quede sin respuesta.
+        {tx("Cada persona de la portería tiene su propio chat contigo. La administración también puede leerlo, para que ningún mensaje se quede sin respuesta.")}
       </Text>
 
       <View className="mt-2">
@@ -131,7 +131,7 @@ export function ElegirAQuienEscribir({
           onPress={onStartChat}
           disabled={!elegido || !viviendaId || abriendo}
         >
-          {abriendo ? "Abriendo..." : "Iniciar conversación"}
+          {abriendo ? tx("Abriendo...") : tx("Iniciar conversación")}
         </Button>
       </View>
     </ScrollView>
@@ -149,10 +149,10 @@ function FilaDelPersonal({
 }) {
   const horario = { turnos: persona.turnos, ajustes: persona.ajustes };
   const detalle = persona.deTurno
-    ? "De turno ahora"
+    ? tx("De turno ahora")
     : [textoDeProximaEntrada(horario, persona.ahoraLocal), resumenDelHorario(persona.turnos)]
         .filter(Boolean)
-        .join(" · ") || "Fuera de turno";
+        .join(" · ") || tx("Fuera de turno");
 
   return (
     <Opcion
@@ -224,5 +224,5 @@ function avisoFueraDeTurno(persona: PersonalDePorteria): string {
     persona.ahoraLocal,
   );
   const cuando = entrada ? `: ${entrada.charAt(0).toLowerCase()}${entrada.slice(1)}` : "";
-  return `${persona.nombre} no está de turno${cuando}. Le llegará tu mensaje y te contestará cuando vuelva. Si es urgente, elige a quien está de turno ahora.`;
+  return tx`${persona.nombre} no está de turno${cuando}. Le llegará tu mensaje y te contestará cuando vuelva. Si es urgente, elige a quien está de turno ahora.`;
 }

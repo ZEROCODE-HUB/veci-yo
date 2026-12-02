@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Cómo se presenta el archivo de un reglamento (17/11/2026).
  *
@@ -34,7 +35,7 @@ const PDF: TipoDeDocumento = {
 
 const WORD_NUEVO: TipoDeDocumento = {
   clase: "word",
-  etiqueta: "Word",
+  etiqueta: tx("Word"),
   mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   uti: "org.openxmlformats.wordprocessingml.document",
   extension: ".docx",
@@ -42,7 +43,7 @@ const WORD_NUEVO: TipoDeDocumento = {
 
 const WORD_VIEJO: TipoDeDocumento = {
   clase: "word",
-  etiqueta: "Word",
+  etiqueta: tx("Word"),
   mime: "application/msword",
   uti: "com.microsoft.word.doc",
   extension: ".doc",
@@ -50,7 +51,7 @@ const WORD_VIEJO: TipoDeDocumento = {
 
 const OTRO: TipoDeDocumento = {
   clase: "otro",
-  etiqueta: "Documento",
+  etiqueta: tx("Documento"),
   mime: "application/octet-stream",
   uti: "public.data",
   extension: "",

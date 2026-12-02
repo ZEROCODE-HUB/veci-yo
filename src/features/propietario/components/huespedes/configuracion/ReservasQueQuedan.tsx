@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { formatDateIso } from "@/shared/utils";
@@ -16,7 +17,7 @@ export function ReservasQueQuedan({
       <Text className="text-xs font-semibold text-gray-700">{titulo}</Text>
       {reservas.map((reserva) => (
         <Text key={reserva.id} className="text-xs text-gray-600">
-          · {reserva.titular}: {formatDateIso(reserva.desde)} a {formatDateIso(reserva.hasta)}
+          {tx`· ${reserva.titular}: ${formatDateIso(reserva.desde)} a ${formatDateIso(reserva.hasta)}`}
         </Text>
       ))}
     </View>

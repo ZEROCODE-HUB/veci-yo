@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -49,12 +50,12 @@ export function RecordatoriosDePreregistro() {
     try {
       const { enlace, correoEnviado } = await recordarPreregistro(uuid, dias);
       if (correoEnviado) {
-        addToast("Recordatorio enviado por correo", "success");
+        addToast(tx("Recordatorio enviado por correo"), "success");
       } else {
         setMensaje(mensajeDeRecordatorio(nombre, dias, enlace));
       }
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo preparar el recordatorio"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo preparar el recordatorio")), "error");
     } finally {
       setEnviando(null);
     }
@@ -66,7 +67,7 @@ export function RecordatoriosDePreregistro() {
       style={{ boxShadow: theme.shadows.card }}
     >
       <Text className="text-base font-bold text-gray-900">
-        Llegan pronto y sin preregistro
+        {tx("Llegan pronto y sin preregistro")}
       </Text>
       {pendientes.map(({ visita, dias }) => (
         <View
@@ -76,8 +77,8 @@ export function RecordatoriosDePreregistro() {
           <View className="flex-1">
             <Text className="text-sm font-semibold text-gray-900">{visita.nombre}</Text>
             <Text className="text-xs text-gray-600">
-              {visita.depto ? `Vivienda ${visita.depto} · ` : ""}
-              {dias <= 0 ? "Llega hoy" : dias === 1 ? "Llega mañana" : `Llega en ${dias} días`}
+              {visita.depto ? tx`Vivienda ${visita.depto} · ` : ""}
+              {dias <= 0 ? tx("Llega hoy") : dias === 1 ? tx("Llega mañana") : tx`Llega en ${dias} días`}
             </Text>
           </View>
           <Button
@@ -85,16 +86,15 @@ export function RecordatoriosDePreregistro() {
             loading={enviando === visita.uuid}
             onPress={() => recordar(visita.uuid ?? "", visita.nombre, dias)}
           >
-            Enviar recordatorio
+            {tx("Enviar recordatorio")}
           </Button>
         </View>
       ))}
 
-      <Modal visible={!!mensaje} onClose={() => setMensaje(null)} title="Mensaje listo">
+      <Modal visible={!!mensaje} onClose={() => setMensaje(null)} title={tx("Mensaje listo")}>
         <View className="gap-4">
           <Text className="text-sm leading-5 text-gray-700">
-            No tenemos el correo del huésped. Copia el mensaje y pégalo en Airbnb
-            o WhatsApp. El enlace anterior deja de valer.
+            {tx("No tenemos el correo del huésped. Copia el mensaje y pégalo en Airbnb o WhatsApp. El enlace anterior deja de valer.")}
           </Text>
           <View className="rounded-xl bg-gray-100 p-3">
             <Text className="text-sm text-gray-900">{mensaje}</Text>
@@ -103,11 +103,11 @@ export function RecordatoriosDePreregistro() {
             fullWidth
             onPress={async () => {
               await Clipboard.setStringAsync(mensaje ?? "");
-              addToast("Mensaje copiado", "success");
+              addToast(tx("Mensaje copiado"), "success");
               setMensaje(null);
             }}
           >
-            Copiar mensaje
+            {tx("Copiar mensaje")}
           </Button>
         </View>
       </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -8,13 +9,13 @@ import type { RentaCorta } from "./tipos";
 /** Cuántos vehículos puede registrar el huésped en su preregistro. */
 export function EstacionamientosDelAlojamiento({ renta: r }: { renta: RentaCorta }) {
   return (
-    <SeccionDeConfiguracion titulo="Configuración de estacionamientos">
+    <SeccionDeConfiguracion titulo={tx("Configuración de estacionamientos")}>
       <View className="flex-row items-center gap-3">
         <View className="w-[100px]">
           <Input
-            label="Cantidad (opcional)"
+            label={tx("Cantidad (opcional)")}
             value={r.estacionamientosProp === null ? "" : String(r.estacionamientosProp)}
-            placeholder="Sin indicar"
+            placeholder={tx("Sin indicar")}
             onChangeText={(v) =>
               r.setEstacionamientosProp(v.trim() === "" ? null : parseInt(v, 10) || 0)
             }
@@ -22,7 +23,7 @@ export function EstacionamientosDelAlojamiento({ renta: r }: { renta: RentaCorta
           />
         </View>
         <Text className="text-sm flex-1" style={{ color: theme.colors.textSecondary }}>
-          Estacionamientos para tus huéspedes
+          {tx("Estacionamientos para tus huéspedes")}
         </Text>
       </View>
       <View className="rounded-xl p-3 mt-3" style={{ backgroundColor: theme.colors.bgMuted }}>
@@ -33,9 +34,7 @@ export function EstacionamientosDelAlojamiento({ renta: r }: { renta: RentaCorta
             25/10/2026: en el preregistro bloquea, con 0 no se registra ninguno
             y vacío no limita.
           */}
-          Tu huésped no puede registrar más vehículos que este número en su
-          preregistro, y con 0 no puede registrar ninguno. Déjalo vacío si no
-          quieres poner límite.
+          {tx("Tu huésped no puede registrar más vehículos que este número en su preregistro, y con 0 no puede registrar ninguno. Déjalo vacío si no quieres poner límite.")}
         </Text>
       </View>
     </SeccionDeConfiguracion>

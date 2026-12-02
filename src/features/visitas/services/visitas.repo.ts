@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { motivoDeLaFuncion } from "@/shared/services/errorDeFuncion";
 import { segundosDeEnlace } from "@/shared/services/archivos";
@@ -704,7 +705,7 @@ export async function crearVisita(datos: NuevaVisita): Promise<string> {
   */
   if (datos.tipo === "huesped_temporal" && !datos.invitados?.length) {
     throw new Error(
-      "Una estancia de huesped necesita al menos a la persona que reserva.",
+      tx("Una estancia de huesped necesita al menos a la persona que reserva."),
     );
   }
   /*
@@ -717,7 +718,7 @@ export async function crearVisita(datos: NuevaVisita): Promise<string> {
     datos.tipo === "huesped_temporal" &&
     (!fechaParaBase(datos.fechaDesde) || !fechaParaBase(datos.fechaHasta))
   ) {
-    throw new Error("Una estancia de huesped necesita su llegada y su salida (dd/MM/yyyy).");
+    throw new Error(tx("Una estancia de huesped necesita su llegada y su salida (dd/MM/yyyy)."));
   }
 
   const { data: visita, error } = await supabase
@@ -1152,10 +1153,10 @@ export async function abrirInformeAntecedentes(invitadoUuid: string): Promise<st
   });
   if (error) {
     // El cuerpo es donde la función dice por qué; `invoke` lo tira si no es 2xx.
-    throw new Error((await motivoDeLaFuncion(error)) ?? "No se pudo abrir el informe");
+    throw new Error((await motivoDeLaFuncion(error)) ?? tx("No se pudo abrir el informe"));
   }
   const enlace = (data as { enlace?: string } | null)?.enlace;
-  if (!enlace) throw new Error("No se pudo abrir el informe");
+  if (!enlace) throw new Error(tx("No se pudo abrir el informe"));
   return enlace;
 }
 
@@ -1179,7 +1180,7 @@ export async function reintentarVerificacion(invitadoUuid: string): Promise<Resu
     body: { invitadoId: invitadoUuid },
   });
   if (error) {
-    throw new Error((await motivoDeLaFuncion(error)) ?? "No se pudo volver a consultar");
+    throw new Error((await motivoDeLaFuncion(error)) ?? tx("No se pudo volver a consultar"));
   }
   const respuesta = data as { consultado?: boolean; estado?: string; motivo?: string | null } | null;
   if (respuesta && respuesta.consultado === false && respuesta.motivo) {
@@ -1209,6 +1210,44 @@ export async function comprarPaqueteVerificaciones(params: {
     p_unidad_id: params.unidadId,
     p_cantidad: params.cantidad,
     p_referencia: params.referencia ?? undefined,
+  });
+  if (error) throw error;
+}
+
+/** Lo que le queda a una vivienda de TRA o de SIRE (01/12/2026). */
+export interface CupoDeReporte {
+  tipo: "tra" | "sire";
+  incluidos: number;
+  usados: number;
+  /** Los extra que quedan sin usar; no vencen. */
+  extras: number;
+  paquete: number;
+  precio: number | null;
+  moneda: string | null;
+}
+
+export async function obtenerCuposDeReporte(unidadId: string): Promise<CupoDeReporte[]> {
+  const { data, error } = await supabase.rpc("mis_cupos_de_reporte", { p_unidad_id: unidadId });
+  if (error) throw error;
+  return (data ?? []).map((c) => ({
+    tipo: c.tipo,
+    incluidos: c.incluidos,
+    usados: c.usados,
+    extras: Math.max(0, c.extras - c.extras_usados),
+    paquete: c.paquete,
+    precio: c.precio === null ? null : Number(c.precio),
+    moneda: c.moneda?.trim() ?? null,
+  }));
+}
+
+/** Compra un paquete extra de TRA o de SIRE. Cuántos trae lo dice la base. */
+export async function comprarPaqueteDeReportes(
+  unidadId: string,
+  tipo: CupoDeReporte["tipo"],
+): Promise<void> {
+  const { error } = await supabase.rpc("comprar_paquete_de_reportes", {
+    p_unidad_id: unidadId,
+    p_tipo: tipo,
   });
   if (error) throw error;
 }

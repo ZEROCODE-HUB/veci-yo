@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -12,19 +13,19 @@ type Nav = NativeStackNavigationProp<PerfilStackParamList>;
 const secciones = [
   {
     key: "faq",
-    label: "Preguntas frecuentes",
+    label: tx("Preguntas frecuentes"),
     icon: iconFaq,
     destino: "PreguntasFrecuentes" as const,
   },
   {
     key: "reclamos",
-    label: "Centro de Atención",
+    label: tx("Centro de Atención"),
     icon: iconReclamos,
     destino: "Reclamos" as const,
   },
   {
     key: "contacto",
-    label: "Contacto",
+    label: tx("Contacto"),
     icon: iconContacto,
     destino: "ContactoSoporte" as const,
   },

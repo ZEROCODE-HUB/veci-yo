@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -118,8 +119,8 @@ export function AdministradorGestionZonaFormScreen() {
   if (editando && (cargaDeZonas.cargando || cargaDeZonas.fallo)) {
     return (
       <View className="flex-1 bg-bg-app">
-        <PageHeader title="Editar Zona Común" />
-        <SegunLaCarga estado={cargaDeZonas} texto="la zona" forma="formulario">
+        <PageHeader title={tx("Editar Zona Común")} />
+        <SegunLaCarga estado={cargaDeZonas} texto={tx("la zona")} forma="formulario">
           {null}
         </SegunLaCarga>
       </View>
@@ -128,9 +129,9 @@ export function AdministradorGestionZonaFormScreen() {
   if (editando && !current) {
     return (
       <View className="flex-1 bg-bg-app">
-        <PageHeader title="Editar Zona Común" />
+        <PageHeader title={tx("Editar Zona Común")} />
         <View className="flex-1 items-center justify-center p-8">
-          <Text className="text-base text-gray-500">Zona no encontrada</Text>
+          <Text className="text-base text-gray-500">{tx("Zona no encontrada")}</Text>
         </View>
       </View>
     );
@@ -138,15 +139,15 @@ export function AdministradorGestionZonaFormScreen() {
   if (!initial || cargandoImagen || cargandoEdificio) {
     return (
       <View className="flex-1 bg-bg-app">
-        <PageHeader title={id ? "Editar Zona Común" : "Crear Zona Común"} />
-        <Cargando texto="el formulario" forma="formulario" />
+        <PageHeader title={id ? tx("Editar Zona Común") : tx("Crear Zona Común")} />
+        <Cargando texto={tx("el formulario")} forma="formulario" />
       </View>
     );
   }
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title={id ? "Editar Zona Común" : "Crear Zona Común"} />
+      <PageHeader title={id ? tx("Editar Zona Común") : tx("Crear Zona Común")} />
       <GestionZonaForm
         initial={initial}
         isNew={!id}

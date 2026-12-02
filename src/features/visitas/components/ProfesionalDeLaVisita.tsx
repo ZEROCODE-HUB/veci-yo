@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { View } from "react-native";
 import { useTrabajadoresDeLaVivienda } from "@/features/propietario/hooks/useTrabajadoresDeLaVivienda";
 import { ListaDeTrabajadores } from "@/features/propietario/components/invitar/ListaDeTrabajadores";
@@ -20,7 +21,7 @@ export function ProfesionalDeLaVisita({ visitaId, unidadId }: { visitaId: string
   return (
     <View className="gap-1">
       <ListaDeTrabajadores
-        titulo="Profesional permanente"
+        titulo={tx("Profesional permanente")}
         trabajadores={[trabajador]}
         situacion={t.situacion}
         onDarDeBaja={t.darDeBaja}

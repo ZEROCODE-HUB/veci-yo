@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { SegunLaCarga, Select, type EstadoDeLaCarga } from "@/shared/components";
 
@@ -72,14 +73,14 @@ export function LlamadaSelector({
 }: LlamadaSelectorProps) {
   if (!esPersonal) {
     return (
-      <SegunLaCarga estado={cargaDestinos} texto="a quién llamar" forma="formulario" cuantos={1} enLinea>
+      <SegunLaCarga estado={cargaDestinos} texto={tx("a quién llamar")} forma="formulario" cuantos={1} enLinea>
         <Select
-          label="¿A quién quieres llamar? *"
+          label={tx("¿A quién quieres llamar? *")}
           value={destino || null}
           options={destinos}
           onChange={(valor) => onDestinoChange(String(valor))}
-          placeholder="Elige portería o administración"
-          textoSinOpciones="El edificio no tiene a quién llamar todavía"
+          placeholder={tx("Elige portería o administración")}
+          textoSinOpciones={tx("El edificio no tiene a quién llamar todavía")}
         />
       </SegunLaCarga>
     );
@@ -89,7 +90,7 @@ export function LlamadaSelector({
     <>
       {opcionesDelPersonal.length > 1 ? (
         <Select
-          label="¿A quién quieres llamar? *"
+          label={tx("¿A quién quieres llamar? *")}
           value={destino || null}
           options={opcionesDelPersonal}
           onChange={(valor) => onDestinoChange(String(valor))}
@@ -98,24 +99,24 @@ export function LlamadaSelector({
       {aUnaVivienda ? (
         <>
           <Select
-            label="Torre (opcional)"
-            explicacion="Solo acorta la lista de viviendas de abajo."
+            label={tx("Torre (opcional)")}
+            explicacion={tx("Solo acorta la lista de viviendas de abajo.")}
             value={torre || null}
             options={[{ value: "", label: "Todas" }, ...torres.map((t) => ({ value: t, label: t }))]}
             onChange={(valor) => onTorreChange(String(valor))}
             placeholder="Todas"
           />
           <Select
-            label="Vivienda *"
+            label={tx("Vivienda *")}
             value={unidadId || null}
             options={viviendas}
             onChange={(valor) => onViviendaChange(String(valor))}
-            placeholder="Elige la vivienda"
+            placeholder={tx("Elige la vivienda")}
           />
           {unidadId && opcionesDeLaVivienda.length > 0 && onAQuienDeLaViviendaChange ? (
             <Select
-              label="¿A quién de la vivienda? *"
-              explicacion="Una persona de la vivienda que recibe llamadas por la app, o «Todos»: suena en todos y contesta el primero."
+              label={tx("¿A quién de la vivienda? *")}
+              explicacion={tx("Una persona de la vivienda que recibe llamadas por la app, o «Todos»: suena en todos y contesta el primero.")}
               value={aQuienDeLaVivienda}
               options={opcionesDeLaVivienda}
               onChange={(valor) => onAQuienDeLaViviendaChange(String(valor))}

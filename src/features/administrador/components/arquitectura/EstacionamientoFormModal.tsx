@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -87,7 +88,7 @@ export function EstacionamientoFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? "Editar cochera" : "Nueva cochera"}
+      title={editing ? tx("Editar cochera") : tx("Nueva cochera")}
     >
       <View className="gap-3">
         {/*
@@ -99,10 +100,10 @@ export function EstacionamientoFormModal({
           name="nivelId"
           render={({ field, fieldState }) => (
             <Select
-              label="Nivel *"
+              label={tx("Nivel *")}
               value={field.value}
-              placeholder="Elegir el nivel…"
-              textoSinOpciones="Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos."
+              placeholder={tx("Elegir el nivel…")}
+              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
               options={niveles.map((n) => ({ value: n.uuid, label: `${n.nombre} (${n.nomenclatura})` }))}
               onChange={(valor) => {
                 field.onChange(String(valor));
@@ -114,7 +115,7 @@ export function EstacionamientoFormModal({
         />
         {niveles.length ? null : (
           <Text className="text-xs text-gray-500">
-            Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.
+            {tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
           </Text>
         )}
         <Controller
@@ -122,10 +123,10 @@ export function EstacionamientoFormModal({
           name="codigo"
           render={({ field, fieldState }) => (
             <Input
-              label="Código *"
+              label={tx("Código *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej. S1-01"
+              placeholder={tx("Ej. S1-01")}
             error={fieldState.error?.message}
             />
           )}
@@ -135,11 +136,11 @@ export function EstacionamientoFormModal({
           name="tipo"
           render={({ field }) => (
             <Select
-              label="Tipo *"
+              label={tx("Tipo *")}
               value={field.value}
               options={[
-                { value: "visitante", label: "De visita" },
-                { value: "privado", label: "Privada" },
+                { value: "visitante", label: tx("De visita") },
+                { value: "privado", label: tx("Privada") },
               ]}
               onChange={(valor) => {
                 field.onChange(valor);
@@ -153,10 +154,10 @@ export function EstacionamientoFormModal({
           name="ubicacion"
           render={({ field, fieldState }) => (
             <Input
-              label="Detalle de ubicación (opcional)"
+              label={tx("Detalle de ubicación (opcional)")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Ej. Junto al ascensor"
+              placeholder={tx("Ej. Junto al ascensor")}
             error={fieldState.error?.message}
             />
           )}
@@ -167,7 +168,7 @@ export function EstacionamientoFormModal({
             name="unidadId"
             render={({ field }) => (
               <Select
-                label="Departamento (opcional)"
+                label={tx("Departamento (opcional)")}
                 value={field.value}
                 options={units.map((unit) => ({
                   value: String(unit.uuid ?? unit.id),
@@ -184,7 +185,7 @@ export function EstacionamientoFormModal({
           disabled={!watch("codigo")}
           onPress={() => void handleSubmit(onSave)()}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
       </View>
     </Modal>

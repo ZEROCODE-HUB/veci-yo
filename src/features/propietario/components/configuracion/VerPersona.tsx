@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
@@ -26,12 +27,12 @@ export function VerPersona({ persona, onClose }: { persona: ResidenteDeUnidad | 
     <Modal visible={Boolean(persona)} onClose={onClose} title={persona?.nombre ?? ""}>
       {persona ? (
         <View className="gap-3">
-          {fila("Rol en la vivienda", NOMBRE_DEL_ROL[persona.rol] ?? persona.rol)}
+          {fila(tx("Rol en la vivienda"), NOMBRE_DEL_ROL[persona.rol] ?? persona.rol)}
           {fila("Teléfono", persona.telefono?.trim() ? persona.telefono : "Sin teléfono")}
-          {persona.fecha ? fila("En la vivienda desde", persona.fecha) : null}
-          {fila("App", persona.usuarioId ? "Usa la app" : persona.esMenor ? "Sin app · menor de edad" : "Sin app")}
+          {persona.fecha ? fila(tx("En la vivienda desde"), persona.fecha) : null}
+          {fila("App", persona.usuarioId ? tx("Usa la app") : persona.esMenor ? tx("Sin app · menor de edad") : "Sin app")}
           <Button variant="secondary" fullWidth onPress={onClose}>
-            Cerrar
+            {tx("Cerrar")}
           </Button>
         </View>
       ) : null}

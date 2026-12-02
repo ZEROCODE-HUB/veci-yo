@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -47,7 +48,7 @@ export function TimelineReservaHuespedes({
               {inv.esMenor && (
                 <View className="bg-warning-light rounded-full px-1.5 py-0.5 flex-row items-center">
                   <Text className="text-2xs font-bold text-amber-800">
-                    👶 Menor
+                    {tx("👶 Menor")}
                   </Text>
                 </View>
               )}

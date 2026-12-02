@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
 import { formatMoney } from "@/shared/utils";
@@ -71,7 +72,7 @@ export function SuscripcionPagoModal({
       onClose={() => {
         if (!procesando) onClose();
       }}
-      title="Suscripción a Huéspedes Temporales"
+      title={tx("Suscripción a Huéspedes Temporales")}
     >
       <View className="flex-col gap-4 py-1">
         <View
@@ -98,14 +99,14 @@ export function SuscripcionPagoModal({
           </Text>
           {descuento ? (
             <Text className="text-xs text-center font-semibold" style={{ color: theme.colors.success }}>
-              Código {descuento.codigo}: {descuento.porcentaje} % de descuento
+              {tx`Código ${descuento.codigo}: ${descuento.porcentaje} % de descuento`}
             </Text>
           ) : null}
           <Text
             className="text-sm text-center"
             style={{ color: theme.colors.textSecondary }}
           >
-            {precio ? porPeriodo : "Consultando el precio…"}
+            {precio ? porPeriodo : tx("Consultando el precio…")}
           </Text>
         </View>
 
@@ -113,10 +114,10 @@ export function SuscripcionPagoModal({
           <View className="flex-row items-end gap-2">
             <View className="flex-1">
               <Input
-                label="Código de descuento (opcional)"
+                label={tx("Código de descuento (opcional)")}
                 value={codigo ?? ""}
                 onChangeText={(t) => onCodigo(t.toUpperCase())}
-                placeholder="Ej.: BIENVENIDA20"
+                placeholder={tx("Ej.: BIENVENIDA20")}
                 showEditIcon={false}
               />
             </View>
@@ -126,7 +127,7 @@ export function SuscripcionPagoModal({
               disabled={!codigo?.trim() || Boolean(descuento)}
               onPress={() => onAplicarCodigo?.()}
             >
-              {descuento ? "Aplicado" : "Aplicar"}
+              {descuento ? tx("Aplicado") : tx("Aplicar")}
             </Button>
           </View>
         ) : null}
@@ -144,9 +145,7 @@ export function SuscripcionPagoModal({
                   lineHeight: 18,
                 }}
               >
-                Modo de pruebas: todavía no hay pasarela de pago conectada. Al
-                continuar se activa la suscripción sin cobrar nada y sin
-                registrar ninguna referencia de pago.
+                {tx("Modo de pruebas: todavía no hay pasarela de pago conectada. Al continuar se activa la suscripción sin cobrar nada y sin registrar ninguna referencia de pago.")}
               </Text>
             </View>
             <Button
@@ -155,7 +154,7 @@ export function SuscripcionPagoModal({
               loading={procesando}
               onPress={onConfirmarSimulado}
             >
-              {procesando ? "Activando…" : "Activar sin cobro (pruebas)"}
+              {procesando ? tx("Activando…") : tx("Activar sin cobro (pruebas)")}
             </Button>
           </>
         ) : (
@@ -164,11 +163,10 @@ export function SuscripcionPagoModal({
               className="text-sm text-center"
               style={{ color: theme.colors.textSecondary, lineHeight: 20 }}
             >
-              El pago se completa en la web. Al terminar, vuelve a la aplicación
-              y la suscripción quedará activa.
+              {tx("El pago se completa en la web. Al terminar, vuelve a la aplicación y la suscripción quedará activa.")}
             </Text>
             <Button variant="primary" disabled={!precio} loading={procesando} onPress={onIrAlPago}>
-              Ir al pago
+              {tx("Ir al pago")}
             </Button>
           </>
         )}

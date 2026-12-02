@@ -1,7 +1,8 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { Image, Linking, Pressable, Text, View } from "react-native";
-import { Button } from "@/shared/components";
+import { Cargando, Button } from "@/shared/components";
 import { urlFotoVisita } from "../services/visitas.repo";
 import { MarcaDeAgua } from "./MarcaDeAgua";
 import { VisorDeDocumento } from "./VisorDeDocumento";
@@ -45,7 +46,7 @@ export function AutorizacionDelMenor({ rutas, marcaDeAgua }: Props) {
 
   if (fallo) {
     return (
-      <Text className="text-xs text-gray-500">No se pudo cargar la autorización.</Text>
+      <Text className="text-xs text-gray-500">{tx("No se pudo cargar la autorización.")}</Text>
     );
   }
 
@@ -60,7 +61,7 @@ export function AutorizacionDelMenor({ rutas, marcaDeAgua }: Props) {
             <Pressable
               key={url}
               accessibilityRole="button"
-              accessibilityLabel={`Ver en grande la autorización ${i + 1}`}
+              accessibilityLabel={tx`Ver en grande la autorización ${i + 1}`}
               onPress={() => setAbierta(i)}
               style={{ width: "48%", height: 120, borderRadius: 8, overflow: "hidden" }}
             >
@@ -72,7 +73,7 @@ export function AutorizacionDelMenor({ rutas, marcaDeAgua }: Props) {
                   backgroundColor: theme.colors.borderLight,
                 }}
                 resizeMode="contain"
-                accessibilityLabel={`Autorización ${i + 1}`}
+                accessibilityLabel={tx`Autorización ${i + 1}`}
               />
               <MarcaDeAgua texto={marcaDeAgua} />
             </Pressable>
@@ -81,11 +82,11 @@ export function AutorizacionDelMenor({ rutas, marcaDeAgua }: Props) {
       ) : null}
       {pdfs.map((url, i) => (
         <Button key={url} variant="secondary" fullWidth onPress={() => void Linking.openURL(url)}>
-          {pdfs.length > 1 ? `📄 Abrir la autorización (PDF ${i + 1})` : "📄 Abrir la autorización (PDF)"}
+          {pdfs.length > 1 ? tx`📄 Abrir la autorización (PDF ${i + 1})` : tx("📄 Abrir la autorización (PDF)")}
         </Button>
       ))}
       {urls.length === 0 ? (
-        <Text className="text-xs text-gray-500">Cargando la autorización…</Text>
+        <Cargando texto={tx("la autorización")} variante="enLinea" />
       ) : null}
       <VisorDeDocumento
         urls={imagenes}

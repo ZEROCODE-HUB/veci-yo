@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -24,39 +25,39 @@ export function CorrespondenciaDetalleModal({
           <Text style={{ fontSize: 20 }}>{getIcon(item.empresa)}</Text>
           <Text className="text-base font-bold">{item.empresa}</Text>
         </View>
-        <Text className="text-sm text-gray-500">Unidad: {item.unidad}</Text>
+        <Text className="text-sm text-gray-500">{tx`Unidad: ${item.unidad}`}</Text>
         {item.nombre ? (
           <Text className="text-sm text-gray-500">
-            Destinatario: {item.nombre}
+            {tx`Destinatario: ${item.nombre}`}
           </Text>
         ) : null}
         {item.ci ? (
-          <Text className="text-sm text-gray-500">CI: {item.ci}</Text>
+          <Text className="text-sm text-gray-500">{tx`CI: ${item.ci}`}</Text>
         ) : null}
         <Text className="text-sm text-gray-500">
-          Categoría: {item.categoria}
+          {tx`Categoría: ${item.categoria}`}
         </Text>
         <Text className="text-sm text-gray-500">
-          Logística: {item.logistica}
+          {tx`Logística: ${item.logistica}`}
         </Text>
         {item.descripcion ? (
           <Text className="text-sm text-gray-500">
-            Descripción: {item.descripcion}
+            {tx`Descripción: ${item.descripcion}`}
           </Text>
         ) : null}
         <Text className="text-sm text-gray-500">
-          Torre: {item.torre || "-"}
+          {tx`Torre: ${item.torre || "-"}`}
         </Text>
-        <Text className="text-sm text-gray-500">Piso: {item.piso || "-"}</Text>
+        <Text className="text-sm text-gray-500">{tx`Piso: ${item.piso || "-"}`}</Text>
         <Text className="text-sm text-gray-500">
-          Estado encomienda: {item.estadoEncomienda || "-"}
+          {tx`Estado encomienda: ${item.estadoEncomienda || "-"}`}
         </Text>
         <Text className="text-sm text-gray-500">
-          Entrega en puerta: {item.entregaEnPuerta ? "Sí" : "No"}
+          {tx`Entrega en puerta: ${item.entregaEnPuerta ? tx("Sí") : tx("No")}`}
         </Text>
         {item.instrucciones ? (
           <Text className="text-sm text-gray-500">
-            Instrucciones: {item.instrucciones}
+            {tx`Instrucciones: ${item.instrucciones}`}
           </Text>
         ) : null}
         <FotosDeCorrespondencia rutas={item.fotos ?? []} />
@@ -72,7 +73,7 @@ export function CorrespondenciaDetalleModal({
         style={{ backgroundColor: theme.colors.bgMuted }}
       >
         <Text className="text-sm font-bold text-gray-900 mb-0.5">
-          Progreso de entrega
+          {tx("Progreso de entrega")}
         </Text>
         <ProgresoEntrega item={item} />
       </View>
@@ -83,7 +84,7 @@ export function CorrespondenciaDetalleModal({
           className="rounded-xl p-3.5 gap-1.5"
           style={{ backgroundColor: theme.colors.bgMuted }}
         >
-          <Text className="text-sm font-bold text-gray-900">Quién entró a entregarla</Text>
+          <Text className="text-sm font-bold text-gray-900">{tx("Quién entró a entregarla")}</Text>
           {item.ingresoNombre ? (
             <Text className="text-sm text-gray-900">{item.ingresoNombre}</Text>
           ) : null}
@@ -100,7 +101,7 @@ export function CorrespondenciaDetalleModal({
           style={{ backgroundColor: theme.colors.secondaryLight }}
         >
           <Text className="text-sm font-bold" style={{ color: theme.colors.secondary }}>
-            Informe de recepción
+            {tx("Informe de recepción")}
           </Text>
           {item.informarInfo.descripcion ? (
             <Text className="text-sm text-gray-900 leading-5">
@@ -109,12 +110,12 @@ export function CorrespondenciaDetalleModal({
           ) : null}
           {item.informarInfo.fechaReporte ? (
             <Text className="text-xs text-gray-500">
-              Fecha del reporte: {item.informarInfo.fechaReporte}
+              {tx`Fecha del reporte: ${item.informarInfo.fechaReporte}`}
             </Text>
           ) : null}
           {item.informarInfo.usuarioReporte ? (
             <Text className="text-xs text-gray-500">
-              Registrado por: {item.informarInfo.usuarioReporte}
+              {tx`Registrado por: ${item.informarInfo.usuarioReporte}`}
             </Text>
           ) : null}
           <FotosDeCorrespondencia rutas={item.informarInfo.fotos} />

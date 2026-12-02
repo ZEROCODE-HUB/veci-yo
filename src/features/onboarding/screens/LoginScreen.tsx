@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { correoPorConfirmar, olvidarCorreoPorConfirmar } from "@/shared/services/correoPorConfirmar";
@@ -55,7 +56,7 @@ export function LoginScreen() {
         />
         {/* Para saber con qué versión se entra antes de abrir sesión (22/10/2026). */}
         <Text className="text-center text-xs text-gray-400">
-          {`Versión ${VERSION}${ACTUALIZACION ? ` · actualización ${ACTUALIZACION}` : ""}`}
+          {tx`Versión ${VERSION}${ACTUALIZACION ? tx` · actualización ${ACTUALIZACION}` : ""}`}
         </Text>
       </View>
       <RecuperarPasswordModal estado={recuperacion} />

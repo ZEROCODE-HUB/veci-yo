@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import { Button } from "@/shared/components";
@@ -13,20 +14,20 @@ import { IlustracionSos } from "./IlustracionSos";
  * para llamar por teléfono.
  */
 function titulo(estado: EstadoAlarma): string {
-  if (estado.tipo === "cerrando") return "Cerrando la alarma…";
-  if (estado.tipo === "avisando") return "Avisando a la portería…";
+  if (estado.tipo === "cerrando") return tx("Cerrando la alarma…");
+  if (estado.tipo === "avisando") return tx("Avisando a la portería…");
   if (estado.tipo === "fallo") {
-    return "No se pudo avisar. Llama a la portería por teléfono.";
+    return tx("No se pudo avisar. Llama a la portería por teléfono.");
   }
   if (estado.avisados === null) {
-    return "ALARMA ACTIVADA · el aviso salió hacia la portería";
+    return tx("ALARMA ACTIVADA · el aviso salió hacia la portería");
   }
   if (estado.avisados === 0) {
-    return "Alarma registrada, pero no hay nadie de turno ahora mismo. Llama por teléfono.";
+    return tx("Alarma registrada, pero no hay nadie de turno ahora mismo. Llama por teléfono.");
   }
   return estado.avisados === 1
-    ? "ALARMA ACTIVADA · 1 persona notificada"
-    : `ALARMA ACTIVADA · ${estado.avisados} personas notificadas`;
+    ? tx("ALARMA ACTIVADA · 1 persona notificada")
+    : tx`ALARMA ACTIVADA · ${estado.avisados} personas notificadas`;
 }
 
 export type EstadoAlarma =
@@ -76,14 +77,14 @@ export function SosAlarma({ estado, onCancelar, onGuardia }: Props) {
         onPress={onCancelar}
         loading={estado.tipo === "cerrando"}
       >
-        🔕 Cancelar alarma
+        {tx("🔕 Cancelar alarma")}
       </Button>
       <Button
         variant="primary"
         onPress={onGuardia}
         disabled={estado.tipo === "cerrando"}
       >
-        🛡️ Llegó el guardia
+        {tx("🛡️ Llegó el guardia")}
       </Button>
     </View>
   );

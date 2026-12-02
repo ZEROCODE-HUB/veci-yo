@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import {
   MutationCache,
   QueryCache,
@@ -26,8 +27,8 @@ const queryCache = new QueryCache({
     const detalle = mensajeDeError(error, "");
     useUIStore.getState().addToast(
       detalle
-        ? `No se pudieron cargar los datos: ${detalle}`
-        : "No se pudieron cargar los datos",
+        ? tx`No se pudieron cargar los datos: ${detalle}`
+        : tx("No se pudieron cargar los datos"),
       "error",
     );
   },
@@ -62,7 +63,7 @@ const mutationCache = new MutationCache({
     useUIStore
       .getState()
       .addToast(
-        detalle ? `No se pudo guardar: ${detalle}` : "No se pudo guardar",
+        detalle ? tx`No se pudo guardar: ${detalle}` : tx("No se pudo guardar"),
         "error",
       );
   },

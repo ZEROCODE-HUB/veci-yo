@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -18,11 +19,11 @@ export function ReglamentoAceptado({
   const [abierto, setAbierto] = useState(false);
   return (
     <View>
-      <Text className="mb-1 text-sm text-gray-500">Reglamento de la zona</Text>
+      <Text className="mb-1 text-sm text-gray-500">{tx("Reglamento de la zona")}</Text>
       <Text className="text-sm text-gray-900">
         {aceptadoEn
-          ? `Aceptado el ${formatDateTime(desdeLaBase(aceptadoEn))}`
-          : "Sin constancia (reserva anterior al 27/10/2026)"}
+          ? tx`Aceptado el ${formatDateTime(desdeLaBase(aceptadoEn))}`
+          : tx("Sin constancia (reserva anterior al 27/10/2026)")}
       </Text>
       {aceptadoEn && texto ? (
         <>
@@ -33,7 +34,7 @@ export function ReglamentoAceptado({
             accessibilityState={{ expanded: abierto }}
           >
             <Text className="mt-1 text-xs underline" style={{ color: theme.colors.primary }}>
-              {abierto ? "Ocultar lo que aceptó" : "Ver lo que aceptó"}
+              {abierto ? tx("Ocultar lo que aceptó") : tx("Ver lo que aceptó")}
             </Text>
           </Pressable>
           {abierto ? (

@@ -1,6 +1,7 @@
 // Se importa por el alias `@/`, como el resto del codigo, y no con ruta
 // relativa: las pruebas de recorrido sustituyen ese modulo por un cliente
 // sin React Native, y un `./supabase` se les escapa.
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { obtenerParametrosPublicos } from "@/shared/services/parametros.repo";
 import { parametroNumero } from "@/shared/services/parametros";
@@ -147,7 +148,7 @@ export async function comprobarFormato(
   const formato = await formatoDeArchivo(sitio);
   const tipo = tipoDeArchivo(tipoOriginal);
   if (!formato.tiposMime.includes(tipo)) {
-    throw new Error(`${queEs} tiene que ser ${formato.extensiones}.`);
+    throw new Error(tx`${queEs} tiene que ser ${formato.extensiones}.`);
   }
 }
 
@@ -171,7 +172,7 @@ export function topeDeArchivoMb(): Promise<number> {
 export async function comprobarTamano(bytes: number): Promise<void> {
   const topeMb = await topeDeArchivoMb();
   if (bytes > topeMb * 1024 * 1024) {
-    throw new Error(`El archivo no puede pasar de ${topeMb} MB.`);
+    throw new Error(tx`El archivo no puede pasar de ${topeMb} MB.`);
   }
 }
 

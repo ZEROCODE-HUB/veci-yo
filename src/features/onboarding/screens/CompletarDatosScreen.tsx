@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View, type TextInput } from "react-native";
 import { Controller } from "react-hook-form";
@@ -54,9 +55,9 @@ export function CompletarDatosScreen() {
     <ScreenLayout edges={BORDES}>
       <ScrollView contentContainerClassName="p-4 gap-4" keyboardShouldPersistTaps="handled">
         <View className="gap-1 pt-4">
-          <Text className="text-2xl font-bold text-gray-900">Completa tus datos</Text>
+          <Text className="text-2xl font-bold text-gray-900">{tx("Completa tus datos")}</Text>
           <Text className="text-base text-gray-500">
-            {`Entraste con Google (${correo}). Antes de seguir, necesitamos los mismos datos que pide el registro.`}
+            {tx`Entraste con Google (${correo}). Antes de seguir, necesitamos los mismos datos que pide el registro.`}
           </Text>
         </View>
 
@@ -67,11 +68,11 @@ export function CompletarDatosScreen() {
               name="nombre"
               render={({ field: { onChange, value } }) => (
                 <Input
-                  label="Nombre/s *"
+                  label={tx("Nombre/s *")}
                   soloLetras
                   value={value}
                   onChangeText={onChange}
-                  placeholder="Ej: María José"
+                  placeholder={tx("Ej: María José")}
                   error={errors.nombre?.message}
                   returnKeyType="next"
                   onSubmitEditing={() => apellidoRef.current?.focus()}
@@ -84,11 +85,11 @@ export function CompletarDatosScreen() {
               name="apellido"
               render={({ field: { onChange, value } }) => (
                 <Input
-                  label="Apellido/s *"
+                  label={tx("Apellido/s *")}
                   soloLetras
                   value={value}
                   onChangeText={onChange}
-                  placeholder="Ej: Rodríguez Paz"
+                  placeholder={tx("Ej: Rodríguez Paz")}
                   error={errors.apellido?.message}
                   ref={apellidoRef}
                   returnKeyType="next"
@@ -98,7 +99,7 @@ export function CompletarDatosScreen() {
               )}
             />
             <CampoTelefono
-              label="Número de teléfono *"
+              label={tx("Número de teléfono *")}
               codigoPais={watch("codigoPais")}
               onCodigoPaisChange={(codigo) => setValue("codigoPais", codigo, { shouldValidate: true })}
               telefono={watch("telefono")}
@@ -111,7 +112,7 @@ export function CompletarDatosScreen() {
             />
             <View className="flex-row gap-2.5 items-start">
               <View className="flex-1">
-                <EtiquetaDelCampo label="Tipo *" />
+                <EtiquetaDelCampo label={tx("Tipo *")} />
                 <Controller
                   control={control}
                   name="tipoDocumento"
@@ -120,7 +121,7 @@ export function CompletarDatosScreen() {
                       value={value}
                       options={tiposDocumento}
                       onChange={onChange}
-                      placeholder="Seleccionar"
+                      placeholder={tx("Seleccionar")}
                     />
                   )}
                 />
@@ -136,10 +137,10 @@ export function CompletarDatosScreen() {
                   name="identificacion"
                   render={({ field: { onChange, value } }) => (
                     <Input
-                      label="Identificación *"
+                      label={tx("Identificación *")}
                       value={value}
                       onChangeText={onChange}
-                      placeholder="N° de documento"
+                      placeholder={tx("N° de documento")}
                       error={errors.identificacion?.message}
                       ref={identificacionRef}
                       returnKeyType="done"
@@ -167,33 +168,33 @@ export function CompletarDatosScreen() {
                     setTerminosAceptados(valor);
                     setTerminosError(false);
                   }}
-                  label="Acepto los "
+                  label={`${tx("Acepto los")} `}
                   error={terminosError}
                 />
                 <Pressable onPress={() => setVerTerminos(true)}>
-                  <Text className="text-sm text-secondary underline">términos y condiciones</Text>
+                  <Text className="text-sm text-secondary underline">{tx("términos y condiciones")}</Text>
                 </Pressable>
               </View>
               {terminosError ? (
                 <Text className="text-xs text-danger mt-1.5 font-medium">
-                  Tienes que aceptar los términos para continuar
+                  {tx("Tienes que aceptar los términos para continuar")}
                 </Text>
               ) : null}
             </View>
 
             <Button onPress={handleSubmit(onSubmit)} disabled={!terminosAceptados} loading={guardando}>
-              Guardar y entrar
+              {tx("Guardar y entrar")}
             </Button>
             <Button variant="ghost" disabled={guardando} onPress={cerrarSesion}>
-              Salir
+              {tx("Salir")}
             </Button>
           </View>
         ) : (
-          <Cargando variante="enLinea" forma="formulario" texto="el formulario" />
+          <Cargando variante="enLinea" forma="formulario" texto={tx("el formulario")} />
         )}
       </ScrollView>
 
-      <Modal visible={verTerminos} onClose={() => setVerTerminos(false)} title="Documentos legales">
+      <Modal visible={verTerminos} onClose={() => setVerTerminos(false)} title={tx("Documentos legales")}>
         <LegalAccordion docs={legales.documentos} cargando={legales.cargando} />
       </Modal>
     </ScreenLayout>

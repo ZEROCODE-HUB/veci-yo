@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -38,22 +39,22 @@ export function PerfilStack() {
       <Stack.Screen
         name="SOS"
         component={SOSScreen}
-        options={{ title: "S.O.S" }}
+        options={{ title: tx("S.O.S") }}
       />
       <Stack.Screen
         name="Soporte"
         component={SoporteScreen}
-        options={{ title: "Soporte" }}
+        options={{ title: tx("Soporte") }}
       />
       <Stack.Screen
         name="PreguntasFrecuentes"
         component={PreguntasFrecuentesScreen}
-        options={{ title: "Preguntas frecuentes" }}
+        options={{ title: tx("Preguntas frecuentes") }}
       />
       <Stack.Screen
         name="ContactoSoporte"
         component={ContactoSoporteScreen}
-        options={{ title: "Contactos del edificio" }}
+        options={{ title: tx("Contactos del edificio") }}
       />
       {renderSharedScreens(Stack)}
     </Stack.Navigator>

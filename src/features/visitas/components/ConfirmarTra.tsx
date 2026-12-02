@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Cargando, Input, Modal, Select } from "@/shared/components";
@@ -78,7 +79,7 @@ export function ConfirmarTra({ visible, visitaUuid, invitadoUuid, onClose, onRep
         );
       })
       .catch((e) => {
-        if (vigente) setErrorCarga(mensajeDeError(e, "No se pudo armar el reporte"));
+        if (vigente) setErrorCarga(mensajeDeError(e, tx("No se pudo armar el reporte")));
       });
     return () => {
       vigente = false;
@@ -114,7 +115,7 @@ export function ConfirmarTra({ visible, visitaUuid, invitadoUuid, onClose, onRep
       onReportado(resultado);
       onClose();
     } catch (e) {
-      setErrorEnvio(mensajeDeError(e, "No se pudo reportar"));
+      setErrorEnvio(mensajeDeError(e, tx("No se pudo reportar")));
     } finally {
       setEnviando(false);
     }
@@ -124,49 +125,49 @@ export function ConfirmarTra({ visible, visitaUuid, invitadoUuid, onClose, onRep
     vista && vista.costo !== null && vista.monedaCosto && vista.monedaCosto !== "COP";
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Confirma el reporte al ministerio (TRA)">
+    <Modal visible={visible} onClose={onClose} title={tx("Confirma el reporte al ministerio (TRA)")}>
       {errorCarga ? (
         <Text className="text-sm text-gray-700">{errorCarga}</Text>
       ) : !vista ? (
-        <Cargando variante="enLinea" texto="lo que se va a declarar" />
+        <Cargando variante="enLinea" texto={tx("lo que se va a declarar")} />
       ) : (
         <View className="gap-4">
           <Text className="text-sm text-gray-700">
-            Esto es lo que se va a declarar. Revísalo y corrige lo que haga falta antes de enviarlo.
+            {tx("Esto es lo que se va a declarar. Revísalo y corrige lo que haga falta antes de enviarlo.")}
           </Text>
           {vista.simulado ? (
             <Text className="text-xs text-gray-500">
-              Hoy está en simulación: se guarda lo que se declararía, pero no sale nada al ministerio.
+              {tx("Hoy está en simulación: se guarda lo que se declararía, pero no sale nada al ministerio.")}
             </Text>
           ) : null}
 
           <View className="gap-1 rounded-xl bg-gray-100 px-3.5 py-3">
             <Text className="text-sm text-gray-900">{vista.nombreEstablecimiento}</Text>
             <Text className="text-xs text-gray-600">
-              {`${vista.tipoAcomodacion} · habitación ${vista.numeroHabitacion} · ${formatDateIso(vista.checkIn)} al ${formatDateIso(vista.checkOut)}`}
+              {tx`${vista.tipoAcomodacion} · habitación ${vista.numeroHabitacion} · ${formatDateIso(vista.checkIn)} al ${formatDateIso(vista.checkOut)}`}
             </Text>
             <Text className="text-xs text-gray-600">
-              {vista.rnt ? `RNT ${vista.rnt}` : "Falta el RNT: ponlo en la configuración de tu renta corta."}
+              {vista.rnt ? `RNT ${vista.rnt}` : tx("Falta el RNT: ponlo en la configuración de tu renta corta.")}
             </Text>
           </View>
 
           <View className="gap-1">
             <Input
-              label="Costo total de la estancia, en pesos colombianos *"
+              label={tx("Costo total de la estancia, en pesos colombianos *")}
               value={costo}
               onChangeText={setCosto}
               soloCifras
-              error={intentado && costoVacio ? "Escribe el costo en pesos colombianos" : undefined}
+              error={intentado && costoVacio ? tx("Escribe el costo en pesos colombianos") : undefined}
             />
             {costoEnOtraMoneda ? (
               <Text className="text-xs text-gray-600">
-                {`El huésped indicó ${vista.monedaCosto} ${formatAmount(vista.costo ?? 0)}. El ministerio lo pide en pesos colombianos.`}
+                {tx`El huésped indicó ${vista.monedaCosto} ${formatAmount(vista.costo ?? 0)}. El ministerio lo pide en pesos colombianos.`}
               </Text>
             ) : null}
           </View>
 
           <Select
-            label="Motivo del viaje *"
+            label={tx("Motivo del viaje *")}
             value={motivo}
             options={opcionesMotivo}
             onChange={(v) => setMotivo(String(v) as Motivo)}
@@ -176,32 +177,32 @@ export function ConfirmarTra({ visible, visitaUuid, invitadoUuid, onClose, onRep
             <View key={p.invitadoUuid} className="gap-2 border-t border-gray-100 pt-3">
               <Text className="text-sm font-semibold text-gray-900">
                 {`${p.nombres} ${p.apellidos ?? ""}`.trim()}
-                {p.esTitular ? " · huésped principal" : ""}
+                {p.esTitular ? ` ${tx("· huésped principal")}` : ""}
               </Text>
               <Text className="text-xs text-gray-600">
                 {p.documento
                   ? `${p.tipoDocumento ? TIPO_DOCUMENTO[p.tipoDocumento as keyof typeof TIPO_DOCUMENTO] ?? p.tipoDocumento : "Documento"} ${p.documento}`
-                  : "Sin documento"}
+                  : tx("Sin documento")}
               </Text>
               {p.estado === "enviado" ? (
-                <Text className="text-xs text-gray-500">Ya está reportado al ministerio.</Text>
+                <Text className="text-xs text-gray-500">{tx("Ya está reportado al ministerio.")}</Text>
               ) : (
                 <>
                   <Input
-                    label="Ciudad donde vive *"
+                    label={tx("Ciudad donde vive *")}
                     value={ciudades[p.invitadoUuid]?.residencia ?? ""}
                     onChangeText={(t) =>
                       setCiudades((c) => ({ ...c, [p.invitadoUuid]: { ...c[p.invitadoUuid], residencia: t } }))
                     }
-                    error={intentado && ciudadVacia(p.invitadoUuid, "residencia") ? "Falta la ciudad" : undefined}
+                    error={intentado && ciudadVacia(p.invitadoUuid, "residencia") ? tx("Falta la ciudad") : undefined}
                   />
                   <Input
-                    label="Ciudad de donde viene *"
+                    label={tx("Ciudad de donde viene *")}
                     value={ciudades[p.invitadoUuid]?.procedencia ?? ""}
                     onChangeText={(t) =>
                       setCiudades((c) => ({ ...c, [p.invitadoUuid]: { ...c[p.invitadoUuid], procedencia: t } }))
                     }
-                    error={intentado && ciudadVacia(p.invitadoUuid, "procedencia") ? "Falta la ciudad" : undefined}
+                    error={intentado && ciudadVacia(p.invitadoUuid, "procedencia") ? tx("Falta la ciudad") : undefined}
                   />
                 </>
               )}
@@ -210,16 +211,16 @@ export function ConfirmarTra({ visible, visitaUuid, invitadoUuid, onClose, onRep
 
           {/* Lo que falta puede quedar arriba, fuera de la vista: se dice junto al botón. */}
           {intentado && hayFaltas ? (
-            <Text className="text-sm text-danger">Falta completar los campos marcados en rojo.</Text>
+            <Text className="text-sm text-danger">{tx("Falta completar los campos marcados en rojo.")}</Text>
           ) : null}
           {errorEnvio ? <Text className="text-sm text-danger">{errorEnvio}</Text> : null}
 
           <View className="gap-2">
             <Button onPress={confirmar} loading={enviando} fullWidth>
-              Confirmar y reportar
+              {tx("Confirmar y reportar")}
             </Button>
             <Button variant="secondary" onPress={onClose} disabled={enviando} fullWidth>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
         </View>

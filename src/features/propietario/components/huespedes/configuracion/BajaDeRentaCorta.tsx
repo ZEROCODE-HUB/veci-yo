@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -30,42 +31,38 @@ export function BajaDeRentaCorta({ renta: r }: { renta: RentaCorta }) {
       {r.bajaProgramadaEn ? (
         <View className="gap-2 rounded-xl p-3.5" style={{ backgroundColor: theme.colors.warningSoft }}>
           <Text className="text-sm" style={{ color: theme.colors.badgeAmberText }}>
-            Diste de baja la renta corta. Sigue funcionando hasta el{" "}
-            {formatDateIso(r.bajaProgramadaEn)}.
+            {tx`Diste de baja la renta corta. Sigue funcionando hasta el ${formatDateIso(r.bajaProgramadaEn)}.`}
           </Text>
           {sinServicio.length > 0 ? (
             <ReservasQueQuedan
-              titulo={`Ojo: ${sinServicio.length === 1 ? "esta reserva sigue" : "estas reservas siguen"} después de esa fecha, sin servicio. Cancélalas o avisa a tus huéspedes.`}
+              titulo={tx`Ojo: ${sinServicio.length === 1 ? tx("esta reserva sigue") : tx("estas reservas siguen")} después de esa fecha, sin servicio. Cancélalas o avisa a tus huéspedes.`}
               reservas={sinServicio}
             />
           ) : null}
         </View>
       ) : (
         <View className="gap-2 rounded-xl border border-gray-200 bg-white p-3.5">
-          <Text className="text-sm font-semibold text-gray-900">Renta corta activa</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx("Renta corta activa")}</Text>
           <Text className="text-xs text-gray-500">
-            Esta vivienda acepta huéspedes temporales. Si ya no la alquilas por noches, desactívala.
+            {tx("Esta vivienda acepta huéspedes temporales. Si ya no la alquilas por noches, desactívala.")}
           </Text>
           <Button variant="secondary" onPress={() => setMostrar(true)} disabled={r.dandoDeBaja}>
-            {r.dandoDeBaja ? "Desactivando…" : "Desactivar la renta corta"}
+            {r.dandoDeBaja ? tx("Desactivando…") : tx("Desactivar la renta corta")}
           </Button>
         </View>
       )}
 
-      <Modal visible={mostrar} onClose={() => setMostrar(false)} title="Dar de baja la renta corta">
+      <Modal visible={mostrar} onClose={() => setMostrar(false)} title={tx("Dar de baja la renta corta")}>
         <View className="gap-4">
           <Text className="text-sm text-gray-600" style={{ lineHeight: 20 }}>
-            Esta vivienda deja de aceptar huéspedes temporales. La configuración y
-            el libro del alojamiento se guardan, así que si vuelves a activarla no
-            hay que rellenarlo otra vez.
+            {tx("Esta vivienda deja de aceptar huéspedes temporales. La configuración y el libro del alojamiento se guardan, así que si vuelves a activarla no hay que rellenarlo otra vez.")}
           </Text>
           <Text className="text-xs text-gray-500">
-            Si el mes ya está pagado, sigue funcionando hasta que termine. Las
-            reservas que ya tengas hechas no se cancelan solas.
+            {tx("Si el mes ya está pagado, sigue funcionando hasta que termine. Las reservas que ya tengas hechas no se cancelan solas.")}
           </Text>
           {r.reservasPendientes.length > 0 ? (
             <ReservasQueQuedan
-              titulo={`Tienes ${r.reservasPendientes.length} ${r.reservasPendientes.length === 1 ? "reserva" : "reservas"} por delante:`}
+              titulo={tx`Tienes ${r.reservasPendientes.length} ${r.reservasPendientes.length === 1 ? tx("reserva") : tx("reservas")} por delante:`}
               reservas={r.reservasPendientes}
             />
           ) : null}
@@ -78,10 +75,10 @@ export function BajaDeRentaCorta({ renta: r }: { renta: RentaCorta }) {
               setMostrar(false);
             }}
           >
-            Dar de baja
+            {tx("Dar de baja")}
           </Button>
           <Button variant="ghost" fullWidth onPress={() => setMostrar(false)}>
-            Cancelar
+            {tx("Cancelar")}
           </Button>
         </View>
       </Modal>

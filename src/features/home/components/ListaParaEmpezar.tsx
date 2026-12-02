@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
@@ -41,15 +42,15 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
       <View className="flex-row items-center justify-between gap-2">
         <Text className="shrink text-xl font-bold text-gray-900">{titulo}</Text>
         {onOcultar && !carga.cargando ? (
-          <Pressable onPress={onOcultar} accessibilityRole="button" accessibilityLabel="Ocultar esta tarjeta">
+          <Pressable onPress={onOcultar} accessibilityRole="button" accessibilityLabel={tx("Ocultar esta tarjeta")}>
             <Text className="text-xs font-semibold" style={{ color: theme.colors.textSecondary }}>
-              Ocultar
+              {tx("Ocultar")}
             </Text>
           </Pressable>
         ) : null}
       </View>
       {carga.cargando ? (
-        <View className="gap-3 mt-2" aria-busy accessibilityLabel="Cargando tus pasos">
+        <View className="gap-3 mt-2" aria-busy accessibilityLabel={tx("Cargando tus pasos")}>
           <Bloque ancho="30%" alto={12} />
           <Bloque alto={6} />
           <Bloque ancho="80%" alto={14} />
@@ -59,7 +60,7 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
       ) : (
         <>
           <Text className="text-sm text-gray-500">
-            {hechos} de {total} listos
+            {tx`${hechos} de ${total} listos`}
           </Text>
           <View
             className="h-1.5 rounded-full overflow-hidden mt-2 mb-1"
@@ -115,9 +116,9 @@ function FilaDelPaso({
         {paso.nota ? <Text className="text-xs text-gray-500">{paso.nota}</Text> : null}
       </View>
       {onQuitar ? (
-        <Pressable onPress={onQuitar} accessibilityRole="button" accessibilityLabel={`Quitar «${paso.texto}»: no aplica`}>
+        <Pressable onPress={onQuitar} accessibilityRole="button" accessibilityLabel={tx`Quitar «${paso.texto}»: no aplica`}>
           <Text className="text-xs" style={{ color: theme.colors.textMuted }}>
-            No aplica
+            {tx("No aplica")}
           </Text>
         </Pressable>
       ) : null}

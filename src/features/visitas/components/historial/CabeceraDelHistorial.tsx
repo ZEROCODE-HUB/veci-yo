@@ -1,8 +1,10 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Tabs } from "@/shared/components";
 import type { VisitaItem } from "@/shared/types";
 import { VerificacionesConsumo } from "../VerificacionesConsumo";
+import { CuposDeReporte } from "../CuposDeReporte";
 import type { useVisitasHistorial } from "../../hooks";
 import type { useVisitasPermisos } from "../../hooks/useVisitasPermisos";
 import { AvisoSinRentaCorta } from "./AvisoSinRentaCorta";
@@ -16,6 +18,8 @@ interface Props {
   onElegirTipo: (tipo: VisitaItem["tipo"]) => void;
   /** El consumo del paquete de verificaciones, en la pestaña de huéspedes. */
   verificaciones: React.ComponentProps<typeof VerificacionesConsumo>;
+  /** La vivienda con la que se entró: de ella son las TRA y las SIRE que quedan. */
+  unidadId?: string;
   /**
    * Si el edificio permite la renta corta (13/11/2026). Si no, ni la tarjeta
    * «Huésped Temporal» ni el aviso de que hace falta suscribirse.
@@ -34,6 +38,7 @@ export function CabeceraDelHistorial({
   historial,
   onElegirTipo,
   verificaciones,
+  unidadId,
   rentaCortaPermitida = true,
 }: Props) {
   const { tipoTab, setTipoTab, vistaSub, setVistaSub } = historial;
@@ -43,7 +48,7 @@ export function CabeceraDelHistorial({
 
       {p.huespedSinPermisoDeVisitas ? (
         <Text className="text-sm text-gray-500">
-          Tu anfitrión no permite registrar visitas durante tu estancia.
+          {tx("Tu anfitrión no permite registrar visitas durante tu estancia.")}
         </Text>
       ) : null}
 
@@ -88,11 +93,12 @@ export function CabeceraDelHistorial({
       */}
       {p.esGuardia && (
         <Text className="text-xs text-gray-500">
-          La portería ve las visitas de hoy, las de mañana y a quien sigue dentro.
+          {tx("La portería ve las visitas de hoy, las de mañana y a quien sigue dentro.")}
         </Text>
       )}
 
       {tipoTab === "huespedes" && !p.esGuardia && <VerificacionesConsumo {...verificaciones} />}
+      {tipoTab === "huespedes" && !p.esGuardia && unidadId ? <CuposDeReporte unidadId={unidadId} /> : null}
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import type { Columnas } from "@/shared/types";
 import { ahora, desdeLaBase, formatDate, haciaLaBase } from "@/shared/utils";
@@ -417,7 +418,7 @@ export async function eliminarAnuncio(uuid: string) {
   if (error) throw error;
   // Sin permiso, RLS deja el `update` en cero filas y no se queja.
   if (!data?.length) {
-    throw new Error("No tienes permiso para eliminar este anuncio.");
+    throw new Error(tx("No tienes permiso para eliminar este anuncio."));
   }
 }
 

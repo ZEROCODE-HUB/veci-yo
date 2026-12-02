@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Card, Input, Select } from "@/shared/components/ui";
@@ -48,11 +49,11 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
   if (activo !== pais.activo) cambios.activo = activo;
   const hayCambios = Object.keys(cambios).length > 0;
   // Lo mismo que exige la base (panel_cambiar_pais), dicho debajo de cada campo.
-  const errorNombre = nombre.trim() === "" ? "Escribe el nombre del país" : undefined;
-  const errorPrefijo = /^[0-9]{1,4}$/.test(prefijo.trim()) ? undefined : "De 1 a 4 cifras, sin el +";
+  const errorNombre = nombre.trim() === "" ? tx("Escribe el nombre del país") : undefined;
+  const errorPrefijo = /^[0-9]{1,4}$/.test(prefijo.trim()) ? undefined : tx("De 1 a 4 cifras, sin el +");
   const edad = Number(mayoria);
   const errorMayoria =
-    mayoria.trim() !== "" && edad >= 14 && edad <= 25 ? undefined : "Entre 14 y 25 años";
+    mayoria.trim() !== "" && edad >= 14 && edad <= 25 ? undefined : tx("Entre 14 y 25 años");
   const hayErrores = Boolean(errorNombre || errorPrefijo || errorMayoria);
   const [confirmando, setConfirmando] = useState(false);
 
@@ -76,21 +77,21 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
   const alGuardar = async () => {
     try {
       await guardar(cambios);
-      addToast("Datos del país guardados", "success");
+      addToast(tx("Datos del país guardados"), "success");
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudieron guardar los datos"), "error");
+      addToast(mensajeDeError(e, tx("No se pudieron guardar los datos")), "error");
     }
     setConfirmando(false);
   };
 
   return (
     <Card className="gap-3 p-4">
-      <Text className="text-base font-semibold text-gray-900">Datos del país</Text>
-      <Input label="Nombre *" value={nombre} onChangeText={setNombre} editable={esDueno} error={errorNombre} />
+      <Text className="text-base font-semibold text-gray-900">{tx("Datos del país")}</Text>
+      <Input label={tx("Nombre *")} value={nombre} onChangeText={setNombre} editable={esDueno} error={errorNombre} />
       <FilaDeCampos gap={12}>
         <Input
-          label="Prefijo telefónico *"
-          explicacion="El código para llamar a este país desde fuera, sin el +. Por ejemplo, 57 para Colombia."
+          label={tx("Prefijo telefónico *")}
+          explicacion={tx("El código para llamar a este país desde fuera, sin el +. Por ejemplo, 57 para Colombia.")}
           value={prefijo}
           onChangeText={setPrefijo}
           soloCifras
@@ -98,8 +99,8 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
           error={errorPrefijo}
         />
         <Input
-          label="Mayoría de edad (años) *"
-          explicacion="La edad desde la que una persona es adulta en este país. La app la usa para saber quién es menor de edad."
+          label={tx("Mayoría de edad (años) *")}
+          explicacion={tx("La edad desde la que una persona es adulta en este país. La app la usa para saber quién es menor de edad.")}
           value={mayoria}
           onChangeText={setMayoria}
           soloCifras
@@ -108,31 +109,31 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
         />
       </FilaDeCampos>
       <Select
-        label="Moneda (opcional)"
+        label={tx("Moneda (opcional)")}
         value={moneda}
         options={monedas.map((m) => ({ value: m.codigo, label: `${m.codigo} · ${m.nombre}` }))}
         onChange={(v) => setMoneda(String(v))}
-        placeholder="Sin moneda"
+        placeholder={tx("Sin moneda")}
       />
       <Input
-        label="Zona horaria (opcional)"
-        explicacion="La hora oficial del país, escrita como America/Bogota. Los edificios nuevos del país usan esa hora."
+        label={tx("Zona horaria (opcional)")}
+        explicacion={tx("La hora oficial del país, escrita como America/Bogota. Los edificios nuevos del país usan esa hora.")}
         value={zona}
         onChangeText={setZona}
-        placeholder="America/Bogota"
+        placeholder={tx("America/Bogota")}
         editable={esDueno}
       />
       <FilaDeCampos gap={12}>
         <Input
-          label="Emergencias, policía (opcional)"
-          explicacion="El número al que la portería llama en una emergencia en los edificios de este país."
+          label={tx("Emergencias, policía (opcional)")}
+          explicacion={tx("El número al que la portería llama en una emergencia en los edificios de este país.")}
           value={policia}
           onChangeText={setPolicia}
           editable={esDueno}
         />
         <Input
-          label="Identificación fiscal (opcional)"
-          explicacion="Cómo se llama en este país el número fiscal del edificio, por ejemplo NIT o RUC."
+          label={tx("Identificación fiscal (opcional)")}
+          explicacion={tx("Cómo se llama en este país el número fiscal del edificio, por ejemplo NIT o RUC.")}
           value={fiscal}
           onChangeText={setFiscal}
           placeholder="NIT"
@@ -140,21 +141,20 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
         />
       </FilaDeCampos>
       <FilaConInterruptor
-        texto="Se pueden dar de alta edificios"
+        texto={tx("Se pueden dar de alta edificios")}
         value={alta}
         onChange={setAlta}
         disabled={!esDueno}
       />
       <FilaConInterruptor
-        texto="Reporta huéspedes extranjeros a Migración (SIRE)"
+        texto={tx("Reporta huéspedes extranjeros a Migración (SIRE)")}
         value={sire}
         onChange={setSire}
         disabled={!esDueno}
       />
-      <FilaConInterruptor texto="País activo" value={activo} onChange={setActivo} disabled={!esDueno} />
+      <FilaConInterruptor texto={tx("País activo")} value={activo} onChange={setActivo} disabled={!esDueno} />
       <Text className="text-xs text-gray-500">
-        La moneda y la zona horaria se aplican a los edificios que se den de alta desde ahora. Los que ya
-        existen guardan las suyas.
+        {tx("La moneda y la zona horaria se aplican a los edificios que se den de alta desde ahora. Los que ya existen guardan las suyas.")}
       </Text>
       {esDueno && confirmando ? (
         <ConfirmarCambio
@@ -167,7 +167,7 @@ export function DatosDelPais({ pais, monedas, esDueno, guardando, guardar }: Pro
       ) : esDueno ? (
         <View>
           <Button onPress={() => setConfirmando(true)} disabled={!hayCambios || hayErrores} fullWidth>
-            Guardar datos
+            {tx("Guardar datos")}
           </Button>
         </View>
       ) : null}

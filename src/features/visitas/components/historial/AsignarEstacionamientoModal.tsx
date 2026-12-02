@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable } from "react-native";
@@ -42,29 +43,29 @@ export function AsignarEstacionamientoModal({ visita, onClose }: Props) {
     <Modal
       visible={!!visita}
       onClose={onClose}
-      title="Asignar estacionamiento"
+      title={tx("Asignar estacionamiento")}
     >
       {visita && (
         <View className="gap-3">
           <Text className="text-sm text-gray-900">
-            Visitante: <Text className="font-bold">{nombreCompletoDeLaVisita(visita)}</Text>
+            {tx("Visitante:")}{" "}<Text className="font-bold">{nombreCompletoDeLaVisita(visita)}</Text>
           </Text>
 
-          <Text className="text-xs font-semibold text-gray-500">1. EL VEHÍCULO</Text>
+          <Text className="text-xs font-semibold text-gray-500">{tx("1. EL VEHÍCULO")}</Text>
           <VehiculosEnPorteria visita={visita} />
 
-          <Text className="text-xs font-semibold text-gray-500">2. EL LUGAR</Text>
+          <Text className="text-xs font-semibold text-gray-500">{tx("2. EL LUGAR")}</Text>
 
           <SegunLaCarga
             estado={estado}
-            texto="los estacionamientos"
+            texto={tx("los estacionamientos")}
             forma="filas"
             cuantos={3}
             enLinea
           >
             {cupos.length === 0 && (
               <Text className="text-sm text-gray-400 text-center py-4">
-                Este condominio no tiene estacionamientos de visita registrados.
+                {tx("Este condominio no tiene estacionamientos de visita registrados.")}
               </Text>
             )}
 
@@ -117,7 +118,7 @@ export function AsignarEstacionamientoModal({ visita, onClose }: Props) {
                         }}
                         disabled={liberando}
                         accessibilityRole="button"
-                        accessibilityLabel={`Liberar el estacionamiento ${cupo.codigo}`}
+                        accessibilityLabel={tx`Liberar el estacionamiento ${cupo.codigo}`}
                         accessibilityState={{ busy: liberandoUuid === cupo.uuid, disabled: liberando }}
                         aria-busy={liberandoUuid === cupo.uuid}
                         className="rounded-full px-2.5 py-1"
@@ -127,12 +128,12 @@ export function AsignarEstacionamientoModal({ visita, onClose }: Props) {
                         }}
                       >
                         <Text className="text-2xs font-semibold text-amber-800">
-                          {liberandoUuid === cupo.uuid ? "Liberando…" : "Liberar"}
+                          {liberandoUuid === cupo.uuid ? tx("Liberando…") : tx("Liberar")}
                         </Text>
                       </Pressable>
                     ) : (
                       <Text className="text-xs text-gray-500">
-                        {seleccionado ? "Seleccionado" : "Disponible"}
+                        {seleccionado ? tx("Seleccionado") : tx("Disponible")}
                       </Text>
                     )}
                   </Pressable>
@@ -142,7 +143,7 @@ export function AsignarEstacionamientoModal({ visita, onClose }: Props) {
           </SegunLaCarga>
 
           <Button disabled={!elegido} loading={asignando} onPress={confirmar}>
-            {asignando ? "Asignando..." : "Confirmar asignación"}
+            {asignando ? tx("Asignando...") : tx("Confirmar asignación")}
           </Button>
         </View>
       )}

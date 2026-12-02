@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { RefreshControl, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -74,16 +75,16 @@ export function PlataformaResumenScreen() {
       setPorInvitar(null);
       // Una invitación que se acepta en la app, como todas (16/11/2026).
       if (resultado.correo.enviado) {
-        addToast(`Invitamos a ${datos.nombre} a administrar ${porInvitar.nombre}. Le llegó un correo.`, "success");
+        addToast(tx`Invitamos a ${datos.nombre} a administrar ${porInvitar.nombre}. Le llegó un correo.`, "success");
       } else {
         addToast(
-          `No salió el correo: ${resultado.correo.motivo}. Pásale tú este enlace: ${resultado.enlace ?? ""}`,
+          tx`No salió el correo: ${resultado.correo.motivo}. Pásale tú este enlace: ${resultado.enlace ?? ""}`,
           "error",
         );
       }
     } catch (fallo) {
       addToast(
-        mensajeDeError(fallo, "No se pudo invitar a la administración"),
+        mensajeDeError(fallo, tx("No se pudo invitar a la administración")),
         "error",
       );
     }
@@ -91,7 +92,7 @@ export function PlataformaResumenScreen() {
 
   if (cargando) {
     return (
-      <Cargando texto="el resumen" />
+      <Cargando texto={tx("el resumen")} />
     );
   }
 
@@ -106,7 +107,7 @@ export function PlataformaResumenScreen() {
       {error ? (
         <Card className="p-4">
           <Text className="text-sm text-danger">
-            {mensajeDeError(error, "No se pudo cargar el panel")}
+            {mensajeDeError(error, tx("No se pudo cargar el panel"))}
           </Text>
         </Card>
       ) : null}
@@ -131,7 +132,7 @@ export function PlataformaResumenScreen() {
         />
         <Numero
           valor={resumen?.reclamosAppAbiertos ?? 0}
-          que="PQRS sin atender"
+          que={tx("PQRS sin atender")}
           icono="chatbox-ellipses-outline"
         />
       </View>
@@ -139,7 +140,7 @@ export function PlataformaResumenScreen() {
       <Card className="p-0">
         <View className="flex-row items-center justify-between p-4">
           <Text className="text-base font-semibold text-gray-900">
-            Edificios
+            {tx("Edificios")}
           </Text>
           {/*
             Dar de alta un edificio es solo del dueño: `soporte` atiende PQRS y
@@ -149,18 +150,18 @@ export function PlataformaResumenScreen() {
           {esDueno ? (
             <Text
               accessibilityRole="button"
-              accessibilityLabel="Dar de alta un edificio"
+              accessibilityLabel={tx("Dar de alta un edificio")}
               onPress={() => navegacion.navigate("PlataformaEdificioNuevo")}
               className="text-sm font-semibold text-primary"
             >
-              + Dar de alta
+              {tx("+ Dar de alta")}
             </Text>
           ) : null}
         </View>
 
         {edificios.length === 0 ? (
           <Text className="px-4 pb-4 text-sm text-gray-500">
-            Todavía no hay ningún edificio.
+            {tx("Todavía no hay ningún edificio.")}
           </Text>
         ) : null}
 
@@ -173,8 +174,7 @@ export function PlataformaResumenScreen() {
               {e.nombre}
             </Text>
             <Text className="text-xs text-gray-500">
-              {[e.ciudad, e.pais].filter(Boolean).join(" · ")} · desde{" "}
-              {e.creadoEn}
+              {tx`${[e.ciudad, e.pais].filter(Boolean).join(" · ")} · desde ${e.creadoEn}`}
             </Text>
             <View className="mt-2 flex-row flex-wrap gap-x-4 gap-y-1">
               <Text className="text-xs text-gray-600">
@@ -184,10 +184,10 @@ export function PlataformaResumenScreen() {
                 {plural(e.personas, "persona")}
               </Text>
               <Text className="text-xs text-gray-600">
-                {e.administradores} en administración
+                {tx`${e.administradores} en administración`}
               </Text>
               <Text className="text-xs text-gray-600">
-                {e.guardias} en portería
+                {tx`${e.guardias} en portería`}
               </Text>
             </View>
             {/*
@@ -204,23 +204,23 @@ export function PlataformaResumenScreen() {
               */
               <>
                 <Text className="mt-1 text-xs font-semibold text-warning">
-                  {`Invitación pendiente: ${e.invitacionPendiente.nombre} (${e.invitacionPendiente.correo}), enviada el ${e.invitacionPendiente.enviadaEn}`}
+                  {tx`Invitación pendiente: ${e.invitacionPendiente.nombre} (${e.invitacionPendiente.correo}), enviada el ${e.invitacionPendiente.enviadaEn}`}
                 </Text>
                 {esDueno ? (
                   <Text
                     accessibilityRole="button"
-                    accessibilityLabel={`Volver a invitar a la administración de ${e.nombre}`}
+                    accessibilityLabel={tx`Volver a invitar a la administración de ${e.nombre}`}
                     onPress={() => setPorInvitar({ id: e.id, nombre: e.nombre })}
                     className="mt-1 text-sm font-semibold text-primary"
                   >
-                    Reenviar o cambiar el correo
+                    {tx("Reenviar o cambiar el correo")}
                   </Text>
                 ) : null}
               </>
             ) : e.administradores === 0 ? (
               <>
                 <Text className="mt-1 text-xs font-semibold text-warning">
-                  Sin administración
+                  {tx("Sin administración")}
                 </Text>
                 {/*
                   Avisaba y no ofrecía nada: el único camino era volver a
@@ -229,18 +229,18 @@ export function PlataformaResumenScreen() {
                 {esDueno ? (
                   <Text
                     accessibilityRole="button"
-                    accessibilityLabel={`Invitar a la administración de ${e.nombre}`}
+                    accessibilityLabel={tx`Invitar a la administración de ${e.nombre}`}
                     onPress={() => setPorInvitar({ id: e.id, nombre: e.nombre })}
                     className="mt-1 text-sm font-semibold text-primary"
                   >
-                    Invitar a su administración
+                    {tx("Invitar a su administración")}
                   </Text>
                 ) : null}
               </>
             ) : null}
             {e.reclamosAbiertos > 0 ? (
               <Text className="mt-1 text-xs text-gray-500">
-                {plural(e.reclamosAbiertos, "PQRS", "PQRS")} sin resolver en el edificio
+                {tx`${plural(e.reclamosAbiertos, "PQRS", "PQRS")} sin resolver en el edificio`}
               </Text>
             ) : null}
           </View>
@@ -249,9 +249,7 @@ export function PlataformaResumenScreen() {
 
       <Card className="p-4">
         <Text className="text-xs leading-5 text-gray-500">
-          De cada edificio solo se ven estos conteos. Lo de dentro —chats,
-          documentos, correspondencia, visitas— es de sus vecinos y de su
-          administración, y desde aquí no se puede ver.
+          {tx("De cada edificio solo se ven estos conteos. Lo de dentro —chats, documentos, correspondencia, visitas— es de sus vecinos y de su administración, y desde aquí no se puede ver.")}
         </Text>
       </Card>
       <InvitarAdministracion

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
 import type { LimitesDelCondominio } from "../../services/suscripcion.repo";
@@ -57,8 +58,7 @@ export function LimitesDelEdificio({ limites, avisos }: Props) {
         color={theme.colors.textSecondary}
         icono="ℹ️"
       >
-        El edificio no ha fijado un mínimo de noches ni un aforo máximo para la
-        renta corta.
+        {tx("El edificio no ha fijado un mínimo de noches ni un aforo máximo para la renta corta.")}
       </Caja>
     );
   }
@@ -66,13 +66,13 @@ export function LimitesDelEdificio({ limites, avisos }: Props) {
   const partes: string[] = [];
   if (limites.estanciaMinimaNoches !== null) {
     partes.push(
-      `un mínimo de ${limites.estanciaMinimaNoches} ${
+      tx`un mínimo de ${limites.estanciaMinimaNoches} ${
         limites.estanciaMinimaNoches === 1 ? "noche" : "noches"
       }`,
     );
   }
   if (limites.capacidadMaxima !== null) {
-    partes.push(`un aforo máximo de ${limites.capacidadMaxima} huéspedes`);
+    partes.push(tx`un aforo máximo de ${limites.capacidadMaxima} huéspedes`);
   }
 
   return (
@@ -82,7 +82,7 @@ export function LimitesDelEdificio({ limites, avisos }: Props) {
         color={theme.colors.textSecondary}
         icono="ℹ️"
       >
-        El edificio recomienda {partes.join(" y ")}.
+        {tx`El edificio recomienda ${partes.join(" y ")}.`}
       </Caja>
 
       {avisos.length > 0 && (
@@ -91,7 +91,7 @@ export function LimitesDelEdificio({ limites, avisos }: Props) {
           color={theme.colors.badgeAmberText}
           icono="⚠️"
         >
-          {avisos.join(" ")} Puedes continuar: es una advertencia, no un límite.
+          {tx`${avisos.join(" ")} Puedes continuar: es una advertencia, no un límite.`}
         </Caja>
       )}
     </>

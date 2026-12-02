@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -67,7 +68,7 @@ export function ConexionTra({
           className="text-sm font-medium flex-1"
           style={{ color: theme.colors.textSecondary }}
         >
-          Reporte de huéspedes a la TRA (MinCIT)
+          {tx("Reporte de huéspedes a la TRA (MinCIT)")}
         </Text>
         {/*
           La etiqueta dice el estado **de verdad**, y mientras Veciyo esté en
@@ -95,12 +96,12 @@ export function ConexionTra({
             }}
           >
             {!envioReal
-              ? "SIMULACIÓN"
+              ? tx("SIMULACIÓN")
               : estado.armado
                 ? "ACTIVO"
                 : estado.tieneToken
                   ? "APAGADO"
-                  : "SIN CONFIGURAR"}
+                  : tx("SIN CONFIGURAR")}
           </Text>
         </View>
       </View>
@@ -114,14 +115,14 @@ export function ConexionTra({
             color={theme.colors.textSecondary}
           />
           <Text className="text-xs text-gray-500 flex-1">
-            Token guardado y cifrado. Por seguridad no se puede ver.
+            {tx("Token guardado y cifrado. Por seguridad no se puede ver.")}
           </Text>
           <Button
             variant="secondary"
             size="sm"
             onPress={() => setCambiando(true)}
           >
-            Cambiar
+            {tx("Cambiar")}
           </Button>
         </View>
       ) : (
@@ -132,11 +133,11 @@ export function ConexionTra({
             mas no se detecta hasta que el ministerio rechaza el reporte.
           */}
           <Input
-            label="Token de la TRA *"
-            explicacion="La clave que te da el Ministerio de Comercio (MinCIT) para que Veciyo reporte a tus huéspedes en la Tarjeta de Registro Alojamiento."
+            label={tx("Token de la TRA *")}
+            explicacion={tx("La clave que te da el Ministerio de Comercio (MinCIT) para que Veciyo reporte a tus huéspedes en la Tarjeta de Registro Alojamiento.")}
             value={token}
             onChangeText={setToken}
-            placeholder="Pegá aquí el token que te dio el MinCIT"
+            placeholder={tx("Pegá aquí el token que te dio el MinCIT")}
             type="password"
           />
           <View className="flex-row gap-2">
@@ -146,7 +147,7 @@ export function ConexionTra({
                 onPress={guardar}
                 disabled={!token.trim() || guardando}
               >
-                {guardando ? "Guardando…" : "Guardar token"}
+                {guardando ? tx("Guardando…") : tx("Guardar token")}
               </Button>
             </View>
             {cambiando && (
@@ -157,7 +158,7 @@ export function ConexionTra({
                   setCambiando(false);
                 }}
               >
-                Cancelar
+                {tx("Cancelar")}
               </Button>
             )}
           </View>
@@ -185,7 +186,7 @@ export function ConexionTra({
         >
           <View className="flex-row items-center gap-2">
             <Text className="text-sm font-medium text-gray-900 flex-1">
-              Enviar los reportes de verdad
+              {tx("Enviar los reportes de verdad")}
             </Text>
             <Toggle
               value={estado.armado}
@@ -198,10 +199,10 @@ export function ConexionTra({
             style={{ color: theme.colors.textSecondary }}
           >
             {!estado.tieneToken
-              ? "Primero guardá el token. Sin él no hay nada que enviar."
+              ? tx("Primero guardá el token. Sin él no hay nada que enviar.")
               : estado.armado
-                ? "Cada huésped que registres se declara ante el MinCIT con tu RNT. Una declaración enviada no se deshace desde la aplicación."
-                : "Mientras esté apagado puedes usar todo lo demás y nada sale al ministerio. Enciéndelo cuando vayas a reportar huéspedes reales."}
+                ? tx("Cada huésped que registres se declara ante el MinCIT con tu RNT. Una declaración enviada no se deshace desde la aplicación.")
+                : tx("Mientras esté apagado puedes usar todo lo demás y nada sale al ministerio. Enciéndelo cuando vayas a reportar huéspedes reales.")}
           </Text>
         </View>
       ) : (
@@ -220,17 +221,14 @@ export function ConexionTra({
               color={theme.colors.secondary}
             />
             <Text className="text-sm font-semibold text-gray-900">
-              Modo simulación
+              {tx("Modo simulación")}
             </Text>
           </View>
           <Text
             className="text-xs leading-5"
             style={{ color: theme.colors.textSecondary }}
           >
-            Por ahora <Text className="font-semibold">no se envía nada al
-            ministerio</Text>, ni desde esta vivienda ni desde ninguna. Puedes
-            guardar tu token y registrar huéspedes con normalidad: cada reporte
-            se arma entero y queda guardado para que lo revises, sin salir.
+            {tx("Por ahora")}{" "}<Text className="font-semibold">{tx("no se envía nada al ministerio")}</Text>{tx(", ni desde esta vivienda ni desde ninguna. Puedes guardar tu token y registrar huéspedes con normalidad: cada reporte se arma entero y queda guardado para que lo revises, sin salir.")}
           </Text>
         </View>
       )}
@@ -254,7 +252,7 @@ export function ConexionTra({
             className="text-xs flex-1 leading-5"
             style={{ color: theme.colors.danger }}
           >
-            El último reporte falló: {estado.error}
+            {tx`El último reporte falló: ${estado.error}`}
           </Text>
         </View>
       ) : null}

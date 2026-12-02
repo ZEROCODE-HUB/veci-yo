@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { estadoDe } from "@/shared/components";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCondominioActivo } from "@/shared/hooks";
@@ -45,7 +46,7 @@ export function useCanales() {
     }) => guardarCanal({ condominioId, ...params }),
     onSuccess: (_id, params) => {
       refrescar();
-      addToast(params.canalId ? "Canal actualizado" : "Canal creado", "success");
+      addToast(params.canalId ? tx("Canal actualizado") : tx("Canal creado"), "success");
     },
     // El motivo, no un texto genérico: la base dice «El canal necesita al menos
     // un rol» y «Ese canal ya existe», y los dos se arreglan sabiéndolos.
@@ -59,8 +60,8 @@ export function useCanales() {
       refrescar();
       addToast(
         params.archivar
-          ? "Canal archivado. Lo dicho en él se conserva."
-          : "Canal recuperado",
+          ? tx("Canal archivado. Lo dicho en él se conserva.")
+          : tx("Canal recuperado"),
         "success",
       );
     },

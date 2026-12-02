@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type React from "react";
 import { useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -49,8 +50,8 @@ export function UbicacionForm({
 
   return (
     <View className="gap-4">
-      <AdminSectionCard title="Información del condominio">
-        {field("nombre", "Nombre del condominio *")}
+      <AdminSectionCard title={tx("Información del condominio")}>
+        {field("nombre", tx("Nombre del condominio *"))}
         {field("direccion", "Dirección *")}
         {/*
           Ciudad, país, moneda y zona horaria salieron de aquí (13/11/2026,
@@ -58,7 +59,7 @@ export function UbicacionForm({
           alta el edificio, y la base completa la moneda y la zona horaria a
           partir del país (`condominio_completar_segun_su_pais`).
         */}
-        {field("ruc", "RUC / Identificación fiscal (opcional)")}
+        {field("ruc", tx("RUC / Identificación fiscal (opcional)"))}
         {/*
           Teléfono, correo y horario de atención salieron de aquí (13/11/2026,
           decidido con el cliente): el contacto que ven los vecinos es el de la
@@ -80,7 +81,7 @@ export function UbicacionForm({
           loading={guardando}
           onPress={() => void handleSubmit(onSubmit)()}
         >
-          Guardar configuración
+          {tx("Guardar configuración")}
         </Button>
       </AdminSectionCard>
       {Boolean(ayuda) && (

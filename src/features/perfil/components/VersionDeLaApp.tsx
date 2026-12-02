@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -32,12 +33,12 @@ export function VersionDeLaApp() {
       style={{ backgroundColor: theme.colors.bgMuted }}
     >
       <Text className="text-sm font-semibold text-gray-900">
-        Versión {VERSION}
-        {ACTUALIZACION ? ` · actualización ${ACTUALIZACION}` : null}
+        {tx("Versión")}{" "}{VERSION}
+        {ACTUALIZACION ? tx` · actualización ${ACTUALIZACION}` : null}
         {COMMIT ? <Text className="font-normal text-gray-500">{` (${COMMIT})`}</Text> : null}
       </Text>
       <Text className="text-xs text-gray-500">
-        Publicada el {formatDate(publicada)} a las {formatTime(publicada)}
+        {tx`Publicada el ${formatDate(publicada)} a las ${formatTime(publicada)}`}
       </Text>
       <Pressable
         onPress={() => setAbierta(true)}
@@ -45,11 +46,11 @@ export function VersionDeLaApp() {
         className="mt-1 self-start"
       >
         <Text className="text-sm font-semibold" style={{ color: theme.colors.secondary }}>
-          Ver últimos cambios
+          {tx("Ver últimos cambios")}
         </Text>
       </Pressable>
 
-      <Modal visible={abierta} onClose={() => setAbierta(false)} title="Últimos cambios">
+      <Modal visible={abierta} onClose={() => setAbierta(false)} title={tx("Últimos cambios")}>
         <View className="gap-4">
           {CAMBIOS.map((c) => (
             <View key={c.fecha} className="gap-1.5">

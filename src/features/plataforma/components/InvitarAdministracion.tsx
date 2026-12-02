@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
@@ -38,11 +39,11 @@ export function InvitarAdministracion({
 
   const enviar = () => {
     const nuevos: { nombre?: string; correo?: string } = {};
-    if (!nombre.trim()) nuevos.nombre = "¿Cómo se llama quien lo administra?";
+    if (!nombre.trim()) nuevos.nombre = tx("¿Cómo se llama quien lo administra?");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.trim())) {
       nuevos.correo = correo.trim()
-        ? "Ese correo no parece válido"
-        : "Escribe el correo";
+        ? tx("Ese correo no parece válido")
+        : tx("Escribe el correo");
     }
     setErrores(nuevos);
     if (Object.keys(nuevos).length > 0) return;
@@ -53,36 +54,33 @@ export function InvitarAdministracion({
     <Modal
       visible={Boolean(edificio)}
       onClose={onCerrar}
-      title="Invitar a la administración"
+      title={tx("Invitar a la administración")}
     >
       <View className="gap-3">
         <Text className="text-sm text-gray-500">
-          {edificio?.nombre} no tiene a nadie en administración. Le llega un
-          correo con la invitación: al abrirlo, la app le dice si tiene que
-          iniciar sesión o crear su cuenta, y la acepta. Si ya había una
-          invitación sin aceptar, esta la reemplaza.
+          {edificio?.nombre}{" "}{tx("no tiene a nadie en administración. Le llega un correo con la invitación: al abrirlo, la app le dice si tiene que iniciar sesión o crear su cuenta, y la acepta. Si ya había una invitación sin aceptar, esta la reemplaza.")}
         </Text>
         <Input
-          label="Nombre *"
+          label={tx("Nombre *")}
           soloLetras
-          placeholder="Nombre y apellido"
+          placeholder={tx("Nombre y apellido")}
           value={nombre}
           onChangeText={setNombre}
           error={errores.nombre}
         />
         <Input
-          label="Correo *"
-          placeholder="correo@ejemplo.com"
+          label={tx("Correo *")}
+          placeholder={tx("correo@ejemplo.com")}
           type="email"
           value={correo}
           onChangeText={setCorreo}
           error={errores.correo}
         />
         <Button fullWidth loading={enviando} onPress={enviar}>
-          <Text>Enviar la invitación</Text>
+          <Text>{tx("Enviar la invitación")}</Text>
         </Button>
         <Button variant="ghost" fullWidth onPress={onCerrar}>
-          <Text>Cancelar</Text>
+          <Text>{tx("Cancelar")}</Text>
         </Button>
       </View>
     </Modal>

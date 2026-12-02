@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -10,9 +11,9 @@ import { EnvioMensualDeReportes, ReporteSelector } from "../components/reportes"
 import { useAdministradorReportes } from "../hooks/useAdministradorReportes";
 
 const REPORTS = [
-  { id: "visitantes", label: "Visitantes y vehículos", icon: "👥" },
-  { id: "correspondencia", label: "Correspondencia", icon: "📮" },
-  { id: "areas-comunes", label: "Áreas comunes", icon: "🏗️" },
+  { id: "visitantes", label: tx("Visitantes y vehículos"), icon: "👥" },
+  { id: "correspondencia", label: tx("Correspondencia"), icon: "📮" },
+  { id: "areas-comunes", label: tx("Áreas comunes"), icon: "🏗️" },
 ] as const;
 
 type Report = (typeof REPORTS)[number];
@@ -52,7 +53,7 @@ export function AdministradorReportesScreen() {
     if (!selectedReport) return;
     if (!allHistory && (!from || !to)) {
       addToast(
-        'Debes seleccionar un rango de fechas o marcar "Todo el historial"',
+        tx("Debes seleccionar un rango de fechas o marcar \"Todo el historial\""),
         "info",
       );
       return;
@@ -70,12 +71,12 @@ export function AdministradorReportesScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title="Reportes" />
+      <PageHeader title={tx("Reportes")} />
       <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
         {!selectedReport ? (
           <>
             <Text className="text-base text-center text-gray-500">
-              Elige el reporte que quieres generar
+              {tx("Elige el reporte que quieres generar")}
             </Text>
             <ReporteSelector
               reportes={REPORTS}
@@ -94,7 +95,7 @@ export function AdministradorReportesScreen() {
               }}
             >
               <Text className="text-base font-bold text-center text-gray-900">
-                Envío automático mensual
+                {tx("Envío automático mensual")}
               </Text>
               {/*
                 Antes ponía una bandera en memoria y anunciaba «envío
@@ -109,7 +110,7 @@ export function AdministradorReportesScreen() {
             <Pressable
               onPress={resetReport}
               accessibilityRole="button"
-              accessibilityLabel="Volver a elegir el reporte"
+              accessibilityLabel={tx("Volver a elegir el reporte")}
               className="flex-row items-center gap-1 self-start"
             >
               <Ionicons
@@ -117,7 +118,7 @@ export function AdministradorReportesScreen() {
                 size={18}
                 color={theme.colors.primary}
               />
-              <Text className="text-sm text-primary">Volver</Text>
+              <Text className="text-sm text-primary">{tx("Volver")}</Text>
             </Pressable>
             <View className="items-center rounded-2xl bg-white p-5 gap-2">
               <Text className="text-4xl">{selectedReport.icon}</Text>
@@ -127,12 +128,12 @@ export function AdministradorReportesScreen() {
             </View>
             <View className="rounded-2xl bg-white p-5 gap-4">
               <Text className="text-sm font-semibold text-center text-gray-900">
-                Rango de fechas
+                {tx("Rango de fechas")}
               </Text>
               <Toggle
                 value={allHistory}
                 onChange={setAllHistory}
-                label="Todo el historial"
+                label={tx("Todo el historial")}
               />
               {!allHistory && (
                 <View className="gap-3">
@@ -143,7 +144,7 @@ export function AdministradorReportesScreen() {
                     <Text
                       className={`text-sm ${from ? "text-gray-900" : "text-gray-500"}`}
                     >
-                      {from ? formatDateInput(from) : "Desde"}
+                      {from ? formatDateInput(from) : tx("Desde")}
                     </Text>
                   </Pressable>
                   <Pressable
@@ -153,7 +154,7 @@ export function AdministradorReportesScreen() {
                     <Text
                       className={`text-sm ${to ? "text-gray-900" : "text-gray-500"}`}
                     >
-                      {to ? formatDateInput(to) : "Hasta"}
+                      {to ? formatDateInput(to) : tx("Hasta")}
                     </Text>
                   </Pressable>
                 </View>
@@ -166,7 +167,7 @@ export function AdministradorReportesScreen() {
               consulta en pantalla y no se anuncia ningun destinatario.
             */}
             <Button fullWidth disabled={generating} onPress={generateReport}>
-              {generating ? "Generando reporte..." : "Generar reporte"}
+              {generating ? tx("Generando reporte...") : tx("Generar reporte")}
             </Button>
           </View>
         )}
@@ -175,7 +176,7 @@ export function AdministradorReportesScreen() {
       <Modal
         visible={!!picker}
         onClose={() => setPicker(null)}
-        title={picker === "from" ? "Fecha desde" : "Fecha hasta"}
+        title={picker === "from" ? tx("Fecha desde") : tx("Fecha hasta")}
       >
         <Calendar
           selected={picker === "from" ? from : to}
@@ -189,30 +190,30 @@ export function AdministradorReportesScreen() {
       <Modal
         visible={showSuccess}
         onClose={resetReport}
-        title="Reporte generado"
+        title={tx("Reporte generado")}
       >
         <View className="items-center gap-4">
           <Text className="text-5xl">📊</Text>
           <Text className="text-base leading-6 text-center text-gray-900">
-            El reporte de{" "}
-            <Text className="font-bold">{selectedReport?.label}</Text> devolvió{" "}
+            {tx("El reporte de")}{" "}
+            <Text className="font-bold">{selectedReport?.label}</Text>{" "}{tx("devolvió")}{" "}
             <Text className="font-bold">{resultado?.total ?? 0}</Text>{" "}
-            {(resultado?.total ?? 0) === 1 ? "registro" : "registros"}.
+            {(resultado?.total ?? 0) === 1 ? tx("registro") : tx("registros")}.
           </Text>
           <Button
             fullWidth
             disabled={exportando || (resultado?.total ?? 0) === 0}
             onPress={exportarExcel}
           >
-            {exportando ? "Creando el archivo..." : "Descargar en Excel"}
+            {exportando ? tx("Creando el archivo...") : tx("Descargar en Excel")}
           </Button>
           <Text className="text-sm text-center text-gray-500">
             {allHistory
-              ? "Historial completo"
-              : `Período: ${formatDateInput(from)} a ${formatDateInput(to)}`}
+              ? tx("Historial completo")
+              : tx`Período: ${formatDateInput(from)} a ${formatDateInput(to)}`}
           </Text>
           <Button fullWidth onPress={resetReport}>
-            Aceptar
+            {tx("Aceptar")}
           </Button>
         </View>
       </Modal>

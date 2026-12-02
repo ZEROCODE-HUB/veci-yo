@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
@@ -58,14 +59,13 @@ export function PorteriasTab({
       />
       <View className="items-end">
         <Button size="sm" onPress={() => open()}>
-          + Nueva portería
+          {tx("+ Nueva portería")}
         </Button>
       </View>
       {/* Sin ninguna, la tarjeta salía en blanco (16/11/2026). */}
       {items.length === 0 ? (
         <Text className="px-1 text-sm text-gray-500">
-          Todavía no hay garitas. Elige arriba cómo son, o crea una con «+ Nueva
-          portería».
+          {tx("Todavía no hay garitas. Elige arriba cómo son, o crea una con «+ Nueva portería».")}
         </Text>
       ) : (
         <AdminSectionCard>
@@ -103,11 +103,11 @@ export function PorteriasTab({
       <Modal
         visible={!!deleting}
         onClose={() => setDeleting(null)}
-        title="Eliminar porteria"
+        title={tx("Eliminar porteria")}
       >
         <View className="gap-4">
           <Text className="text-base text-gray-900 text-center">
-            Eliminar la porteria {deleting?.nombre}?
+            {tx("Eliminar la porteria")}{" "}{deleting?.nombre}?
           </Text>
           <Button
             variant="danger"
@@ -122,7 +122,7 @@ export function PorteriasTab({
               });
             }}
           >
-            Eliminar
+            {tx("Eliminar")}
           </Button>
         </View>
       </Modal>

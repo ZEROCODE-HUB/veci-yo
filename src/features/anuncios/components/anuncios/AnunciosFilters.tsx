@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -47,7 +48,7 @@ export function AnunciosFilters({
       />
       <View className="items-center mt-2.5">
         <Pressable
-          accessibilityLabel={abierto ? "Ocultar los filtros" : "Ver los filtros"}
+          accessibilityLabel={abierto ? tx("Ocultar los filtros") : tx("Ver los filtros")}
           onPress={() => setAbierto((value) => !value)}
           className="items-center justify-center rounded-full"
           style={{
@@ -71,22 +72,22 @@ export function AnunciosFilters({
               fecha no se podia.
             */}
             <CampoFecha
-              label="Fecha desde"
+              label={tx("Fecha desde")}
               value={comoIso(filtros.fechaDesde)}
               onChange={(iso) => onChange("fechaDesde", parseFechaIso(iso))}
-              placeholder="Seleccionar fecha"
+              placeholder={tx("Seleccionar fecha")}
             />
             <CampoFecha
-              label="Fecha hasta"
+              label={tx("Fecha hasta")}
               value={comoIso(filtros.fechaHasta)}
               onChange={(iso) => onChange("fechaHasta", parseFechaIso(iso))}
-              placeholder="Seleccionar fecha"
+              placeholder={tx("Seleccionar fecha")}
             />
           </View>
           <View className="flex-row gap-2 items-center">
             <View className="flex-1">
               <Select
-                label="Categoria"
+                label={tx("Categoria")}
                 value={filtros.categoria || "Todas"}
                 options={[
                   "Todas",

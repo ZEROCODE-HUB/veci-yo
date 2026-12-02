@@ -1,3 +1,5 @@
+// Lo primero: el idioma, antes de que se cargue ningún texto.
+import './src/shared/idioma/arranque';
 import { registerRootComponent } from 'expo';
 
 import App from './App';

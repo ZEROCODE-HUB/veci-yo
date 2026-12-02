@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
 import { formatDateIso } from "@/shared/utils";
@@ -39,7 +40,7 @@ export function ReglaCumplimientoModal({
     <Modal
       visible={!!departamento}
       onClose={onClose}
-      title="Equipamiento del departamento"
+      title={tx("Equipamiento del departamento")}
     >
       <View className="gap-3">
         <Text className="text-base font-bold text-gray-900">
@@ -53,12 +54,12 @@ export function ReglaCumplimientoModal({
             className={`text-xs leading-5 ${verificada ? "text-green-800" : "text-amber-800"}`}
           >
             {verificada
-              ? `Comprobado por el edificio el ${fecha}${
+              ? tx`Comprobado por el edificio el ${fecha}${
                   departamento?.verificadaPor
-                    ? `, por ${departamento.verificadaPor}`
+                    ? tx`, por ${departamento.verificadaPor}`
                     : ""
                 }.`
-              : "Lo declara el anfitrión. Nadie del edificio ha subido a comprobarlo todavía."}
+              : tx("Lo declara el anfitrión. Nadie del edificio ha subido a comprobarlo todavía.")}
           </Text>
         </View>
 
@@ -81,10 +82,10 @@ export function ReglaCumplimientoModal({
                 }`}
               >
                 {!declarado
-                  ? "No lo tiene"
+                  ? tx("No lo tiene")
                   : verificada
-                    ? "Comprobado"
-                    : "Declarado"}
+                    ? tx("Comprobado")
+                    : tx("Declarado")}
               </Text>
             </View>
           );
@@ -101,8 +102,8 @@ export function ReglaCumplimientoModal({
               }
             >
               {verificada
-                ? "Retirar la comprobación"
-                : "Confirmar que lo comprobé"}
+                ? tx("Retirar la comprobación")
+                : tx("Confirmar que lo comprobé")}
             </Button>
             {/*
               Dicho antes de pulsar y no después: la constancia lleva el nombre
@@ -111,8 +112,8 @@ export function ReglaCumplimientoModal({
             */}
             <Text className="text-[11px] leading-4 text-gray-500">
               {verificada
-                ? "Quitarla deja la vivienda como declarada por el anfitrión."
-                : "Quedará tu nombre y la fecha. Si el anfitrión cambia cualquiera de las tres casillas, la comprobación se borra sola."}
+                ? tx("Quitarla deja la vivienda como declarada por el anfitrión.")
+                : tx("Quedará tu nombre y la fecha. Si el anfitrión cambia cualquiera de las tres casillas, la comprobación se borra sola.")}
             </Text>
           </View>
         ) : null}

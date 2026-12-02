@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores/auth-store";
 import { useUIStore } from "@/stores/ui-store";
@@ -19,15 +20,15 @@ import { iniciarSesionConGoogleNativo } from "../services/googleNativo";
 function mensajeDeLogin(error: unknown): string {
   const bruto = mensajeDeError(error, "");
   if (/invalid login credentials/i.test(bruto)) {
-    return "Correo o contraseña incorrectos";
+    return tx("Correo o contraseña incorrectos");
   }
   if (/email not confirmed/i.test(bruto)) {
-    return "Todavía no has confirmado tu correo. Revisa tu bandeja de entrada.";
+    return tx("Todavía no has confirmado tu correo. Revisa tu bandeja de entrada.");
   }
   if (/network|fetch/i.test(bruto)) {
-    return "No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.";
+    return tx("No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.");
   }
-  return "No pudimos iniciar sesión. Inténtalo de nuevo.";
+  return tx("No pudimos iniciar sesión. Inténtalo de nuevo.");
 }
 
 export function useLogin() {
@@ -64,7 +65,7 @@ export function useLogin() {
       await iniciarSesionConGoogleNativo();
     },
     onError: (error) =>
-      addToast(mensajeDeError(error, "No pudimos abrir el ingreso con Google"), "error"),
+      addToast(mensajeDeError(error, tx("No pudimos abrir el ingreso con Google")), "error"),
   });
 
   return {

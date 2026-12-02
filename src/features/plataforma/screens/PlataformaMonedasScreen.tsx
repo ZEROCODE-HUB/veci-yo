@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -21,13 +22,13 @@ export function PlataformaMonedasScreen() {
   const [editando, setEditando] = useState<MonedaDelPanel | null>(null);
   const [agregando, setAgregando] = useState(false);
 
-  if (cargando) return <Cargando texto="las monedas" />;
+  if (cargando) return <Cargando texto={tx("las monedas")} />;
 
   return (
     <DesplazableConTeclado className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-3">
       {error ? (
         <Card className="p-4">
-          <Text className="text-sm text-danger">{mensajeDeError(error, "No se pudieron cargar las monedas")}</Text>
+          <Text className="text-sm text-danger">{mensajeDeError(error, tx("No se pudieron cargar las monedas"))}</Text>
         </Card>
       ) : null}
 
@@ -43,11 +44,11 @@ export function PlataformaMonedasScreen() {
             <View className="flex-row items-center justify-between gap-3">
               <Text className="flex-1 text-sm font-semibold text-gray-900">{`${m.codigo} · ${m.nombre}`}</Text>
               <Text className={`text-xs ${m.activa ? "text-success" : "text-gray-400"}`}>
-                {m.activa ? "Se ofrece" : "Apagada"}
+                {m.activa ? tx("Se ofrece") : tx("Apagada")}
               </Text>
             </View>
             <Text className="mt-0.5 text-xs text-gray-500">
-              {`${m.decimales === 0 ? "Sin decimales" : `${m.decimales} decimales`}${m.enUso ? ` · ${m.enUso}` : ""}`}
+              {`${m.decimales === 0 ? tx("Sin decimales") : tx`${m.decimales} decimales`}${m.enUso ? ` · ${m.enUso}` : ""}`}
             </Text>
           </Pressable>
         ))}
@@ -55,7 +56,7 @@ export function PlataformaMonedasScreen() {
 
       {esDueno ? (
         <Button variant="secondary" fullWidth onPress={() => setAgregando(true)}>
-          Agregar una moneda
+          {tx("Agregar una moneda")}
         </Button>
       ) : null}
 
@@ -100,10 +101,10 @@ function EditarMoneda({
           ...(activa !== moneda.activa ? { activa } : {}),
         },
       });
-      addToast("Moneda guardada", "success");
+      addToast(tx("Moneda guardada"), "success");
       cerrar();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo guardar la moneda"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo guardar la moneda")), "error");
       setConfirmando(false);
     }
   };
@@ -121,23 +122,23 @@ function EditarMoneda({
         ) : (
           <>
             <Input
-              label="Nombre *"
+              label={tx("Nombre *")}
               value={nombre}
               onChangeText={setNombre}
               editable={esDueno}
-              error={nombre.trim() === "" ? "Escribe el nombre" : undefined}
+              error={nombre.trim() === "" ? tx("Escribe el nombre") : undefined}
             />
             <View className="flex-row items-center justify-between gap-3">
-              <Text className="flex-1 text-sm text-gray-700">Se ofrece al configurar un edificio</Text>
+              <Text className="flex-1 text-sm text-gray-700">{tx("Se ofrece al configurar un edificio")}</Text>
               <Toggle
                 value={activa}
                 onChange={setActiva}
                 disabled={!esDueno || (moneda.activa && Boolean(moneda.enUso))}
-                accessibilityLabel="Se ofrece"
+                accessibilityLabel={tx("Se ofrece")}
               />
             </View>
             {moneda.activa && moneda.enUso ? (
-              <Text className="text-xs text-gray-500">{`No se puede apagar: ${moneda.enUso}.`}</Text>
+              <Text className="text-xs text-gray-500">{tx`No se puede apagar: ${moneda.enUso}.`}</Text>
             ) : null}
             {esDueno ? (
               <Button
@@ -145,7 +146,7 @@ function EditarMoneda({
                 onPress={() => setConfirmando(true)}
                 disabled={cambios.length === 0 || nombre.trim() === ""}
               >
-                Guardar
+                {tx("Guardar")}
               </Button>
             ) : null}
           </>
@@ -167,9 +168,9 @@ function AgregarMoneda({ visible, onClose }: { visible: boolean; onClose: () => 
 
   if (!visible) return null;
   const codigoLimpio = codigo.trim().toUpperCase();
-  const errorCodigo = /^[A-Z]{3}$/.test(codigoLimpio) ? undefined : "El código son tres letras, por ejemplo BOB";
-  const errorNombre = nombre.trim() === "" ? "Escribe el nombre" : undefined;
-  const errorDecimales = /^[0-4]$/.test(decimales.trim()) ? undefined : "Los decimales van de 0 a 4";
+  const errorCodigo = /^[A-Z]{3}$/.test(codigoLimpio) ? undefined : tx("El código son tres letras, por ejemplo BOB");
+  const errorNombre = nombre.trim() === "" ? tx("Escribe el nombre") : undefined;
+  const errorDecimales = /^[0-4]$/.test(decimales.trim()) ? undefined : tx("Los decimales van de 0 a 4");
   const problema = errorCodigo || errorNombre || errorDecimales;
 
   const cerrar = () => {
@@ -187,13 +188,13 @@ function AgregarMoneda({ visible, onClose }: { visible: boolean; onClose: () => 
       addToast(`${codigoLimpio} agregada`, "success");
       cerrar();
     } catch (e) {
-      addToast(mensajeDeError(e, "No se pudo agregar la moneda"), "error");
+      addToast(mensajeDeError(e, tx("No se pudo agregar la moneda")), "error");
       setConfirmando(false);
     }
   };
 
   return (
-    <Modal visible onClose={cerrar} title="Agregar una moneda">
+    <Modal visible onClose={cerrar} title={tx("Agregar una moneda")}>
       <View className="gap-3 p-4">
         {confirmando ? (
           <ConfirmarCambio
@@ -205,23 +206,23 @@ function AgregarMoneda({ visible, onClose }: { visible: boolean; onClose: () => 
         ) : (
           <>
             <Input
-              label="Código ISO *"
-              explicacion="El código internacional de la moneda, de tres letras: COP, USD, BOB."
+              label={tx("Código ISO *")}
+              explicacion={tx("El código internacional de la moneda, de tres letras: COP, USD, BOB.")}
               value={codigo}
               onChangeText={setCodigo}
               placeholder="BOB"
               error={intento || codigo.trim().length >= 3 ? errorCodigo : undefined}
             />
             <Input
-              label="Nombre *"
+              label={tx("Nombre *")}
               value={nombre}
               onChangeText={setNombre}
-              placeholder="Boliviano"
+              placeholder={tx("Boliviano")}
               error={intento ? errorNombre : undefined}
             />
             <Input
-              label="Decimales *"
-              explicacion="Cuántas cifras van después de la coma en los importes de esta moneda, de 0 a 4. El dólar, por ejemplo, usa 2."
+              label={tx("Decimales *")}
+              explicacion={tx("Cuántas cifras van después de la coma en los importes de esta moneda, de 0 a 4. El dólar, por ejemplo, usa 2.")}
               value={decimales}
               onChangeText={setDecimales}
               soloCifras
@@ -237,7 +238,7 @@ function AgregarMoneda({ visible, onClose }: { visible: boolean; onClose: () => 
                 setConfirmando(true);
               }}
             >
-              Agregar
+              {tx("Agregar")}
             </Button>
           </>
         )}

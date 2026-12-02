@@ -12,6 +12,7 @@
  * que se prueba con pruebas normales; escribir y compartir el archivo sigue en
  * `reporteArchivo`.
  */
+import { tx } from "@/shared/idioma";
 import * as XLSX from "xlsx-js-style";
 import { formatDateTime } from "@/shared/utils";
 import { hojaDeReporte, valorDeCelda } from "./reporteAExcel";
@@ -28,9 +29,9 @@ export interface CabeceraDeReporte {
 }
 
 const TITULO: Record<string, string> = {
-  visitantes: "Reporte de visitantes",
-  correspondencia: "Reporte de correspondencia",
-  "areas-comunes": "Reporte de zonas comunes",
+  visitantes: tx("Reporte de visitantes"),
+  correspondencia: tx("Reporte de correspondencia"),
+  "areas-comunes": tx("Reporte de zonas comunes"),
 };
 
 // Los de la marca, los mismos que el GSheet del proyecto.
@@ -61,9 +62,9 @@ export function tituloDeReporte(reporteId: string): string {
 export function lineaDeContexto(c: CabeceraDeReporte): string {
   const periodo =
     c.desde && c.hasta
-      ? `Del ${valorDeCelda(c.desde)} al ${valorDeCelda(c.hasta)}`
-      : "Todo el historial";
-  const partes = [periodo, c.condominio, `Generado el ${formatDateTime(c.generadoEn)}`];
+      ? tx`Del ${valorDeCelda(c.desde)} al ${valorDeCelda(c.hasta)}`
+      : tx("Todo el historial");
+  const partes = [periodo, c.condominio, tx`Generado el ${formatDateTime(c.generadoEn)}`];
   return partes.filter(Boolean).join(" · ");
 }
 

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Controller, type Control } from "react-hook-form";
 import { View } from "react-native";
@@ -19,10 +20,10 @@ export function EmpresaContactoSection({ control, name, title }: Props) {
         name={`${name}.nombre`}
         render={({ field, fieldState }) => (
           <Input
-            label="Nombre de la empresa (opcional)"
+            label={tx("Nombre de la empresa (opcional)")}
             value={field.value}
             onChangeText={field.onChange}
-            placeholder="Ej: Seguridad Total S.A."
+            placeholder={tx("Ej: Seguridad Total S.A.")}
           error={fieldState.error?.message}
           />
         )}
@@ -34,7 +35,7 @@ export function EmpresaContactoSection({ control, name, title }: Props) {
             name={`${name}.telefono`}
             render={({ field, fieldState }) => (
               <Input
-                label="Teléfono (opcional)"
+                label={tx("Teléfono (opcional)")}
                 value={field.value}
                 onChangeText={field.onChange}
                 placeholder="+593 999999999"
@@ -49,10 +50,10 @@ export function EmpresaContactoSection({ control, name, title }: Props) {
             name={`${name}.correo`}
             render={({ field, fieldState }) => (
               <Input
-                label="Correo (opcional)"
+                label={tx("Correo (opcional)")}
                 value={field.value}
                 onChangeText={field.onChange}
-                placeholder="correo@empresa.com"
+                placeholder={tx("correo@empresa.com")}
                 type="email"
               error={fieldState.error?.message}
               />

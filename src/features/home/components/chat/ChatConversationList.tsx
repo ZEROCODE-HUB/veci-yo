@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
@@ -111,7 +112,7 @@ export function ChatConversationList({
                         className="text-2xs font-medium"
                         style={{ color: theme.colors.secondaryDark }}
                       >
-                        Grupo
+                        {tx("Grupo")}
                       </Text>
                     </View>
                   )}
@@ -141,7 +142,7 @@ export function ChatConversationList({
                   }}
                   numberOfLines={1}
                 >
-                  {conv.ultimoMensaje || "Sin mensajes todavía"}
+                  {conv.ultimoMensaje || tx("Sin mensajes todavía")}
                 </Text>
                 {conv.noLeidos > 0 && !conv.silenciado && (
                   <View
@@ -165,8 +166,8 @@ export function ChatConversationList({
                     accessibilityRole="switch"
                     accessibilityLabel={
                       conv.silenciado
-                        ? `Volver a oír ${conv.nombre}`
-                        : `Silenciar ${conv.nombre}`
+                        ? tx`Volver a oír ${conv.nombre}`
+                        : tx`Silenciar ${conv.nombre}`
                     }
                     /*
                       Los dos: react-native-web no traduce `accessibilityState`
@@ -184,7 +185,7 @@ export function ChatConversationList({
                     hitSlop={8}
                   >
                     {silenciando ? (
-                      <Cargando variante="control" texto="el silencio del chat" />
+                      <Cargando variante="control" texto={tx("el silencio del chat")} />
                     ) : (
                       <Ionicons
                         name={

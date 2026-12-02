@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
@@ -27,7 +28,7 @@ export function BarraDeMensaje({ seleccion }: { seleccion: SeleccionDeViviendas 
         disabled={seleccion.elegidas.length === 0}
         onPress={() => setEscribiendo(true)}
       >
-        <Text>{`Enviar mensaje (${seleccion.elegidas.length})`}</Text>
+        <Text>{tx`Enviar mensaje (${seleccion.elegidas.length})`}</Text>
       </Button>
       <MensajeAViviendasModal
         unidades={escribiendo ? seleccion.elegidas : []}

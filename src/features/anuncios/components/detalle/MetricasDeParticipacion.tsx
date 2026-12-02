@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import { medirParticipacion, type ResultadoDeEncuesta } from "../../helpers/resultadoDeEncuesta";
@@ -31,23 +32,23 @@ export function MetricasDeParticipacion({
         elevation: 3,
       }}
     >
-      <Text className="text-lg font-bold text-gray-900">Participación</Text>
+      <Text className="text-lg font-bold text-gray-900">{tx("Participación")}</Text>
       <View className="flex-row gap-2">
-        <Dato valor={`${p.porcentaje} %`} texto="participación" />
+        <Dato valor={`${p.porcentaje} %`} texto={tx("participación")} />
         <Dato valor={`${p.votaron} de ${p.de}`} texto={`${quienes} votaron`} />
-        <Dato valor={String(p.faltan)} texto="faltan por votar" />
+        <Dato valor={String(p.faltan)} texto={tx("faltan por votar")} />
       </View>
 
       {torres.length > 1 ? (
         <View className="gap-2">
-          <Text className="text-sm font-semibold text-gray-700">Por torre</Text>
+          <Text className="text-sm font-semibold text-gray-700">{tx("Por torre")}</Text>
           {torres.map((t) => {
             const pct = t.electores > 0 ? Math.round((t.votaron / t.electores) * 100) : 0;
             return (
               <View key={t.torreId} className="gap-1">
                 <View className="flex-row justify-between">
                   <Text className="text-sm text-gray-700">{t.torre}</Text>
-                  <Text className="text-sm text-gray-500">{`${t.votaron} de ${t.electores} · ${pct} %`}</Text>
+                  <Text className="text-sm text-gray-500">{tx`${t.votaron} de ${t.electores} · ${pct} %`}</Text>
                 </View>
                 <View className="h-2 w-full rounded-full" style={{ backgroundColor: theme.colors.borderLight }}>
                   <View

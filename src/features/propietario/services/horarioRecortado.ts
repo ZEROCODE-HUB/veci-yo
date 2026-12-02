@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Si el horario de entrada que pone el anfitrión queda recortado por el del
  * edificio, la frase que se le dice (hueco 51, 27/10/2026). Nulo si no.
@@ -29,6 +30,6 @@ export function horarioRecortado(
   if (d === ad && h === ah) return null;
 
   const franja = (desde: string, hasta: string) =>
-    desde && hasta ? `de ${desde} a ${hasta}` : desde ? `desde las ${desde}` : `hasta las ${hasta}`;
-  return `El edificio solo deja entrar ${franja(ed, eh)}, así que tus huéspedes podrán llegar ${franja(d, h)}.`;
+    desde && hasta ? tx`de ${desde} a ${hasta}` : desde ? tx`desde las ${desde}` : tx`hasta las ${hasta}`;
+  return tx`El edificio solo deja entrar ${franja(ed, eh)}, así que tus huéspedes podrán llegar ${franja(d, h)}.`;
 }

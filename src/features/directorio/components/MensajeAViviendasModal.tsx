@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -54,20 +55,20 @@ export function MensajeAViviendasModal({
   const fallidos = (resultado ?? []).filter((r) => !r.enviado);
   const nombreDe = (r: ResultadoDelMensaje) => {
     const unidad = unidades.find((u) => u.uuid === r.unidadId);
-    return unidad ? `Torre ${unidad.torreNumero} · Depto ${unidad.codigo}` : `Depto ${r.codigo ?? "?"}`;
+    return unidad ? tx`Torre ${unidad.torreNumero} · Depto ${unidad.codigo}` : `Depto ${r.codigo ?? "?"}`;
   };
   const cuantas = unidades.length === 1 ? "1 departamento" : `${unidades.length} departamentos`;
 
   return (
-    <Modal visible={unidades.length > 0} onClose={cerrar} title="Enviar mensaje">
+    <Modal visible={unidades.length > 0} onClose={cerrar} title={tx("Enviar mensaje")}>
       {resultado ? (
         <View className="gap-3">
           <Text className="text-base font-semibold text-gray-900">
-            {`Enviado a ${enviados.length} ${enviados.length === 1 ? "departamento" : "departamentos"}`}
+            {tx`Enviado a ${enviados.length} ${enviados.length === 1 ? "departamento" : "departamentos"}`}
           </Text>
           {fallidos.length ? (
             <View className="gap-1">
-              <Text className="text-sm font-semibold text-gray-900">No se pudo enviar a:</Text>
+              <Text className="text-sm font-semibold text-gray-900">{tx("No se pudo enviar a:")}</Text>
               {fallidos.map((r) => (
                 <Text key={r.unidadId} className="text-sm text-gray-700">
                   {`${nombreDe(r)}: ${r.motivo ?? "sin motivo"}`}
@@ -76,25 +77,25 @@ export function MensajeAViviendasModal({
             </View>
           ) : null}
           <Button fullWidth onPress={cerrar}>
-            <Text>Listo</Text>
+            <Text>{tx("Listo")}</Text>
           </Button>
         </View>
       ) : (
         <View className="gap-3">
           <Text className="text-sm text-gray-500">
-            {`Le llega a ${cuantas} por su chat con la administración, con un aviso en el celular.`}
+            {tx`Le llega a ${cuantas} por su chat con la administración, con un aviso en el celular.`}
           </Text>
           <Input
-            label="Mensaje *"
+            label={tx("Mensaje *")}
             value={texto}
             onChangeText={setTexto}
-            placeholder="Escribe el mensaje"
+            placeholder={tx("Escribe el mensaje")}
             multiline
             rows={4}
-            error={intento && !texto.trim() ? "Escribe el mensaje" : undefined}
+            error={intento && !texto.trim() ? tx("Escribe el mensaje") : undefined}
           />
           {enviar.isError ? (
-            <Text className="text-sm text-gray-900">{mensajeDeError(enviar.error, "No se pudo enviar el mensaje")}</Text>
+            <Text className="text-sm text-gray-900">{mensajeDeError(enviar.error, tx("No se pudo enviar el mensaje"))}</Text>
           ) : null}
           <Button
             fullWidth
@@ -107,10 +108,10 @@ export function MensajeAViviendasModal({
               enviar.mutate();
             }}
           >
-            <Text>{`Enviar a ${cuantas}`}</Text>
+            <Text>{tx`Enviar a ${cuantas}`}</Text>
           </Button>
           <Button variant="ghost" fullWidth onPress={cerrar}>
-            <Text>Cancelar</Text>
+            <Text>{tx("Cancelar")}</Text>
           </Button>
         </View>
       )}

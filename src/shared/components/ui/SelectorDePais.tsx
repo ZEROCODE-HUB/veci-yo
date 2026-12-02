@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -75,7 +76,7 @@ export function SelectorDePais({
           value={busqueda}
           onChange={setBusqueda}
           placeholder={
-            conPrefijo ? "Busca por país o por prefijo" : "Busca el país"
+            conPrefijo ? tx("Busca por país o por prefijo") : tx("Busca el país")
           }
         />
 
@@ -105,7 +106,7 @@ export function SelectorDePais({
                 accessibilityState={{ checked: esElegido }}
                 accessibilityLabel={
                   conPrefijo
-                    ? `${pais.nombre}, prefijo ${pais.prefijo}`
+                    ? tx`${pais.nombre}, prefijo ${pais.prefijo}`
                     : pais.nombre
                 }
                 className={`flex-row items-center gap-2 rounded-xl px-4 py-3 ${
@@ -136,14 +137,14 @@ export function SelectorDePais({
               className="py-6 text-center text-sm"
               style={{ color: theme.colors.textMuted }}
             >
-              Ningún país con ese nombre.
+              {tx("Ningún país con ese nombre.")}
             </Text>
           }
         />
 
         {pegado ? null : (
           <Text className="text-xs" style={{ color: theme.colors.textMuted }}>
-            {codigos ? codigos.length : PAISES.length} países.
+            {tx`${codigos ? codigos.length : PAISES.length} países.`}
           </Text>
         )}
       </View>

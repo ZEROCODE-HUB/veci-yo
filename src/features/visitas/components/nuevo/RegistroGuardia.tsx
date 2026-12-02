@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Image, View, Text, Pressable } from "react-native";
@@ -57,9 +58,7 @@ export function RegistroGuardia({
           }}
         >
           <Text className="text-xs font-semibold text-gray-500">
-            Estacionamientos disponibles:{" "}
-            {cupos.filter((cupo) => !cupo.ocupado).length}{" "}
-            libres
+            {tx`Estacionamientos disponibles: ${cupos.filter((cupo) => !cupo.ocupado).length} libres`}
           </Text>
           <View className="flex-row flex-wrap gap-1.5 max-h-[160px]">
             {cupos.map((cupo) => {
@@ -106,7 +105,7 @@ export function RegistroGuardia({
                     }}
                   >
                     {cupo.codigo}
-                    {ocupado ? " • ocupado" : seleccionado ? " ✓" : ""}
+                    {ocupado ? ` ${tx("• ocupado")}` : seleccionado ? " ✓" : ""}
                   </Text>
                 </Pressable>
               );
@@ -114,11 +113,11 @@ export function RegistroGuardia({
           </View>
           <Text className="text-xs text-gray-400">
             {estacionamientosSel.length
-              ? `Seleccionados: ${cupos
+              ? tx`Seleccionados: ${cupos
                   .filter((cupo) => estacionamientosSel.includes(cupo.uuid))
                   .map((cupo) => cupo.codigo)
                   .join(", ")}`
-              : "Seleccionados: ninguno"}
+              : tx("Seleccionados: ninguno")}
           </Text>
         </View>
       )}
@@ -132,20 +131,20 @@ export function RegistroGuardia({
             boxShadow: theme.shadows.card,
           }}
         >
-          <Text className="text-base font-semibold text-gray-900">Anuncio</Text>
+          <Text className="text-base font-semibold text-gray-900">{tx("Anuncio")}</Text>
           <Input
-            label="¿Quién aprobó el ingreso? *"
+            label={tx("¿Quién aprobó el ingreso? *")}
             soloLetras
             value={aprobadoPor}
             onChangeText={setAprobadoPor}
-            placeholder="Nombre de quien aprobó"
+            placeholder={tx("Nombre de quien aprobó")}
             error={errorAprobadoPor}
           />
           <Input
-            label="Anotaciones adicionales (opcional)"
+            label={tx("Anotaciones adicionales (opcional)")}
             value={anotacionesGuardia}
             onChangeText={setAnotacionesGuardia}
-            placeholder="Ej.: ingresó con una maleta, acompañado de..."
+            placeholder={tx("Ej.: ingresó con una maleta, acompañado de...")}
             multiline
             rows={3}
           />
@@ -162,10 +161,10 @@ export function RegistroGuardia({
           }}
         >
           <Text className="text-sm font-semibold text-gray-900">
-            Foto (opcional)
+            {tx("Foto (opcional)")}
           </Text>
           <Text className="text-xs text-gray-500">
-            Toma una foto del visitante o del vehículo al momento del ingreso.
+            {tx("Toma una foto del visitante o del vehículo al momento del ingreso.")}
           </Text>
           <View className="flex-row gap-2">
             {fotosIngreso.map((uri) => (
@@ -181,7 +180,7 @@ export function RegistroGuardia({
               visita (`useVisitasNuevo`).
             */}
             <Pressable
-              accessibilityLabel="Agregar una foto de ingreso"
+              accessibilityLabel={tx("Agregar una foto de ingreso")}
               onPress={async () => {
                 const permiso = await ImagePicker.requestCameraPermissionsAsync();
                 const resultado = permiso.granted

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { EstanciaDelCodigo } from "../services/porteria.repo";
 
 /** «2026-10-29» a «29/10/2026», sin pasar por el reloj del teléfono. */
@@ -16,16 +17,16 @@ function fecha(iso: string | null): string {
  */
 export function porQueNoSeAbre(e: EstanciaDelCodigo): string | null {
   if (e.laVe) return null;
-  const donde = e.unidad ? `de la ${e.unidad}` : "de este edificio";
+  const donde = e.unidad ? tx`de la ${e.unidad}` : tx("de este edificio");
   const cuando =
     e.fechaDesde && e.fechaHasta && e.fechaHasta !== e.fechaDesde
-      ? `del ${fecha(e.fechaDesde)} al ${fecha(e.fechaHasta)}`
+      ? tx`del ${fecha(e.fechaDesde)} al ${fecha(e.fechaHasta)}`
       : e.fechaDesde
         ? `del ${fecha(e.fechaDesde)}`
         : "";
-  if (e.estado === "cancelada") return `Esa reserva ${donde} está cancelada.`;
-  if (e.estado === "finalizada") return `Esa reserva ${donde} ya terminó.`;
-  return `Esa reserva es ${donde}${cuando ? `, ${cuando}` : ""}. La portería la ve desde el día antes de la llegada hasta la salida.`;
+  if (e.estado === "cancelada") return tx`Esa reserva ${donde} está cancelada.`;
+  if (e.estado === "finalizada") return tx`Esa reserva ${donde} ya terminó.`;
+  return tx`Esa reserva es ${donde}${cuando ? `, ${cuando}` : ""}. La portería la ve desde el día antes de la llegada hasta la salida.`;
 }
 
 /** Si lo escrito parece un código de estancia y no un nombre o un depto. */

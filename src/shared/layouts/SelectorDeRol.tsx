@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
@@ -76,7 +77,7 @@ export function cambiarDeRol(rol: RolActivo, justoAntes?: () => void, despues?: 
   const { rolActivo, setRolActivo } = useAuthStore.getState();
   if (!rol || rol === rolActivo) return;
   const deQue = `${rolActivo ?? "ninguno"} → ${rol}`;
-  void anotarEnLaBase("rastro", "cambio de rol: pedido", deQue);
+  void anotarEnLaBase("rastro", tx("cambio de rol: pedido"), deQue);
   setTimeout(() => {
     irAlInicio();
     setTimeout(() => {
@@ -84,7 +85,7 @@ export function cambiarDeRol(rol: RolActivo, justoAntes?: () => void, despues?: 
       // queda con ella en vez de con la primera que tenga (`setRolActivo`).
       justoAntes?.();
       setRolActivo(rol);
-      void anotarEnLaBase("rastro", "cambio de rol: hecho", deQue);
+      void anotarEnLaBase("rastro", tx("cambio de rol: hecho"), deQue);
       // Lo que se iba a abrir con el rol nuevo (un aviso, 10/11/2026), cuando
       // la navegación del rol nuevo ya está montada.
       if (despues) setTimeout(despues, ESPERA_AL_CERRAR_MS);
@@ -107,7 +108,7 @@ function ModalDeRoles({ visible, onClose }: { visible: boolean; onClose: () => v
   };
 
   return (
-    <Modal visible={visible} onClose={onClose} title="Cambiar de rol">
+    <Modal visible={visible} onClose={onClose} title={tx("Cambiar de rol")}>
       <View className="gap-2">
         {roles.map((rol) => {
           if (!rol) return null;
@@ -130,7 +131,7 @@ function ModalDeRoles({ visible, onClose }: { visible: boolean; onClose: () => v
               <Ionicons name={info.icono} size={22} color={theme.colors.iconAmberDark} />
               <View className="flex-1">
                 <Text className="text-sm font-semibold text-gray-900">
-                  {activo ? `${info.titulo} (ahora)` : info.titulo}
+                  {activo ? tx`${info.titulo} (ahora)` : info.titulo}
                 </Text>
                 <Text className="text-xs text-gray-500">
                   {lugares.length ? lugares.join(" · ") : info.descripcion}

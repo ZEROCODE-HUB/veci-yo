@@ -6,6 +6,7 @@
  * Node y un repositorio que la importa deja de arrancar («Flow is not
  * supported»). Lo comprueba `npm run repos`.
  */
+import { tx } from "@/shared/idioma";
 import { Platform } from "react-native";
 import { File } from "expo-file-system";
 
@@ -19,7 +20,7 @@ export async function fotoEnBase64(uri: string): Promise<string> {
 
   return new Promise((resolver, rechazar) => {
     const lector = new FileReader();
-    lector.onerror = () => rechazar(new Error("No se pudo leer la foto"));
+    lector.onerror = () => rechazar(new Error(tx("No se pudo leer la foto")));
     lector.onload = () => {
       const texto = typeof lector.result === "string" ? lector.result : "";
       resolver(texto.slice(texto.indexOf(",") + 1));

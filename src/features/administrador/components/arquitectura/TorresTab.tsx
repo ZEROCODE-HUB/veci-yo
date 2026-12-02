@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -82,7 +83,7 @@ export function TorresTab({
             setFormOpen(true);
           }}
         >
-          + Nueva torre
+          {tx("+ Nueva torre")}
         </Button>
       </View>
       {towers.map((tower) => (
@@ -95,26 +96,26 @@ export function TorresTab({
           <View className="flex-row gap-3">
             <View className="flex-1 gap-1">
               <TowerValue
-                label="Nombre"
+                label={tx("Nombre")}
                 value={tower.nombre || `Torre N${tower.numero}`}
                 strong
               />
               {/* Los dos datos declarados vuelven a la tarjeta (29/10/2026). */}
-              <TowerValue label="Dptos." value={tower.depto} />
-              <TowerValue label="Penthouse" value={tower.penthouse} />
+              <TowerValue label={tx("Dptos.")} value={tower.depto} />
+              <TowerValue label={tx("Penthouse")} value={tower.penthouse} />
               <TowerValue
-                label="Viviendas"
+                label={tx("Viviendas")}
                 value={String(
                   unidades.filter((u) => u.torreNumero === tower.numero)
                     .length,
                 )}
               />
-              <TowerValue label="Pisos" value={tower.pisos} />
-              <TowerValue label="Sótanos" value={tower.sotanos} />
+              <TowerValue label={tx("Pisos")} value={tower.pisos} />
+              <TowerValue label={tx("Sótanos")} value={tower.sotanos} />
             </View>
             <View className="flex-1 gap-1">
               <TowerValue
-                label="Cocheras V. creadas"
+                label={tx("Cocheras V. creadas")}
                 value={String(
                   estacionamientos.filter(
                     (e) =>
@@ -123,7 +124,7 @@ export function TorresTab({
                 )}
               />
               <TowerValue
-                label="Coch. priv. creadas"
+                label={tx("Coch. priv. creadas")}
                 value={String(
                   estacionamientos.filter(
                     (e) =>
@@ -131,10 +132,10 @@ export function TorresTab({
                   ).length,
                 )}
               />
-              <TowerValue label="Almacén" value={tower.almacenPrivados} />
-              <TowerValue label="Ent. veh." value={tower.entradasVehiculares} />
-              <TowerValue label="Ent. peat." value={tower.entradasPeatonales} />
-              <TowerValue label="Estac. visita" value={tower.ubicacionParkingVisitas} />
+              <TowerValue label={tx("Almacén")} value={tower.almacenPrivados} />
+              <TowerValue label={tx("Ent. veh.")} value={tower.entradasVehiculares} />
+              <TowerValue label={tx("Ent. peat.")} value={tower.entradasPeatonales} />
+              <TowerValue label={tx("Estac. visita")} value={tower.ubicacionParkingVisitas} />
             </View>
             {/*
               Solo lleva un icono: sin nombre, un lector de pantalla anuncia
@@ -148,7 +149,7 @@ export function TorresTab({
                 setMenu(tower);
               }}
               accessibilityRole="button"
-              accessibilityLabel={`Opciones de ${tower.nombre}`}
+              accessibilityLabel={tx`Opciones de ${tower.nombre}`}
               className="p-2"
             >
               <Ionicons name="ellipsis-vertical" size={20} color={theme.colors.textSecondary} />
@@ -159,7 +160,7 @@ export function TorresTab({
       {/* Pegado al «⋮», como un menú (25/11/2026). */}
       <BottomSheet visible={!!menu} onClose={() => setMenu(null)}>
         <BottomSheetOption
-          label="Editar"
+          label={tx("Editar")}
           onPress={() => {
             setEditing(menu);
             setMenu(null);
@@ -167,7 +168,7 @@ export function TorresTab({
           }}
         />
         <BottomSheetOption
-          label="Eliminar"
+          label={tx("Eliminar")}
           variant="danger"
           onPress={() => {
             setDeleting(menu);
@@ -190,7 +191,7 @@ export function TorresTab({
       <Modal
         visible={!!deleting}
         onClose={() => setDeleting(null)}
-        title="Eliminar torre"
+        title={tx("Eliminar torre")}
       >
         <View className="gap-4">
           {/*
@@ -202,13 +203,11 @@ export function TorresTab({
             Comprobado en `administracion-borrar-torre.test.ts`.
           */}
           <Text className="text-base text-gray-900 text-center">
-            ¿Seguro que deseas eliminar {deleting?.nombre ?? "esta torre"}?
+            {tx`¿Seguro que deseas eliminar ${deleting?.nombre ?? tx("esta torre")}?`}
           </Text>
           {viviendasDeLaTorre > 0 && (
             <Text className="text-sm text-center text-red-700">
-              Tiene {viviendasDeLaTorre}{" "}
-              {viviendasDeLaTorre === 1 ? "vivienda" : "viviendas"}. Al
-              eliminarla dejan de aparecer en Arquitectura, pero no se borran.
+              {tx`Tiene ${viviendasDeLaTorre} ${viviendasDeLaTorre === 1 ? tx("vivienda") : tx("viviendas")}. Al eliminarla dejan de aparecer en Arquitectura, pero no se borran.`}
             </Text>
           )}
           <Button
@@ -217,7 +216,7 @@ export function TorresTab({
             loading={borrando}
             onPress={() => void borrar()}
           >
-            Eliminar
+            {tx("Eliminar")}
           </Button>
         </View>
       </Modal>

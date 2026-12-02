@@ -1,24 +1,12 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { ahora, DIAS_INICIALES } from "@/shared/utils";
+import { ahora, DIAS_INICIALES, MESES_ABREVIADOS } from "@/shared/utils";
 
 const DAYS = DIAS_INICIALES;
-const MONTHS = [
-  "Ene",
-  "Feb",
-  "Mar",
-  "Abr",
-  "May",
-  "Jun",
-  "Jul",
-  "Ago",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dic",
-];
+const MONTHS = MESES_ABREVIADOS;
 
 interface CalendarProps {
   /**
@@ -310,7 +298,7 @@ export function Calendar({
         <Pressable
           onPress={() => setViewDate(new Date(year, month - 1, 1))}
           accessibilityRole="button"
-          accessibilityLabel="Mes anterior"
+          accessibilityLabel={tx("Mes anterior")}
           className="p-1"
         >
           <Ionicons
@@ -328,7 +316,7 @@ export function Calendar({
         <Pressable
           onPress={() => setViewDate(new Date(year, month + 1, 1))}
           accessibilityRole="button"
-          accessibilityLabel="Mes siguiente"
+          accessibilityLabel={tx("Mes siguiente")}
           className="p-1"
         >
           <Ionicons
@@ -380,16 +368,16 @@ export function Calendar({
               accessibilityLabel={
                 d
                   ? salidaEnReservado
-                    ? `Dia ${d}, entra otra estancia: puedes salir ese día`
+                    ? tx`Dia ${d}, entra otra estancia: puedes salir ese día`
                     : ocupado
-                    ? `Dia ${d}, ya reservado`
+                    ? tx`Dia ${d}, ya reservado`
                     : fueraDeNoches
-                    ? `Dia ${d}, fuera de las noches que acepta la estancia`
+                    ? tx`Dia ${d}, fuera de las noches que acepta la estancia`
                     : rango && esEntrada
-                      ? `Dia ${d}, entrada`
+                      ? tx`Dia ${d}, entrada`
                       : rango && esSalida
-                        ? `Dia ${d}, salida`
-                        : `Dia ${d}`
+                        ? tx`Dia ${d}, salida`
+                        : tx`Dia ${d}`
                   : undefined
               }
               accessibilityState={{ selected: sel, disabled: !d || vedado }}

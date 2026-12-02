@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import {
   Button,
@@ -80,7 +81,7 @@ export function CorrespondenciaActionOverlays(
               <BottomSheetOption
                 key={opcion.accion}
                 label={
-                  accionEnCurso === opcion.accion ? "Guardando…" : opcion.etiqueta
+                  accionEnCurso === opcion.accion ? tx("Guardando…") : opcion.etiqueta
                 }
                 variant={opcion.peligrosa ? "danger" : undefined}
                 disabled={accionEnCurso !== null}
@@ -96,11 +97,11 @@ export function CorrespondenciaActionOverlays(
       <Modal
         visible={!!deleteItem && !detailItem}
         onClose={onCloseDelete}
-        title="Eliminar Correspondencia"
+        title={tx("Eliminar Correspondencia")}
       >
         <View className="gap-4">
           <Text className="text-lg text-gray-900 text-center">
-            ¿Seguro que quieres eliminarlo?
+            {tx("¿Seguro que quieres eliminarlo?")}
           </Text>
           {deleteItem && (
             <View
@@ -115,7 +116,7 @@ export function CorrespondenciaActionOverlays(
               ) : null}
               {deleteItem.ci ? (
                 <Text className="text-sm text-gray-500">
-                  CI: {deleteItem.ci}
+                  {tx`CI: ${deleteItem.ci}`}
                 </Text>
               ) : null}
               <View className="flex-row justify-between mt-1.5">
@@ -132,7 +133,7 @@ export function CorrespondenciaActionOverlays(
             loading={eliminando}
             onPress={onConfirmDelete}
           >
-            Eliminar
+            {tx("Eliminar")}
           </Button>
         </View>
       </Modal>
@@ -146,8 +147,8 @@ export function CorrespondenciaActionOverlays(
         */
         title={
           entregaItem?.entregaEnPuerta
-            ? "Entrega en Puerta"
-            : "Entrega en Portería"
+            ? tx("Entrega en Puerta")
+            : tx("Entrega en Portería")
         }
       >
         <FormularioDeEntrega
@@ -160,7 +161,7 @@ export function CorrespondenciaActionOverlays(
       <Modal
         visible={!!detailItem}
         onClose={onCloseDetail}
-        title="Detalle de Correspondencia"
+        title={tx("Detalle de Correspondencia")}
       >
         {detailItem && <CorrespondenciaDetalleModal item={detailItem} />}
         {/*
@@ -172,7 +173,7 @@ export function CorrespondenciaActionOverlays(
         {detailItem && puedeModificarEstado && entregaItem ? (
           <View className="gap-3 mt-4">
             <Text className="text-base font-bold text-gray-900">
-              {entregaItem.entregaEnPuerta ? "Entrega en puerta" : "Entrega en portería"}
+              {entregaItem.entregaEnPuerta ? tx("Entrega en puerta") : tx("Entrega en portería")}
             </Text>
             <FormularioDeEntrega
               nombre={entregaNombre}
@@ -186,13 +187,13 @@ export function CorrespondenciaActionOverlays(
         {detailItem && puedeModificarEstado && !entregaItem && deleteItem ? (
           <View className="gap-2 mt-4">
             <Text className="text-base text-gray-900 text-center">
-              ¿Seguro que quieres eliminar este registro?
+              {tx("¿Seguro que quieres eliminar este registro?")}
             </Text>
             <Button variant="danger" fullWidth loading={eliminando} onPress={onConfirmDelete}>
-              Sí, eliminar
+              {tx("Sí, eliminar")}
             </Button>
             <Button variant="secondary" fullWidth disabled={eliminando} onPress={onCloseDelete}>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
         ) : null}
@@ -220,7 +221,7 @@ export function CorrespondenciaActionOverlays(
         <View className="items-center gap-3 py-2">
           <Text style={{ fontSize: 48 }}>✅</Text>
           <Text className="text-base font-semibold text-gray-900">
-            Correspondencia eliminada con éxito
+            {tx("Correspondencia eliminada con éxito")}
           </Text>
         </View>
       </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import type { ReglaDeDocumento } from "@/shared/services/documentos.repo";
 
 /**
@@ -29,7 +30,7 @@ function largoDicho(regla: ReglaDelNumero): string {
   const unidad = regla.soloCifras ? "cifras" : "caracteres";
   return regla.largoMinimo === regla.largoMaximo
     ? `${regla.largoMaximo} ${unidad}`
-    : `entre ${regla.largoMinimo} y ${regla.largoMaximo} ${unidad}`;
+    : tx`entre ${regla.largoMinimo} y ${regla.largoMaximo} ${unidad}`;
 }
 
 /**
@@ -45,13 +46,13 @@ export function errorDeDocumento(numero: string, regla?: ReglaDelNumero | null):
   const r = regla ?? REGLA_ABIERTA;
   if (r.soloCifras) {
     if (!/^[0-9]+$/.test(limpio)) {
-      return `Revisa el número de documento: lleva solo números (${largoDicho(r)}), sin letras ni símbolos.`;
+      return tx`Revisa el número de documento: lleva solo números (${largoDicho(r)}), sin letras ni símbolos.`;
     }
   } else if (!/^[A-Z0-9]+$/.test(limpio)) {
-    return "Revisa el número de documento: lleva solo letras y números, sin símbolos.";
+    return tx("Revisa el número de documento: lleva solo letras y números, sin símbolos.");
   }
   if (limpio.length < r.largoMinimo || limpio.length > r.largoMaximo) {
-    return `Revisa el número de documento: tiene que tener ${largoDicho(r)} (tiene ${limpio.length}).`;
+    return tx`Revisa el número de documento: tiene que tener ${largoDicho(r)} (tiene ${limpio.length}).`;
   }
   return "";
 }
@@ -64,6 +65,6 @@ export function pistaDeDocumento(regla?: ReglaDelNumero | null): string {
   if (!regla) return "";
   const largo = largoDicho(regla);
   return regla.soloCifras
-    ? `Solo números, ${largo}`
-    : `Letras y números, ${largo}`;
+    ? tx`Solo números, ${largo}`
+    : tx`Letras y números, ${largo}`;
 }

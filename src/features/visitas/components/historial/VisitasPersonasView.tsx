@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable, FlatList, Image } from "react-native";
@@ -41,7 +42,7 @@ export function VisitasPersonasView({
                 color={theme.colors.primary}
               />
               <Text className="text-sm font-semibold text-primary">
-                Volver a visitas
+                {tx("Volver a visitas")}
               </Text>
             </Pressable>
             <Text className="text-sm font-semibold text-gray-500">
@@ -67,23 +68,22 @@ export function VisitasPersonasView({
                 <Text className="text-base font-semibold text-gray-900">
                   {person.nombre}{" "}
                   {person.esTitular ? (
-                    <Text className="text-2xs text-gray-400">(Titular)</Text>
+                    <Text className="text-2xs text-gray-400">{tx("(Titular)")}</Text>
                   ) : null}
                 </Text>
                 {person.ci ? (
                   <Text className="text-xs text-gray-500">
-                    DNI: {person.ci}
+                    {tx`DNI: ${person.ci}`}
                   </Text>
                 ) : null}
                 {person.horaIngreso ? (
                   <Text className="text-xs text-gray-500">
-                    Ingreso: {person.horaIngreso}
-                    {person.horaSalida ? ` · Salida: ${person.horaSalida}` : ""}
+                    {tx`Ingreso: ${person.horaIngreso}${person.horaSalida ? tx` · Salida: ${person.horaSalida}` : ""}`}
                   </Text>
                 ) : null}
               </View>
             </View>
-            <Text className="text-sm text-primary">Ver detalles →</Text>
+            <Text className="text-sm text-primary">{tx("Ver detalles →")}</Text>
           </Pressable>
         )}
       />

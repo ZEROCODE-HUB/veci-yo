@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { Text, View } from "react-native";
 import type { CupoVisita } from "@/features/visitas/hooks/useEstacionamientosVisita";
@@ -31,11 +32,11 @@ export function DirectorioEstacionamientoVisitaCard({
     >
       <View style={{ flex: 1 }}>
         <Text className="text-sm font-bold text-gray-900">
-          Estacionamiento {item.codigo} — Visita
+          {tx`Estacionamiento ${item.codigo} — Visita`}
         </Text>
         {item.ubicacion ? (
           <Text className="text-xs text-gray-500">
-            Ubicación: {item.ubicacion}
+            {tx`Ubicación: ${item.ubicacion}`}
           </Text>
         ) : null}
       </View>
@@ -48,7 +49,7 @@ export function DirectorioEstacionamientoVisitaCard({
         }}
       >
         <Text className="text-2xs font-semibold text-gray-900">
-          {item.ocupado ? "Ocupado" : "Libre"}
+          {item.ocupado ? tx("Ocupado") : tx("Libre")}
         </Text>
       </View>
     </View>

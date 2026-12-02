@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -57,12 +58,12 @@ export function VisitaSuccessView({
   */
   const queEs =
     tipoSeleccionado === "temporal"
-      ? { titulo: "Profesional temporal registrado", texto: "El profesional temporal quedó registrado correctamente." }
+      ? { titulo: tx("Profesional temporal registrado"), texto: tx("El profesional temporal quedó registrado correctamente.") }
       : tipoSeleccionado === "permanente"
-        ? { titulo: "Profesional permanente registrado", texto: "El profesional permanente quedó registrado correctamente." }
+        ? { titulo: tx("Profesional permanente registrado"), texto: tx("El profesional permanente quedó registrado correctamente.") }
         : esHT
-          ? { titulo: "Reserva creada", texto: "La reserva fue registrada correctamente." }
-          : { titulo: "Visita registrada", texto: "La visita de amigos o familiares quedó registrada correctamente." };
+          ? { titulo: tx("Reserva creada"), texto: tx("La reserva fue registrada correctamente.") }
+          : { titulo: tx("Visita registrada"), texto: tx("La visita de amigos o familiares quedó registrada correctamente.") };
   /*
     El mensaje que se le copia al huesped decia solo el dia de entrada, porque
     hasta el 29/09/2026 la estancia entera medía un dia. Con las dos fechas hay
@@ -137,7 +138,7 @@ export function VisitaSuccessView({
         </View>
       ) : null}
 
-      <Button onPress={onVolver}>Volver al historial</Button>
+      <Button onPress={onVolver}>{tx("Volver al historial")}</Button>
     </View>
   );
 }

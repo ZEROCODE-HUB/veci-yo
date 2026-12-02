@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -48,23 +49,23 @@ export function InformacionDeConstructora() {
   const set = (cambios: Partial<Datos>) => setDatos((antes) => ({ ...antes, ...cambios }));
 
   const errorAnio =
-    datos.anioEntrega && !/^\d{4}$/.test(datos.anioEntrega.trim()) ? "El año lleva cuatro cifras" : undefined;
+    datos.anioEntrega && !/^\d{4}$/.test(datos.anioEntrega.trim()) ? tx("El año lleva cuatro cifras") : undefined;
   const errorGarantia =
     datos.garantiaHasta && !/^\d{4}-(0[1-9]|1[0-2])$/.test(datos.garantiaHasta.trim())
-      ? "Escribe año y mes así: 2028-06"
+      ? tx("Escribe año y mes así: 2028-06")
       : undefined;
   const errorCorreo =
-    datos.correoPostventa && !ES_CORREO.test(datos.correoPostventa.trim()) ? "El correo no parece válido" : undefined;
+    datos.correoPostventa && !ES_CORREO.test(datos.correoPostventa.trim()) ? tx("El correo no parece válido") : undefined;
   const hayError = Boolean(errorAnio || errorGarantia || errorCorreo);
 
   const guardar = useMutation({
     mutationFn: () => guardarConstructora(condominioId, datos),
     onSuccess: () => {
-      addToast("Información de la constructora guardada", "success");
+      addToast(tx("Información de la constructora guardada"), "success");
       void client.invalidateQueries({ queryKey: clave });
       void client.invalidateQueries({ queryKey: ["postventa"] });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo guardar"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo guardar")), "error"),
   });
 
   /*
@@ -74,20 +75,20 @@ export function InformacionDeConstructora() {
   */
   const carga = estadoDe(guardada);
   if (carga.cargando || carga.fallo) {
-    return <SegunLaCarga estado={carga} texto="la constructora" forma="formulario" enLinea>{null}</SegunLaCarga>;
+    return <SegunLaCarga estado={carga} texto={tx("la constructora")} forma="formulario" enLinea>{null}</SegunLaCarga>;
   }
 
   return (
     <View className="gap-3 rounded-2xl p-4" style={{ backgroundColor: theme.colors.bgCard }}>
-      <Text className="text-base font-bold text-gray-900">Información de Constructora</Text>
-      <Text className="text-xs text-gray-500">Todo es opcional.</Text>
+      <Text className="text-base font-bold text-gray-900">{tx("Información de Constructora")}</Text>
+      <Text className="text-xs text-gray-500">{tx("Todo es opcional.")}</Text>
       <Input
-        label="Nombre de la constructora (opcional)"
+        label={tx("Nombre de la constructora (opcional)")}
         value={datos.nombre}
         onChangeText={(nombre) => set({ nombre })}
       />
       <Input
-        label="Año de entrega (opcional)"
+        label={tx("Año de entrega (opcional)")}
         value={datos.anioEntrega}
         onChangeText={(anioEntrega) => set({ anioEntrega: anioEntrega.replace(/\D/g, "").slice(0, 4) })}
         placeholder="2024"
@@ -95,36 +96,36 @@ export function InformacionDeConstructora() {
         error={errorAnio}
       />
       <Input
-        label="Fin de la garantía (opcional)"
-        explicacion="El año y el mes en que termina la garantía que dio la constructora. Escríbelo así: 2028-06."
+        label={tx("Fin de la garantía (opcional)")}
+        explicacion={tx("El año y el mes en que termina la garantía que dio la constructora. Escríbelo así: 2028-06.")}
         value={datos.garantiaHasta}
         onChangeText={(garantiaHasta) => set({ garantiaHasta })}
         placeholder="2028-06"
         error={errorGarantia}
       />
       <Input
-        label="Responsable de postventa (opcional)"
+        label={tx("Responsable de postventa (opcional)")}
         value={datos.responsablePostventa}
         onChangeText={(responsablePostventa) => set({ responsablePostventa })}
       />
       <Input
-        label="Correo de reclamaciones de postventa (opcional)"
-        explicacion="Si lo pones, los vecinos pueden mandar sus PQRS a la constructora y cada una le llega a este correo."
+        label={tx("Correo de reclamaciones de postventa (opcional)")}
+        explicacion={tx("Si lo pones, los vecinos pueden mandar sus PQRS a la constructora y cada una le llega a este correo.")}
         type="email"
         value={datos.correoPostventa}
         onChangeText={(correoPostventa) => set({ correoPostventa })}
-        placeholder="postventa@constructora.com"
+        placeholder={tx("postventa@constructora.com")}
         error={errorCorreo}
       />
       <CampoTelefono
-        label="Teléfono de respaldo (opcional)"
+        label={tx("Teléfono de respaldo (opcional)")}
         codigoPais={datos.codigoPais}
         onCodigoPaisChange={(codigoPais) => set({ codigoPais })}
         telefono={datos.telefono}
         onTelefonoChange={(telefono) => set({ telefono })}
       />
       <Button onPress={() => guardar.mutate()} disabled={hayError || guardar.isPending} loading={guardar.isPending}>
-        Guardar información
+        {tx("Guardar información")}
       </Button>
     </View>
   );

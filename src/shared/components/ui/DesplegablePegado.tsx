@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import {
@@ -83,7 +84,7 @@ export function DesplegablePegado({
         style={StyleSheet.absoluteFill}
         onPress={onClose}
         accessibilityRole="button"
-        accessibilityLabel="Cerrar la lista"
+        accessibilityLabel={tx("Cerrar la lista")}
       />
       <View
         className="absolute bg-white rounded-2xl border border-gray-200 overflow-hidden"

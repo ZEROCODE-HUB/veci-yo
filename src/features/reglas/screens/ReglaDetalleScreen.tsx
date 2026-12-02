@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { ScrollView, Text, View } from "react-native";
@@ -32,7 +33,7 @@ export function ReglaDetalleScreen() {
   const cargaModal = (
     <ReglaCargaModal
       visible={regla.uploadOpen}
-      titulo={regla.content?.title ?? "Reglamento"}
+      titulo={regla.content?.title ?? tx("Reglamento")}
       elegido={regla.elegido}
       subiendo={regla.subir.isPending}
       onElegir={regla.elegirArchivo}
@@ -71,22 +72,22 @@ export function ReglaDetalleScreen() {
   if (!regla.content || (!hayArchivo && !hayTexto)) {
     return (
       <View className="flex-1 bg-bg-app">
-        <PageHeader title="Reglamento" />
+        <PageHeader title={tx("Reglamento")} />
         {regla.cargando ? (
-          <Cargando texto="el reglamento" forma="ficha" />
+          <Cargando texto={tx("el reglamento")} forma="ficha" />
         ) : regla.fallo ? (
           // Una red caída no es un reglamento sin cargar (13/11/2026).
-          <ErrorAlCargar texto="el reglamento" reintentar={regla.reintentar} />
+          <ErrorAlCargar texto={tx("el reglamento")} reintentar={regla.reintentar} />
         ) : (
           <View className="items-center gap-4 p-6">
             <Text className="text-sm text-center text-gray-500">
               {regla.puedeSubir
-                ? "Todavía no has cargado este reglamento. Súbelo (PDF o Word) y lo verán quienes corresponda."
-                : "Este condominio todavía no tiene cargado este reglamento."}
+                ? tx("Todavía no has cargado este reglamento. Súbelo (PDF o Word) y lo verán quienes corresponda.")
+                : tx("Este condominio todavía no tiene cargado este reglamento.")}
             </Text>
             {regla.puedeSubir ? (
               <Button fullWidth onPress={() => regla.setUploadOpen(true)}>
-                Subir reglamento
+                {tx("Subir reglamento")}
               </Button>
             ) : null}
           </View>
@@ -131,7 +132,7 @@ export function ReglaDetalleScreen() {
               })
             }
           >
-            Solicitar documentos antiguos
+            {tx("Solicitar documentos antiguos")}
           </Button>
         )}
       </ScrollView>

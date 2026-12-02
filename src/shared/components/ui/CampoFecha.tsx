@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { EtiquetaDelCampo } from "./EtiquetaDelCampo";
@@ -99,7 +100,7 @@ export function CampoFecha({
         <Modal
           visible={abierto}
           onClose={() => setAbierto(false)}
-          title={label ? label.replace(/\s*\*\s*$/, "") : "Elegir fecha"}
+          title={label ? label.replace(/\s*\*\s*$/, "") : tx("Elegir fecha")}
         >
           {calendario}
         </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
@@ -25,7 +26,7 @@ export function AvisosDeMisHuespedes() {
 
   return (
     <View className="bg-white rounded-xl p-4 gap-2" style={{ boxShadow: theme.shadows.card }}>
-      <Text className="text-base font-bold text-gray-900">Tus huéspedes</Text>
+      <Text className="text-base font-bold text-gray-900">{tx("Tus huéspedes")}</Text>
       {avisos.map((aviso, i) => (
         <View
           key={aviso.id}
@@ -48,7 +49,7 @@ export function AvisosDeMisHuespedes() {
         </View>
       ))}
       <Button variant="secondary" fullWidth onPress={() => navigateToRoute(navigation, "Notificaciones")}>
-        Ver todas
+        {tx("Ver todas")}
       </Button>
     </View>
   );

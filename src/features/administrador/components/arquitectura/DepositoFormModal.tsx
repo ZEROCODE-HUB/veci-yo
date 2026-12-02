@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,7 +45,7 @@ export function DepositoFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? "Editar deposito" : "Nuevo deposito"}
+      title={editing ? tx("Editar deposito") : tx("Nuevo deposito")}
     >
       <View className="gap-3">
         <Controller
@@ -52,7 +53,7 @@ export function DepositoFormModal({
           name="codigo"
           render={({ field, fieldState }) => (
             <Input
-              label="Código *"
+              label={tx("Código *")}
               value={field.value}
               onChangeText={field.onChange}
               error={fieldState.error?.message}
@@ -64,7 +65,7 @@ export function DepositoFormModal({
           name="ubicacion"
           render={({ field, fieldState }) => (
             <Input
-              label="Ubicación (opcional)"
+              label={tx("Ubicación (opcional)")}
               value={field.value}
               onChangeText={field.onChange}
               error={fieldState.error?.message}
@@ -76,7 +77,7 @@ export function DepositoFormModal({
           name="unidadId"
           render={({ field }) => (
             <Select
-              label="Departamento (opcional)"
+              label={tx("Departamento (opcional)")}
               value={field.value}
               /*
                 El uuid de la vivienda, que es lo que guarda la columna. Iba
@@ -84,7 +85,7 @@ export function DepositoFormModal({
                 respondía «invalid input syntax for type uuid» (13/10/2026).
               */
               options={[
-                { value: "", label: "Sin departamento" },
+                { value: "", label: tx("Sin departamento") },
                 ...units.map((unit) => ({
                   value: unit.uuid ?? "",
                   label: unit.codigo,
@@ -100,7 +101,7 @@ export function DepositoFormModal({
           disabled={!watch("codigo")}
           onPress={() => void handleSubmit(onSave)()}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
       </View>
     </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Text, View } from "react-native";
@@ -10,7 +11,7 @@ import {
   type EnvioMensual,
 } from "../../services/reportes.repo";
 
-const DIAS = Array.from({ length: 28 }, (_, i) => ({ value: i + 1, label: `Día ${i + 1}` }));
+const DIAS = Array.from({ length: 28 }, (_, i) => ({ value: i + 1, label: tx`Día ${i + 1}` }));
 
 /**
  * El envío automático de los reportes cada mes (hueco 7, 28/10/2026).
@@ -34,7 +35,7 @@ export function EnvioMensualDeReportes() {
   const guardar = useMutation({
     mutationFn: (nuevo: EnvioMensual) => guardarEnvioMensual(condominioId, nuevo),
     onSuccess: (_r, nuevo) => {
-      addToast(nuevo.activo ? "Envío mensual encendido" : "Envío mensual apagado", "success");
+      addToast(nuevo.activo ? tx("Envío mensual encendido") : tx("Envío mensual apagado"), "success");
       cliente.invalidateQueries({ queryKey: ["envio-mensual-reportes", condominioId] });
     },
     onError: (e: Error) => addToast(e.message, "error"),
@@ -48,11 +49,11 @@ export function EnvioMensualDeReportes() {
         value={Boolean(envio?.activo)}
         disabled={!listo}
         onChange={(activo) => envio && guardar.mutate({ ...envio, activo })}
-        labelRight="Enviarme los reportes cada mes"
+        labelRight={tx("Enviarme los reportes cada mes")}
       />
       {envio?.activo ? (
         <Select
-          label="Qué día del mes"
+          label={tx("Qué día del mes")}
           value={envio.dia}
           options={DIAS}
           onChange={(valor) => listo && guardar.mutate({ ...envio, dia: Number(valor) })}
@@ -60,8 +61,8 @@ export function EnvioMensualDeReportes() {
       ) : null}
       <Text className="text-xs leading-5 text-gray-500">
         {envio?.activo
-          ? `El día ${envio.dia} de cada mes llegan por correo, en Excel, los tres reportes del mes anterior a la administración y a los coadministradores (a cada uno, los que su permiso le deja ver).`
-          : "Apagado: los reportes se descargan aquí cuando quieras."}
+          ? tx`El día ${envio.dia} de cada mes llegan por correo, en Excel, los tres reportes del mes anterior a la administración y a los coadministradores (a cada uno, los que su permiso le deja ver).`
+          : tx("Apagado: los reportes se descargan aquí cuando quieras.")}
       </Text>
     </View>
   );

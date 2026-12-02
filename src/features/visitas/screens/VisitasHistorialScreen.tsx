@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useLayoutEffect, useState } from "react";
 import { View, Text, FlatList } from "react-native";
 import { useAuthStore, useUbicacionStore, useAdminStore, useUIStore } from "@/stores";
@@ -47,7 +48,6 @@ import { PreguntaDeTerminarEstancia } from "../components/TerminarEstancia";
 export function VisitasHistorialScreen() {
   const navigation = useNavegacion();
   const parametros = useParametrosDeLaBase();
-  const consumoVerificaciones = useConsumoVerificaciones();
   const visitas = useVisitas();
   const {
     items,
@@ -66,6 +66,8 @@ export function VisitasHistorialScreen() {
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   /** La vivienda sobre la que se compra el paquete. */
   const unidadDeLaVivienda = useUnidadActiva();
+  // El consumo es el de la vivienda con la que se entró, no la primera.
+  const consumoVerificaciones = useConsumoVerificaciones(unidadDeLaVivienda?.unidadId);
   // El anfitrion decide si su huesped registra visitas (15/10/2026).
   const huespedPuedeRegistrar = useHuespedPuedeRegistrar(
     rolActivo === "huesped-temporal",
@@ -284,6 +286,7 @@ export function VisitasHistorialScreen() {
               }
               navigation.navigate("VisitasNuevo", { tipoPreseleccionado: tipo });
             }}
+            unidadId={suscripcionActiva ? unidadDeLaVivienda?.unidadId : undefined}
             verificaciones={{
               verificaciones: consumoVerificaciones.datos,
               estado: consumoVerificaciones.estado,
@@ -299,13 +302,13 @@ export function VisitasHistorialScreen() {
           vistaSub === "lista" && listaLista ? (
             <View className="items-center mt-2">
               <Text className="text-xs text-gray-400">
-                Mostrando {filteredItems.length} de {items.length} visitas
+                {tx`Mostrando ${filteredItems.length} de ${items.length} visitas`}
               </Text>
             </View>
           ) : null
         }
         ListEmptyComponent={
-          <SegunLaCarga estado={cargaDeLaLista} texto="las visitas" forma="tarjetas" enLinea>
+          <SegunLaCarga estado={cargaDeLaLista} texto={tx("las visitas")} forma="tarjetas" enLinea>
             {vistaSub === "calendario" ? (
               <CalendarioVisitasComponent
                 items={filteredItems}
@@ -362,7 +365,7 @@ export function VisitasHistorialScreen() {
           navigateToRoute(navigation, "ReclamoNuevo", {
             categoriaPreseleccionada: "Denuncia entre departamentos",
             tituloPreseleccionado: `Denuncia: ${m.nombre || ""}`,
-            descripcionPreseleccionada: `Reporte desde visitas contra: ${m.nombre || ""} (CI: ${m.ci || ""})`,
+            descripcionPreseleccionada: tx`Reporte desde visitas contra: ${m.nombre || ""} (CI: ${m.ci || ""})`,
           })
         }
       />
@@ -378,7 +381,7 @@ export function VisitasHistorialScreen() {
           eliminarVisita(deleteItem.uuid ?? "")
             .then(() =>
               addToast(
-                esReserva ? "Reserva eliminada correctamente" : "Visita eliminada correctamente",
+                esReserva ? tx("Reserva eliminada correctamente") : tx("Visita eliminada correctamente"),
                 "success",
               ),
             )

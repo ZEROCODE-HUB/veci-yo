@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -31,13 +32,13 @@ export function VisitaDeleteModal({
     <Modal
       visible={visible}
       onClose={eliminando ? () => undefined : onCancel}
-      title={esReserva ? "Eliminar reserva" : "Eliminar visita"}
+      title={esReserva ? tx("Eliminar reserva") : tx("Eliminar visita")}
     >
       <View className="gap-4">
         <Text className="text-sm text-gray-600 text-center">
           {esReserva
-            ? "¿Seguro que quieres eliminar esta reserva? Esta acción no se puede deshacer."
-            : "¿Seguro que quieres eliminar esta visita? Esta acción no se puede deshacer."}
+            ? tx("¿Seguro que quieres eliminar esta reserva? Esta acción no se puede deshacer.")
+            : tx("¿Seguro que quieres eliminar esta visita? Esta acción no se puede deshacer.")}
         </Text>
 
         {/* Card preview */}
@@ -62,7 +63,7 @@ export function VisitaDeleteModal({
               <Text className="text-xs text-gray-500">
                 {item.torre && item.depto
                   ? `${item.torre} - ${item.depto}`
-                  : "Sin ubicación"}{" "}
+                  : tx("Sin ubicación")}{" "}
                 · {tipoLabel}
               </Text>
             </View>
@@ -79,12 +80,12 @@ export function VisitaDeleteModal({
         <View className="flex-row gap-3">
           <View className="flex-1">
             <Button variant="secondary" fullWidth onPress={onCancel} disabled={eliminando}>
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </View>
           <View className="flex-1">
             <Button variant="danger" fullWidth onPress={onConfirm} loading={eliminando}>
-              {eliminando ? "Eliminando…" : "Eliminar"}
+              {eliminando ? tx("Eliminando…") : tx("Eliminar")}
             </Button>
           </View>
         </View>

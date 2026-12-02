@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Text, View } from "react-native";
 import { Select } from "@/shared/components";
@@ -40,24 +41,24 @@ export function ContactosPrincipales({
   const opciones = personas.map((p) => ({ value: p.id, label: p.nombre }));
   return (
     <View className="rounded-2xl p-4 gap-3" style={ESTILO_DE_TARJETA}>
-      <Text className="text-base font-bold text-gray-900">Contactos de la vivienda</Text>
+      <Text className="text-base font-bold text-gray-900">{tx("Contactos de la vivienda")}</Text>
       <Select
-        label="Contacto principal"
-        explicacion="A quién busca la administración del edificio cuando necesita hablar con la vivienda. Sale como contacto de la vivienda en el directorio."
+        label={tx("Contacto principal")}
+        explicacion={tx("A quién busca la administración del edificio cuando necesita hablar con la vivienda. Sale como contacto de la vivienda en el directorio.")}
         value={principalId}
         options={opciones}
-        placeholder="Nadie elegido: por ahora, el propietario"
+        placeholder={tx("Nadie elegido: por ahora, el propietario")}
         onChange={(v) => {
           if (String(v) !== principalId) onPrincipal(String(v));
         }}
       />
       {conHuespedes ? (
         <Select
-          label="Atiende a los huéspedes"
-          explicacion="Quien recibe a los huéspedes de la renta corta y a quien llaman si necesitan algo. Puede ser un familiar o una empresa de Airbnb que hayas invitado como anfitrión."
+          label={tx("Atiende a los huéspedes")}
+          explicacion={tx("Quien recibe a los huéspedes de la renta corta y a quien llaman si necesitan algo. Puede ser un familiar o una empresa de Airbnb que hayas invitado como anfitrión.")}
           value={huespedesId}
           options={opciones}
-          placeholder="Nadie elegido: por ahora, el propietario"
+          placeholder={tx("Nadie elegido: por ahora, el propietario")}
           onChange={(v) => {
             if (String(v) !== huespedesId) onHuespedes(String(v));
           }}

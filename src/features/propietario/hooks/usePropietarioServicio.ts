@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -87,17 +88,17 @@ export function usePropietarioServicio() {
       servicio», «El día debe estar entre 1 y 31».
     */
     onError: (e) =>
-      addToast(mensajeDeError(e, "No pudimos guardar el servicio"), "error"),
+      addToast(mensajeDeError(e, tx("No pudimos guardar el servicio")), "error"),
   });
 
   const borrar = useMutation({
     mutationFn: (id: string) => borrarServicioDeVivienda(id),
     onSuccess: () => {
       invalidar();
-      addToast("Servicio eliminado", "success");
+      addToast(tx("Servicio eliminado"), "success");
     },
     onError: (e) =>
-      addToast(mensajeDeError(e, "No pudimos eliminar el servicio"), "error"),
+      addToast(mensajeDeError(e, tx("No pudimos eliminar el servicio")), "error"),
   });
 
   return {

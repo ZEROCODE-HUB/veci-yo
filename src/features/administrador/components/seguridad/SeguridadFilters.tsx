@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useState } from "react";
 import { Button, Select } from "@/shared/components";
@@ -33,14 +34,14 @@ export function SeguridadFilters({
     <View className="rounded-2xl bg-white p-4 gap-3">
       <FilaDeCampos>
         <Select
-          label="Horarios"
+          label={tx("Horarios")}
           placeholder="Todos"
           value={filterSchedule}
           options={hourRanges}
           onChange={(value) => onScheduleChange(String(value))}
         />
         <Select
-          label="Turnos"
+          label={tx("Turnos")}
           placeholder="Todos"
           value={filterShift}
           options={shifts}
@@ -51,7 +52,7 @@ export function SeguridadFilters({
         onPress={() => setFiltersOpen((current) => !current)}
         className="flex-row items-center justify-between py-1"
       >
-        <Text className="text-sm font-semibold text-gray-700">Días</Text>
+        <Text className="text-sm font-semibold text-gray-700">{tx("Días")}</Text>
         <Ionicons
           name={filtersOpen ? "chevron-up" : "chevron-down"}
           size={19}
@@ -67,7 +68,7 @@ export function SeguridadFilters({
             onChange={(value) => onDayChange(String(value))}
           />
           <Button variant="ghost" size="sm" onPress={onClear}>
-            Limpiar filtros
+            {tx("Limpiar filtros")}
           </Button>
         </View>
       )}

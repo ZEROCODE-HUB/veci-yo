@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React from "react";
 import { Linking, Text, View } from "react-native";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -56,7 +57,7 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
       onClose();
       navigation.navigate("ChatConversacion", { conversationId: conversacionId });
     },
-    onError: (e) => addToast(mensajeDeError(e, "No se pudo abrir el chat"), "error"),
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo abrir el chat")), "error"),
   });
 
   const llamar = (m: MiembroDelEquipo) => {
@@ -68,17 +69,17 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
     <Modal
       visible={que !== null}
       onClose={onClose}
-      title={que === "guardias" ? "Guardias" : "Directorio Oficina y Administración"}
+      title={que === "guardias" ? tx("Guardias") : tx("Directorio Oficina y Administración")}
     >
-      {equipo.isLoading ? <Cargando variante="enLinea" texto="el equipo" /> : null}
+      {equipo.isLoading ? <Cargando variante="enLinea" texto={tx("el equipo")} /> : null}
       {equipo.isError ? (
         <Text className="text-sm text-gray-500">
-          {mensajeDeError(equipo.error, "No se pudo cargar el equipo")}
+          {mensajeDeError(equipo.error, tx("No se pudo cargar el equipo"))}
         </Text>
       ) : null}
       {equipo.isSuccess && lista.length === 0 ? (
         <Text className="text-sm text-gray-500">
-          {que === "guardias" ? "No hay guardias registrados." : "No hay nadie en la oficina."}
+          {que === "guardias" ? tx("No hay guardias registrados.") : tx("No hay nadie en la oficina.")}
         </Text>
       ) : null}
 
@@ -92,12 +93,12 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
             <Text className="text-sm font-bold text-gray-900">{m.nombre}</Text>
             <Text className="text-xs text-gray-500">
               {m.rol === "administrador"
-                ? "Administrador"
+                ? tx("Administrador")
                 : m.rol === "coadministrador"
                   ? "Coadministrador"
                   : m.deTurno
-                    ? "Guardia · de turno ahora"
-                    : "Guardia · fuera de turno"}
+                    ? tx("Guardia · de turno ahora")
+                    : tx("Guardia · fuera de turno")}
             </Text>
             {m.correo ? <Text className="text-xs text-gray-700">✉️ {m.correo}</Text> : null}
             {m.telefono ? (
@@ -107,11 +108,11 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
             ) : null}
 
             {m.rol === "administrador" ? (
-              <Text className="text-xs text-gray-700">Permisos: todos</Text>
+              <Text className="text-xs text-gray-700">{tx("Permisos: todos")}</Text>
             ) : null}
             {m.rol === "coadministrador" ? (
               <Text className="text-xs text-gray-700">
-                Permisos: {permisosPuestos(m).join(" · ") || "ninguno"}
+                {tx`Permisos: ${permisosPuestos(m).join(" · ") || "ninguno"}`}
               </Text>
             ) : null}
 
@@ -120,7 +121,7 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
                 <View className="mt-1 flex-row flex-wrap gap-2">
                   {m.recibeLlamadas && m.telefono ? (
                     <Button size="sm" variant="secondary" onPress={() => llamar(m)}>
-                      Llamar
+                      {tx("Llamar")}
                     </Button>
                   ) : null}
                   {m.recibeChat && m.usuarioId ? (
@@ -130,7 +131,7 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
                       loading={abrirChat.isPending && abrirChat.variables === m.usuarioId}
                       onPress={() => m.usuarioId && abrirChat.mutate(m.usuarioId)}
                     >
-                      Chat
+                      {tx("Chat")}
                     </Button>
                   ) : null}
                 </View>
@@ -142,7 +143,7 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
                         : !m.recibeLlamadas
                           ? "Apagó las llamadas."
                           : null,
-                      !m.recibeChat ? "No recibe mensajes del chat." : null,
+                      !m.recibeChat ? tx("No recibe mensajes del chat.") : null,
                     ]
                       .filter(Boolean)
                       .join(" ")}
@@ -154,12 +155,12 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
             {m.rol === "guardia" ? (
               <>
                 <Text className="text-xs text-gray-700">
-                  Horario: {m.horario ?? "sin horario puesto"}
+                  {tx`Horario: ${m.horario ?? tx("sin horario puesto")}`}
                 </Text>
                 <View className="mt-1 flex-row flex-wrap gap-2">
                   {m.deTurno && m.recibeLlamadas && m.telefono ? (
                     <Button size="sm" variant="secondary" onPress={() => llamar(m)}>
-                      Llamar
+                      {tx("Llamar")}
                     </Button>
                   ) : null}
                   {m.deTurno && m.recibeChat ? (
@@ -171,13 +172,13 @@ export function EquipoDelEdificioModal({ que, onClose }: Props) {
                         navigation.navigate("Chat");
                       }}
                     >
-                      Chat
+                      {tx("Chat")}
                     </Button>
                   ) : null}
                 </View>
                 {!m.deTurno ? (
                   <Text className="text-xs text-gray-500">
-                    Fuera de su turno no se le puede llamar ni escribir.
+                    {tx("Fuera de su turno no se le puede llamar ni escribir.")}
                   </Text>
                 ) : null}
               </>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
@@ -15,7 +16,7 @@ export function QRDisplay({ url, size = 180 }: QRDisplayProps) {
 
   const handleCopy = async () => {
     await Clipboard.setStringAsync(url);
-    addToast('URL copiada', 'success');
+    addToast(tx("URL copiada"), 'success');
   };
 
   return (
@@ -25,7 +26,7 @@ export function QRDisplay({ url, size = 180 }: QRDisplayProps) {
         style={{ width: size, height: size }}
       >
         <View className="w-full h-full bg-gray-800 items-center justify-center">
-          <Text className="text-white text-xs text-center px-2">QR</Text>
+          <Text className="text-white text-xs text-center px-2">{tx("QR")}</Text>
         </View>
       </View>
 
@@ -36,7 +37,7 @@ export function QRDisplay({ url, size = 180 }: QRDisplayProps) {
           </Text>
           <Pressable onPress={handleCopy} className="flex-row items-center gap-1.5">
             <Ionicons name="copy-outline" size={18} color={theme.colors.textSecondary} />
-            <Text className="text-xs font-medium text-gray-500">Copiar QR</Text>
+            <Text className="text-xs font-medium text-gray-500">{tx("Copiar QR")}</Text>
           </Pressable>
         </View>
       ) : null}

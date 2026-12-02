@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import {
@@ -6,9 +7,9 @@ import {
 } from "@/features/administrador/services/contactos.repo";
 
 const GRUPOS = [
-  { tipo: "equipo", titulo: "Equipo administrativo" },
-  { tipo: "empresa_seguridad", titulo: "Empresa de seguridad" },
-  { tipo: "empresa_limpieza", titulo: "Empresa de limpieza" },
+  { tipo: "equipo", titulo: tx("Equipo administrativo") },
+  { tipo: "empresa_seguridad", titulo: tx("Empresa de seguridad") },
+  { tipo: "empresa_limpieza", titulo: tx("Empresa de limpieza") },
 ] as const;
 
 /**

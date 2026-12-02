@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /** Lo que hace falta de una vivienda para nombrarla. */
 export interface ViviendaConNombre {
   /** El condominio: «Las Barranqueras 246». Es lo que trae `sesion.ts`. */
@@ -59,7 +60,7 @@ export function nombreDeVivienda(vivienda: ViviendaConNombre): string {
  */
 const ETIQUETA_DE_ROL: Record<string, string> = {
   propietario: "Propietario",
-  "propietario-no-residente": "Propietario no residente",
+  "propietario-no-residente": tx("Propietario no residente"),
   "inquilino-lider": "Inquilino líder",
   "huesped-temporal": "Huésped",
 };

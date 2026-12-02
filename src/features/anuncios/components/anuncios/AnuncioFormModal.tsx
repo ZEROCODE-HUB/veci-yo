@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -120,13 +121,13 @@ export function AnuncioFormModal({
   }, [reset, visible, opcionesMin, reglasIniciales]);
   if (opcionesMin === null) {
     return (
-      <Modal visible={visible} onClose={onClose} title="Crear anuncio">
+      <Modal visible={visible} onClose={onClose} title={tx("Crear anuncio")}>
         <Cargando variante="enLinea" />
       </Modal>
     );
   }
   return (
-    <Modal visible={visible} onClose={onClose} title="Crear anuncio">
+    <Modal visible={visible} onClose={onClose} title={tx("Crear anuncio")}>
       <View className="gap-4" key={tipo}>
         <Controller
           control={control}
@@ -145,26 +146,26 @@ export function AnuncioFormModal({
           name="categoria"
           render={({ field, fieldState }) => (
             <Select
-              label="Categoría *"
+              label={tx("Categoría *")}
               value={field.value}
               options={categorias}
               onChange={(value) => field.onChange(String(value))}
-              placeholder="Categoría"
+              placeholder={tx("Categoría")}
               error={fieldState.error?.message}
             />
           )}
         />
         <View>
           <EtiquetaDelCampo
-            label="Dirigido a *"
-            explicacion="Quién verá esta publicación en la aplicación. Marca al menos un grupo."
+            label={tx("Dirigido a *")}
+            explicacion={tx("Quién verá esta publicación en la aplicación. Marca al menos un grupo.")}
           />
           <View className="gap-2">
             {(
               [
-                { key: "paraPropietarios", label: "Propietarios" },
-                { key: "paraResidentes", label: "Residentes" },
-                { key: "paraHuespedes", label: "Huéspedes Temporales" },
+                { key: "paraPropietarios", label: tx("Propietarios") },
+                { key: "paraResidentes", label: tx("Residentes") },
+                { key: "paraHuespedes", label: tx("Huéspedes Temporales") },
                 /*
                   La portería, en anuncios y en encuestas: lo pidió el
                   cliente el 15/10/2026, «debe ser parametrizable». En una
@@ -173,7 +174,7 @@ export function AnuncioFormModal({
                 */
                 { key: "paraPorteria", label: "Portería" },
                 // Los profesionales permanentes con cuenta (18/11/2026). No votan.
-                { key: "paraTrabajadores", label: "Profesionales permanentes" },
+                { key: "paraTrabajadores", label: tx("Profesionales permanentes") },
               ] as const
             ).map((option) => (
               <Controller
@@ -230,10 +231,10 @@ export function AnuncioFormModal({
           name="titulo"
           render={({ field, fieldState }) => (
             <Input
-              label="Título *"
+              label={tx("Título *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Título del anuncio"
+              placeholder={tx("Título del anuncio")}
               multiline
             error={fieldState.error?.message}
             />
@@ -244,10 +245,10 @@ export function AnuncioFormModal({
           name="descripcion"
           render={({ field, fieldState }) => (
             <Input
-              label="Descripción *"
+              label={tx("Descripción *")}
               value={field.value}
               onChangeText={field.onChange}
-              placeholder="Descríbelo con el mayor detalle posible"
+              placeholder={tx("Descríbelo con el mayor detalle posible")}
               multiline
             error={fieldState.error?.message}
             />
@@ -256,7 +257,7 @@ export function AnuncioFormModal({
         {tipo === "Anuncio" ? (
           <View className="gap-2">
             <DateField
-              label="Fecha de publicación (opcional)"
+              label={tx("Fecha de publicación (opcional)")}
               value={fechaPublicada}
               onChange={(fecha) =>
                 setValue("fechaPublicada", fecha, { shouldValidate: true })
@@ -307,12 +308,12 @@ export function AnuncioFormModal({
               <Checkbox
                 checked={field.value}
                 onChange={field.onChange}
-                label="Avisar a quien le toque"
+                label={tx("Avisar a quien le toque")}
               />
               <Text className="text-xs leading-4 text-gray-400">
                 {fechaPublicada && fechaPublicada > ahora()
-                  ? "El aviso sale el día de la fecha de publicación, no ahora."
-                  : "Les llega a la campana de la aplicación, según la audiencia de arriba."}
+                  ? tx("El aviso sale el día de la fecha de publicación, no ahora.")
+                  : tx("Les llega a la campana de la aplicación, según la audiencia de arriba.")}
               </Text>
             </View>
           )}
@@ -351,7 +352,7 @@ export function AnuncioFormModal({
           loading={publicando}
           onPress={() => void handleSubmit(onSave)()}
         >
-          Publicar
+          {tx("Publicar")}
         </Button>
       </View>
     </Modal>
@@ -384,7 +385,7 @@ function DateField({
       label={label}
       value={value ? formatDateInput(value) : ""}
       onChange={(iso) => onChange(parseFechaIso(iso))}
-      placeholder="Hoy, si no eliges otra"
+      placeholder={tx("Hoy, si no eliges otra")}
     />
   );
 }

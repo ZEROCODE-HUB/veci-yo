@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -49,9 +50,9 @@ export function AsignarPropietario({
   });
 
   const falta = !nombre.trim()
-    ? "Falta el nombre del propietario"
+    ? tx("Falta el nombre del propietario")
     : !ES_CORREO.test(correo.trim())
-      ? "El correo no parece válido"
+      ? tx("El correo no parece válido")
       : null;
 
   const asignar = useMutation({
@@ -62,8 +63,8 @@ export function AsignarPropietario({
       setNombre("");
       setCorreo("");
       const queSePaso = resultado.asignado
-        ? `${quien} verá la invitación en Inicio la próxima vez que entre a la app; queda propietario cuando la acepte.`
-        : `${quien} verá la invitación cuando cree su cuenta en la app con ${conCorreo}; queda propietario cuando la acepte.`;
+        ? tx`${quien} verá la invitación en Inicio la próxima vez que entre a la app; queda propietario cuando la acepte.`
+        : tx`${quien} verá la invitación cuando cree su cuenta en la app con ${conCorreo}; queda propietario cuando la acepte.`;
       /*
         Un aviso claro y se cierra la ventana (13/11/2026, tester: «debería salir
         algo que indique que ya se envió la invitación, y cerrar el modal»).
@@ -71,8 +72,8 @@ export function AsignarPropietario({
       */
       addToast(
         resultado.correoEnviado
-          ? `Invitación enviada a ${quien}. ${queSePaso}`
-          : `Invitación creada para ${quien}, pero no salió el correo (${resultado.motivo}): avísale tú.`,
+          ? tx`Invitación enviada a ${quien}. ${queSePaso}`
+          : tx`Invitación creada para ${quien}, pero no salió el correo (${resultado.motivo}): avísale tú.`,
         resultado.correoEnviado ? "success" : "info",
       );
       void queryClient.invalidateQueries({ queryKey: ["unidad"] });
@@ -81,7 +82,7 @@ export function AsignarPropietario({
       onAsignado?.();
     },
     onError: (e) =>
-      setAviso((e as { message?: string } | null)?.message ?? "No se pudo asignar el propietario"),
+      setAviso((e as { message?: string } | null)?.message ?? tx("No se pudo asignar el propietario")),
   });
 
   /*
@@ -95,12 +96,12 @@ export function AsignarPropietario({
     <View className="rounded-xl border border-gray-200 p-3" style={{ gap: 10 }}>
       <View className="gap-0.5">
         <Text className="text-sm font-bold text-gray-900">
-          {esCopropietario ? "Agregar un copropietario (opcional)" : "Propietario (opcional)"}
+          {esCopropietario ? tx("Agregar un copropietario (opcional)") : tx("Propietario (opcional)")}
         </Text>
         <Text className="text-xs text-gray-500">
           {esCopropietario
-            ? "Otro dueño de la vivienda. Solo la administración puede agregarlo. Recibe un correo con su invitación para aceptar la vivienda."
-            : "El propietario recibe un correo con su invitación para aceptar la vivienda. Queda como propietario cuando la acepta en la app."}
+            ? tx("Otro dueño de la vivienda. Solo la administración puede agregarlo. Recibe un correo con su invitación para aceptar la vivienda.")
+            : tx("El propietario recibe un correo con su invitación para aceptar la vivienda. Queda como propietario cuando la acepta en la app.")}
         </Text>
       </View>
       {propietarioActual ? (
@@ -111,24 +112,24 @@ export function AsignarPropietario({
           className="rounded-xl p-3"
           style={{ backgroundColor: theme.colors.warningSoft, gap: 2 }}
         >
-          <Text className="text-sm font-bold text-gray-900">Invitación enviada, sin aceptar todavía</Text>
+          <Text className="text-sm font-bold text-gray-900">{tx("Invitación enviada, sin aceptar todavía")}</Text>
           <Text className="text-sm text-gray-900">
-            {`${pendiente.data.nombre} (${pendiente.data.correo}), el ${formatDate(desdeLaBase(pendiente.data.desde))}. Queda propietario cuando la acepte en la app.`}
+            {tx`${pendiente.data.nombre} (${pendiente.data.correo}), el ${formatDate(desdeLaBase(pendiente.data.desde))}. Queda propietario cuando la acepte en la app.`}
           </Text>
         </View>
       ) : null}
       <Input
-        label="Nombre y apellido *"
+        label={tx("Nombre y apellido *")}
         soloLetras
         value={nombre}
         onChangeText={setNombre}
-        placeholder="Ej. Ana Restrepo"
+        placeholder={tx("Ej. Ana Restrepo")}
       />
-      <Input label="Correo *" type="email" value={correo} onChangeText={setCorreo} placeholder="ana@correo.com" />
+      <Input label={tx("Correo *")} type="email" value={correo} onChangeText={setCorreo} placeholder={tx("ana@correo.com")} />
       <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>
         {esCopropietario
-          ? "Le llega un correo para que descargue la app y entre con este correo (o cree su cuenta con él)."
-          : "Le llega un correo para que descargue la app y entre con este correo (o cree su cuenta con él). Los estacionamientos y depósitos de arriba van con la invitación, y los acepta aparte."}
+          ? tx("Le llega un correo para que descargue la app y entre con este correo (o cree su cuenta con él).")
+          : tx("Le llega un correo para que descargue la app y entre con este correo (o cree su cuenta con él). Los estacionamientos y depósitos de arriba van con la invitación, y los acepta aparte.")}
       </Text>
       <Button
         variant="primary"
@@ -136,10 +137,10 @@ export function AsignarPropietario({
         onPress={() => asignar.mutate()}
       >
         {asignar.isPending
-          ? "Enviando…"
+          ? tx("Enviando…")
           : esCopropietario
-            ? "Enviar invitación al copropietario"
-            : "Enviar invitación al propietario"}
+            ? tx("Enviar invitación al copropietario")
+            : tx("Enviar invitación al propietario")}
       </Button>
       {falta && (nombre || correo) ? (
         <Text className="text-xs" style={{ color: theme.colors.textSecondary }}>

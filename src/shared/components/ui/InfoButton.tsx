@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
@@ -47,38 +48,38 @@ export function InfoButton({
 
   const titulo = isTopBar
     ? sinPropiedades
-      ? "Registra tu primera propiedad"
-      : "Tus propiedades"
+      ? tx("Registra tu primera propiedad")
+      : tx("Tus propiedades")
     : tituloProp || "";
 
   const descripcion = isTopBar
     ? sinPropiedades
-      ? "Las propiedades son la base de Veciyo: conectan tu vivienda con su condominio."
-      : "Aquí se listan las propiedades (viviendas) que tienes registradas. La propiedad activa define la información y las funciones que ves en la app."
+      ? tx("Las propiedades son la base de Veciyo: conectan tu vivienda con su condominio.")
+      : tx("Aquí se listan las propiedades (viviendas) que tienes registradas. La propiedad activa define la información y las funciones que ves en la app.")
     : descripcionProp;
 
   const topBarBullets =
     isTopBar && !sinPropiedades
       ? [
-          "Cambia entre tus propiedades tocando su nombre.",
-          "Marca una como favorita para que sea la activa por defecto.",
-          'Agrega o quita propiedades desde "Administrar mis ubicaciones".',
+          tx("Cambia entre tus propiedades tocando su nombre."),
+          tx("Marca una como favorita para que sea la activa por defecto."),
+          tx("Agrega o quita propiedades desde \"Administrar mis ubicaciones\"."),
         ]
       : [];
 
   const topBarEjemplo =
     isTopBar && !sinPropiedades
-      ? 'Ej.: "Casa Amorcito" en Miraflores y "Casa Mamá" en Cusco, alternables desde aquí.'
+      ? tx("Ej.: \"Casa Amorcito\" en Miraflores y \"Casa Mamá\" en Cusco, alternables desde aquí.")
       : undefined;
 
   const topBarMotivo =
     isTopBar && sinPropiedades
-      ? "Todavía no agregaste ninguna propiedad, por eso los módulos de tu vivienda están bloqueados."
+      ? tx("Todavía no agregaste ninguna propiedad, por eso los módulos de tu vivienda están bloqueados.")
       : undefined;
 
   const topBarAccion =
     isTopBar && sinPropiedades
-      ? 'Agrega tu propiedad desde el selector de propiedades en la barra superior ("Administrar mis ubicaciones"). Al registrarla, este módulo se habilita automáticamente.'
+      ? tx("Agrega tu propiedad desde el selector de propiedades en la barra superior (\"Administrar mis ubicaciones\"). Al registrarla, este módulo se habilita automáticamente.")
       : undefined;
 
   const finalBullets = isTopBar ? topBarBullets : bullets;
@@ -96,7 +97,7 @@ export function InfoButton({
       <Pressable
         onPress={() => setOpen(true)}
         accessibilityRole="button"
-        accessibilityLabel="Más información"
+        accessibilityLabel={tx("Más información")}
         hitSlop={8}
         style={{
           width: size + 6,
@@ -190,7 +191,7 @@ export function InfoButton({
               />
               <View className="flex-1">
                 <Text className="text-xs font-bold uppercase tracking-wide text-gray-900 mb-0.5">
-                  Por qué está bloqueada
+                  {tx("Por qué está bloqueada")}
                 </Text>
                 <Text
                   className="text-sm text-gray-500"
@@ -227,7 +228,7 @@ export function InfoButton({
                 />
                 <View style={{ flex: 1 }}>
                   <Text className="text-xs font-bold uppercase tracking-wide text-gray-900 mb-0.5">
-                    Ejemplo
+                    {tx("Ejemplo")}
                   </Text>
                   <Text
                     className="text-sm"
@@ -247,7 +248,7 @@ export function InfoButton({
               style={{ borderWidth: 1.5, borderColor: theme.colors.primary }}
             >
               <Text className="text-xs font-bold uppercase tracking-wide text-gray-900 mb-1">
-                Qué hacer
+                {tx("Qué hacer")}
               </Text>
               <Text
                 className="text-sm text-gray-900"
@@ -269,7 +270,7 @@ export function InfoButton({
               style={{ backgroundColor: theme.colors.primary }}
             >
               <Text className="text-sm font-semibold text-white">
-                {accionLabel || "Agregar propiedad"}
+                {accionLabel || tx("Agregar propiedad")}
               </Text>
             </Pressable>
           ) : (
@@ -279,7 +280,7 @@ export function InfoButton({
               style={{ backgroundColor: theme.colors.borderLight }}
             >
               <Text className="text-sm font-semibold text-gray-700">
-                Entendido
+                {tx("Entendido")}
               </Text>
             </Pressable>
           )}

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text } from "react-native";
 import { Controller, type Control } from "react-hook-form";
@@ -50,11 +51,11 @@ export function PropietarioRolForm({
           name="nombre"
           render={({ field }) => (
             <Text className="text-base font-bold text-gray-900">
-              {field.value || "Sin nombre"}
+              {field.value || tx("Sin nombre")}
             </Text>
           )}
         />
-        <Text className="text-sm text-gray-500">{rol || "Sin rol"}</Text>
+        <Text className="text-sm text-gray-500">{rol || tx("Sin rol")}</Text>
         <Controller
           control={control}
           name="telefono"
@@ -62,13 +63,12 @@ export function PropietarioRolForm({
             field.value ? (
               <Text className="text-sm text-gray-500">📞 {field.value}</Text>
             ) : (
-              <Text className="text-sm text-gray-400">Sin teléfono</Text>
+              <Text className="text-sm text-gray-400">{tx("Sin teléfono")}</Text>
             )
           }
         />
         <Text className="text-xs text-gray-400 mt-1">
-          El nombre y el teléfono los cambia esa persona desde su perfil. Para
-          darle otro rol, dala de baja e invítala de nuevo.
+          {tx("El nombre y el teléfono los cambia esa persona desde su perfil. Para darle otro rol, dala de baja e invítala de nuevo.")}
         </Text>
       </View>
       {(rol === "Residente" ||
@@ -82,11 +82,11 @@ export function PropietarioRolForm({
               <Checkbox
                 checked={!!field.value}
                 onChange={field.onChange}
-                label="Anfitrión primario"
+                label={tx("Anfitrión primario")}
               />
               <InfoButton
-                titulo="Anfitrión primario"
-                descripcion="A quien llama primero la portería cuando llega una visita, y a quien contactan los huéspedes. Hay uno por vivienda."
+                titulo={tx("Anfitrión primario")}
+                descripcion={tx("A quien llama primero la portería cuando llega una visita, y a quien contactan los huéspedes. Hay uno por vivienda.")}
                 size={16}
               />
             </View>
@@ -102,7 +102,7 @@ export function PropietarioRolForm({
             <Checkbox
               checked={!!field.value}
               onChange={field.onChange}
-              label="Administrador primario"
+              label={tx("Administrador primario")}
             />
           )}
         />
@@ -113,11 +113,11 @@ export function PropietarioRolForm({
         o el inquilino líder.
       */}
       <View className="gap-1 mt-2">
-        <Text className="text-base font-bold text-gray-900">Contacto de emergencia (opcional)</Text>
+        <Text className="text-base font-bold text-gray-900">{tx("Contacto de emergencia (opcional)")}</Text>
         <Text className="text-xs" style={{ color: theme.colors.textSecondary, lineHeight: 18 }}>
           {puedePonerContacto
-            ? "A quién llamar si pasa algo y no se puede ubicar a esta persona: un familiar o alguien de confianza."
-            : "Lo ponen el propietario o el inquilino líder de la vivienda."}
+            ? tx("A quién llamar si pasa algo y no se puede ubicar a esta persona: un familiar o alguien de confianza.")
+            : tx("Lo ponen el propietario o el inquilino líder de la vivienda.")}
         </Text>
       </View>
       {puedePonerContacto ? (
@@ -130,8 +130,8 @@ export function PropietarioRolForm({
             soloLetras
             value={field.value || ""}
             onChangeText={field.onChange}
-            label="Nombre (opcional)"
-            placeholder="Ej. Ana Pérez (su hermana)"
+            label={tx("Nombre (opcional)")}
+            placeholder={tx("Ej. Ana Pérez (su hermana)")}
             error={fieldState.error?.message}
           />
         )}
@@ -145,7 +145,7 @@ export function PropietarioRolForm({
               <Input
                 value={field.value || ""}
                 onChangeText={field.onChange}
-                label="Prefijo (opcional)"
+                label={tx("Prefijo (opcional)")}
                 placeholder="+57"
                 error={fieldState.error?.message}
               />
@@ -160,7 +160,7 @@ export function PropietarioRolForm({
               <Input
                 value={field.value || ""}
                 onChangeText={field.onChange}
-                label="Teléfono (opcional)"
+                label={tx("Teléfono (opcional)")}
                 placeholder="300 123 4567"
                 error={fieldState.error?.message}
               />
@@ -182,10 +182,10 @@ export function PropietarioRolForm({
         }}
       >
         <Text className="text-sm font-bold text-gray-900">
-          Qué ven los vecinos
+          {tx("Qué ven los vecinos")}
         </Text>
         <Text className="text-xs mb-2.5" style={{ color: theme.colors.textMuted }}>
-          Lo decide cada persona sobre sí misma.
+          {tx("Lo decide cada persona sobre sí misma.")}
         </Text>
         <Controller
           control={control}
@@ -193,8 +193,8 @@ export function PropietarioRolForm({
           render={({ field }) => (
             <View className="flex-row items-center justify-between mb-2.5">
               <View className="shrink gap-0.5">
-                <Text className="text-sm text-gray-900">Datos visibles</Text>
-                <Text className="text-xs text-gray-500">Su nombre y su vivienda salen en el directorio del edificio.</Text>
+                <Text className="text-sm text-gray-900">{tx("Datos visibles")}</Text>
+                <Text className="text-xs text-gray-500">{tx("Su nombre y su vivienda salen en el directorio del edificio.")}</Text>
               </View>
               <Toggle value={!!field.value} onChange={field.onChange} />
             </View>
@@ -206,8 +206,8 @@ export function PropietarioRolForm({
           render={({ field }) => (
             <View className="flex-row items-center justify-between mb-2.5">
               <View className="shrink gap-0.5">
-                <Text className="text-sm text-gray-900">Se le puede escribir por el chat</Text>
-                <Text className="text-xs text-gray-500">Los vecinos le pueden mandar mensajes en Veciyo.</Text>
+                <Text className="text-sm text-gray-900">{tx("Se le puede escribir por el chat")}</Text>
+                <Text className="text-xs text-gray-500">{tx("Los vecinos le pueden mandar mensajes en Veciyo.")}</Text>
               </View>
               <Toggle value={!!field.value} onChange={field.onChange} />
             </View>
@@ -219,8 +219,8 @@ export function PropietarioRolForm({
           render={({ field }) => (
             <View className="flex-row items-center justify-between">
               <View className="shrink gap-0.5">
-                <Text className="text-sm text-gray-900">Se le puede escribir por WhatsApp</Text>
-                <Text className="text-xs text-gray-500">Su número aparece para escribirle por WhatsApp.</Text>
+                <Text className="text-sm text-gray-900">{tx("Se le puede escribir por WhatsApp")}</Text>
+                <Text className="text-xs text-gray-500">{tx("Su número aparece para escribirle por WhatsApp.")}</Text>
               </View>
               <Toggle value={!!field.value} onChange={field.onChange} />
             </View>
@@ -230,7 +230,7 @@ export function PropietarioRolForm({
           className="text-xs mt-2"
           style={{ color: theme.colors.textMuted }}
         >
-          Si apaga «Datos visibles», sale como «(oculto)» y nadie le puede escribir.
+          {tx("Si apaga «Datos visibles», sale como «(oculto)» y nadie le puede escribir.")}
         </Text>
       </View>
       {/*
@@ -240,11 +240,10 @@ export function PropietarioRolForm({
           la persona y los escribía en un store que se perdía al recargar.
       */}
       <Text className="text-xs" style={{ color: theme.colors.textMuted }}>
-        El alquiler y los servicios incluidos se registran en «Contratos de
-        arrendamiento», desde la configuración de la vivienda.
+        {tx("El alquiler y los servicios incluidos se registran en «Contratos de arrendamiento», desde la configuración de la vivienda.")}
       </Text>
       <Button variant="primary" onPress={onSubmit} loading={guardando}>
-        {editando ? "Guardar cambios" : "Aceptar"}
+        {editando ? tx("Guardar cambios") : tx("Aceptar")}
       </Button>
       <View className="h-6" />
     </>

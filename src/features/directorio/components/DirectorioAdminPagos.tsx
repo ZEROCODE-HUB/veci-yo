@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text } from "react-native";
@@ -106,12 +107,12 @@ export function DirectorioAdminPagos({
   const confirmarImporte = () => {
     const monto = importe.trim() ? montoDesdeTexto(importe) : null;
     if (importe.trim() && (monto === null || Number.isNaN(monto) || monto <= 0)) {
-      setErrorImporte("Escribe un importe mayor que cero, solo con números.");
+      setErrorImporte(tx("Escribe un importe mayor que cero, solo con números."));
       return;
     }
     const deEsteMes = variables.filter((v) => v.trim()).map((v) => montoDesdeTexto(v));
     if (deEsteMes.some((v) => v === null || Number.isNaN(v) || v <= 0)) {
-      setErrorImporte("Cada importe variable tiene que ser un número mayor que cero.");
+      setErrorImporte(tx("Cada importe variable tiene que ser un número mayor que cero."));
       return;
     }
     void guardarImporte(monto, deEsteMes as number[]);
@@ -122,7 +123,7 @@ export function DirectorioAdminPagos({
     if (!pagando?.uuid || !estadoPagando) return;
     const monto = montoDesdeTexto(pagoTexto);
     if (monto === null || Number.isNaN(monto) || monto <= 0) {
-      setErrorPago("Escribe un importe mayor que cero, solo con números.");
+      setErrorPago(tx("Escribe un importe mayor que cero, solo con números."));
       return;
     }
     /*
@@ -150,28 +151,26 @@ export function DirectorioAdminPagos({
       >
         {cuotas.periodos.length ? (
           <Select
-            label="Mes que se está registrando"
+            label={tx("Mes que se está registrando")}
             value={cuotas.cuotaId}
             options={cuotas.periodos.map((p) => ({
               value: p.id,
               label: nombreDelMes(p.periodo),
             }))}
-            placeholder="Elige el periodo"
+            placeholder={tx("Elige el periodo")}
             onChange={(value) => cuotas.setCuotaId(String(value))}
           />
         ) : cuotas.periodosLeidos ? (
           <Text className="text-sm leading-5 text-gray-700">
-            Todavía no hay ningún mes de cuota. Crea el primero para empezar a
-            registrar pagos.
+            {tx("Todavía no hay ningún mes de cuota. Crea el primero para empezar a registrar pagos.")}
           </Text>
         ) : null}
 
         {cuotas.periodo ? (
           <Text className="text-xs leading-5 text-gray-500">
-            Cuota del mes: {formatMoney(cuotas.periodo.monto, cuotas.periodo.moneda)}
-            {cuotas.periodo.venceEn
-              ? ` · vence el ${formatDateIso(cuotas.periodo.venceEn)}`
-              : ""}
+            {tx`Cuota del mes: ${formatMoney(cuotas.periodo.monto, cuotas.periodo.moneda)}${cuotas.periodo.venceEn
+              ? tx` · vence el ${formatDateIso(cuotas.periodo.venceEn)}`
+              : ""}`}
           </Text>
         ) : null}
 
@@ -182,8 +181,7 @@ export function DirectorioAdminPagos({
         {faltaElMesActual ? (
           sinImporte ? (
             <Text className="text-xs leading-5 text-amber-800">
-              Para crear el mes, primero di cuánto se cobra: Inicio › Permisos ›
-              Cuota de administración.
+              {tx("Para crear el mes, primero di cuánto se cobra: Inicio › Permisos › Cuota de administración.")}
             </Text>
           ) : (
             <Button
@@ -192,16 +190,16 @@ export function DirectorioAdminPagos({
               loading={cuotas.creandoMes}
               onPress={cuotas.crearMes}
             >
-              {`Crear el mes de ${nombreDelMes(mesActual)}`}
+              {tx`Crear el mes de ${nombreDelMes(mesActual)}`}
             </Button>
           )
         ) : null}
       </View>
 
-      <SegunLaCarga estado={cuotas.cargaEstados} texto="los pagos" forma="filas" enLinea>
+      <SegunLaCarga estado={cuotas.cargaEstados} texto={tx("los pagos")} forma="filas" enLinea>
         <View className="rounded-xl bg-gray-100 p-3">
           <Text className="text-sm text-gray-700">
-            {`Pagados: ${totalPagados} / ${unidades.length} · Pago parcial: ${totalParciales} · No pagados: ${Math.max(unidades.length - totalPagados - totalParciales, 0)}`}
+            {tx`Pagados: ${totalPagados} / ${unidades.length} · Pago parcial: ${totalParciales} · No pagados: ${Math.max(unidades.length - totalPagados - totalParciales, 0)}`}
           </Text>
         </View>
 
@@ -210,11 +208,10 @@ export function DirectorioAdminPagos({
           style={{ boxShadow: theme.shadows.card }}
         >
           <Text className="mb-2 text-sm font-semibold text-gray-900">
-            Carga masiva de pagos
+            {tx("Carga masiva de pagos")}
           </Text>
           <Text className="mb-3 text-xs leading-5 text-gray-500">
-            Descarga la plantilla del mes, escribe lo que pagó cada departamento y
-            súbela. Cada pago se registra y su estado se calcula solo.
+            {tx("Descarga la plantilla del mes, escribe lo que pagó cada departamento y súbela. Cada pago se registra y su estado se calcula solo.")}
           </Text>
           <Button
             fullWidth
@@ -222,7 +219,7 @@ export function DirectorioAdminPagos({
             loading={cuotas.cargandoPlantilla}
             onPress={() => setCargaAbierta(true)}
           >
-            Cargar pagos con plantilla
+            {tx("Cargar pagos con plantilla")}
           </Button>
         </View>
 
@@ -233,7 +230,7 @@ export function DirectorioAdminPagos({
           const comite = cuotas.comiteDe(uuid);
           const estado = uuid ? cuotas.estadoDe(uuid) : null;
           const resumen = estado && moneda
-            ? `Debe ${formatMoney(estado.total, moneda)}${estado.variables.length ? ` (mensual ${formatMoney(estado.mensual, moneda)} + variables)` : ""} · Pagado ${formatMoney(estado.abonado, moneda)} · Falta ${formatMoney(estado.saldo, moneda)}`
+            ? tx`Debe ${formatMoney(estado.total, moneda)}${estado.variables.length ? ` (mensual ${formatMoney(estado.mensual, moneda)} + variables)` : ""} · Pagado ${formatMoney(estado.abonado, moneda)} · Falta ${formatMoney(estado.saldo, moneda)}`
             : paga !== null && moneda
               ? `Paga ${formatMoney(paga, moneda)}`
               : "";
@@ -303,18 +300,17 @@ export function DirectorioAdminPagos({
       <Modal
         visible={Boolean(pagando)}
         onClose={() => setPagando(null)}
-        title={`Pago de ${pagando?.codigo ?? ""}`}
+        title={tx`Pago de ${pagando?.codigo ?? ""}`}
       >
         <View style={{ gap: 14 }}>
           {estadoPagando && moneda ? (
             <Text className="text-sm leading-5 text-gray-700">
-              {`Total del mes: ${formatMoney(estadoPagando.total, moneda)}\nPagado hasta ahora: ${formatMoney(estadoPagando.abonado, moneda)}\nFalta por pagar: ${formatMoney(estadoPagando.saldo, moneda)}`}
+              {tx`Total del mes: ${formatMoney(estadoPagando.total, moneda)}\nPagado hasta ahora: ${formatMoney(estadoPagando.abonado, moneda)}\nFalta por pagar: ${formatMoney(estadoPagando.saldo, moneda)}`}
             </Text>
           ) : null}
           {/* Que no sorprenda que el pago no vaya a este mes (17/11/2026). */}
           <Text className="text-xs leading-5 text-gray-500">
-            Si esta vivienda debe meses anteriores, el pago cubre primero el más
-            antiguo. Lo que sobre pasa al mes siguiente o queda a favor.
+            {tx("Si esta vivienda debe meses anteriores, el pago cubre primero el más antiguo. Lo que sobre pasa al mes siguiente o queda a favor.")}
           </Text>
           {/*
             La casilla llena el importe con todo lo que falta, y el pago queda
@@ -331,25 +327,25 @@ export function DirectorioAdminPagos({
             disabled={!estadoPagando || estadoPagando.saldo <= 0}
             label={
               estadoPagando && moneda
-                ? `Pagado: pagó todo lo que falta (${formatMoney(estadoPagando.saldo, moneda)})`
-                : "Pagado: pagó todo lo que falta"
+                ? tx`Pagado: pagó todo lo que falta (${formatMoney(estadoPagando.saldo, moneda)})`
+                : tx("Pagado: pagó todo lo que falta")
             }
           />
           <Input
-            label={moneda ? `Importe que paga (${moneda}) *` : "Importe que paga *"}
+            label={moneda ? tx`Importe que paga (${moneda}) *` : tx("Importe que paga *")}
             editable={!pagoCompleto}
             value={pagoTexto}
             onChangeText={(texto) => {
               setPagoTexto(texto);
               setErrorPago("");
             }}
-            placeholder="Ej.: 250.000"
+            placeholder={tx("Ej.: 250.000")}
             type="numeric"
             showEditIcon={false}
             error={errorPago || undefined}
           />
           <Button fullWidth loading={cuotas.abonando !== null} onPress={() => void confirmarPago()}>
-            Registrar pago
+            {tx("Registrar pago")}
           </Button>
         </View>
       </Modal>
@@ -357,32 +353,30 @@ export function DirectorioAdminPagos({
       <Modal
         visible={Boolean(editando)}
         onClose={() => setEditando(null)}
-        title={`Cuota de ${editando?.codigo ?? ""}`}
+        title={tx`Cuota de ${editando?.codigo ?? ""}`}
       >
         <View style={{ gap: 14 }}>
           <Text className="text-xs leading-5 text-gray-500">
-            El importe mensual vale de ahora en adelante (vacío: el general). Los
-            importes variables son solo de este mes. Lo que debe pagar es la
-            suma de todo.
+            {tx("El importe mensual vale de ahora en adelante (vacío: el general). Los importes variables son solo de este mes. Lo que debe pagar es la suma de todo.")}
           </Text>
           <Input
-            label={moneda ? `Importe mensual en ${moneda} (opcional)` : "Importe mensual (opcional)"}
+            label={moneda ? tx`Importe mensual en ${moneda} (opcional)` : tx("Importe mensual (opcional)")}
             value={importe}
             onChangeText={(texto) => {
               setImporte(texto);
               setErrorImporte("");
             }}
-            placeholder="Ej.: 500.000"
+            placeholder={tx("Ej.: 500.000")}
             type="numeric"
             showEditIcon={false}
             error={errorImporte || undefined}
           />
-          <Text className="text-sm font-semibold text-gray-900">Importes variables</Text>
+          <Text className="text-sm font-semibold text-gray-900">{tx("Importes variables")}</Text>
           {variables.map((valor, i) => (
             <View key={i} className="flex-row items-end gap-2">
               <View className="flex-1">
                 <Input
-                  label={`Importe variable ${i + 1}`}
+                  label={tx`Importe variable ${i + 1}`}
                   value={valor}
                   onChangeText={(texto) => {
                     setVariables((antes) => antes.map((v, j) => (j === i ? texto : v)));
@@ -396,12 +390,12 @@ export function DirectorioAdminPagos({
                 variant="secondary"
                 onPress={() => setVariables((antes) => antes.filter((_, j) => j !== i))}
               >
-                Quitar
+                {tx("Quitar")}
               </Button>
             </View>
           ))}
           <Button variant="secondary" fullWidth onPress={() => setVariables((antes) => [...antes, ""])}>
-            + Agregar importe variable
+            {tx("+ Agregar importe variable")}
           </Button>
           {(() => {
             const mensual = importe.trim() ? montoDesdeTexto(importe) : general;
@@ -413,7 +407,7 @@ export function DirectorioAdminPagos({
               }, 0);
             return moneda ? (
               <Text className="text-sm font-semibold text-gray-900">
-                {`Total a pagar este mes: ${formatMoney(suma, moneda)}`}
+                {tx`Total a pagar este mes: ${formatMoney(suma, moneda)}`}
               </Text>
             ) : null;
           })()}
@@ -422,7 +416,7 @@ export function DirectorioAdminPagos({
             loading={cuotas.guardandoImporteDelMes}
             onPress={confirmarImporte}
           >
-            Guardar importe
+            {tx("Guardar importe")}
           </Button>
         </View>
       </Modal>

@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 /**
  * Que ninguna pantalla se quede trabajando con una sesión muerta.
  *
@@ -19,7 +20,7 @@
 let motivoDeSalida: string | null = null;
 
 export const AVISO_SESION_MUERTA =
-  "Tu sesión se cerró. Vuelve a entrar para seguir.";
+  tx("Tu sesión se cerró. Vuelve a entrar para seguir.");
 
 export function marcarSalidaPorSesionMuerta() {
   motivoDeSalida = AVISO_SESION_MUERTA;

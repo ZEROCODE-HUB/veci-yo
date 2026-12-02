@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -41,12 +42,12 @@ export function ResumenDelRol({ rol }: { rol: RolQueSeCrea | null }) {
       <Pressable
         onPress={() => setAbierta(true)}
         accessibilityRole="button"
-        accessibilityLabel="Ver qué podrá hacer con este rol"
+        accessibilityLabel={tx("Ver qué podrá hacer con este rol")}
         className="flex-row items-center gap-1 py-1 active:opacity-70"
       >
         <Ionicons name="information-circle-outline" size={18} color={theme.colors.secondary} />
         <Text className="text-sm font-medium" style={{ color: theme.colors.secondary }}>
-          Ver qué podrá hacer
+          {tx("Ver qué podrá hacer")}
         </Text>
       </Pressable>
     );
@@ -56,14 +57,14 @@ export function ResumenDelRol({ rol }: { rol: RolQueSeCrea | null }) {
     <Pressable
       onPress={() => setAbierta(false)}
       accessibilityRole="button"
-      accessibilityLabel="Ocultar qué podrá hacer"
+      accessibilityLabel={tx("Ocultar qué podrá hacer")}
       className="gap-2 rounded-xl p-3"
       style={{ backgroundColor: theme.colors.successSoft }}
     >
       {resumen.podra.length > 0 ? (
         <View className="gap-1">
           <Text className="text-xs font-semibold" style={{ color: theme.colors.success }}>
-            Podrá:
+            {tx("Podrá:")}
           </Text>
           {resumen.podra.map((linea) => (
             <Text key={linea} className="text-xs text-gray-700">
@@ -75,7 +76,7 @@ export function ResumenDelRol({ rol }: { rol: RolQueSeCrea | null }) {
       {resumen.noPodra.length > 0 ? (
         <View className="gap-1">
           <Text className="text-xs font-semibold" style={{ color: theme.colors.dangerDark }}>
-            No podrá:
+            {tx("No podrá:")}
           </Text>
           {resumen.noPodra.map((linea) => (
             <Text key={linea} className="text-xs text-gray-700">

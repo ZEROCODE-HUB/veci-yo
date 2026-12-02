@@ -38,7 +38,7 @@ vi.mock("@/stores", () => ({
     selector({
       rolActivo: rol,
       modo: "real",
-      // `useConsumoVerificaciones` mira la primera vivienda del usuario.
+      // La vivienda con la que se entró.
       unidades: [{ unidadId: "u1", codigo: "102" }],
       condominios: [],
     }),

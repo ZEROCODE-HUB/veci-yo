@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { z } from "zod";
 
 /**
@@ -15,7 +16,7 @@ const diaDelMes = z
       const n = Number(v.trim());
       return Number.isInteger(n) && n >= 1 && n <= 31;
     },
-    { message: "Es un día del mes, del 1 al 31" },
+    { message: tx("Es un día del mes, del 1 al 31") },
   );
 
 /**
@@ -29,7 +30,7 @@ const diaDelMes = z
  * el hook, que es la frontera con la base —la columna es `smallint`—.
  */
 export const agregarServicioSchema = z.object({
-  nombreServicio: z.string().trim().min(1, "Escribe qué servicio es: luz, agua, internet…"),
+  nombreServicio: z.string().trim().min(1, tx("Escribe qué servicio es: luz, agua, internet…")),
   nombreEmpresa: z.string().optional(),
   numeroCliente: z.string().optional(),
   numeroMedidor: z.string().optional(),
@@ -37,7 +38,7 @@ export const agregarServicioSchema = z.object({
   segundoAviso: diaDelMes,
   correoFactura: z
     .string()
-    .email("Correo inválido")
+    .email(tx("Correo inválido"))
     .optional()
     .or(z.literal("")),
   /** ISO 3166-1 alfa-2 del teléfono de atención de la empresa. */

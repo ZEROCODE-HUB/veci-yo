@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { DesplazableConTeclado } from "@/shared/layouts";
@@ -40,14 +41,14 @@ export function SeguridadScreen() {
     try {
       const { data } = await supabase.auth.getUser();
       const correo = data.user?.email;
-      if (!correo) throw new Error("No encontramos el correo de tu cuenta.");
+      if (!correo) throw new Error(tx("No encontramos el correo de tu cuenta."));
       await solicitarRecuperacionRequest(correo);
       setShowCambiarPass(true);
     } catch (e) {
       addToast(
         mensajeDeError(
           e,
-          "No pudimos enviar el correo. Inténtalo de nuevo en unos minutos.",
+          tx("No pudimos enviar el correo. Inténtalo de nuevo en unos minutos."),
         ),
         "error",
       );
@@ -70,28 +71,28 @@ export function SeguridadScreen() {
           }}
         >
           <Text className="text-base font-bold text-gray-900 text-center mb-1.5">
-            Información de contacto
+            {tx("Información de contacto")}
           </Text>
           {/* Vacía hasta que llega lo guardado: silueta mientras tanto. */}
           <SegunLaCarga
             estado={carga}
-            texto="tu correo alternativo"
+            texto={tx("tu correo alternativo")}
             forma="formulario"
             cuantos={1}
             enLinea
           >
             <Input
-              label="Correo alternativo (opcional)"
+              label={tx("Correo alternativo (opcional)")}
               type="email"
               value={preferencias.correoAlt}
               onChangeText={(v) => escribir({ correoAlt: v })}
               onBlur={() => guardarCampo("correoAlt")}
-              placeholder="correo@ejemplo.com"
+              placeholder={tx("correo@ejemplo.com")}
               error={errorDelCampo("correoAlt")}
             />
           </SegunLaCarga>
           <Text className="text-xs text-gray-500">
-            Es el mismo de Configuración: se guarda al salir del campo.
+            {tx("Es el mismo de Configuración: se guarda al salir del campo.")}
           </Text>
         </View>
         <Button
@@ -99,7 +100,7 @@ export function SeguridadScreen() {
           loading={enviandoPass}
           onPress={() => void pedirCambioDePass()}
         >
-          Cambiar contraseña
+          {tx("Cambiar contraseña")}
         </Button>
         <EliminarCuenta />
       </DesplazableConTeclado>
@@ -107,25 +108,24 @@ export function SeguridadScreen() {
       <Modal
         visible={showCambiarPass}
         onClose={() => setShowCambiarPass(false)}
-        title="Cambiar contraseña"
+        title={tx("Cambiar contraseña")}
       >
         <View className="gap-4 items-center py-2">
           <Text className="text-lg font-bold text-gray-900">
-            Revisa tu correo
+            {tx("Revisa tu correo")}
           </Text>
           <Text
             className="text-base text-gray-500 text-center"
             style={{ lineHeight: 22 }}
           >
-            Te enviamos un enlace para cambiar la contraseña. Si no llega en
-            unos minutos, mira en la carpeta de correo no deseado.
+            {tx("Te enviamos un enlace para cambiar la contraseña. Si no llega en unos minutos, mira en la carpeta de correo no deseado.")}
           </Text>
           <Button
             variant="primary"
             fullWidth
             onPress={() => setShowCambiarPass(false)}
           >
-            Aceptar
+            {tx("Aceptar")}
           </Button>
         </View>
       </Modal>

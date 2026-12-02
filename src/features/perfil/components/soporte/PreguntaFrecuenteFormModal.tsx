@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
@@ -54,26 +55,26 @@ export function PreguntaFrecuenteFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editando ? "Editar pregunta" : "Nueva pregunta"}
+      title={editando ? tx("Editar pregunta") : tx("Nueva pregunta")}
     >
       <View className="gap-3">
         <Input
-          label="Categoría (opcional)"
-          explicacion="Agrupa las preguntas en la lista. Si la dejas vacía, va a «General»."
+          label={tx("Categoría (opcional)")}
+          explicacion={tx("Agrupa las preguntas en la lista. Si la dejas vacía, va a «General».")}
           value={form.categoria}
           onChangeText={cambiar("categoria")}
-          placeholder="Ej: Visitas, Zonas comunes, Pagos"
+          placeholder={tx("Ej: Visitas, Zonas comunes, Pagos")}
           showEditIcon={false}
         />
         <Input
-          label="Pregunta *"
+          label={tx("Pregunta *")}
           value={form.pregunta}
           onChangeText={cambiar("pregunta")}
           showEditIcon={false}
           error={errores.pregunta}
         />
         <Input
-          label="Respuesta *"
+          label={tx("Respuesta *")}
           value={form.respuesta}
           onChangeText={cambiar("respuesta")}
           multiline
@@ -85,19 +86,19 @@ export function PreguntaFrecuenteFormModal({
           loading={guardando}
           onPress={() => {
             const faltan = {
-              pregunta: form.pregunta.trim() ? undefined : "Escribe la pregunta.",
-              respuesta: form.respuesta.trim() ? undefined : "Escribe la respuesta.",
+              pregunta: form.pregunta.trim() ? undefined : tx("Escribe la pregunta."),
+              respuesta: form.respuesta.trim() ? undefined : tx("Escribe la respuesta."),
             };
             setErrores(faltan);
             if (faltan.pregunta || faltan.respuesta) return;
             onSave(form);
           }}
         >
-          Guardar
+          {tx("Guardar")}
         </Button>
         {editando ? (
           <Button variant="danger" fullWidth loading={borrando} onPress={onDelete}>
-            Eliminar pregunta
+            {tx("Eliminar pregunta")}
           </Button>
         ) : null}
       </View>
