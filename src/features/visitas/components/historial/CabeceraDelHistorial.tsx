@@ -8,7 +8,7 @@ import { CuposDeReporte } from "../CuposDeReporte";
 import type { useVisitasHistorial } from "../../hooks";
 import type { useVisitasPermisos } from "../../hooks/useVisitasPermisos";
 import { AvisoSinRentaCorta } from "./AvisoSinRentaCorta";
-import { AtajoAlPlan } from "./AtajoAlPlan";
+import { AtajoAlPlan } from "../AtajoAlPlan";
 import { AccesosRapidosDeVisita } from "./AccesosRapidosDeVisita";
 import { ListaOCalendario } from "./ListaOCalendario";
 import { FiltrosDelHistorial } from "./FiltrosDelHistorial";
@@ -82,7 +82,9 @@ export function CabeceraDelHistorial({
         />
       )}
 
-      {tipoTab === "huespedes" && !p.esGuardia && onVerPlan ? <AtajoAlPlan onPress={onVerPlan} /> : null}
+      {tipoTab === "huespedes" && !p.esGuardia && onVerPlan && unidadId ? (
+        <AtajoAlPlan unidadId={unidadId} onPress={onVerPlan} />
+      ) : null}
 
       {!p.sinCalendario && <ListaOCalendario valor={vistaSub} onChange={setVistaSub} />}
 
