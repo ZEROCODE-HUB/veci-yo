@@ -50,7 +50,7 @@ export function useConsumoVerificaciones(unidadId: string | undefined) {
     mutationFn: (cantidad: number) =>
       comprarPaqueteVerificaciones({ unidadId: unidadId ?? "", cantidad }),
     onSuccess: () => {
-      addToast(tx("Listo: ya tienes más verificaciones"), "success");
+      addToast(tx("Paquete comprado"));
       return cliente.invalidateQueries({ queryKey: clave });
     },
     onError: (e) => addToast(mensajeDeError(e, tx("No se pudo comprar el paquete")), "error"),
