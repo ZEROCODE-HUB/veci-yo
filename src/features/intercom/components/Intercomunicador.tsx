@@ -425,6 +425,14 @@ export function Intercomunicador() {
               disabled={rechazando}
               onPress={async () => {
                 setContestando(true);
+                /*
+                  iPhone, 03/12/2026: contestando aquí, la llamada de CallKit
+                  seguía sonando --la quitaba solo el efecto de arriba, que se
+                  salta la llamada abierta-- y, mientras suena, el iPhone no le
+                  da el audio a la app: no se oía en ningún sentido (rastro
+                  «elegir la salida: OSStatus -50»). Se quita antes de contestar.
+                */
+                terminarLlamadaNativa(entrante.id);
                 try {
                   // El permiso de la voz, a la vez (casi siempre ya está pedido).
                   void permisoDeVoz(entrante.id).catch(() => {});
