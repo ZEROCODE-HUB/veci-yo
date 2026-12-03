@@ -8,6 +8,7 @@ import { CuposDeReporte } from "../CuposDeReporte";
 import type { useVisitasHistorial } from "../../hooks";
 import type { useVisitasPermisos } from "../../hooks/useVisitasPermisos";
 import { AvisoSinRentaCorta } from "./AvisoSinRentaCorta";
+import { AtajoAlPlan } from "../AtajoAlPlan";
 import { AccesosRapidosDeVisita } from "./AccesosRapidosDeVisita";
 import { ListaOCalendario } from "./ListaOCalendario";
 import { FiltrosDelHistorial } from "./FiltrosDelHistorial";
@@ -25,6 +26,8 @@ interface Props {
    * «Huésped Temporal» ni el aviso de que hace falta suscribirse.
    */
   rentaCortaPermitida?: boolean;
+  /** Abre «Tu plan este mes»; solo para quien configura una vivienda suscrita. */
+  onVerPlan?: () => void;
 }
 
 /**
@@ -40,6 +43,7 @@ export function CabeceraDelHistorial({
   verificaciones,
   unidadId,
   rentaCortaPermitida = true,
+  onVerPlan,
 }: Props) {
   const { tipoTab, setTipoTab, vistaSub, setVistaSub } = historial;
   return (
@@ -77,6 +81,10 @@ export function CabeceraDelHistorial({
           centered
         />
       )}
+
+      {tipoTab === "huespedes" && !p.esGuardia && onVerPlan && unidadId ? (
+        <AtajoAlPlan unidadId={unidadId} onPress={onVerPlan} />
+      ) : null}
 
       {!p.sinCalendario && <ListaOCalendario valor={vistaSub} onChange={setVistaSub} />}
 

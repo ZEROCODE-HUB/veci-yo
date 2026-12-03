@@ -32,7 +32,7 @@ export function AccionesDeLaVivienda({
       ? [
           {
             texto: tx("Renta corta (huéspedes)"),
-            detalle: tx("Alquilar por noches: reglas, aforo, wifi y llegada"),
+            detalle: tx("Tu plan: lo que te queda y lo usado este mes. Reglas, wifi y llegada"),
             icono: "bed-outline" as const,
             ir: onFuncionalidades,
           },

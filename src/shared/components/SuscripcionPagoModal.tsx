@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import React from "react";
 import { Text, View } from "react-native";
 import { theme } from "@/config";
 import { formatMoney } from "@/shared/utils";
@@ -47,6 +48,7 @@ export function SuscripcionPagoModal({
   descuento,
   aplicandoCodigo = false,
   onAplicarCodigo,
+  incluye,
 }: {
   visible: boolean;
   /** Nulo mientras se consulta, o si el plan no tiene precio para este país. */
@@ -63,8 +65,10 @@ export function SuscripcionPagoModal({
   descuento?: { codigo: string; porcentaje: number } | null;
   aplicandoCodigo?: boolean;
   onAplicarCodigo?: () => void;
+  /** Lo que trae el plan cada mes, debajo del precio (03/12/2026). */
+  incluye?: React.ReactNode;
 }) {
-  const porPeriodo = precio?.periodicidad === "anual" ? "por año" : "por mes";
+  const porPeriodo = precio?.periodicidad === "anual" ? tx("por año") : tx("por mes");
 
   return (
     <Modal
@@ -109,6 +113,8 @@ export function SuscripcionPagoModal({
             {precio ? porPeriodo : tx("Consultando el precio…")}
           </Text>
         </View>
+
+        {incluye}
 
         {onCodigo ? (
           <View className="flex-row items-end gap-2">

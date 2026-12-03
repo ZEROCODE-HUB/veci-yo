@@ -44,6 +44,8 @@ import { SinAccesoAVisitas } from "../components/historial/SinAccesoAVisitas";
 import { useAbrirDesdeElInicio } from "../hooks/useAbrirDesdeElInicio";
 import { useHuespedPuedeRegistrar } from "../hooks/useHuespedPuedeRegistrar";
 import { PreguntaDeTerminarEstancia } from "../components/TerminarEstancia";
+import { precioDelPaquete } from "../helpers/precioDelPaquete";
+import { LoQueIncluyeElPlan } from "@/features/propietario/components/huespedes/LoQueIncluyeElPlan";
 
 export function VisitasHistorialScreen() {
   const navigation = useNavegacion();
@@ -54,8 +56,6 @@ export function VisitasHistorialScreen() {
     cargando: cargandoVisitas,
     eliminarVisita,
     eliminandoVisita,
-    comprarPaquete,
-    comprandoPaquete,
   } = visitas;
   // Lo que el edificio decidió sobre el documento de las visitas corrientes.
   const { verificar: exigeDocumento } = useVerificacionDeDocumento();
@@ -287,14 +287,18 @@ export function VisitasHistorialScreen() {
               navigation.navigate("VisitasNuevo", { tipoPreseleccionado: tipo });
             }}
             unidadId={suscripcionActiva ? unidadDeLaVivienda?.unidadId : undefined}
+            onVerPlan={
+              suscripcionActiva && (esPropietario || esInquilinoLider)
+                ? () => navigation.navigate("HuespedesTemporales")
+                : undefined
+            }
             verificaciones={{
               verificaciones: consumoVerificaciones.datos,
               estado: consumoVerificaciones.estado,
               suscripcionActiva,
-              comprando: comprandoPaquete,
-              onComprarPaquete: (cantidad) =>
-                unidadDeLaVivienda?.unidadId &&
-                comprarPaquete(unidadDeLaVivienda.unidadId, cantidad),
+              comprando: consumoVerificaciones.comprando,
+              onComprarPaquete: consumoVerificaciones.comprar,
+              precioDelPaquete: precioDelPaquete(renta.plan?.antecedentes),
             }}
           />
         }
@@ -415,6 +419,7 @@ export function VisitasHistorialScreen() {
         onClose={() => renta.setShowPayment(false)}
         precio={renta.precio}
         pagoSimulado={renta.pagoSimulado}
+        incluye={<LoQueIncluyeElPlan plan={renta.plan} estado={renta.cargaDelPlan} />}
         procesando={renta.paymentLoading}
         onIrAlPago={renta.irAlPago}
         onConfirmarSimulado={() =>

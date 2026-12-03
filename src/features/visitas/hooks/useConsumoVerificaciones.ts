@@ -1,6 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { tx } from "@/shared/idioma";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/shared/services/supabase";
 import { estadoDe } from "@/shared/components";
+import { useUIStore } from "@/stores";
+import { mensajeDeError } from "@/shared/utils/error.util";
+import { comprarPaqueteVerificaciones } from "../services/visitas.repo";
 
 /**
  * Consumo del paquete de verificaciones de antecedentes de una vivienda.
@@ -16,8 +20,11 @@ import { estadoDe } from "@/shared/components";
  * extra no vencen.
  */
 export function useConsumoVerificaciones(unidadId: string | undefined) {
+  const cliente = useQueryClient();
+  const addToast = useUIStore((s) => s.addToast);
+  const clave = ["visitas", "verificaciones", unidadId];
   const consulta = useQuery({
-    queryKey: ["visitas", "verificaciones", unidadId],
+    queryKey: clave,
     queryFn: async () => {
       const { data, error } = await supabase.rpc("consumo_verificaciones", {
         p_unidad_id: unidadId ?? "",
@@ -39,6 +46,15 @@ export function useConsumoVerificaciones(unidadId: string | undefined) {
     },
     enabled: Boolean(unidadId),
   });
+  const compra = useMutation({
+    mutationFn: (cantidad: number) =>
+      comprarPaqueteVerificaciones({ unidadId: unidadId ?? "", cantidad }),
+    onSuccess: () => {
+      addToast(tx("Paquete comprado"));
+      return cliente.invalidateQueries({ queryKey: clave });
+    },
+    onError: (e) => addToast(mensajeDeError(e, tx("No se pudo comprar el paquete")), "error"),
+  });
 
   return {
     // Sin suscripcion de renta corta no hay paquete que mostrar.
@@ -48,5 +64,11 @@ export function useConsumoVerificaciones(unidadId: string | undefined) {
       para siempre si fallaba (13/11/2026).
     */
     estado: estadoDe(consulta),
+    /**
+     * Compra un paquete extra (03/12/2026). Sin pasarela es de pruebas; el
+     * tamaño y si se puede lo decide la base. El cupo se relee al terminar.
+     */
+    comprar: (cantidad: number) => compra.mutateAsync(cantidad),
+    comprando: compra.isPending,
   };
 }

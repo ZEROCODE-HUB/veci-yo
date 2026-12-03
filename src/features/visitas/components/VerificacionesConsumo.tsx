@@ -2,7 +2,8 @@ import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { useParametrosDeLaBase } from "@/shared/hooks";
-import { Button, Modal, SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
+import { Button, SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
+import { ComprarExtraModal } from "./ComprarExtraModal";
 
 interface Verificaciones {
   incluidas?: number;
@@ -19,18 +20,23 @@ interface VerificacionesConsumoProps {
    * Compra un paquete. Sin esto la barra decía cuántas quedaban y no había
    * forma de conseguir más: la tabla y el precio estaban, y el botón no.
    */
-  onComprarPaquete?: (cantidad: number) => void;
+  onComprarPaquete?: (cantidad: number) => Promise<unknown>;
   comprando?: boolean;
+  /** Lo que cuesta el paquete entero; nulo si la base no lo dice. */
+  precioDelPaquete?: { monto: number; moneda: string } | null;
 }
 
 export function BarraDeVerificaciones({
   label,
   disponibles,
   total,
+  usados,
 }: {
   label: string;
   disponibles: number;
   total: number;
+  /** Los gastados este mes; sin él no se dice. */
+  usados?: number;
 }) {
   const pct = total > 0 ? Math.round((disponibles / total) * 100) : 0;
 
@@ -41,7 +47,7 @@ export function BarraDeVerificaciones({
           {label}
         </Text>
         <Text className="text-xs font-semibold text-gray-500 ml-2 shrink-0 text-right">
-          {tx`${disponibles} disponibles`}
+          {tx`Te quedan ${disponibles} de ${total}`}
         </Text>
       </View>
       <View className="h-2 rounded-full bg-gray-200 overflow-hidden">
@@ -50,6 +56,9 @@ export function BarraDeVerificaciones({
           style={{ width: `${pct}%` }}
         />
       </View>
+      {usados !== undefined ? (
+        <Text className="text-2xs text-gray-500 mt-1">{tx`Usaste ${usados} este mes`}</Text>
+      ) : null}
     </View>
   );
 }
@@ -60,6 +69,7 @@ export function VerificacionesConsumo({
   suscripcionActiva = false,
   onComprarPaquete,
   comprando = false,
+  precioDelPaquete = null,
 }: VerificacionesConsumoProps) {
   const parametros = useParametrosDeLaBase();
   const [porComprar, setPorComprar] = useState(false);
@@ -106,6 +116,7 @@ export function VerificacionesConsumo({
           label={tx("Verificaciones disponibles este mes")}
           disponibles={baseDisponibles}
           total={incluidas}
+          usados={usadas}
         />
       )}
       {adicional > 0 && (
@@ -128,26 +139,17 @@ export function VerificacionesConsumo({
         </Button>
       ) : null}
 
-      <Modal visible={porComprar} onClose={() => setPorComprar(false)} title={tx("Comprar verificaciones extra")}>
-        <View className="gap-3">
-          <Text className="text-sm text-gray-900">{tx`Paquete de ${tamano} verificaciones de antecedentes.`}</Text>
-          <Text className="text-sm text-gray-500">
-            {tx("No vencen: se usan solo cuando se acaban las de tu mes, y las que sobren quedan para los siguientes.")}
-          </Text>
-          <Button
-            fullWidth
-            onPress={() => {
-              onComprarPaquete?.(tamano);
-              setPorComprar(false);
-            }}
-          >
-            {tx("Comprar")}
-          </Button>
-          <Button variant="secondary" fullWidth onPress={() => setPorComprar(false)}>
-            {tx("Cancelar")}
-          </Button>
-        </View>
-      </Modal>
+      <ComprarExtraModal
+        visible={porComprar}
+        titulo={tx("Comprar verificaciones extra")}
+        descripcion={tx`${tamano} verificaciones de antecedentes`}
+        precio={precioDelPaquete}
+        procesando={comprando}
+        onClose={() => setPorComprar(false)}
+        onPagar={() => {
+          void onComprarPaquete?.(tamano).then(() => setPorComprar(false), () => undefined);
+        }}
+      />
     </View>
   );
 }
