@@ -11,8 +11,10 @@ const parametro = (clave: string) => {
   if (!(clave in PARAMETROS)) throw new Error(`Parámetro sin doblar: ${clave}`);
   return PARAMETROS[clave];
 };
+const pago = { simulado: true };
 vi.mock("@/shared/hooks", async (original) => ({
   ...((await original()) as Record<string, unknown>),
+  usePagoSimulado: () => ({ urlDePago: pago.simulado ? "" : "https://pago", pagoSimulado: pago.simulado }),
   useParametrosDeLaBase: () => ({
     listo: true,
     numero: (clave: string) => parametro(clave) as number,
@@ -29,20 +31,25 @@ vi.mock("@/shared/hooks", async (original) => ({
  */
 describe("VerificacionesConsumo", () => {
   it("ofrece comprar aunque queden muchas, y compra el paquete al confirmar", () => {
-    const comprar = vi.fn();
+    pago.simulado = true;
+    const comprar = vi.fn(() => Promise.resolve());
     render(
       <VerificacionesConsumo
         verificaciones={{ incluidas: 20, suscritasUsadas: 0, suplementarias: 0 }}
         suscripcionActiva
         onComprarPaquete={comprar}
+        precioDelPaquete={{ monto: 10, moneda: "USD" }}
       />,
     );
-    expect(screen.getByText("20 disponibles")).toBeTruthy();
+    expect(screen.getByText("Te quedan 20 de 20")).toBeTruthy();
+    expect(screen.getByText("Usaste 0 este mes")).toBeTruthy();
     fireEvent.click(screen.getByText("Comprar 10 verificaciones extra"));
     // Todavía no: primero se confirma.
     expect(comprar).not.toHaveBeenCalled();
     expect(screen.getByText(/No vencen/)).toBeTruthy();
-    fireEvent.click(screen.getByText("Comprar"));
+    // Sin pasarela, se dice que es de pruebas.
+    expect(screen.getByText(/Modo de pruebas/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Pagar (modo de pruebas)"));
     expect(comprar).toHaveBeenCalledWith(10);
   });
 
@@ -51,12 +58,12 @@ describe("VerificacionesConsumo", () => {
       <VerificacionesConsumo
         verificaciones={{ incluidas: 20, suscritasUsadas: 20, suplementarias: 4 }}
         suscripcionActiva
-        onComprarPaquete={() => {}}
+        onComprarPaquete={() => Promise.resolve()}
       />,
     );
     expect(screen.getByText("Verificaciones disponibles este mes")).toBeTruthy();
     expect(screen.getByText("Verificaciones extra (no vencen)")).toBeTruthy();
-    expect(screen.getByText("4 disponibles")).toBeTruthy();
+    expect(screen.getByText("Te quedan 4 de 4")).toBeTruthy();
     expect(screen.queryByText(/vence /)).toBeNull();
   });
 
@@ -64,9 +71,24 @@ describe("VerificacionesConsumo", () => {
     render(
       <VerificacionesConsumo
         verificaciones={{ incluidas: 0, suscritasUsadas: 0, suplementarias: 0 }}
-        onComprarPaquete={() => {}}
+        onComprarPaquete={() => Promise.resolve()}
       />,
     );
     expect(screen.queryByText(/Comprar/)).toBeNull();
+  });
+
+  it("con pasarela de verdad no ofrece el pago de pruebas", () => {
+    pago.simulado = false;
+    render(
+      <VerificacionesConsumo
+        verificaciones={{ incluidas: 20, suscritasUsadas: 3, suplementarias: 0 }}
+        suscripcionActiva
+        onComprarPaquete={() => Promise.resolve()}
+      />,
+    );
+    expect(screen.getByText("Usaste 3 este mes")).toBeTruthy();
+    fireEvent.click(screen.getByText("Comprar 10 verificaciones extra"));
+    expect(screen.queryByText("Pagar (modo de pruebas)")).toBeNull();
+    expect(screen.queryByText(/Modo de pruebas/)).toBeNull();
   });
 });

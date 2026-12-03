@@ -8,6 +8,7 @@ import { formatDateIso } from "@/shared/utils";
 import { estadoDe, type EstadoDeLaCarga } from "@/shared/components";
 import {
   useCondominioActivo,
+  usePagoSimulado,
   useParametrosDeLaBase,
   useUnidadActiva,
 } from "@/shared/hooks";
@@ -39,6 +40,7 @@ import {
 } from "../services/suscripcion.repo";
 import { suscripcionVigente } from "../services/suscripcionVigente";
 import { visitasPorDefecto } from "../services/visitasDeHuesped";
+import { useLoQueTraeElPlan } from "./useLoQueTraeElPlan";
 
 export function useHuespedesTemporales() {
   const { addToast } = useUIStore();
@@ -559,8 +561,9 @@ export function useHuespedesTemporales() {
    * pantalla ofrece el paso simulado, etiquetado como tal, para poder
    * recorrer el flujo en pruebas.
    */
-  const urlDePago = parametros.listo ? parametros.texto("url_pago_suscripcion").trim() : "";
-  const pagoSimulado = !urlDePago;
+  const { urlDePago, pagoSimulado } = usePagoSimulado();
+  // Lo que trae el plan, para enseñarlo antes de pagar (03/12/2026).
+  const loQueTrae = useLoQueTraeElPlan(unidadId);
 
   const irAlPago = async () => {
     try {
@@ -742,6 +745,10 @@ export function useHuespedesTemporales() {
     /** Vacío mientras no haya pasarela contratada. */
     urlDePago,
     pagoSimulado,
+    /** Verificaciones, TRA y SIRE que trae el plan cada mes, con su paquete extra. */
+    plan: loQueTrae.plan,
+    cargaDelPlan: loQueTrae.estado,
+    unidadId,
     irAlPago,
     confirmarPago,
     /** Escribe de verdad. Antes solo mostraba un toast de exito. */

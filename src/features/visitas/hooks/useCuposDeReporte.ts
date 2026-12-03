@@ -24,7 +24,7 @@ export function useCuposDeReporte(unidadId: string) {
   });
   return {
     cupos: consulta.data ?? [],
-    comprar: compra.mutate,
+    comprar: compra.mutateAsync,
     comprando: compra.isPending ? compra.variables : null,
   };
 }

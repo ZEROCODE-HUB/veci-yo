@@ -1,5 +1,13 @@
 [
   {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Renta corta: al suscribirte ves lo que incluye tu plan cada mes: verificaciones de antecedentes y, en Colombia, reportes a la TRA y al SIRE.",
+      "En Configuración de Huéspedes Temporales, «Tu plan este mes» muestra lo que te queda, lo que usaste y el botón para comprar extras.",
+      "Comprar extras funciona en modo de pruebas (sin cobro) y el cupo sube al instante. La base valida el tamaño del paquete."
+    ]
+  },
+  {
     "fecha": "2026-12-01",
     "puntos": [
       "Renta corta: la suscripción trae un cupo de TRA y otro de SIRE cada mes. En Visitas › Huéspedes se ve cuántos quedan y se pueden comprar extra, que no vencen y se usan solo cuando se acaba el cupo del mes.",

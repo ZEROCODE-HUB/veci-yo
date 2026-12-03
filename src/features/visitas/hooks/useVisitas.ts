@@ -17,7 +17,6 @@ import {
   registrarAnuncio,
   registrarHoraInvitado,
   aceptarTerminosHuesped,
-  comprarPaqueteVerificaciones,
   reportarTraSire,
   resolverRevisionManual,
   reintentarVerificacion,
@@ -424,17 +423,6 @@ export function useVisitas() {
     onError: alFallar,
   });
 
-  const comprarPaquete = useMutation({
-    mutationFn: ({
-      unidadId,
-      cantidad,
-    }: {
-      unidadId: string;
-      cantidad: number;
-    }) => comprarPaqueteVerificaciones({ unidadId, cantidad }),
-    onSuccess: invalidar,
-    onError: alFallar,
-  });
 
   /*
     El guardia teclea el numero y **la base dice si coincide**. Antes lo
@@ -549,9 +537,6 @@ export function useVisitas() {
     agregarVehiculoDeEstancia: agregarVehiculo.mutateAsync,
     editandoEstancia:
       cambiarFechas.isPending || quitarPersona.isPending || agregarVehiculo.isPending,
-    comprarPaquete: (unidadId: string, cantidad: number) =>
-      esperar(comprarPaquete.mutateAsync({ unidadId, cantidad })),
-    comprandoPaquete: comprarPaquete.isPending,
     reportarTraSire: (
       invitadoUuid: string,
       movimiento: "entrada" | "salida",
