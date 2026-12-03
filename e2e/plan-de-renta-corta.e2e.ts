@@ -60,8 +60,23 @@ test("desde Visitas › Huéspedes, el atajo lleva a «Tu plan este mes»", asyn
   await page.getByRole("tab", { name: "Huéspedes", exact: true }).click();
   const atajo = page.getByRole("button", { name: "Tu plan este mes" }).filter({ visible: true }).first();
   await expect(atajo).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/^Este mes te quedan: \d+ antecedentes · \d+ TRA · \d+ SIRE$/).filter({ visible: true }).first()).toBeVisible();
   if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/atajo-al-plan.png` });
   await atajo.click();
   await expect(page.getByText("Desactivar la renta corta").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("TRA disponibles este mes").filter({ visible: true }).first()).toBeVisible();
+});
+
+test("al crear un huésped temporal se ve lo que queda del plan", async ({ page }) => {
+  await entrarComo(page, CUENTA.vecino, "propietario");
+  await page.getByText("Viviendas", { exact: true }).last().click();
+  await page.getByText("Visitas", { exact: true }).last().click();
+  await page.getByText("Huésped Temporal", { exact: true }).filter({ visible: true }).first().click();
+  const resumen = page.getByText(/^Este mes te quedan: \d+ antecedentes · \d+ TRA · \d+ SIRE$/).filter({ visible: true }).first();
+  await expect(resumen).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Cantidad de invitados").filter({ visible: true }).first()).toBeVisible();
+  await page.waitForTimeout(500);
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/plan-al-crear-huesped.png` });
+  await page.getByRole("button", { name: "Tu plan este mes" }).filter({ visible: true }).first().click();
+  await expect(page.getByText("Desactivar la renta corta").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
 });
