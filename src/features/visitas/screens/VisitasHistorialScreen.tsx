@@ -287,6 +287,11 @@ export function VisitasHistorialScreen() {
               navigation.navigate("VisitasNuevo", { tipoPreseleccionado: tipo });
             }}
             unidadId={suscripcionActiva ? unidadDeLaVivienda?.unidadId : undefined}
+            onVerPlan={
+              suscripcionActiva && (esPropietario || esInquilinoLider)
+                ? () => navigation.navigate("HuespedesTemporales")
+                : undefined
+            }
             verificaciones={{
               verificaciones: consumoVerificaciones.datos,
               estado: consumoVerificaciones.estado,
