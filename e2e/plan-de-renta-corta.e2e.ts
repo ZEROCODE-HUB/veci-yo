@@ -52,3 +52,16 @@ test("la anfitriona ve su plan del mes y compra TRA extra en modo de pruebas", a
   const nuevo = (data ?? []).find((p) => !antes.includes(p.id));
   expect(nuevo?.simulado).toBe(true);
 });
+
+test("desde Visitas › Huéspedes, el atajo lleva a «Tu plan este mes»", async ({ page }) => {
+  await entrarComo(page, CUENTA.vecino, "propietario");
+  await page.getByText("Viviendas", { exact: true }).last().click();
+  await page.getByText("Visitas", { exact: true }).last().click();
+  await page.getByRole("tab", { name: "Huéspedes", exact: true }).click();
+  const atajo = page.getByRole("button", { name: "Tu plan este mes" }).filter({ visible: true }).first();
+  await expect(atajo).toBeVisible({ timeout: 30_000 });
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/atajo-al-plan.png` });
+  await atajo.click();
+  await expect(page.getByText("Desactivar la renta corta").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("TRA disponibles este mes").filter({ visible: true }).first()).toBeVisible();
+});
