@@ -2055,6 +2055,8 @@ export type Database = {
           revision_menor_en: string | null
           revision_menor_por: string | null
           salida_en: string | null
+          sin_verificacion: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion_en: string | null
           telefono: string | null
           terminos_aceptados: boolean
           terminos_aceptados_en: string | null
@@ -2111,6 +2113,8 @@ export type Database = {
           revision_menor_en?: string | null
           revision_menor_por?: string | null
           salida_en?: string | null
+          sin_verificacion?: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion_en?: string | null
           telefono?: string | null
           terminos_aceptados?: boolean
           terminos_aceptados_en?: string | null
@@ -2165,6 +2169,8 @@ export type Database = {
           revision_menor_en?: string | null
           revision_menor_por?: string | null
           salida_en?: string | null
+          sin_verificacion?: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion_en?: string | null
           telefono?: string | null
           terminos_aceptados?: boolean
           terminos_aceptados_en?: string | null
@@ -4764,6 +4770,8 @@ export type Database = {
           checkin_24h: boolean
           checkin_desde: string | null
           checkin_hasta: string | null
+          checkout_24h: boolean
+          checkout_hasta: string | null
           created_at: string
           descripcion: string | null
           estacionamientos_huesped: number | null
@@ -4815,6 +4823,8 @@ export type Database = {
           checkin_24h?: boolean
           checkin_desde?: string | null
           checkin_hasta?: string | null
+          checkout_24h?: boolean
+          checkout_hasta?: string | null
           created_at?: string
           descripcion?: string | null
           estacionamientos_huesped?: number | null
@@ -4865,6 +4875,8 @@ export type Database = {
           checkin_24h?: boolean
           checkin_desde?: string | null
           checkin_hasta?: string | null
+          checkout_24h?: boolean
+          checkout_hasta?: string | null
           created_at?: string
           descripcion?: string | null
           estacionamientos_huesped?: number | null
@@ -6218,6 +6230,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      anotar_sin_verificacion: {
+        Args: { p_invitado_id: string }
+        Returns: boolean
+      }
       anotar_verificacion: {
         Args: {
           p_invitado_id: string
@@ -7388,6 +7404,10 @@ export type Database = {
         Args: { p_fechas: Json; p_zona_id: string }
         Returns: number
       }
+      guardar_horario_de_salida: {
+        Args: { p_cualquier_hora: boolean; p_hasta?: string; p_unidad_id: string }
+        Returns: undefined
+      }
       guardar_horas_precheckin: {
         Args: { p_hora_llegada: string; p_hora_salida: string; p_token: string }
         Returns: undefined
@@ -7552,6 +7572,12 @@ export type Database = {
         Returns: {
           checkin_desde: string
           checkin_hasta: string
+        }[]
+      }
+      horario_de_salida: {
+        Args: { p_unidad_id: string }
+        Returns: {
+          checkout_hasta: string
         }[]
       }
       hoy_en_el_condominio: {
@@ -9386,6 +9412,7 @@ export type Database = {
         | "prorroga_respondida"
         | "visitas_en_la_estancia"
         | "residencia_cambiada"
+      motivo_sin_verificacion: "sin_cupo"
       movimiento_tra: "entrada" | "salida"
       nombre_catalogo:
         | "motivos_de_viaje"
@@ -9818,6 +9845,7 @@ export const Constants = {
         "visitas_en_la_estancia",
         "residencia_cambiada",
       ],
+      motivo_sin_verificacion: ["sin_cupo"],
       movimiento_tra: ["entrada", "salida"],
       nombre_catalogo: [
         "motivos_de_viaje",

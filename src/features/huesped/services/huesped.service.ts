@@ -75,6 +75,29 @@ export interface LibroHuespedDatos {
  * `puerta_password_secret` apuntan a Vault, y se piden aparte para que no
  * queden en una respuesta que se cachea.
  */
+async function claveDeMiReserva(unidadId: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc("clave_puerta_de_mi_estancia", { p_unidad_id: unidadId });
+  // Un fallo no es «sin clave de reserva»: si no, se enseñaría la de la vivienda.
+  if (error) throw error;
+  return typeof data === "string" && data ? data : null;
+}
+
+/**
+ * Solo la clave de la puerta, para la pantalla de inicio del huésped
+ * (04/12/2026, el cliente: «la clave grande, arriba»). La de su reserva manda
+ * sobre la de la vivienda, como en el libro. Las dos funciones de la base solo
+ * la entregan con la estancia en curso: sin ella, nulo.
+ */
+export async function obtenerClaveDeMiPuerta(unidadId: string): Promise<string | null> {
+  if (!unidadId) return null;
+  const deLaReserva = await claveDeMiReserva(unidadId);
+  if (deLaReserva) return deLaReserva;
+  const { data, error } = await supabase.rpc("credenciales_alojamiento", { p_unidad_id: unidadId });
+  if (error) throw error;
+  const credenciales = Array.isArray(data) ? data[0] : data;
+  return credenciales?.puerta_password || null;
+}
+
 export async function obtenerLibroHuesped(
   unidadId: string,
 ): Promise<LibroHuespedDatos | null> {
@@ -101,17 +124,12 @@ export async function obtenerLibroHuesped(
     La clave de SU reserva, si el anfitrión puso una (16/10/2026). Manda sobre
     la de la vivienda; sin ella, la de siempre.
   */
-  const { data: claveDeLaReserva } = await supabase.rpc("clave_puerta_de_mi_estancia", {
-    p_unidad_id: unidadId,
-  });
+  const claveDeLaReserva = await claveDeMiReserva(unidadId);
 
   return {
     wifiName: data.wifi_nombre ?? undefined,
     wifiPassword: credenciales?.wifi_password ?? undefined,
-    doorPassword:
-      (typeof claveDeLaReserva === "string" && claveDeLaReserva) ||
-      credenciales?.puerta_password ||
-      undefined,
+    doorPassword: claveDeLaReserva || credenciales?.puerta_password || undefined,
     instructions: data.instrucciones ?? undefined,
     notes: data.notas ?? undefined,
   };

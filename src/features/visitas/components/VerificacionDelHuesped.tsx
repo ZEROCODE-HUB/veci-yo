@@ -44,6 +44,10 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
   const [reintentando, setReintentando] = useState(false);
 
   const estado = invitado.verificacion ?? "sin_iniciar";
+  // Sin verificaciones en el plan: aprobarlo pide justificación (04/12/2026).
+  const sinVerificar = invitado.motivoRevision === "sin_verificar";
+  const [justificacion, setJustificacion] = useState("");
+  const [errorJustificacion, setErrorJustificacion] = useState("");
 
   const verInforme = async () => {
     setAbriendo(true);
@@ -84,9 +88,16 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       setErrorMotivo(tx("Escribe por qué no la autorizas."));
       return;
     }
+    if (aprobar && sinVerificar && !justificacion.trim()) {
+      setErrorJustificacion(tx("Escribe por qué lo apruebas sin verificar."));
+      return;
+    }
     setEnviando(true);
     try {
-      await onResolver(aprobar, aprobar ? undefined : motivo.trim());
+      await onResolver(
+        aprobar,
+        aprobar ? (sinVerificar ? justificacion.trim() : undefined) : motivo.trim(),
+      );
       setConfirmando(false);
       setRechazando(false);
       addToast(aprobar ? tx("Aprobada bajo tu responsabilidad") : tx("No autorizada"), "success");
@@ -133,7 +144,7 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
       {estado === "revision" ? (
         <View className="gap-2 rounded-xl bg-amber-100 p-3">
           <Text className="text-xs font-bold text-amber-900">
-            {tx("Requiere tu aprobación")}
+            {sinVerificar ? tx("Huésped no verificado") : tx("Requiere tu aprobación")}
           </Text>
           <Text className="text-xs text-amber-900">
             {invitado.motivoRevision ? TEXTO_DEL_MOTIVO[invitado.motivoRevision] : ""}
@@ -145,7 +156,14 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
                 {tx("Volver a consultar")}
               </Button>
             ) : null}
-            <Button size="sm" onPress={() => setConfirmando(true)}>
+            <Button
+              size="sm"
+              onPress={() => {
+                setJustificacion("");
+                setErrorJustificacion("");
+                setConfirmando(true);
+              }}
+            >
               {tx("Aprobar")}
             </Button>
             <Button
@@ -163,7 +181,23 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
         </View>
       ) : null}
 
-      {estado === "aprobada_manual" ? (
+      {estado === "aprobada_manual" && sinVerificar ? (
+        <View className="gap-1 rounded-xl bg-amber-100 p-3">
+          <Text className="text-xs font-bold text-amber-900">
+            {tx("No se hizo verificación de antecedentes")}
+          </Text>
+          <Text className="text-xs text-amber-900">
+            {tx("Lo aprobaste a mano, bajo tu responsabilidad.")}
+          </Text>
+          {invitado.revisionNota ? (
+            <Text className="text-xs text-amber-900">
+              {tx`Justificación: ${invitado.revisionNota}`}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+
+      {estado === "aprobada_manual" && !sinVerificar ? (
         <View className="flex-row flex-wrap items-center gap-2">
           <Text className="text-2xs text-gray-500">
             {tx("La aprobaste tú, bajo tu responsabilidad.")}
@@ -194,6 +228,20 @@ export function VerificacionDelHuesped({ invitado, onResolver, onAbrirInforme, o
           <Text className="text-sm leading-5 text-gray-700">
             {tx`Al aprobar a ${invitado.nombre} asumes la responsabilidad de su estancia. Queda anotado que lo decidiste tú y cuándo.`}
           </Text>
+          {sinVerificar ? (
+            <Input
+              label={tx("Justificación *")}
+              value={justificacion}
+              onChangeText={(texto) => {
+                setJustificacion(texto);
+                setErrorJustificacion("");
+              }}
+              placeholder={tx("Ej.: es un huésped que ya conozco")}
+              multiline
+              showEditIcon={false}
+              error={errorJustificacion || undefined}
+            />
+          ) : null}
           <View className="flex-row gap-2.5">
             <View className="flex-1">
               <Button variant="secondary" fullWidth onPress={() => setConfirmando(false)}>

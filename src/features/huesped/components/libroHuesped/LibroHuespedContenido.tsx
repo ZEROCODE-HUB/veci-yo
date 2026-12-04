@@ -17,6 +17,41 @@ const cardStyle = {
 export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
   return (
     <>
+      {/* La clave de la puerta va primero (04/12/2026, el cliente). */}
+      <View className="p-4 gap-3" style={cardStyle}>
+        <Text className="text-base font-bold text-gray-900">
+          {tx("🔑 Acceso al alojamiento")}
+        </Text>
+        {!libro.doorPassword ? (
+          <View
+            className="items-center p-3 rounded-xl"
+            style={{ backgroundColor: theme.colors.bgMuted }}
+          >
+            <Text className="text-sm text-gray-400">
+              {tx("El código de acceso será compartido directamente por el propietario")}
+            </Text>
+          </View>
+        ) : (
+          <CopiarFila
+            label={tx("Código / contraseña de la puerta")}
+            value={libro.doorPassword}
+            mono
+          />
+        )}
+        <View
+          className="flex-row gap-2 items-start p-2.5 rounded-xl mt-2.5"
+          style={{ backgroundColor: theme.colors.secondaryLight }}
+        >
+          <Text style={{ fontSize: 16, flexShrink: 0 }}>💡</Text>
+          <Text
+            className="text-xs leading-5"
+            style={{ color: theme.colors.secondaryDark }}
+          >
+            {tx("Guarda este código en un lugar seguro. Si tienes dificultades, escríbele al personal de seguridad desde el chat.")}
+          </Text>
+        </View>
+      </View>
+
       <View className="p-4 gap-3" style={cardStyle}>
         <Text className="text-base font-bold text-gray-900">
           {tx("📶 Conexión Wi-Fi")}
@@ -55,40 +90,6 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             )}
           </View>
         )}
-      </View>
-
-      <View className="p-4 gap-3" style={cardStyle}>
-        <Text className="text-base font-bold text-gray-900">
-          {tx("🔑 Acceso al alojamiento")}
-        </Text>
-        {!libro.doorPassword ? (
-          <View
-            className="items-center p-3 rounded-xl"
-            style={{ backgroundColor: theme.colors.bgMuted }}
-          >
-            <Text className="text-sm text-gray-400">
-              {tx("El código de acceso será compartido directamente por el propietario")}
-            </Text>
-          </View>
-        ) : (
-          <CopiarFila
-            label={tx("Código / contraseña de la puerta")}
-            value={libro.doorPassword}
-            mono
-          />
-        )}
-        <View
-          className="flex-row gap-2 items-start p-2.5 rounded-xl mt-2.5"
-          style={{ backgroundColor: theme.colors.secondaryLight }}
-        >
-          <Text style={{ fontSize: 16, flexShrink: 0 }}>💡</Text>
-          <Text
-            className="text-xs leading-5"
-            style={{ color: theme.colors.secondaryDark }}
-          >
-            {tx("Guarda este código en un lugar seguro. Si tienes dificultades, escríbele al personal de seguridad desde el chat.")}
-          </Text>
-        </View>
       </View>
 
       <View className="p-4 gap-3" style={cardStyle}>

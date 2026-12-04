@@ -7,7 +7,7 @@ import { VerificacionesConsumo } from "../VerificacionesConsumo";
 import type { useVisitasHistorial } from "../../hooks";
 import type { useVisitasPermisos } from "../../hooks/useVisitasPermisos";
 import { AvisoSinRentaCorta } from "./AvisoSinRentaCorta";
-import { AtajoAlPlan } from "../AtajoAlPlan";
+import { ResumenDeRentaCorta } from "../ResumenDeRentaCorta";
 import { AccesosRapidosDeVisita } from "./AccesosRapidosDeVisita";
 import { ListaOCalendario } from "./ListaOCalendario";
 import { FiltrosDelHistorial } from "./FiltrosDelHistorial";
@@ -27,6 +27,8 @@ interface Props {
   rentaCortaPermitida?: boolean;
   /** Abre «Mi plan de renta corta»; solo para quien configura una vivienda suscrita. */
   onVerPlan?: () => void;
+  /** Abre la configuración de la renta corta; va junto al plan. */
+  onConfigurar?: () => void;
 }
 
 /**
@@ -43,6 +45,7 @@ export function CabeceraDelHistorial({
   unidadId,
   rentaCortaPermitida = true,
   onVerPlan,
+  onConfigurar,
 }: Props) {
   const { tipoTab, setTipoTab, vistaSub, setVistaSub } = historial;
   return (
@@ -81,8 +84,8 @@ export function CabeceraDelHistorial({
         />
       )}
 
-      {tipoTab === "huespedes" && !p.esGuardia && onVerPlan && unidadId ? (
-        <AtajoAlPlan unidadId={unidadId} onPress={onVerPlan} />
+      {tipoTab === "huespedes" && !p.esGuardia && onVerPlan && onConfigurar && unidadId ? (
+        <ResumenDeRentaCorta unidadId={unidadId} onVerPlan={onVerPlan} onConfigurar={onConfigurar} />
       ) : null}
 
       {!p.sinCalendario && <ListaOCalendario valor={vistaSub} onChange={setVistaSub} />}
