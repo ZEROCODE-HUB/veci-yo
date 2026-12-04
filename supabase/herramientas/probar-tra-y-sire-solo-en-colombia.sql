@@ -42,14 +42,15 @@ begin
   insert into public.suscripcion_renta_corta (unidad_id, estado, iniciada_en, rnt)
   values (pe_unidad, 'activa', hoy_en_el_edificio(pe_edificio), 'RNT-TX');
 
-  -- Una estancia con su huésped ya dentro, en cada edificio.
+  -- Una estancia con su huésped ya dentro, en cada edificio. La de la 102,
+  -- lejos de hoy: la vivienda se alquila de verdad y dos estancias no se pisan.
   insert into public.visita (condominio_id, unidad_id, tipo, fecha_desde, fecha_hasta, ingreso_en)
   values (pe_edificio, pe_unidad, 'huesped_temporal', hoy_en_el_edificio(pe_edificio), hoy_en_el_edificio(pe_edificio) + 2, now())
   returning id into pe_visita;
   insert into public.invitado (visita_id, nombre, es_titular, llego, ingreso_en)
   values (pe_visita, 'tx Huésped Perú', true, true, now()) returning id into pe_inv;
   insert into public.visita (condominio_id, unidad_id, tipo, fecha_desde, fecha_hasta, ingreso_en)
-  values (co_edificio, co_unidad, 'huesped_temporal', hoy_en_el_edificio(co_edificio), hoy_en_el_edificio(co_edificio) + 2, now())
+  values (co_edificio, co_unidad, 'huesped_temporal', hoy_en_el_edificio(co_edificio) + 400, hoy_en_el_edificio(co_edificio) + 402, now())
   returning id into co_visita;
   insert into public.invitado (visita_id, nombre, es_titular, llego, ingreso_en)
   values (co_visita, 'tx Huésped Colombia', true, true, now()) returning id into co_inv;
