@@ -120,6 +120,10 @@ export function useLlamada() {
   const personaElegida = opcionesDeLaVivienda.find(
     (o) => o.value !== TODOS_EN_LA_VIVIENDA && o.value === aQuienDeLaVivienda,
   );
+  /** En la llamada en curso va solo el nombre: el rol es para elegir. */
+  const nombreElegido =
+    personas.data?.find((p) => p.usuarioId === personaElegida?.value)?.nombre.trim() ||
+    personaElegida?.label;
 
   const historial = useQuery({
     queryKey: [...LLAMADAS_QUERY_KEY, usuarioId],
@@ -135,7 +139,7 @@ export function useLlamada() {
   /** Lo que se ve en la llamada en curso: con el nombre completo, si se sabe (29/10/2026). */
   const etiquetaDeLaLlamada =
     aUnaVivienda && personaElegida && vivienda
-      ? `${personaElegida.label} · ${vivienda.label}`
+      ? `${nombreElegido} · ${vivienda.label}`
       : aUnaVivienda && contacto.data?.nombre && vivienda
         ? `${contacto.data.nombre} · ${vivienda.label}`
         : aQuien;

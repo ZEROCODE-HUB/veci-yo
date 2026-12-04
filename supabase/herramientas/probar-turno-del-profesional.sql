@@ -80,6 +80,14 @@ begin
   end if;
   res := array_append(res, 'con la visita vencida no le llega');
 
+  -- Visita retirada (borrado lógico): ya no viene.
+  update public.visita set fecha_hasta = null, deleted_at = now() where id = visita_id;
+  if exists (select 1 from public.quienes_reciben_la_llamada(todos) q where q.usuario_id = prof) then
+    raise exception 'FALLA 4b: con la visita retirada le sigue llegando';
+  end if;
+  update public.visita set deleted_at = null where id = visita_id;
+  res := array_append(res, 'con la visita retirada no le llega');
+
   -- Sin días decididos y vigente: de turno, como en la app.
   update public.visita set dias_trabajo = null, fecha_hasta = null where id = visita_id;
   if not exists (select 1 from public.quienes_reciben_la_llamada(todos) q where q.usuario_id = prof) then
@@ -137,6 +145,14 @@ begin
     if sqlerrm not like '%Solo la administración%' then raise; end if;
   end;
   res := array_append(res, 'una vecina no puede pedir la lista');
+
+  -- Desde su vivienda no pregunta por una persona de otra vivienda.
+  -- Sofía, desde su 102, por Guillermo en su 101 (es su propietario).
+  if public.se_puede_llamar_por_la_app('vivienda', edificio,
+       '44444444-4444-4444-4444-444444444441', u102, prof) then
+    raise exception 'FALLA 11: desde una vivienda pregunta por una persona de otra';
+  end if;
+  res := array_append(res, 'desde una vivienda no se pregunta por otra persona');
 
   raise exception 'TODO OK (se deshace): %', array_to_string(res, ' | ');
 end;

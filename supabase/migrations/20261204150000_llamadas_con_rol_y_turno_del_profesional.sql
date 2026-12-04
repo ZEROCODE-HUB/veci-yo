@@ -13,9 +13,12 @@
 --   · Con «Todos», al profesional permanente no le llega la llamada fuera de
 --     su turno. Su turno es el de su visita permanente: los días que viene
 --     (`visita.dias_trabajo`) y la vigencia de la visita, contados con el día
---     del edificio (`hoy_en_el_edificio`). Sin días decididos o sin visita,
---     cuenta como de turno, igual que el guardia sin horario (30/10/2026) y
---     que `tocaEseDia` en la app. Si se le elige a él solo, le suena como
+--     del edificio (`hoy_en_el_edificio`). Sin días decididos o sin visita
+--     (los agregados desde Invitar, o si la visita se borró del todo), cuenta
+--     como de turno, igual que el guardia sin horario (30/10/2026) y que
+--     `tocaEseDia` en la app. Con la visita retirada (`deleted_at`),
+--     cancelada o terminada, ya no viene: fuera de turno. Solo días, no
+--     horas: la visita permanente no guarda horario. Si se le elige a él solo, le suena como
 --     antes: el KT no dice qué hacer ahí (anotado como duda).
 --
 --     La regla vive en `profesional_fuera_de_turno` y la miran todos los que
@@ -44,7 +47,7 @@ as $$
   suyos as (
     select t.id, v.id as visita, v.estado, v.deleted_at, v.fecha_desde, v.fecha_hasta, v.dias_trabajo
       from public.trabajador_de_la_vivienda t
-      left join public.visita v on v.id = t.visita_id
+      left join public.visita v on v.id = t.visita_id and v.tipo = 'permanente'
      where t.unidad_id = p_unidad_id and t.usuario_id = p_usuario_id
        and t.con_app and t.puede_contestar_citofono and t.deleted_at is null
   )
@@ -261,7 +264,10 @@ set search_path to 'public', 'pg_temp'
 as $function$
   with yo as (
     select case
-             when p_desde_unidad_id is not null
+             -- Como `llamar_a_quien`: desde una vivienda tuya, de ese
+             -- edificio, y no a otra vivienda (04/12/2026).
+             when p_desde_unidad_id is not null and p_destino <> 'vivienda'
+                  and public.condominio_de_unidad(p_desde_unidad_id) = p_condominio_id
                   and (public.es_miembro_unidad(p_desde_unidad_id)
                        or public.es_huesped_alojado(p_desde_unidad_id))
                then 'vivienda'::public.origen_intercom
@@ -274,6 +280,10 @@ as $function$
            end as origen
   )
   select coalesce((select origen from yo) is not null, false)
+    -- Una persona concreta, solo dentro de una vivienda de ese edificio.
+    and (p_a_usuario_id is null
+         or (p_destino = 'vivienda'
+             and public.condominio_de_unidad(p_a_unidad_id) = p_condominio_id))
     and exists (
       select 1 from (
         select mc.usuario_id from public.membresia_condominio mc

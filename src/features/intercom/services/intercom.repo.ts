@@ -1,5 +1,6 @@
 import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
+import { Constants, type Database } from "@/shared/types/database.types";
 import { motivoDeLaFuncion } from "@/shared/services/errorDeFuncion";
 import { ahoraMs, haciaLaBase } from "@/shared/utils/reloj.util";
 
@@ -125,12 +126,18 @@ export async function sePuedeLlamarPorLaApp(
   return Boolean(data);
 }
 
+/** El papel de quien contesta: su membresía o, sin ella, profesional permanente. */
+export type RolQueContesta = Database["public"]["Enums"]["rol_unidad"] | "profesional_permanente";
+
+const esRolQueContesta = (rol: string): rol is RolQueContesta =>
+  rol === "profesional_permanente" ||
+  (Constants.public.Enums.rol_unidad as readonly string[]).includes(rol);
+
 /** Alguien de la vivienda que puede contestar el citófono, con su rol (04/12/2026). */
 export interface QuienContesta {
   usuarioId: string;
   nombre: string;
-  /** `rol_unidad` o `profesional_permanente`. */
-  rol: string;
+  rol: RolQueContesta;
   recibeLlamadasApp: boolean;
 }
 
@@ -143,12 +150,11 @@ export async function obtenerQuienesContestan(unidadId: string): Promise<QuienCo
     p_unidad_id: unidadId,
   });
   if (error) throw error;
-  return (data ?? []).map((f) => ({
-    usuarioId: f.usuario_id,
-    nombre: f.nombre ?? "",
-    rol: f.rol,
-    recibeLlamadasApp: f.recibe_llamadas_app,
-  }));
+  return (data ?? []).flatMap((f) =>
+    esRolQueContesta(f.rol)
+      ? [{ usuarioId: f.usuario_id, nombre: f.nombre ?? "", rol: f.rol, recibeLlamadasApp: f.recibe_llamadas_app }]
+      : [],
+  );
 }
 
 export async function contestarLlamada(id: string): Promise<void> {

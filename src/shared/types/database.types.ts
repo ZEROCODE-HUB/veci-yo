@@ -8577,6 +8577,10 @@ export type Database = {
         }
         Returns: number
       }
+      profesional_fuera_de_turno: {
+        Args: { p_unidad_id: string; p_usuario_id: string }
+        Returns: boolean
+      }
       publicar_resultados: {
         Args: { p_publicacion_id: string }
         Returns: undefined

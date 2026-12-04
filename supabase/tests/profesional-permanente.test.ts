@@ -236,6 +236,7 @@ describe("el profesional permanente con cuenta", () => {
       expect(r.ok, await r.clone().text()).toBe(true);
       return ((await r.json()) as { usuario_id: string }[]).map((f) => f.usuario_id);
     };
+    // Cerca de la medianoche del edificio el día puede cambiar a mitad del caso.
     const hoy = await fetch(`${URL}/rest/v1/rpc/hoy_en_el_edificio`, {
       method: "POST",
       headers: cabeceras,
@@ -254,7 +255,9 @@ describe("el profesional permanente con cuenta", () => {
         registrada_por: sofia.usuarioId,
       }),
     });
-    const visitaId = ((await visita.json()) as { id: string }[])[0].id;
+    const creada = (await visita.json()) as { id: string }[];
+    expect(visita.ok, JSON.stringify(creada)).toBe(true);
+    const visitaId = creada[0].id;
     visitasCreadas.push(visitaId);
     const unir = await servicio(`trabajador_de_la_vivienda?id=eq.${conPermisos.trabajadorId}`, {
       method: "PATCH",
