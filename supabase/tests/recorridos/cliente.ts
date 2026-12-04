@@ -55,6 +55,12 @@ export const URL = url;
 export const CLAVE = clave;
 
 /**
+ * Dónde están las funciones. `FUNCIONES_URL` las apunta a una copia local
+ * (`deno run`) para probar un cambio antes de desplegarlo (03/12/2026).
+ */
+export const FUNCIONES = process.env.FUNCIONES_URL ?? `${url}/functions/v1`;
+
+/**
  * `persistSession: false` a propósito: cada archivo de pruebas tiene su propio
  * módulo, y una sesión guardada entre archivos haría que un recorrido heredara
  * el rol del anterior sin que nadie se diera cuenta.
@@ -503,4 +509,46 @@ export async function deTurnoMientrasDure(
       if (errorDevolver) throw new Error(`No se pudo devolver el turno de antes: ${errorDevolver.message}`);
     }
   };
+}
+
+/**
+ * Los paquetes de verificaciones que compra una prueba (03/12/2026). Sin
+ * pasarela la compra es simulada y la base **no guarda la referencia**, así que
+ * ya no se pueden encontrar ni borrar por su marca: se anotan por id.
+ */
+export function paquetesComprados(unidadId: string) {
+  const ids: string[] = [];
+  const actuales = async () => {
+    const { data, error } = await servicio.from("paquete_verificaciones").select("id").eq("unidad_id", unidadId);
+    if (error) throw new Error(`No se pudieron leer los paquetes: ${error.message}`);
+    return (data ?? []).map((p: { id: string }) => p.id);
+  };
+  return {
+    /** Corre la compra y devuelve el id del paquete que creó. */
+    async comprar(compra: () => Promise<unknown>): Promise<string> {
+      const antes = await actuales();
+      await compra();
+      const nuevo = (await actuales()).find((id) => !antes.includes(id));
+      if (!nuevo) throw new Error("La compra no creó ningún paquete");
+      ids.push(nuevo);
+      return nuevo;
+    },
+    async borrar(): Promise<void> {
+      if (!ids.length) return;
+      const { error } = await servicio.from("paquete_verificaciones").delete().in("id", ids);
+      if (error) throw new Error(`No se pudieron borrar los paquetes de prueba: ${error.message}`);
+      ids.length = 0;
+    },
+  };
+}
+
+/** De cuántas verificaciones es el paquete extra: lo dice el ajuste, no la prueba. */
+export async function tamanoDelPaquete(): Promise<number> {
+  const { data, error } = await servicio
+    .from("configuracion_plataforma")
+    .select("valor")
+    .eq("clave", "verificaciones_paquete_tamano")
+    .single();
+  if (error) throw new Error(`No se pudo leer el tamaño del paquete: ${error.message}`);
+  return Number(data.valor);
 }

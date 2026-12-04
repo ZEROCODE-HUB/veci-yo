@@ -95,8 +95,8 @@ describe("registrar un contrato", () => {
       {
         unidad_id: UNIDAD.u205,
         membresia_id: membresiaInquilino,
-        fecha_inicio: "2027-02-01",
-        fecha_fin: "2028-02-01",
+        fecha_inicio: fechaEnDias(240),
+        fecha_fin: fechaEnDias(605),
         duracion_meses: 12,
         monto: 2500000,
         moneda: "COP",
@@ -123,7 +123,7 @@ describe("registrar un contrato", () => {
       "contrato_arrendamiento?select=id,moneda",
       {
         unidad_id: UNIDAD.u205,
-        fecha_inicio: "2027-09-01",
+        fecha_inicio: fechaEnDias(300),
         monto: 1200000,
         registrado_por: guillermo.usuarioId,
       },
@@ -158,7 +158,7 @@ describe("registrar un contrato", () => {
   it("y una vecina no registra contratos en una vivienda ajena", async () => {
     const intento = await insertar(sofia, "contrato_arrendamiento", {
       unidad_id: UNIDAD.u205,
-      fecha_inicio: "2027-04-01",
+      fecha_inicio: fechaEnDias(270),
       registrado_por: sofia.usuarioId,
     });
     expect(fueRechazada(intento)).toBe(true);

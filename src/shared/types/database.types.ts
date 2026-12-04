@@ -7688,15 +7688,7 @@ export type Database = {
           antecedentes_moneda: string
           antecedentes_paquete: number
           antecedentes_precio: number
-          con_tra_y_sire: boolean
-          sire_al_mes: number
-          sire_moneda: string
-          sire_paquete: number
-          sire_precio: number
-          tra_al_mes: number
-          tra_moneda: string
-          tra_paquete: number
-          tra_precio: number
+          tra_y_sire_ilimitados: boolean
         }[]
       }
       marcar_pago_cuota: {

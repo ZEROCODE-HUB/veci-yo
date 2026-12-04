@@ -39,6 +39,7 @@ import { PropietarioCrearRolScreen } from "@/features/propietario/screens/Propie
 import { PropietarioInvitarScreen } from "@/features/propietario/screens/PropietarioInvitarScreen";
 import { PropietarioHistorialContratoScreen } from "@/features/propietario/screens/PropietarioHistorialContratoScreen";
 import { PropietarioHuespedesTemporalesScreen } from "@/features/propietario/screens/PropietarioHuespedesTemporalesScreen";
+import { MiPlanDeRentaCortaScreen } from "@/features/propietario/screens/MiPlanDeRentaCortaScreen";
 import { PropietarioAgregarServicioScreen } from "@/features/propietario/screens/PropietarioAgregarServicioScreen";
 import { AdministracionUbicacionScreen } from "@/features/inquilino-lider/screens/AdministracionUbicacionScreen";
 import { CuadroHonorScreen } from "@/features/inquilino-lider/screens/CuadroHonorScreen";
@@ -262,7 +263,12 @@ const SHARED_SCREENS: SharedScreenDefinition[] = [
   {
     name: "HuespedesTemporales",
     component: PropietarioHuespedesTemporalesScreen,
-    options: { title: tx("Conf. Huéspedes Temporales") },
+    options: { title: tx("Configurar la renta corta") },
+  },
+  {
+    name: "PlanDeRentaCorta",
+    component: MiPlanDeRentaCortaScreen,
+    options: { title: tx("Mi plan de renta corta") },
   },
   /*
     Estaba registrada **solo** en `navigation/stacks/PropietarioStack.tsx`, un

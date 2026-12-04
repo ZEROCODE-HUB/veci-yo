@@ -4,15 +4,10 @@ import { View, Text } from "react-native";
 import { useParametrosDeLaBase } from "@/shared/hooks";
 import { Button, SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
 import { ComprarExtraModal } from "./ComprarExtraModal";
-
-interface Verificaciones {
-  incluidas?: number;
-  suscritasUsadas?: number;
-  suplementarias?: number;
-}
+import type { ConsumoDeVerificaciones } from "../helpers/verificacionesQueQuedan";
 
 interface VerificacionesConsumoProps {
-  verificaciones: Verificaciones | null;
+  verificaciones: ConsumoDeVerificaciones | null;
   /** Si el consumo todavía no ha llegado o no se pudo leer. */
   estado?: EstadoDeLaCarga;
   suscripcionActiva?: boolean;
@@ -26,7 +21,7 @@ interface VerificacionesConsumoProps {
   precioDelPaquete?: { monto: number; moneda: string } | null;
 }
 
-export function BarraDeVerificaciones({
+function BarraDeVerificaciones({
   label,
   disponibles,
   total,

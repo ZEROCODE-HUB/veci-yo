@@ -1,5 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { entrarComo, isoEnDias, retirarEstancia, salir, servicio, supabase } from "./cliente";
+import {
+  entrarComo,
+  isoEnDias,
+  paquetesComprados,
+  retirarEstancia,
+  salir,
+  servicio,
+  supabase,
+  tamanoDelPaquete,
+} from "./cliente";
 import { comprarPaqueteVerificaciones } from "@/features/visitas/services/visitas.repo";
 
 /**
@@ -17,6 +26,7 @@ import { comprarPaqueteVerificaciones } from "@/features/visitas/services/visita
  */
 
 const U102 = "44444444-4444-4444-4444-444444444443";
+const paquetes = paquetesComprados(U102);
 const ANFITRIONA = "vecino@veciyo.test"; // Sofía
 const MARCA = "[prueba] antecedentes con cupo del mes";
 
@@ -100,6 +110,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await salir();
+  await paquetes.borrar();
   await servicio.from("paquete_verificaciones").delete().eq("referencia", MARCA);
   if (estancia) {
     const { error } = await retirarEstancia(estancia);
@@ -139,17 +150,15 @@ describe("los extra no vencen", () => {
   });
 
   it("uno comprado por su botón nace sin fecha, y no hay vencimiento que enseñar", async () => {
+    const tamano = await tamanoDelPaquete();
     const antes = await consumo();
-    await comprarPaqueteVerificaciones({ unidadId: U102, cantidad: 10, referencia: MARCA });
+    const id = await paquetes.comprar(() =>
+      comprarPaqueteVerificaciones({ unidadId: U102, cantidad: tamano, referencia: MARCA }),
+    );
     const despues = await consumo();
-    expect(despues.suplementarias).toBe(antes.suplementarias + 10);
+    expect(despues.suplementarias).toBe(antes.suplementarias + tamano);
     expect(despues.vencimiento_suplementarias).toBeNull();
-    const { data } = await servicio
-      .from("paquete_verificaciones")
-      .select("vence_en")
-      .eq("referencia", MARCA)
-      .eq("cantidad", 10)
-      .single();
+    const { data } = await servicio.from("paquete_verificaciones").select("vence_en").eq("id", id).single();
     expect(data!.vence_en).toBeNull();
   });
 });
