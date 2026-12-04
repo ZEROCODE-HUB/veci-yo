@@ -63,6 +63,14 @@ Leyenda: `[ ]` sin prueba · `[~]` prueba escrita, en rojo · `[x]` en verde
 - [x] Compra un paquete cuando se acaban
 - [x] Reporta el TRA de entrada y el de salida
 - [x] Y **no** antes de que portería confirme el ingreso
+- [~] **TRA y SIRE sin límite** (03/12/2026): con el cupo en cero reporta igual,
+      nada sale de los extra y los extra ya no se venden. En rojo hasta aplicar
+      `20261203200000_tra_y_sire_sin_limite.sql` y desplegar `reportar-tra` y
+      `reportar-sire`; probado antes en transacción deshecha y con las funciones
+      en local (`FUNCIONES_URL`)
+- [x] Ve su plan (lo que queda, lo usado, comprar extras) en «Mi plan de renta
+      corta», separado de la configuración, y llega desde Viviendas ›
+      Configuración, Visitas › Huéspedes y al crear un huésped temporal (390 px)
 - [x] Ve y gestiona a los residentes de su vivienda
 - [x] Y una casilla de visibilidad apagada se respeta **en otra sesión**
 - [x] Quien comparte vivienda ve los datos de quien lo permite

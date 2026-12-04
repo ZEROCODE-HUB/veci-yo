@@ -289,7 +289,7 @@ export function VisitasHistorialScreen() {
             unidadId={suscripcionActiva ? unidadDeLaVivienda?.unidadId : undefined}
             onVerPlan={
               suscripcionActiva && (esPropietario || esInquilinoLider)
-                ? () => navigation.navigate("HuespedesTemporales")
+                ? () => navigation.navigate("PlanDeRentaCorta")
                 : undefined
             }
             verificaciones={{

@@ -128,6 +128,8 @@ export type SharedStackParamList = {
   InvitarAUnidad: undefined;
   HistorialContrato: undefined;
   HuespedesTemporales: { from?: string } | undefined;
+  /** Lo que trae el plan de renta corta, lo usado y la compra de extras (03/12/2026). */
+  PlanDeRentaCorta: undefined;
   AgregarServicio: undefined;
   CuadroHonor: undefined;
   Reputacion: undefined;

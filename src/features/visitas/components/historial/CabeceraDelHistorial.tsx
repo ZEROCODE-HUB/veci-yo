@@ -4,7 +4,6 @@ import { Text, View } from "react-native";
 import { Tabs } from "@/shared/components";
 import type { VisitaItem } from "@/shared/types";
 import { VerificacionesConsumo } from "../VerificacionesConsumo";
-import { CuposDeReporte } from "../CuposDeReporte";
 import type { useVisitasHistorial } from "../../hooks";
 import type { useVisitasPermisos } from "../../hooks/useVisitasPermisos";
 import { AvisoSinRentaCorta } from "./AvisoSinRentaCorta";
@@ -19,14 +18,14 @@ interface Props {
   onElegirTipo: (tipo: VisitaItem["tipo"]) => void;
   /** El consumo del paquete de verificaciones, en la pestaña de huéspedes. */
   verificaciones: React.ComponentProps<typeof VerificacionesConsumo>;
-  /** La vivienda con la que se entró: de ella son las TRA y las SIRE que quedan. */
+  /** La vivienda con la que se entró: de ella es el plan que resume el atajo. */
   unidadId?: string;
   /**
    * Si el edificio permite la renta corta (13/11/2026). Si no, ni la tarjeta
    * «Huésped Temporal» ni el aviso de que hace falta suscribirse.
    */
   rentaCortaPermitida?: boolean;
-  /** Abre «Tu plan este mes»; solo para quien configura una vivienda suscrita. */
+  /** Abre «Mi plan de renta corta»; solo para quien configura una vivienda suscrita. */
   onVerPlan?: () => void;
 }
 
@@ -106,7 +105,6 @@ export function CabeceraDelHistorial({
       )}
 
       {tipoTab === "huespedes" && !p.esGuardia && <VerificacionesConsumo {...verificaciones} />}
-      {tipoTab === "huespedes" && !p.esGuardia && unidadId ? <CuposDeReporte unidadId={unidadId} /> : null}
     </View>
   );
 }

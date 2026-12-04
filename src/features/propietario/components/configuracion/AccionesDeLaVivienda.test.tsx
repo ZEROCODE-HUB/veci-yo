@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { AccionesDeLaVivienda } from "./AccionesDeLaVivienda";
 import { loQueVeEnLaVivienda } from "../../helpers/loQueVeEnLaVivienda";
 
@@ -10,13 +10,18 @@ import { loQueVeEnLaVivienda } from "../../helpers/loQueVeEnLaVivienda";
  * desde el 25/11/2026 y lo decide `puedeInvitar` en la pantalla.
  */
 
-function montar(rol: Parameters<typeof loQueVeEnLaVivienda>[0], invitarPorPermiso: boolean) {
+function montar(
+  rol: Parameters<typeof loQueVeEnLaVivienda>[0],
+  invitarPorPermiso: boolean,
+  ir: { onPlan?: () => void; onFuncionalidades?: () => void } = {},
+) {
   const ve = loQueVeEnLaVivienda(rol, invitarPorPermiso);
   render(
     <AccionesDeLaVivienda
       puedeConfigurarElAlojamiento={ve.puedeConfigurarElAlojamiento}
       puedeGestionarLaVivienda={ve.puedeGestionarLaVivienda}
-      onFuncionalidades={() => {}}
+      onPlan={ir.onPlan ?? (() => {})}
+      onFuncionalidades={ir.onFuncionalidades ?? (() => {})}
       onContratos={() => {}}
       onServicios={() => {}}
     />,
@@ -29,7 +34,7 @@ describe("el menú de la vivienda", () => {
     const ve = montar("residente", true);
     expect(ve.esSoloResidente).toBe(true);
     expect(ve.puedeInvitar).toBe(false);
-    expect(screen.queryByText(/Renta corta/)).toBeNull();
+    expect(screen.queryByText(/renta corta/i)).toBeNull();
     expect(screen.queryByText("Contratos de arrendamiento")).toBeNull();
     expect(screen.queryByText("Servicios contratados")).toBeNull();
   });
@@ -38,14 +43,30 @@ describe("el menú de la vivienda", () => {
     const ve = montar("propietario", false);
     expect(ve.esSoloResidente).toBe(false);
     expect(ve.puedeInvitar).toBe(true);
-    expect(screen.getByText(/Renta corta/)).toBeDefined();
+    expect(screen.getAllByText(/renta corta/i)).toHaveLength(2);
     expect(screen.getByText("Contratos de arrendamiento")).toBeDefined();
     expect(screen.getByText("Servicios contratados")).toBeDefined();
   });
 
   it("al anfitrión le deja la renta corta, sin contratos ni servicios", () => {
     montar("coadministrador", false);
-    expect(screen.getByText(/Renta corta/)).toBeDefined();
+    expect(screen.getAllByText(/renta corta/i)).toHaveLength(2);
     expect(screen.queryByText("Contratos de arrendamiento")).toBeNull();
+  });
+
+  /*
+    El plan y la configuración de la renta corta son dos filas que llevan a
+    dos pantallas distintas (03/12/2026, el cliente).
+  */
+  it("el plan y la configuración de la renta corta van cada uno a su pantalla", () => {
+    const onPlan = vi.fn();
+    const onFuncionalidades = vi.fn();
+    montar("propietario", false, { onPlan, onFuncionalidades });
+    fireEvent.click(screen.getByRole("button", { name: "Mi plan de renta corta" }));
+    expect(onPlan).toHaveBeenCalledTimes(1);
+    expect(onFuncionalidades).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Configurar la renta corta" }));
+    expect(onFuncionalidades).toHaveBeenCalledTimes(1);
+    expect(onPlan).toHaveBeenCalledTimes(1);
   });
 });

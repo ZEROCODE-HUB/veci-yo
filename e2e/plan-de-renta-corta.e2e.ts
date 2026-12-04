@@ -1,82 +1,119 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { CUENTA, UNIDAD, entrarComo, servicio } from "./apoyo";
 
 /**
- * La anfitriona de la 102 ve en la configuración de renta corta lo que le
- * queda del plan este mes y compra un paquete de TRA en modo de pruebas
- * (03/12/2026): el cupo sube al instante. Se borra solo el paquete que crea.
+ * «Mi plan de renta corta» (03/12/2026, el cliente): el plan tiene su propia
+ * pantalla, separada de la configuración, y solo cuenta las verificaciones de
+ * antecedentes (TRA y SIRE no tienen límite). La anfitriona de la 102 llega
+ * por los tres caminos y compra un paquete en modo de pruebas. Se borra solo
+ * el paquete que crea.
  */
 const CAPTURAS = process.env.E2E_CAPTURAS;
 let antes: string[] = [];
 
 test.use({ viewport: { width: 390, height: 844 } });
 
+const paquetesDeLa102 = async () => {
+  const { data, error } = await servicio
+    .from("paquete_verificaciones")
+    .select("id, simulado")
+    .eq("unidad_id", UNIDAD.u102);
+  if (error) throw new Error(`No se pudieron leer los paquetes: ${error.message}`);
+  return data ?? [];
+};
+
 test.beforeAll(async () => {
-  const { data } = await servicio.from("paquete_reportes").select("id").eq("unidad_id", UNIDAD.u102);
-  antes = (data ?? []).map((p) => p.id);
+  antes = (await paquetesDeLa102()).map((p) => p.id);
 });
 
 test.afterAll(async () => {
-  const { data } = await servicio.from("paquete_reportes").select("id").eq("unidad_id", UNIDAD.u102);
-  const nuevos = (data ?? []).map((p) => p.id).filter((id) => !antes.includes(id));
+  const nuevos = (await paquetesDeLa102()).map((p) => p.id).filter((id) => !antes.includes(id));
   if (nuevos.length) {
-    const { error } = await servicio.from("paquete_reportes").delete().in("id", nuevos);
+    const { error } = await servicio.from("paquete_verificaciones").delete().in("id", nuevos);
     if (error) throw new Error(`No se pudo borrar el paquete de prueba: ${error.message}`);
   }
 });
 
-test("la anfitriona ve su plan del mes y compra TRA extra en modo de pruebas", async ({ page }) => {
+const visible = (page: Page, texto: string | RegExp) =>
+  page.getByText(texto).filter({ visible: true }).first();
+
+async function abrirConfiguracionDeLaVivienda(page: Page) {
   await entrarComo(page, CUENTA.vecino, "propietario");
   await page.getByText("Viviendas", { exact: true }).last().click();
   await page.getByText("Configuración", { exact: true }).first().click();
-  await page.getByText("Renta corta (huéspedes)").first().click();
+}
 
-  await expect(page.getByText("Tu plan este mes").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("TRA disponibles este mes").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("SIRE disponibles este mes").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText(/^Usaste \d+ este mes$/).filter({ visible: true }).first()).toBeVisible();
-  await page.getByText("Tu plan este mes").first().scrollIntoViewIfNeeded();
-  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/plan-del-mes.png` });
+async function esLaPantallaDelPlan(page: Page) {
+  await expect(page.getByText("Lo que te queda este mes", { exact: true }).filter({ visible: true })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(visible(page, "Verificaciones disponibles este mes")).toBeVisible();
+  // Sin cupos de TRA ni de SIRE, y nada de la configuración.
+  await expect(page.getByText(/(TRA|SIRE) disponibles este mes/)).toHaveCount(0);
+  await expect(page.getByText("Guardar configuración")).toHaveCount(0);
+}
 
-  await page.getByText(/^Comprar \d+ TRA extra$/).filter({ visible: true }).first().click();
-  await expect(page.getByText(/Modo de pruebas/).filter({ visible: true }).first()).toBeVisible();
+test("Viviendas › Configuración › «Mi plan de renta corta»: lo que queda, lo usado y comprar en modo de pruebas", async ({ page }) => {
+  await abrirConfiguracionDeLaVivienda(page);
+  const filaDelPlan = page.getByRole("button", { name: "Mi plan de renta corta" }).filter({ visible: true }).first();
+  await filaDelPlan.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-en-el-menu.png` });
+  await filaDelPlan.click();
+
+  await esLaPantallaDelPlan(page);
+  await expect(visible(page, /^Usaste \d+ este mes$/)).toBeVisible();
+  await expect(visible(page, "Tu plan incluye cada mes")).toBeVisible();
+  await page.waitForTimeout(500);
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-de-renta-corta.png` });
+
+  await visible(page, /^Comprar \d+ verificaciones extra$/).click();
+  await expect(visible(page, /Modo de pruebas/)).toBeVisible();
   await page.waitForTimeout(600);
-  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/comprar-tra-extra.png` });
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-comprar-extra.png` });
   await page.getByText("Pagar (modo de pruebas)", { exact: true }).click();
 
-  await expect(page.getByText("TRA extra (no vencen)").filter({ visible: true }).first()).toBeVisible();
-  await page.getByText("TRA extra (no vencen)").first().scrollIntoViewIfNeeded();
-  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/tra-extra-comprada.png` });
-
-  const { data } = await servicio.from("paquete_reportes").select("id, simulado").eq("unidad_id", UNIDAD.u102);
-  const nuevo = (data ?? []).find((p) => !antes.includes(p.id));
-  expect(nuevo?.simulado).toBe(true);
+  await expect(visible(page, "Verificaciones extra (no vencen)")).toBeVisible();
+  await expect
+    .poll(async () => (await paquetesDeLa102()).find((p) => !antes.includes(p.id))?.simulado)
+    .toBe(true);
 });
 
-test("desde Visitas › Huéspedes, el atajo lleva a «Tu plan este mes»", async ({ page }) => {
+test("«Configurar la renta corta» queda solo con la configuración", async ({ page }) => {
+  await abrirConfiguracionDeLaVivienda(page);
+  await page.getByRole("button", { name: "Configurar la renta corta" }).filter({ visible: true }).first().click();
+  await expect(visible(page, "Desactivar la renta corta")).toBeVisible({ timeout: 30_000 });
+  await expect(visible(page, "Guardar configuración")).toBeAttached();
+  await expect(page.getByText("Lo que te queda este mes", { exact: true })).toHaveCount(0);
+  await expect(page.getByText(/disponibles este mes/)).toHaveCount(0);
+  await page.waitForTimeout(500);
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/configurar-renta-corta.png` });
+});
+
+test("desde Visitas › Huéspedes, el atajo lleva a «Mi plan de renta corta»", async ({ page }) => {
   await entrarComo(page, CUENTA.vecino, "propietario");
   await page.getByText("Viviendas", { exact: true }).last().click();
   await page.getByText("Visitas", { exact: true }).last().click();
   await page.getByRole("tab", { name: "Huéspedes", exact: true }).click();
-  const atajo = page.getByRole("button", { name: "Tu plan este mes" }).filter({ visible: true }).first();
+  const atajo = page.getByRole("button", { name: "Mi plan de renta corta" }).filter({ visible: true }).first();
   await expect(atajo).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText(/^Este mes te quedan: \d+ antecedentes · \d+ TRA · \d+ SIRE$/).filter({ visible: true }).first()).toBeVisible();
-  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/atajo-al-plan.png` });
+  await expect(visible(page, /^Este mes te quedan \d+ verificaciones de antecedentes$/)).toBeVisible();
+  await expect(page.getByText(/(TRA|SIRE) disponibles este mes/)).toHaveCount(0);
+  await page.waitForTimeout(500);
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-atajo-huespedes.png` });
   await atajo.click();
-  await expect(page.getByText("Desactivar la renta corta").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("TRA disponibles este mes").filter({ visible: true }).first()).toBeVisible();
+  await esLaPantallaDelPlan(page);
 });
 
-test("al crear un huésped temporal se ve lo que queda del plan", async ({ page }) => {
+test("al crear un huésped temporal se ve lo que queda y lleva al plan", async ({ page }) => {
   await entrarComo(page, CUENTA.vecino, "propietario");
   await page.getByText("Viviendas", { exact: true }).last().click();
   await page.getByText("Visitas", { exact: true }).last().click();
   await page.getByText("Huésped Temporal", { exact: true }).filter({ visible: true }).first().click();
-  const resumen = page.getByText(/^Este mes te quedan: \d+ antecedentes · \d+ TRA · \d+ SIRE$/).filter({ visible: true }).first();
-  await expect(resumen).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("Cantidad de invitados").filter({ visible: true }).first()).toBeVisible();
+  await expect(visible(page, /^Este mes te quedan \d+ verificaciones de antecedentes$/)).toBeVisible({ timeout: 30_000 });
+  await expect(visible(page, "Cantidad de invitados")).toBeVisible();
   await page.waitForTimeout(500);
-  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/plan-al-crear-huesped.png` });
-  await page.getByRole("button", { name: "Tu plan este mes" }).filter({ visible: true }).first().click();
-  await expect(page.getByText("Desactivar la renta corta").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
+  if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-al-crear-huesped.png` });
+  await page.getByRole("button", { name: "Mi plan de renta corta" }).filter({ visible: true }).first().click();
+  await esLaPantallaDelPlan(page);
 });

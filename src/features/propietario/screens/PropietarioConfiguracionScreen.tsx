@@ -247,6 +247,7 @@ export function PropietarioConfiguracionScreen() {
           // Sin renta corta en el edificio, no se ofrece configurarla (13/11/2026).
           puedeConfigurarElAlojamiento={puedeConfigurarElAlojamiento && rentaCortaPermitida}
           puedeGestionarLaVivienda={puedeGestionarLaVivienda}
+          onPlan={() => navigation.navigate("PlanDeRentaCorta")}
           onFuncionalidades={() => navigation.navigate("HuespedesTemporales")}
           onContratos={() => navigation.navigate("HistorialContrato")}
           onServicios={() => navigation.navigate("AgregarServicio")}

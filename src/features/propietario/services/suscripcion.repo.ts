@@ -778,18 +778,19 @@ export interface CupoDelPlan {
   moneda: string | null;
 }
 
-/** Lo que trae la renta corta de una vivienda (03/12/2026). TRA y SIRE solo en Colombia. */
+/**
+ * Lo que trae la renta corta de una vivienda. Desde el 03/12/2026 solo las
+ * verificaciones de antecedentes tienen cupo; TRA y SIRE son ilimitados, y
+ * solo en Colombia.
+ */
 export interface LoQueTraeElPlan {
   antecedentes: CupoDelPlan;
-  tra: CupoDelPlan | null;
-  sire: CupoDelPlan | null;
+  traYSireIlimitados: boolean;
 }
 
-const precioONulo = (precio: number | null) => (precio === null ? null : Number(precio));
-
 /**
- * Cuántas verificaciones, TRA y SIRE trae el plan cada mes, y el paquete extra
- * de cada una. Sin suscripción, lo que traería una nueva: se enseña al
+ * Cuántas verificaciones trae el plan cada mes y el paquete extra, y si
+ * incluye TRA y SIRE. Sin suscripción, lo que traería una nueva: se enseña al
  * suscribirse. Los ajustes no son públicos; la base los entrega solo a quien
  * configura la vivienda.
  */
@@ -803,24 +804,9 @@ export async function obtenerLoQueTraeElPlan(unidadId: string): Promise<LoQueTra
     antecedentes: {
       alMes: data.antecedentes_al_mes,
       paquete: data.antecedentes_paquete,
-      precio: precioONulo(data.antecedentes_precio),
+      precio: data.antecedentes_precio === null ? null : Number(data.antecedentes_precio),
       moneda: data.antecedentes_moneda?.trim() ?? null,
     },
-    tra: data.con_tra_y_sire
-      ? {
-          alMes: data.tra_al_mes,
-          paquete: data.tra_paquete,
-          precio: precioONulo(data.tra_precio),
-          moneda: data.tra_moneda?.trim() ?? null,
-        }
-      : null,
-    sire: data.con_tra_y_sire
-      ? {
-          alMes: data.sire_al_mes,
-          paquete: data.sire_paquete,
-          precio: precioONulo(data.sire_precio),
-          moneda: data.sire_moneda?.trim() ?? null,
-        }
-      : null,
+    traYSireIlimitados: data.tra_y_sire_ilimitados === true,
   };
 }

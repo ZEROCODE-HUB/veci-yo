@@ -24,7 +24,6 @@ import { CumplimientoLegal } from "../components/huespedes/configuracion/Cumplim
 import { ConfianzaDelDepartamento } from "../components/huespedes/configuracion/ConfianzaDelDepartamento";
 import { LibroDelAlojamiento } from "../components/huespedes/configuracion/LibroDelAlojamiento";
 import { BajaDeRentaCorta } from "../components/huespedes/configuracion/BajaDeRentaCorta";
-import { CuposDelPlan } from "../components/huespedes/configuracion/CuposDelPlan";
 import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
 
 /**
@@ -103,7 +102,6 @@ export function PropietarioHuespedesTemporalesScreen() {
           (29/10/2026).
         */}
         {renta.tieneSuscripcion && <BajaDeRentaCorta renta={renta} />}
-        {renta.tieneSuscripcion && <CuposDelPlan renta={renta} />}
 
         {/*
           Lo guardado tarda en llegar: la pantalla quedaba en blanco y después

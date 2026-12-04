@@ -4,27 +4,19 @@ import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
 import { useConsumoVerificaciones } from "../hooks/useConsumoVerificaciones";
-import { useCuposDeReporte } from "../hooks/useCuposDeReporte";
+import { verificacionesQueQuedan } from "../helpers/verificacionesQueQuedan";
 
 /**
- * Atajo a «Tu plan este mes» con lo que le queda a la vivienda (03/12/2026,
- * Mijael): antecedentes y, en Colombia, TRA y SIRE, contando los extra. Sale
- * en Visitas › Huéspedes y al crear un huésped temporal.
+ * Atajo a «Mi plan de renta corta» con las verificaciones de antecedentes que
+ * le quedan a la vivienda, contando las extra. Sale en Visitas › Huéspedes y
+ * al crear un huésped temporal. TRA y SIRE no tienen límite desde el
+ * 03/12/2026, así que no se cuentan.
  */
 export function AtajoAlPlan({ unidadId, onPress }: { unidadId: string; onPress: () => void }) {
   const consumo = useConsumoVerificaciones(unidadId);
-  const { cupos } = useCuposDeReporte(unidadId);
+  const quedan = verificacionesQueQuedan(consumo.datos);
 
-  const partes: string[] = [];
-  if (consumo.datos) {
-    const delMes = Math.max(0, (consumo.datos.incluidas ?? 0) - (consumo.datos.suscritasUsadas ?? 0));
-    partes.push(tx`${delMes + consumo.datos.suplementarias} antecedentes`);
-  }
-  for (const c of cupos) {
-    partes.push(`${Math.max(0, c.incluidos - c.usados) + c.extras} ${c.tipo.toUpperCase()}`);
-  }
-
-  const titulo = tx("Tu plan este mes");
+  const titulo = tx("Mi plan de renta corta");
   return (
     <Pressable
       onPress={onPress}
@@ -37,9 +29,9 @@ export function AtajoAlPlan({ unidadId, onPress }: { unidadId: string; onPress: 
       <View className="flex-1">
         <Text className="text-sm font-semibold text-gray-900">{titulo}</Text>
         <Text className="text-xs text-gray-700">
-          {partes.length > 0
-            ? tx`Este mes te quedan: ${partes.join(" · ")}`
-            : tx("Lo que te queda, lo usado y comprar extras")}
+          {quedan === null
+            ? tx("Lo que te queda, lo usado y comprar extras")
+            : tx`Este mes te quedan ${quedan} verificaciones de antecedentes`}
         </Text>
         <Text className="text-xs font-semibold" style={{ color: theme.colors.secondary }}>
           {tx("Ver lo usado y comprar extras")}

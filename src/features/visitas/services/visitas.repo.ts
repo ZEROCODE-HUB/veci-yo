@@ -1214,44 +1214,6 @@ export async function comprarPaqueteVerificaciones(params: {
   if (error) throw error;
 }
 
-/** Lo que le queda a una vivienda de TRA o de SIRE (01/12/2026). */
-export interface CupoDeReporte {
-  tipo: "tra" | "sire";
-  incluidos: number;
-  usados: number;
-  /** Los extra que quedan sin usar; no vencen. */
-  extras: number;
-  paquete: number;
-  precio: number | null;
-  moneda: string | null;
-}
-
-export async function obtenerCuposDeReporte(unidadId: string): Promise<CupoDeReporte[]> {
-  const { data, error } = await supabase.rpc("mis_cupos_de_reporte", { p_unidad_id: unidadId });
-  if (error) throw error;
-  return (data ?? []).map((c) => ({
-    tipo: c.tipo,
-    incluidos: c.incluidos,
-    usados: c.usados,
-    extras: Math.max(0, c.extras - c.extras_usados),
-    paquete: c.paquete,
-    precio: c.precio === null ? null : Number(c.precio),
-    moneda: c.moneda?.trim() ?? null,
-  }));
-}
-
-/** Compra un paquete extra de TRA o de SIRE. Cuántos trae lo dice la base. */
-export async function comprarPaqueteDeReportes(
-  unidadId: string,
-  tipo: CupoDeReporte["tipo"],
-): Promise<void> {
-  const { error } = await supabase.rpc("comprar_paquete_de_reportes", {
-    p_unidad_id: unidadId,
-    p_tipo: tipo,
-  });
-  if (error) throw error;
-}
-
 /** El horario de check-in que rige hoy en una vivienda, `HH:mm` o nulo. */
 export interface HorarioCheckin {
   desde: string | null;

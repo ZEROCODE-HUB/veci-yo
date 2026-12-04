@@ -149,7 +149,7 @@ export function VisitasNuevoScreen() {
           {esHuespedTemporalSeleccionado && tieneSuscripcion && configuraLaVivienda && unidadActiva?.unidadId ? (
             <AtajoAlPlan
               unidadId={unidadActiva.unidadId}
-              onPress={() => navigation.navigate("HuespedesTemporales")}
+              onPress={() => navigation.navigate("PlanDeRentaCorta")}
             />
           ) : null}
           <CantidadDeInvitados alta={alta} parametros={parametros} />
