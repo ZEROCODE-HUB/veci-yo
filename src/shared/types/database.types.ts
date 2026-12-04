@@ -7388,10 +7388,6 @@ export type Database = {
         }
         Returns: undefined
       }
-      guardar_horario_de_salida: {
-        Args: { p_cualquier_hora: boolean; p_hasta?: string; p_unidad_id: string }
-        Returns: undefined
-      }
       guardar_estacionamientos_huesped: {
         Args: { p_cantidad: number; p_unidad_id: string }
         Returns: undefined
@@ -7407,6 +7403,10 @@ export type Database = {
       guardar_fechas_de_zona: {
         Args: { p_fechas: Json; p_zona_id: string }
         Returns: number
+      }
+      guardar_horario_de_salida: {
+        Args: { p_cualquier_hora: boolean; p_hasta?: string; p_unidad_id: string }
+        Returns: undefined
       }
       guardar_horas_precheckin: {
         Args: { p_hora_llegada: string; p_hora_salida: string; p_token: string }
@@ -9380,7 +9380,6 @@ export type Database = {
         | "trabajo"
         | "estudios"
         | "transito"
-      motivo_sin_verificacion: "sin_cupo"
       motivo_notificacion:
         | "correspondencia_recibida"
         | "correspondencia_entregada"
@@ -9413,6 +9412,7 @@ export type Database = {
         | "prorroga_respondida"
         | "visitas_en_la_estancia"
         | "residencia_cambiada"
+      motivo_sin_verificacion: "sin_cupo"
       movimiento_tra: "entrada" | "salida"
       nombre_catalogo:
         | "motivos_de_viaje"
@@ -9812,7 +9812,6 @@ export const Constants = {
         "estudios",
         "transito",
       ],
-      motivo_sin_verificacion: ["sin_cupo"],
       motivo_notificacion: [
         "correspondencia_recibida",
         "correspondencia_entregada",
@@ -9846,6 +9845,7 @@ export const Constants = {
         "visitas_en_la_estancia",
         "residencia_cambiada",
       ],
+      motivo_sin_verificacion: ["sin_cupo"],
       movimiento_tra: ["entrada", "salida"],
       nombre_catalogo: [
         "motivos_de_viaje",

@@ -69,6 +69,10 @@ begin
   if r.sin_verificacion is distinct from 'sin_cupo' or r.sin_verificacion_en is null then
     raise exception 'FALLA 3b: % / %', r.sin_verificacion, r.sin_verificacion_en;
   end if;
+  -- Una segunda llamada no la vuelve a anotar ni manda otro aviso.
+  if public.anotar_sin_verificacion(inv) then
+    raise exception 'FALLA 3c: la segunda llamada volvió a anotar';
+  end if;
   if not public.requiere_revision_manual(inv) then
     raise exception 'FALLA 4: sin verificar no pide revisión manual';
   end if;
@@ -90,6 +94,17 @@ begin
     if msg like 'FALLA%' then raise; end if;
   end;
   res := array_append(res, 'sesión no toca sin_verificacion: ' || msg);
+
+  -- Ni al crear un invitado que ya nazca marcado.
+  begin
+    insert into public.invitado (visita_id, orden, nombre, sin_verificacion, sin_verificacion_en)
+    values (vis, 2, '[prueba] tx nace marcado', 'sin_cupo', now());
+    raise exception 'FALLA 6b: una sesión creó un invitado ya marcado';
+  exception when raise_exception then
+    get stacked diagnostics msg = message_text;
+    if msg like 'FALLA%' then raise; end if;
+  end;
+  res := array_append(res, 'tampoco al insertar: ' || msg);
 
   -- La función interna no es de nadie con sesión.
   begin

@@ -4207,7 +4207,7 @@
  "Clave de la puerta: {0}": "Door code: {0}",
  "🔑 Clave de la puerta": "🔑 Door code",
  "Horario de salida": "Check-out time",
- "Hasta qué hora puede quedarse el huésped el último día. Pasada esa hora, la portería ya no lo deja volver a entrar.": "Until what time the guest can stay on the last day. After that time, the front desk won't let them back in.",
+ "Hasta qué hora puede quedarse el huésped el último día. Pasada esa hora, la portería ya no registra su llegada.": "Until what time the guest can stay on the last day. After that time, the front desk won't register their arrival.",
  "Puede salir a cualquier hora": "Can check out at any time",
  "Todavía no hiciste ninguna verificación.": "You haven't run any checks yet.",
  "Huésped": "Guest",

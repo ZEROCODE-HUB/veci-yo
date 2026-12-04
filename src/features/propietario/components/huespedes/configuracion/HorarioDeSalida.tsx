@@ -8,7 +8,7 @@ import type { RentaCorta } from "./tipos";
 /**
  * Hasta qué hora puede quedarse el huésped el último día (04/12/2026, el
  * cliente), con el mismo interruptor que la entrada. No es un aviso: pasada
- * esa hora la base no deja que la portería registre su entrada
+ * esa hora del último día la base no deja que la portería registre su llegada
  * (`no_entra_despues_de_la_salida`).
  */
 export function HorarioDeSalida({ renta: r }: { renta: RentaCorta }) {
@@ -16,7 +16,7 @@ export function HorarioDeSalida({ renta: r }: { renta: RentaCorta }) {
   return (
     <SeccionDeConfiguracion
       titulo={tx("Horario de salida")}
-      subtitulo={tx("Hasta qué hora puede quedarse el huésped el último día. Pasada esa hora, la portería ya no lo deja volver a entrar.")}
+      subtitulo={tx("Hasta qué hora puede quedarse el huésped el último día. Pasada esa hora, la portería ya no registra su llegada.")}
     >
       <Toggle
         value={checkout.todoElDia}

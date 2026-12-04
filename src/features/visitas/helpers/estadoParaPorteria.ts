@@ -50,8 +50,9 @@ export function estadoParaPorteria(visita: VisitaItem): EstadoParaPorteria {
 
   /*
     El cliente (04/12/2026): si el anfitrión se quedó sin verificaciones y
-    aprobó a mano a su huésped, el guardia ve «Autorizado manualmente». Sigue
-    sin saber por qué: solo que lo autorizó el anfitrión.
+    aprobó a mano a su huésped, el guardia ve «Autorizado manualmente». No ve
+    la justificación ni ningún resultado de antecedentes: solo que no se
+    verificó por falta de cupo y que lo autorizó el anfitrión (pedido así).
   */
   if (
     personas.some((p) => p.verificacion === "aprobada_manual" && p.motivoRevision === "sin_verificar")

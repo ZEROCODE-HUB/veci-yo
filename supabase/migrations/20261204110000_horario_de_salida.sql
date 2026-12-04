@@ -7,9 +7,12 @@
 --
 -- Qué significa que se cumpla: el último día de la estancia, pasada la hora de
 -- salida, la persona ya no es huésped. Así que la base **no deja registrar su
--- entrada** en portería desde ese momento (si salió a la calle a las 12 y la
--- salida era a las 11, ya no vuelve a entrar). Salir sí se deja siempre: a
--- nadie se le impide irse; la portería recibe un aviso si sale tarde.
+-- llegada** en portería desde ese momento (marcar `llego` o `ingreso_en`).
+-- Salir sí se deja siempre: a nadie se le impide irse.
+--
+-- Límite conocido: la portería no registra un «volver a entrar» de quien ya
+-- llegó (solo hay una llegada y una salida por persona), así que esto frena la
+-- primera llegada tardía, no un reingreso. Queda como duda con el cliente.
 --
 --   · `checkout_24h` (por defecto verdadero = a cualquier hora, que es como
 --     funcionaba hasta hoy) y `checkout_hasta`;

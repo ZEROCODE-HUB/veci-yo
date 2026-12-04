@@ -76,7 +76,9 @@ export interface LibroHuespedDatos {
  * queden en una respuesta que se cachea.
  */
 async function claveDeMiReserva(unidadId: string): Promise<string | null> {
-  const { data } = await supabase.rpc("clave_puerta_de_mi_estancia", { p_unidad_id: unidadId });
+  const { data, error } = await supabase.rpc("clave_puerta_de_mi_estancia", { p_unidad_id: unidadId });
+  // Un fallo no es «sin clave de reserva»: si no, se enseñaría la de la vivienda.
+  if (error) throw error;
   return typeof data === "string" && data ? data : null;
 }
 

@@ -17,8 +17,9 @@
 --     o no con `resolver_revision_manual` (quién y cuándo ya quedaban en
 --     `revision_anfitrion_por` con FK y `revision_anfitrion_en`). Aprobar a
 --     alguien sin verificar exige una justificación;
---   · si después sí se verifica (compró extras y se volvió a consultar), la
---     fila de la verificación manda y deja de pedir revisión por esto.
+--   · si algún día se vuelve a consultar y sale una verificación, esa fila
+--     manda y deja de pedir revisión por esto. Hoy comprar extras NO vuelve a
+--     consultar a quien ya quedó sin verificar (duda abierta con el cliente).
 --
 -- No toca `anotar_verificacion`: sigue fallando sin cupo, que es lo que
 -- impide pagar una consulta sin tener de dónde descontarla. Quien la llama
@@ -63,9 +64,10 @@ language plpgsql
 set search_path = public, pg_temp
 as $$
 begin
-  if (new.sin_verificacion, new.sin_verificacion_en)
-     is distinct from (old.sin_verificacion, old.sin_verificacion_en)
-     and auth.uid() is not null then
+  if auth.uid() is not null
+     and (tg_op = 'INSERT' and (new.sin_verificacion is not null or new.sin_verificacion_en is not null)
+          or tg_op = 'UPDATE' and (new.sin_verificacion, new.sin_verificacion_en)
+             is distinct from (old.sin_verificacion, old.sin_verificacion_en)) then
     raise exception 'Que un huesped quedo sin verificar lo anota solo el sistema';
   end if;
   return new;
@@ -77,7 +79,7 @@ comment on function public.sin_verificacion_solo_por_su_funcion() is
 
 drop trigger if exists invitado_sin_verificacion_solo_por_su_funcion on public.invitado;
 create trigger invitado_sin_verificacion_solo_por_su_funcion
-  before update on public.invitado
+  before insert or update on public.invitado
   for each row execute function public.sin_verificacion_solo_por_su_funcion();
 
 /*
@@ -124,16 +126,21 @@ begin
     return false;
   end if;
 
+  -- Solo la primera llamada la anota: dos a la vez no mandan dos avisos.
   update public.invitado
      set sin_verificacion    = 'sin_cupo',
          sin_verificacion_en = now()
-   where id = p_invitado_id;
+   where id = p_invitado_id
+     and sin_verificacion is null;
+  if not found then
+    return false;
+  end if;
 
   perform public.notificar_anfitrion(
     v.unidad_id, 'verificacion_requiere_revision',
     'Huésped no verificado',
     i.nombre || ': no te quedaban verificaciones de antecedentes, así que no se revisó. '
-      || 'Apruébalo a mano con una justificación, o compra verificaciones extra.',
+      || 'Apruébalo a mano con una justificación.',
     'visita', v.id
   );
   return true;
