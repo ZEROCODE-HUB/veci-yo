@@ -41,6 +41,7 @@ import {
 import { suscripcionVigente } from "../services/suscripcionVigente";
 import { visitasPorDefecto } from "../services/visitasDeHuesped";
 import { useLoQueTraeElPlan } from "./useLoQueTraeElPlan";
+import { useReportaTraYSire } from "./useReportaTraYSire";
 
 export function useHuespedesTemporales() {
   const { addToast } = useUIStore();
@@ -49,6 +50,7 @@ export function useHuespedesTemporales() {
   const unidadId = unidad?.unidadId ?? "";
   const condominioId = useCondominioActivo() ?? "";
   const parametros = useParametrosDeLaBase();
+  const reportaTraYSire = useReportaTraYSire(unidadId);
 
   /**
    * La suscripcion vivia en un store de Zustand que se perdia al recargar.
@@ -163,7 +165,7 @@ export function useHuespedesTemporales() {
   const consultaTra = useQuery({
     queryKey: ["tra", unidadId],
     queryFn: () => obtenerEstadoTra(unidadId),
-    enabled: Boolean(unidadId) && tieneSuscripcion,
+    enabled: Boolean(unidadId) && tieneSuscripcion && reportaTraYSire,
   });
   const { data: estadoTra } = consultaTra;
 
@@ -680,6 +682,8 @@ export function useHuespedesTemporales() {
     sincronizar,
     permiteVisitasHuespedes,
     setPermiteVisitasHuespedes,
+    /** Si la vivienda reporta a la TRA y al SIRE (solo Colombia): lo dice la base. */
+    reportaTraYSire,
     /** La TRA: lo que hay puesto y las dos acciones que lo cambian. */
     estadoTra: estadoTra ?? { tieneToken: false, armado: false, error: null },
     guardarTokenTra: (token: string) => guardarToken.mutate(token),

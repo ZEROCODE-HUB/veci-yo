@@ -3,10 +3,13 @@ import { theme } from "@/config";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import type { VisitaItem } from "@/shared/types";
+import { pasosSegunLosReportes } from "../helpers/pasosSegunLosReportes";
 
 interface Props {
   item: VisitaItem;
   onBack: () => void;
+  /** Si la vivienda reporta a la TRA y al SIRE (solo Colombia): lo dice la base. */
+  reportaTraYSire: boolean;
 }
 
 const PASOS = [
@@ -37,10 +40,12 @@ function estadoPaso(guest: VisitaItem["invitados"][number], key: string) {
   return timeline[key as keyof typeof timeline] ? "aprobado" : "pendiente";
 }
 
-function PuntoProgreso({ guest }: { guest: VisitaItem["invitados"][number] }) {
+type Paso = (typeof PASOS)[number];
+
+function PuntoProgreso({ guest, pasos }: { guest: VisitaItem["invitados"][number]; pasos: Paso[] }) {
   return (
     <View className="flex-row items-center mb-1">
-      {PASOS.map((paso, index) => {
+      {pasos.map((paso, index) => {
         const estado = estadoPaso(guest, paso.key);
         const aprobado = estado === "aprobado" || estado === "aprobada" || estado === "aprobado-manual";
 
@@ -56,7 +61,7 @@ function PuntoProgreso({ guest }: { guest: VisitaItem["invitados"][number] }) {
                   : theme.colors.borderStrong,
               }}
             />
-            {index < PASOS.length - 1 && (
+            {index < pasos.length - 1 && (
               <View
                 className="flex-1 h-0.5"
                 style={{ backgroundColor: aprobado ? theme.colors.success : theme.colors.border }}
@@ -69,10 +74,18 @@ function PuntoProgreso({ guest }: { guest: VisitaItem["invitados"][number] }) {
   );
 }
 
-function DetalleHuesped({ guest }: { guest: VisitaItem["invitados"][number] }) {
+function DetalleHuesped({
+  guest,
+  pasos,
+  reportaTraYSire,
+}: {
+  guest: VisitaItem["invitados"][number];
+  pasos: Paso[];
+  reportaTraYSire: boolean;
+}) {
   return (
     <View className="gap-2 mt-2.5 pt-2.5 border-t border-gray-200">
-      {PASOS.map((paso) => {
+      {pasos.map((paso) => {
         const estado = estadoPaso(guest, paso.key);
 
         return (
@@ -86,19 +99,22 @@ function DetalleHuesped({ guest }: { guest: VisitaItem["invitados"][number] }) {
           </View>
         );
       })}
-      <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
-        <View className="px-2 py-1 rounded-full bg-amber-100">
-          <Text className="text-2xs font-semibold text-amber-800">
-            {guest.traSireReported ? tx("TRA/SIRE reportado") : tx("TRA/SIRE pendiente")}
-          </Text>
+      {reportaTraYSire ? (
+        <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
+          <View className="px-2 py-1 rounded-full bg-amber-100">
+            <Text className="text-2xs font-semibold text-amber-800">
+              {guest.traSireReported ? tx("TRA/SIRE reportado") : tx("TRA/SIRE pendiente")}
+            </Text>
+          </View>
         </View>
-      </View>
+      ) : null}
     </View>
   );
 }
 
-export function ReservaAdministradorDetail({ item, onBack }: Props) {
+export function ReservaAdministradorDetail({ item, onBack, reportaTraYSire }: Props) {
   const guests = item.invitados || [];
+  const pasos = pasosSegunLosReportes(PASOS, reportaTraYSire);
 
   return (
     <ScrollView
@@ -124,8 +140,8 @@ export function ReservaAdministradorDetail({ item, onBack }: Props) {
                 </View>
               )}
             </View>
-            <PuntoProgreso guest={guest} />
-            <DetalleHuesped guest={guest} />
+            <PuntoProgreso guest={guest} pasos={pasos} />
+            <DetalleHuesped guest={guest} pasos={pasos} reportaTraYSire={reportaTraYSire} />
           </View>
         ))}
       </View>

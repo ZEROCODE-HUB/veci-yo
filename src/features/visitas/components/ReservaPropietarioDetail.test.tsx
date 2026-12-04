@@ -90,6 +90,7 @@ const pintar = (inv: Invitado, extra: Record<string, unknown> = {}) =>
     <ReservaPropietarioDetail
       item={visita(inv)}
       onBack={() => {}}
+      reportaTraYSire
       onUpdateInvitado={() => {}}
       onReportTraSire={() => {}}
       onAcceptTerms={() => {}}
@@ -478,6 +479,40 @@ describe("los reportes al ministerio", () => {
     expect(screen.queryByText(textoCompleto("Reportar al ministerio (TRA)"))).toBeNull();
     expect(screen.queryByText(textoCompleto("Reporte de extranjeros (SIRE)"))).toBeNull();
     expect(screen.getByText(textoCompleto("Reportar TRA"))).toBeDefined();
+  });
+});
+
+/**
+ * La TRA y el SIRE son trámites de Colombia (04/12/2026). En un edificio de
+ * Perú salían igual: los dos pasos del recorrido, que quedaban pendientes para
+ * siempre, «Ya hice TRA/SIRE» y «Reportar TRA». Si reporta lo dice la base;
+ * aquí se comprueban las dos mitades con el mismo huésped ya dentro.
+ */
+describe("la TRA y el SIRE, solo donde se reportan", () => {
+  const dentro = () => invitado({ llego: true, traEstado: "simulado" });
+  const deLaTra = [
+    "Ingreso al edificio (TRA/SIRE entrada)",
+    "Salida del edificio (TRA/SIRE salida)",
+    "TRA/SIRE pendiente",
+    "Ya hice TRA/SIRE",
+    "TRA simulada",
+    "Reportar TRA",
+  ];
+
+  it("en Colombia se ofrece todo", () => {
+    pintar(dentro());
+    for (const texto of deLaTra) {
+      expect(screen.getByText(textoCompleto(texto))).toBeDefined();
+    }
+  });
+
+  it("fuera de Colombia no sale nada, y el resto del registro sí", () => {
+    pintar(dentro(), { reportaTraYSire: false });
+    for (const texto of deLaTra) {
+      expect(screen.queryByText(textoCompleto(texto))).toBeNull();
+    }
+    expect(screen.queryAllByText(textoCompleto(/\bTRA\b|\bSIRE\b/))).toHaveLength(0);
+    expect(screen.getByText(textoCompleto("Verificación superada"))).toBeDefined();
   });
 });
 
