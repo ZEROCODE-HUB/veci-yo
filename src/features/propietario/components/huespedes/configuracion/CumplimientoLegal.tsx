@@ -8,7 +8,7 @@ import { ConexionTra } from "../../ConexionTra";
 import { SeccionDeConfiguracion } from "./SeccionDeConfiguracion";
 import type { RentaCorta } from "./tipos";
 
-/** El RNT de la vivienda y la conexión con la TRA. */
+/** El RNT de la vivienda y, en Colombia, la conexión con la TRA. */
 export function CumplimientoLegal({ renta: r, esDueno }: { renta: RentaCorta; esDueno: boolean }) {
   const { legal, setLegal } = r;
   return (
@@ -59,15 +59,18 @@ export function CumplimientoLegal({ renta: r, esDueno }: { renta: RentaCorta; es
         Hasta que llega el estado de verdad, el de respaldo decía «SIN
         CONFIGURAR» y pedía el token a quien ya lo tenía puesto (13/11/2026).
       */}
-      <SegunLaCarga estado={r.cargaDeLaTra} texto={tx("la conexión con la TRA")} forma="formulario" cuantos={1} enLinea>
-        <ConexionTra
-          estado={r.estadoTra}
-          onGuardarToken={r.guardarTokenTra}
-          guardando={r.guardandoTokenTra}
-          onArmar={r.armarTra}
-          armando={r.armandoTra}
-        />
-      </SegunLaCarga>
+      {/* La TRA es de Colombia: fuera, ni se ofrece ni la base la acepta (04/12/2026). */}
+      {r.reportaTraYSire ? (
+        <SegunLaCarga estado={r.cargaDeLaTra} texto={tx("la conexión con la TRA")} forma="formulario" cuantos={1} enLinea>
+          <ConexionTra
+            estado={r.estadoTra}
+            onGuardarToken={r.guardarTokenTra}
+            guardando={r.guardandoTokenTra}
+            onArmar={r.armarTra}
+            armando={r.armandoTra}
+          />
+        </SegunLaCarga>
+      ) : null}
     </SeccionDeConfiguracion>
   );
 }

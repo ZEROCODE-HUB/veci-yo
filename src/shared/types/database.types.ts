@@ -8603,6 +8603,10 @@ export type Database = {
         }
         Returns: number
       }
+      profesional_fuera_de_turno: {
+        Args: { p_unidad_id: string; p_usuario_id: string }
+        Returns: boolean
+      }
       publicar_resultados: {
         Args: { p_publicacion_id: string }
         Returns: undefined
@@ -8725,6 +8729,15 @@ export type Database = {
         Returns: {
           invitado_id: string
           visita_id: string
+        }[]
+      }
+      quienes_contestan_en_la_vivienda: {
+        Args: { p_unidad_id: string }
+        Returns: {
+          nombre: string
+          recibe_llamadas_app: boolean
+          rol: string
+          usuario_id: string
         }[]
       }
       quienes_reciben_la_llamada: {
@@ -8865,6 +8878,10 @@ export type Database = {
         Returns: boolean
       }
       renta_corta_en_marcha: { Args: { p_unidad_id: string }; Returns: boolean }
+      reporta_tra_y_sire_de_la_unidad: {
+        Args: { p_unidad_id: string }
+        Returns: boolean
+      }
       reporte_areas_comunes: {
         Args: { p_condominio_id: string; p_desde?: string; p_hasta?: string }
         Returns: {
@@ -9039,6 +9056,7 @@ export type Database = {
       se_puede_llamar_por_la_app: {
         Args: {
           p_a_unidad_id?: string
+          p_a_usuario_id?: string
           p_condominio_id: string
           p_desde_unidad_id?: string
           p_destino: Database["public"]["Enums"]["destino_intercom"]

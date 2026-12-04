@@ -3,6 +3,7 @@ import { render as montar, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores";
+import { useIntercomStore } from "../intercom-store";
 import type { LlamadaInternet } from "../services/intercom.repo";
 
 /**
@@ -73,6 +74,8 @@ const { Intercomunicador } = await import("./Intercomunicador");
 beforeEach(() => {
   orden.length = 0;
   useAuthStore.setState({ usuarioId: "u-vecina" });
+  // Cada caso empieza sin llamada abierta: el anterior pudo dejar una contestada.
+  useIntercomStore.getState().terminar();
 });
 
 describe("contestar con el botón de la app", () => {
@@ -86,5 +89,17 @@ describe("contestar con el botón de la app", () => {
     await vi.waitFor(() => expect(orden).toContain("contestar ll-1"));
     expect(orden.indexOf("quitar del sistema ll-1")).toBeGreaterThanOrEqual(0);
     expect(orden.indexOf("quitar del sistema ll-1")).toBeLessThan(orden.indexOf("contestar ll-1"));
+  });
+});
+
+describe("la llamada entrante", () => {
+  it("dice que es una llamada del intercomunicador o citófono virtual (04/12/2026)", async () => {
+    montar(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <Intercomunicador />
+      </QueryClientProvider>,
+    );
+    await screen.findByText("Contestar");
+    screen.getByText("Llamada con intercomunicador o citófono virtual");
   });
 });

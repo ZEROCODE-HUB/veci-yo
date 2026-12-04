@@ -807,6 +807,13 @@ export interface LoQueTraeElPlan {
  * suscribirse. Los ajustes no son públicos; la base los entrega solo a quien
  * configura la vivienda.
  */
+/** Si la vivienda reporta a la TRA y al SIRE (solo Colombia). Lo decide la base. */
+export async function obtenerSiReportaTraYSire(unidadId: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc("reporta_tra_y_sire_de_la_unidad", { p_unidad_id: unidadId });
+  if (error) throw error;
+  return data === true;
+}
+
 export async function obtenerLoQueTraeElPlan(unidadId: string): Promise<LoQueTraeElPlan | null> {
   const { data, error } = await supabase
     .rpc("lo_que_trae_la_renta_corta", { p_unidad_id: unidadId })

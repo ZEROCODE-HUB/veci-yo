@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Cargando } from "@/shared/components";
+import { QueLlamadaEs } from "./QueLlamadaEs";
 
 interface Props {
   /** Con quién: «Portería» o «Vivienda 102». */
@@ -86,6 +87,7 @@ export function LlamadaEnCurso({
       <View className="items-center gap-1">
         <Text className="text-xl font-bold text-gray-900">{etiqueta}</Text>
         <Text className="text-sm text-gray-500">{situacion}</Text>
+        <QueLlamadaEs />
         {tiempo ? (
           <Text
             className="text-3xl font-bold text-gray-900 mt-1"

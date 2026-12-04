@@ -108,6 +108,7 @@ const INTERNAS: { nombre: string; argumentos: Record<string, unknown> }[] = [
     argumentos: { p_condominio_id: NADIE, p_periodo: "2019-01-01" },
   },
   { nombre: "crear_cuotas_del_mes", argumentos: {} },
+  { nombre: "profesional_fuera_de_turno", argumentos: { p_usuario_id: NADIE, p_unidad_id: NADIE } },
 ];
 
 let vecina: Sesion;

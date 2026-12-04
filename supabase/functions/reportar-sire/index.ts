@@ -116,20 +116,6 @@ Deno.serve(async (req: Request) => {
   const { reportables, sinNacionalidad } = quienNecesitaSire(personas, pais);
 
   /*
-    Un edificio fuera de Colombia no reporta al SIRE. Se dice, en vez de
-    devolver un archivo vacío que parecería que algo salió mal.
-  */
-  if (pais?.toUpperCase() !== "CO") {
-    return json(
-      {
-        aplica: false,
-        motivo: "El SIRE es de Colombia y este alojamiento no está allí",
-      },
-      200,
-    );
-  }
-
-  /*
     A quien no dijo su nacionalidad no se le adivina: suponerla por el tipo de
     documento es falso --un colombiano puede entrar con pasaporte-- y
     equivocarse es o no reportar a quien tocaba, o meter a un nacional en un
