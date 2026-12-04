@@ -1,5 +1,15 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { enDias, entrarComo, isoEnDias, retirarEstancia, salir, servicio, supabase } from "./cliente";
+import {
+  enDias,
+  entrarComo,
+  isoEnDias,
+  paquetesComprados,
+  retirarEstancia,
+  salir,
+  servicio,
+  supabase,
+  tamanoDelPaquete,
+} from "./cliente";
 import {
   aceptarTerminosHuesped,
   comprarPaqueteVerificaciones,
@@ -40,6 +50,7 @@ import { verificarEnPorteria } from "@/features/visitas/services/porteria.repo";
 
 const CONDOMINIO = "11111111-1111-1111-1111-111111111111";
 const U102 = "44444444-4444-4444-4444-444444444443";
+const paquetes = paquetesComprados(U102);
 const ANFITRIONA = "vecino@veciyo.test"; // Sofía, de la 102
 const HUESPED = "nuevo.inquilino@veciyo.test";
 const AJENO = "propietario@veciyo.test";
@@ -123,11 +134,7 @@ afterAll(async () => {
       .eq("invitado_id", invitadoId);
     await supabase.from("reporte_tra").delete().eq("invitado_id", invitadoId);
   }
-  await servicio
-    .from("paquete_verificaciones")
-    .delete()
-    .eq("unidad_id", U102)
-    .like("referencia", "%prueba%");
+  await paquetes.borrar();
   /*
     Con la clave de servicio y mirando el error (11/11/2026): desde el 10/11
     nadie con sesión borra una estancia en la que ya entró alguien, y este
@@ -274,34 +281,32 @@ describe("el anfitrión recorre el precheckin", () => {
   });
 
   it("compra un paquete cuando se le acaban, con su importe y su moneda", async () => {
+    const tamano = await tamanoDelPaquete();
     const antes = await consumo();
-    await comprarPaqueteVerificaciones({
-      unidadId: U102,
-      cantidad: 5,
-      referencia: "[prueba] recorrido",
-    });
+    const id = await paquetes.comprar(() =>
+      comprarPaqueteVerificaciones({ unidadId: U102, cantidad: tamano, referencia: "[prueba] recorrido" }),
+    );
     const despues = await consumo();
-    expect(despues.suplementarias).toBe(antes.suplementarias + 5);
+    expect(despues.suplementarias).toBe(antes.suplementarias + tamano);
 
     const { data } = await supabase
       .from("paquete_verificaciones")
-      .select("cantidad, monto, moneda, referencia, vence_en, comprado_en")
-      .eq("unidad_id", U102)
-      .eq("referencia", "[prueba] recorrido")
+      .select("cantidad, monto, moneda, referencia, vence_en, comprado_en, simulado")
+      .eq("id", id)
       .single();
-    expect(data!.cantidad).toBe(5);
+    expect(data!.cantidad).toBe(tamano);
     // Los extra no vencen (01/12/2026). Antes duraban 180 días.
     expect(data!.vence_en).toBeNull();
     // Dinero con su moneda (regla 5): un importe sin moneda no dice nada.
     expect(Number(data!.monto)).toBeGreaterThan(0);
     expect(String(data!.moneda).trim()).toBeTruthy();
     /*
-      Y la referencia se guarda. `p_referencia` se aceptaba desde que se
-      escribio la funcion y **se tiraba**: la tabla no tenia la columna. El
-      cobro ocurre fuera de la aplicacion, asi que esto es lo unico que permite
-      casar la fila con el pago que la origino.
+      Sin pasarela la compra es simulada (03/12/2026) y la base no guarda la
+      referencia que mande la app: no hay pago con el que casarla. Con
+      pasarela la compra la crea quien confirma el pago, no la app.
     */
-    expect(data!.referencia).toBe("[prueba] recorrido");
+    expect(data!.simulado).toBe(true);
+    expect(data!.referencia).toBeNull();
   });
 
   it("no reporta el TRA de entrada antes de que el huésped haya entrado", async () => {

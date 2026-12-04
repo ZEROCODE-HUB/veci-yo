@@ -8,6 +8,7 @@ import { ESTILO_DE_TARJETA } from "./gruposDeResidentes";
 interface Props {
   puedeConfigurarElAlojamiento: boolean;
   puedeGestionarLaVivienda: boolean;
+  onPlan: () => void;
   onFuncionalidades: () => void;
   onContratos: () => void;
   onServicios: () => void;
@@ -23,6 +24,7 @@ interface Props {
 export function AccionesDeLaVivienda({
   puedeConfigurarElAlojamiento,
   puedeGestionarLaVivienda,
+  onPlan,
   onFuncionalidades,
   onContratos,
   onServicios,
@@ -30,8 +32,19 @@ export function AccionesDeLaVivienda({
   const filas: { texto: string; detalle: string; icono: keyof typeof Ionicons.glyphMap; ir: () => void }[] = [
     ...(puedeConfigurarElAlojamiento
       ? [
+          /*
+            El plan y la configuración, separados (03/12/2026, el cliente): el
+            plan es lo que se mira y se compra; la configuración, lo que se
+            ajusta una vez. Primero el plan, que es lo que se busca a diario.
+          */
           {
-            texto: tx("Renta corta (huéspedes)"),
+            texto: tx("Mi plan de renta corta"),
+            detalle: tx("Lo que te queda este mes y comprar más verificaciones"),
+            icono: "stats-chart-outline" as const,
+            ir: onPlan,
+          },
+          {
+            texto: tx("Configurar la renta corta"),
             detalle: tx("Alquilar por noches: reglas, aforo, wifi y llegada"),
             icono: "bed-outline" as const,
             ir: onFuncionalidades,

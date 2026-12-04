@@ -10,3 +10,4 @@ export { useDatosDePaises } from "./useDatosDePaises";
 export { useDocumentosDelEdificio, useDocumentosParaRegistrarse } from "./useDocumentos";
 export { usePermisosEnLaVivienda } from "./usePermisosEnLaVivienda";
 export { useNombreDelCitofono } from "./useNombreDelCitofono";
+export { usePagoSimulado } from "./usePagoSimulado";

@@ -1,0 +1,73 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MiPlanDeRentaCortaScreen } from "./MiPlanDeRentaCortaScreen";
+import type { useMiPlanDeRentaCorta } from "../hooks/useMiPlanDeRentaCorta";
+
+const navegar = vi.fn();
+vi.mock("@/shared/hooks", async (original) => ({
+  ...((await original()) as Record<string, unknown>),
+  useNavegacion: () => ({ navigate: navegar }),
+  usePagoSimulado: () => ({ urlDePago: "", pagoSimulado: true }),
+  useParametrosDeLaBase: () => ({
+    listo: true,
+    numero: (clave: string) => {
+      if (clave !== "verificaciones_paquete_tamano") throw new Error(`Parámetro sin doblar: ${clave}`);
+      return 10;
+    },
+  }),
+}));
+
+const listo = { cargando: false, fallo: false, reintentar: () => {} };
+const comprar = vi.fn(() => Promise.resolve());
+let mi: ReturnType<typeof useMiPlanDeRentaCorta>;
+vi.mock("../hooks/useMiPlanDeRentaCorta", () => ({ useMiPlanDeRentaCorta: () => mi }));
+
+function conPlan(tieneSuscripcion: boolean, traYSireIlimitados = true) {
+  mi = {
+    tieneSuscripcion,
+    cargaDeLaSuscripcion: listo,
+    plan: { antecedentes: { alMes: 20, paquete: 10, precio: 10, moneda: "USD" }, traYSireIlimitados },
+    cargaDelPlan: listo,
+    consumo: {
+      datos: { incluidas: 20, suscritasUsadas: 3, suplementarias: 0 },
+      estado: listo,
+      comprar,
+      comprando: false,
+    },
+  };
+}
+
+/**
+ * «Mi plan de renta corta» (03/12/2026): el plan, separado de la
+ * configuración. Solo las verificaciones tienen cupo y extras.
+ */
+describe("MiPlanDeRentaCortaScreen", () => {
+  it("con renta corta: lo que queda, lo usado, comprar extras y TRA y SIRE ilimitados", () => {
+    conPlan(true);
+    render(<MiPlanDeRentaCortaScreen />);
+    expect(screen.getByText("Lo que te queda este mes")).toBeTruthy();
+    expect(screen.getByText("Te quedan 17 de 20")).toBeTruthy();
+    expect(screen.getByText("Usaste 3 este mes")).toBeTruthy();
+    expect(screen.getByText("Comprar 10 verificaciones extra")).toBeTruthy();
+    expect(screen.getByText("Reportes TRA y SIRE ilimitados")).toBeTruthy();
+    expect(screen.queryByText(/TRA disponibles|SIRE disponibles|TRA extra|SIRE extra/)).toBeNull();
+    // Nada de la configuración: esa es otra pantalla.
+    expect(screen.queryByText("Guardar configuración")).toBeNull();
+  });
+
+  it("fuera de Colombia no habla de TRA ni de SIRE", () => {
+    conPlan(true, false);
+    render(<MiPlanDeRentaCortaScreen />);
+    expect(screen.queryByText(/TRA|SIRE/)).toBeNull();
+  });
+
+  it("sin renta corta enseña lo que traería y lleva a activarla", () => {
+    conPlan(false);
+    render(<MiPlanDeRentaCortaScreen />);
+    expect(screen.getByText("Todavía no tienes la renta corta")).toBeTruthy();
+    expect(screen.getByText("20 al mes")).toBeTruthy();
+    expect(screen.queryByText("Comprar 10 verificaciones extra")).toBeNull();
+    fireEvent.click(screen.getByText("Activar la renta corta"));
+    expect(navegar).toHaveBeenCalledWith("HuespedesTemporales");
+  });
+});

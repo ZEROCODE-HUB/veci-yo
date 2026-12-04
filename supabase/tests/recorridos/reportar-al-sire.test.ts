@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { CLAVE, URL, enDias, entrarComo, salir, servicio, supabase, ventanaDe } from "./cliente";
+import { CLAVE, FUNCIONES, enDias, entrarComo, salir, servicio, supabase, ventanaDe } from "./cliente";
 import { crearVisita } from "@/features/visitas/services/visitas.repo";
 
 /** Sus fechas, lejos de las de los demas: ver `ventanaDe`. */
@@ -33,7 +33,7 @@ let peruano = "";
 
 async function reportar(momento: "entrada" | "salida" = "entrada") {
   const { data: sesion } = await supabase.auth.getSession();
-  const respuesta = await fetch(`${URL}/functions/v1/reportar-sire`, {
+  const respuesta = await fetch(`${FUNCIONES}/reportar-sire`, {
     method: "POST",
     headers: {
       apikey: CLAVE,
@@ -198,38 +198,27 @@ describe("con las nacionalidades puestas", () => {
       .eq("id", peruano);
   });
 
-  it("sin cupo de SIRE no se reporta, y con cupo entrada y salida son una (01/12/2026)", async () => {
+  it("el SIRE no tiene límite: con el cupo en cero reporta, y no gasta extras (03/12/2026)", async () => {
     const { data: antes } = await servicio
       .from("suscripcion_renta_corta")
       .select("sire_base")
       .eq("unidad_id", U102)
       .single();
-    const usados = async () => {
-      const { data, error } = await servicio.rpc("cupo_de_reporte", {
-        p_visita_id: visitaId,
-        p_tipo: "sire",
-        p_invitados: [peruano],
-        p_simulado: true,
-      });
-      expect(error).toBeNull();
-      return data![0].usados;
-    };
     await servicio.from("reporte_legal").delete().eq("invitado_id", peruano);
-    const base = await usados();
     await entrarComo(ANFITRIONA);
     try {
-      await servicio.from("suscripcion_renta_corta").update({ sire_base: base }).eq("unidad_id", U102);
-      const sin = await reportar();
-      expect(sin.estado).toBe(409);
-      expect(sin.cuerpo.error).toMatch(/No te quedan verificaciones de SIRE/);
+      const { error } = await servicio.from("suscripcion_renta_corta").update({ sire_base: 0 }).eq("unidad_id", U102);
+      expect(error).toBeNull();
+      expect((await reportar("entrada")).estado).toBe(200);
+      expect((await reportar("salida")).estado).toBe(200);
     } finally {
       await servicio
         .from("suscripcion_renta_corta")
         .update({ sire_base: antes!.sire_base })
         .eq("unidad_id", U102);
     }
-    expect((await reportar("entrada")).estado).toBe(200);
-    expect((await reportar("salida")).estado).toBe(200);
-    expect(await usados()).toBe(base + 1);
+    const { data } = await servicio.from("reporte_legal").select("momento, de_extra").eq("invitado_id", peruano);
+    expect((data ?? []).map((r) => r.momento).sort()).toEqual(["entrada", "salida"]);
+    expect((data ?? []).every((r) => r.de_extra === false)).toBe(true);
   });
 });

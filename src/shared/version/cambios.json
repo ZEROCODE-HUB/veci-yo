@@ -1,5 +1,45 @@
 [
   {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Renta corta: tu plan tiene su propia pantalla, «Mi plan de renta corta» (Viviendas › Configuración): lo que te queda este mes, lo que usaste y comprar más verificaciones. «Configurar la renta corta» queda solo con la configuración. Los atajos de Visitas › Huéspedes y de crear un huésped llevan al plan.",
+      "Los reportes a la TRA y al SIRE ya no tienen límite: no gastan cupo y no hace falta comprar extras. El plan solo cuenta las verificaciones de antecedentes."
+    ]
+  },
+  {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Llamadas en iPhone: al contestar desde la app deja de sonar la pantalla de llamada del teléfono y ya se escuchan los dos."
+    ]
+  },
+  {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Huésped temporal: arriba de la pantalla para crear la estancia se ve «Este mes te quedan: antecedentes · TRA · SIRE»; un toque lleva a tu plan y a comprar extras. Lo mismo en Visitas › Huéspedes."
+    ]
+  },
+  {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Visitas › Huéspedes: atajo «Tu plan este mes» para ver lo que te queda, lo usado y comprar extras de un toque."
+    ]
+  },
+  {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Renta corta: tu plan del mes (lo que te queda y lo usado de antecedentes, TRA y SIRE) está en Viviendas › Configuración › Renta corta (huéspedes), arriba de todo, y también en Visitas › Huéspedes.",
+      "Al comprar verificaciones extra sale el mismo aviso que con la TRA y el SIRE."
+    ]
+  },
+  {
+    "fecha": "2026-12-03",
+    "puntos": [
+      "Renta corta: al suscribirte ves lo que incluye tu plan cada mes: verificaciones de antecedentes y, en Colombia, reportes a la TRA y al SIRE.",
+      "En Configuración de Huéspedes Temporales, «Tu plan este mes» muestra lo que te queda, lo que usaste y el botón para comprar extras.",
+      "Comprar extras funciona en modo de pruebas (sin cobro) y el cupo sube al instante. La base valida el tamaño del paquete."
+    ]
+  },
+  {
     "fecha": "2026-12-01",
     "puntos": [
       "Renta corta: la suscripción trae un cupo de TRA y otro de SIRE cada mes. En Visitas › Huéspedes se ve cuántos quedan y se pueden comprar extra, que no vencen y se usan solo cuando se acaba el cupo del mes.",

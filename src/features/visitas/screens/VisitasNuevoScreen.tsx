@@ -15,6 +15,8 @@ import { DiasDeTrabajo } from "../components/nuevo/DiasDeTrabajo";
 import { VehiculosVisita } from "../components/nuevo/VehiculosVisita";
 import { RegistroGuardia } from "../components/nuevo/RegistroGuardia";
 import { CantidadDeInvitados } from "../components/nuevo/CantidadDeInvitados";
+import { AtajoAlPlan } from "../components/AtajoAlPlan";
+import { useAuthStore } from "@/stores";
 import { VisitaParaAdministracion } from "../components/nuevo/VisitaParaAdministracion";
 import { FechasDeLaVisita } from "../components/nuevo/FechasDeLaVisita";
 import { AcompanantesDeLaVisita } from "../components/nuevo/AcompanantesDeLaVisita";
@@ -76,6 +78,10 @@ export function VisitasNuevoScreen() {
   /** Se usa en tres sitios de esta pantalla; se nombra una vez. */
   const esHuespedTemporalSeleccionado = tipoSeleccionado === "huesped-temporal";
   const unidadActiva = useUnidadActiva();
+  // Quien responde por la vivienda: ve su plan y compra extras.
+  const rolActivo = useAuthStore((s) => s.rolActivo);
+  const configuraLaVivienda =
+    rolActivo === "propietario" || rolActivo === "propietario-no-residente" || rolActivo === "inquilino-lider";
   const dos = (n: number) => String(n).padStart(2, "0");
   const datosDelMensaje = useDatosDelMensaje({
     unidadId: unidadActiva?.unidadId,
@@ -139,6 +145,13 @@ export function VisitasNuevoScreen() {
 
       {Boolean(tipoSeleccionado) && (
         <>
+          {/* Lo que le queda del plan, antes de crear la estancia (03/12/2026). */}
+          {esHuespedTemporalSeleccionado && tieneSuscripcion && configuraLaVivienda && unidadActiva?.unidadId ? (
+            <AtajoAlPlan
+              unidadId={unidadActiva.unidadId}
+              onPress={() => navigation.navigate("PlanDeRentaCorta")}
+            />
+          ) : null}
           <CantidadDeInvitados alta={alta} parametros={parametros} />
 
           {/* Los días de entrada salen de los parámetros: se espera a tenerlos. */}

@@ -135,8 +135,6 @@ vi.mock("@/features/visitas/hooks", async (original) => ({
     reportarTraSire: () => {},
     aceptarTerminos: () => {},
     verificarAntecedentes: () => {},
-    comprarPaquete: () => {},
-    comprandoPaquete: false,
   }),
   useEstacionamientosVisita: () => ({ porVisita: {}, cupos: [] }),
 }));

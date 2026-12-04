@@ -769,3 +769,44 @@ export async function validarCodigoDescuento(codigo: string): Promise<number> {
   if (error) throw error;
   return data as number;
 }
+
+/** Un cupo del plan: cuántos trae cada mes y el paquete extra con su precio. */
+export interface CupoDelPlan {
+  alMes: number;
+  paquete: number;
+  precio: number | null;
+  moneda: string | null;
+}
+
+/**
+ * Lo que trae la renta corta de una vivienda. Desde el 03/12/2026 solo las
+ * verificaciones de antecedentes tienen cupo; TRA y SIRE son ilimitados, y
+ * solo en Colombia.
+ */
+export interface LoQueTraeElPlan {
+  antecedentes: CupoDelPlan;
+  traYSireIlimitados: boolean;
+}
+
+/**
+ * Cuántas verificaciones trae el plan cada mes y el paquete extra, y si
+ * incluye TRA y SIRE. Sin suscripción, lo que traería una nueva: se enseña al
+ * suscribirse. Los ajustes no son públicos; la base los entrega solo a quien
+ * configura la vivienda.
+ */
+export async function obtenerLoQueTraeElPlan(unidadId: string): Promise<LoQueTraeElPlan | null> {
+  const { data, error } = await supabase
+    .rpc("lo_que_trae_la_renta_corta", { p_unidad_id: unidadId })
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    antecedentes: {
+      alMes: data.antecedentes_al_mes,
+      paquete: data.antecedentes_paquete,
+      precio: data.antecedentes_precio === null ? null : Number(data.antecedentes_precio),
+      moneda: data.antecedentes_moneda?.trim() ?? null,
+    },
+    traYSireIlimitados: data.tra_y_sire_ilimitados === true,
+  };
+}

@@ -24,6 +24,7 @@ import { CumplimientoLegal } from "../components/huespedes/configuracion/Cumplim
 import { ConfianzaDelDepartamento } from "../components/huespedes/configuracion/ConfianzaDelDepartamento";
 import { LibroDelAlojamiento } from "../components/huespedes/configuracion/LibroDelAlojamiento";
 import { BajaDeRentaCorta } from "../components/huespedes/configuracion/BajaDeRentaCorta";
+import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
 
 /**
  * La configuración de la renta corta de una vivienda.
@@ -153,6 +154,7 @@ export function PropietarioHuespedesTemporalesScreen() {
         onClose={() => renta.setShowPayment(false)}
         precio={renta.precio}
         pagoSimulado={renta.pagoSimulado}
+        incluye={<LoQueIncluyeElPlan plan={renta.plan} estado={renta.cargaDelPlan} />}
         procesando={renta.paymentLoading}
         onIrAlPago={renta.irAlPago}
         onConfirmarSimulado={() => renta.confirmarPago(null)}

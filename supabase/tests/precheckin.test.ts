@@ -250,25 +250,34 @@ describe("comprar un paquete cuando se acaban", () => {
     });
     const suplementariasAntes = antes.datos[0].suplementarias;
 
+    // El paquete es del tamaño del ajuste (03/12/2026): otra cantidad no vale.
+    const deMas = await rpc(sofia, "comprar_paquete_verificaciones", {
+      p_unidad_id: UNIDAD.u102,
+      p_cantidad: 500,
+    });
+    expect(fueRechazada(deMas)).toBe(true);
+
     const compra = await rpc(sofia, "comprar_paquete_verificaciones", {
       p_unidad_id: UNIDAD.u102,
-      p_cantidad: 5,
+      p_cantidad: 10,
     });
     expect(compra.estado).toBe(200);
 
     const despues = await rpc(sofia, "consumo_verificaciones", {
       p_unidad_id: UNIDAD.u102,
     });
-    expect(despues.datos[0].suplementarias).toBe(suplementariasAntes + 5);
+    expect(despues.datos[0].suplementarias).toBe(suplementariasAntes + 10);
   });
 
   it("y queda registrado lo que costó, con su moneda", async () => {
     const paquete = await leer(
       sofia,
-      `paquete_verificaciones?select=cantidad,monto,moneda&unidad_id=eq.${UNIDAD.u102}`,
+      `paquete_verificaciones?select=cantidad,monto,moneda,simulado&unidad_id=eq.${UNIDAD.u102}&order=comprado_en.desc`,
     );
     expect(paquete.datos.length).toBeGreaterThan(0);
-    expect(paquete.datos[0].cantidad).toBe(5);
+    expect(paquete.datos[0].cantidad).toBe(10);
+    // Sin pasarela, la compra queda como de pruebas.
+    expect(paquete.datos[0].simulado).toBe(true);
     expect(Number(paquete.datos[0].monto)).toBeGreaterThan(0);
     expect(String(paquete.datos[0].moneda).trim()).toBeTruthy();
   });
@@ -276,7 +285,7 @@ describe("comprar un paquete cuando se acaban", () => {
   it("pero no lo compra el dueño de otra vivienda", async () => {
     const intento = await rpc(guillermo, "comprar_paquete_verificaciones", {
       p_unidad_id: UNIDAD.u102,
-      p_cantidad: 5,
+      p_cantidad: 10,
     });
     expect(fueRechazada(intento)).toBe(true);
   });
