@@ -2,6 +2,19 @@
   {
     "fecha": "2026-12-04",
     "puntos": [
+      "Renta corta: si no se pudo verificar los antecedentes de un huésped (por ejemplo, sin verificaciones en el plan), la ficha dice «Huésped no verificado» y el anfitrión puede aprobarlo a mano escribiendo el motivo. La portería lo ve como «Autorizado manualmente».",
+      "Renta corta: ahora eliges la hora de salida del último día (o 24 horas, como antes). La portería ve «Salida hasta las HH:MM» y, pasada esa hora, no deja entrar.",
+      "«Mi plan de renta corta» dice cuándo se renueva, cómo comprar extras y el historial de verificaciones con de dónde salió cada una.",
+      "El resumen de renta corta trae dos botones: «Tu plan» y «Configuración de renta corta».",
+      "Huésped: la clave de la puerta sale primero en el libro de la casa y en grande en tu inicio.",
+      "Llamadas: en «¿A quién de la vivienda?» se ve el rol de cada persona, y al profesional permanente no le suena «Todos» fuera de sus días de trabajo.",
+      "Llamadas: el aviso dice «Llamada con intercomunicador o citófono virtual».",
+      "Los reportes TRA y SIRE solo aparecen en edificios de Colombia."
+    ]
+  },
+  {
+    "fecha": "2026-12-04",
+    "puntos": [
       "Renta corta: «Desactivar la renta corta» pasa al final de la configuración de huéspedes temporales, debajo de «Guardar configuración»."
     ]
   },
