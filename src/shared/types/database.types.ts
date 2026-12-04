@@ -2055,7 +2055,9 @@ export type Database = {
           revision_menor_en: string | null
           revision_menor_por: string | null
           salida_en: string | null
-          sin_verificacion: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion:
+            | Database["public"]["Enums"]["motivo_sin_verificacion"]
+            | null
           sin_verificacion_en: string | null
           telefono: string | null
           terminos_aceptados: boolean
@@ -2113,7 +2115,9 @@ export type Database = {
           revision_menor_en?: string | null
           revision_menor_por?: string | null
           salida_en?: string | null
-          sin_verificacion?: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion?:
+            | Database["public"]["Enums"]["motivo_sin_verificacion"]
+            | null
           sin_verificacion_en?: string | null
           telefono?: string | null
           terminos_aceptados?: boolean
@@ -2169,7 +2173,9 @@ export type Database = {
           revision_menor_en?: string | null
           revision_menor_por?: string | null
           salida_en?: string | null
-          sin_verificacion?: Database["public"]["Enums"]["motivo_sin_verificacion"] | null
+          sin_verificacion?:
+            | Database["public"]["Enums"]["motivo_sin_verificacion"]
+            | null
           sin_verificacion_en?: string | null
           telefono?: string | null
           terminos_aceptados?: boolean
@@ -7247,6 +7253,10 @@ export type Database = {
         Args: { p_visitas: string[] }
         Returns: string[]
       }
+      exigir_tra_y_sire_en: {
+        Args: { p_condominio_id: string }
+        Returns: undefined
+      }
       fechas_expedicion_del_precheckin: {
         Args: { p_token: string }
         Returns: {
@@ -7405,7 +7415,11 @@ export type Database = {
         Returns: number
       }
       guardar_horario_de_salida: {
-        Args: { p_cualquier_hora: boolean; p_hasta?: string; p_unidad_id: string }
+        Args: {
+          p_cualquier_hora: boolean
+          p_hasta?: string
+          p_unidad_id: string
+        }
         Returns: undefined
       }
       guardar_horas_precheckin: {
@@ -8880,6 +8894,10 @@ export type Database = {
       renta_corta_en_marcha: { Args: { p_unidad_id: string }; Returns: boolean }
       reporta_tra_y_sire_de_la_unidad: {
         Args: { p_unidad_id: string }
+        Returns: boolean
+      }
+      reporta_tra_y_sire_en: {
+        Args: { p_condominio_id: string }
         Returns: boolean
       }
       reporte_areas_comunes: {
