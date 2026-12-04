@@ -363,7 +363,6 @@
  "Esta vivienda no tiene RNT cargado, y sin RNT no se puede referenciar el reporte": "This home has no RNT on file, and without an RNT the report cannot be referenced",
  "Esta vivienda no tiene suscripcion de renta corta": "This home has no short-term rental subscription",
  "Esta vivienda no tiene suscripción de renta corta": "This home has no short-term rental subscription",
- "Esta vivienda no tiene suscripción de renta corta.": "This home has no short-term rental subscription.",
  "Esta vivienda no tiene un propietario registrado": "This home has no registered owner",
  "Esta vivienda no tiene una suscripcion de renta corta": "This home does not have a short-term rental subscription",
  "Esta vivienda se alquila por noches: no puede tener inquilino líder ni residentes. Primero se da de baja la renta corta y terminan sus reservas.": "This home is rented by the night: it cannot have a lead tenant or residents. First the short-term rental is ended and its reservations finish.",
@@ -635,7 +634,6 @@
  "No se pudo hablar con OneSignal: {0}": "Could not reach OneSignal: {0}",
  "no se pudo hacer la consulta de antecedentes.": "the background check could not be run.",
  "No se pudo lanzar la consulta de antecedentes: {0}": "Could not launch the background check: {0}",
- "No se pudo leer el cupo de {0}: {1}": "Could not read the quota for {0}: {1}",
  "No se pudo leer el país del edificio: {0}": "Could not read the building's country: {0}",
  "No se pudo leer el parámetro \"{0}\": {1}": "Could not read the parameter \"{0}\": {1}",
  "No se pudo leer el plazo": "Could not read the deadline",
@@ -648,7 +646,6 @@
  "No se puede contar según el índice de votación: los departamentos suman {0} %{1}, y tienen que sumar 100 %. Complétalo en Arquitectura › Torres.": "Cannot count by voting share: the apartments add up to {0} %{1}, and they must add up to 100 %. Complete it in Architecture › Towers.",
  "No se puede registrar una visita para el {0}: ese día ya pasó.": "A visit cannot be registered for {0}: that day has already passed.",
  "No se puede reservar el {0}: ya pasó (hoy es {1} en el condominio)": "{0} cannot be booked: it has already passed (today is {1} at the building)",
- "No te quedan verificaciones de {0} este mes. Se renuevan el día 1, o puedes comprar más en Visitas › Huéspedes.": "You have no {0} checks left this month. They renew on the 1st, or you can buy more in Visits › Guests.",
  "No tenes permiso para abrir el precheckin de esta estancia": "You do not have permission to open the pre-check-in for this stay",
  "No tenes permiso para configurar esta vivienda": "You do not have permission to configure this home",
  "No tenes permiso para invitar a esta unidad": "You do not have permission to invite to this home",
@@ -996,7 +993,6 @@
  "y crea tu cuenta con este mismo correo: {0}.": "and create your account with this same email: {0}.",
  "y entra en la aplicación: desde ahí registras torres y viviendas, la": "and enter the app: from there you register towers and homes, the",
  "y entra o crea tu cuenta con este mismo correo: {0}. En Inicio verás la": "and sign in or create your account with this same email: {0}. On Home you’ll see the",
- "y hacen falta {0}. Puedes comprar más en Visitas › Huéspedes.": "and {0} are needed. You can buy more in Visits › Guests.",
  "y la portería no ha registrado su ingreso.": "and the front desk hasn’t logged their entry.",
  "Ya administras {0} en Veciyo": "You already manage {0} on Veciyo",
  "Ya administras tu edificio": "You already manage your building",
@@ -1044,5 +1040,6 @@
  "Revisa el documento: tiene que tener entre {0} y {1} caracteres.": "Check the ID number: it must have between {0} and {1} characters.",
  "Revisa el número: tiene que tener entre {0} y {1} cifras.": "Check the number: it must have between {0} and {1} digits.",
  "Sin propietario": "No owner",
- "Visita sin invitados": "Visit with no visitors"
+ "Visita sin invitados": "Visit with no visitors",
+ "Los reportes a la TRA y al SIRE ya no tienen límite: no hace falta comprar más": "TRA and SIRE reports no longer have a limit: there's no need to buy more"
 }

@@ -1,5 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { entrarComo, isoEnDias, retirarEstancia, salir, servicio, supabase } from "./cliente";
+import {
+  entrarComo,
+  isoEnDias,
+  paquetesComprados,
+  retirarEstancia,
+  salir,
+  servicio,
+  supabase,
+  tamanoDelPaquete,
+} from "./cliente";
 import { comprarPaqueteVerificaciones } from "@/features/visitas/services/visitas.repo";
 
 /**
@@ -14,6 +23,7 @@ import { comprarPaqueteVerificaciones } from "@/features/visitas/services/visita
  */
 
 const U102 = "44444444-4444-4444-4444-444444444443";
+const paquetes = paquetesComprados(U102);
 const U101 = "44444444-4444-4444-4444-444444444441"; // Guillermo, sin suscripción y sin nadie viviendo
 const ANFITRIONA = "vecino@veciyo.test"; // Sofía
 const MARCA = "[prueba] saldos solo por su funcion";
@@ -93,6 +103,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await salir();
+  await paquetes.borrar();
   await servicio.from("paquete_verificaciones").delete().eq("referencia", MARCA);
   if (estanciaPropia) {
     const { error } = await retirarEstancia(estanciaPropia);
@@ -132,9 +143,12 @@ describe("la anfitriona, llamando a la API", () => {
   });
 
   it("pero sí lo compra por su botón", async () => {
-    await comprarPaqueteVerificaciones({ unidadId: U102, cantidad: 10, referencia: MARCA });
-    const { data } = await servicio.from("paquete_verificaciones").select("cantidad").eq("referencia", MARCA);
-    expect(data).toEqual([{ cantidad: 10 }]);
+    const tamano = await tamanoDelPaquete();
+    const id = await paquetes.comprar(() =>
+      comprarPaqueteVerificaciones({ unidadId: U102, cantidad: tamano, referencia: MARCA }),
+    );
+    const { data } = await servicio.from("paquete_verificaciones").select("cantidad").eq("id", id);
+    expect(data).toEqual([{ cantidad: tamano }]);
   });
 
   it("no se cambia la cuota de la suscripción", async () => {

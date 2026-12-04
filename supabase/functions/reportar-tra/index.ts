@@ -51,7 +51,6 @@ import {
 } from "../_compartido/tra.ts";
 import { parametro, type ClienteConRpc } from "../_compartido/parametros.ts";
 import { CORS, responderPreflight } from "../_compartido/cors.ts";
-import { sinCupo } from "../_compartido/cupo.ts";
 
 const json = (cuerpo: unknown, status: number) =>
   new Response(JSON.stringify(cuerpo), {
@@ -287,16 +286,6 @@ Deno.serve(async (req: Request) => {
       400,
     );
   }
-
-  // El cupo de TRA de la suscripción (01/12/2026), antes de salir a internet.
-  const agotado = await sinCupo(
-    admin as unknown as ClienteConRpc,
-    peticion.visitaId,
-    "tra",
-    (soloUno ? [soloUno] : filas).map((f) => f.invitado_id),
-    !envioReal || !titular.tiene_token,
-  );
-  if (agotado) return json({ error: agotado }, 409);
 
   // Quién envía: la base no acepta un reporte «enviado» sin firma.
   const { data: quien } = await comoLaPersona.auth.getUser(
