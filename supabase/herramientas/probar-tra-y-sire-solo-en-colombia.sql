@@ -64,7 +64,19 @@ begin
     if msg <> colombia then raise exception 'FALLA 0b: %', msg; end if;
   end;
   insert into public.reporte_legal (invitado_id, tipo, momento, estado) values (co_inv, 'sire', 'entrada', 'simulado');
-  res := array_append(res, 'reporte_legal: Perú rechazado, Colombia escrito'::text);
+  begin
+    update public.reporte_legal set invitado_id = pe_inv where invitado_id = co_inv;
+    raise exception 'FALLA 0c: un reporte_legal se pasó a un huésped de Perú';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into public.reporte_legal (invitado_id, tipo, momento, estado) values (gen_random_uuid(), 'sire', 'entrada', 'simulado');
+    raise exception 'FALLA 0d: un reporte_legal sin huésped no se rechazó';
+  exception when raise_exception then
+    get stacked diagnostics msg = message_text;
+    if msg <> 'Ese huesped no existe' then raise exception 'FALLA 0e: %', msg; end if;
+  end;
+  res := array_append(res, 'reporte_legal: Perú rechazado (alta y cambio), Colombia escrito, sin huésped dice que no existe'::text);
 
   -- Como la anfitriona.
   perform set_config('request.jwt.claims', json_build_object('sub', anfitriona, 'role', 'authenticated')::text, true);
@@ -113,9 +125,11 @@ begin
     get stacked diagnostics msg = message_text;
     if msg <> colombia then raise exception 'FALLA 5b: %', msg; end if;
   end;
-  update public.suscripcion_renta_corta set tra_armado = true where unidad_id = co_unidad and tra_token_secret is not null;
+  perform public.guardar_token_tra(co_unidad, 'token-de-prueba');
+  update public.suscripcion_renta_corta set tra_armado = true where unidad_id = co_unidad;
   get diagnostics n = row_count;
-  res := array_append(res, format('armar la TRA: Perú rechazado, Colombia armada (%s fila)', n));
+  if n <> 1 then raise exception 'FALLA 5c: la TRA de Colombia no se armó (% filas)', n; end if;
+  res := array_append(res, 'guardar_token_tra y armar la TRA: Perú rechazado, Colombia armada'::text);
 
   begin
     insert into public.reporte_tra (invitado_id, movimiento, rnt) values (pe_inv, 'entrada', '');
@@ -125,7 +139,21 @@ begin
     if msg <> colombia then raise exception 'FALLA 6b: %', msg; end if;
   end;
   insert into public.reporte_tra (invitado_id, movimiento, rnt) values (co_inv, 'entrada', '');
-  res := array_append(res, 'reporte_tra: Perú rechazado, Colombia anotado'::text);
+  begin
+    update public.reporte_tra set invitado_id = pe_inv where invitado_id = co_inv;
+    get diagnostics n = row_count;
+    raise exception 'FALLA 7: «Ya hice TRA/SIRE» se pasó a un huésped de Perú (% filas)', n;
+  exception when check_violation then
+    get stacked diagnostics msg = message_text;
+    if msg <> colombia then raise exception 'FALLA 7b: %', msg; end if;
+  end;
+  res := array_append(res, 'reporte_tra: Perú rechazado (alta y cambio), Colombia anotado'::text);
+
+  if public.reporta_tra_y_sire_de_la_unidad(co_unidad) is distinct from true
+     or public.reporta_tra_y_sire_de_la_unidad(pe_unidad) is distinct from false then
+    raise exception 'FALLA 11: reporta_tra_y_sire_de_la_unidad a la anfitriona';
+  end if;
+  res := array_append(res, 'de la unidad: Colombia sí, Perú no'::text);
 
   select * into r from public.lo_que_trae_la_renta_corta(pe_unidad);
   if r.tra_y_sire_ilimitados is distinct from false or r.antecedentes_al_mes is null then
@@ -138,7 +166,10 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', ajeno, 'role', 'authenticated')::text, true);
   select count(*) into n from public.lo_que_trae_la_renta_corta(co_unidad);
   if n <> 0 then raise exception 'FALLA 9: un ajeno lee lo que trae (% filas)', n; end if;
-  res := array_append(res, 'ajeno: lo_que_trae sin filas'::text);
+  if public.reporta_tra_y_sire_de_la_unidad(co_unidad) then
+    raise exception 'FALLA 11b: un ajeno sabe si la vivienda reporta TRA/SIRE';
+  end if;
+  res := array_append(res, 'ajeno: lo_que_trae sin filas y de la unidad false'::text);
 
   begin
     perform public.reporta_tra_y_sire_en(co_edificio);

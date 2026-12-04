@@ -8852,6 +8852,10 @@ export type Database = {
         Returns: boolean
       }
       renta_corta_en_marcha: { Args: { p_unidad_id: string }; Returns: boolean }
+      reporta_tra_y_sire_de_la_unidad: {
+        Args: { p_unidad_id: string }
+        Returns: boolean
+      }
       reporte_areas_comunes: {
         Args: { p_condominio_id: string; p_desde?: string; p_hasta?: string }
         Returns: {

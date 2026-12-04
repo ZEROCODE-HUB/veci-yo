@@ -444,13 +444,19 @@ language plpgsql
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
+declare
+  v_condominio uuid;
 begin
-  perform public.exigir_tra_y_sire_en((
-    select v.condominio_id
-    from public.invitado i
-    join public.visita v on v.id = i.visita_id
-    where i.id = new.invitado_id
-  ));
+  select v.condominio_id into v_condominio
+  from public.invitado i
+  join public.visita v on v.id = i.visita_id
+  where i.id = new.invitado_id;
+
+  if not found then
+    raise exception 'Ese huesped no existe';
+  end if;
+
+  perform public.exigir_tra_y_sire_en(v_condominio);
   return new;
 end;
 $$;
@@ -460,7 +466,36 @@ revoke execute on function public.reporte_legal_solo_en_colombia() from public, 
 
 drop trigger if exists reporte_legal_solo_en_colombia on public.reporte_legal;
 create trigger reporte_legal_solo_en_colombia
-  before insert on public.reporte_legal
+  before insert or update of invitado_id on public.reporte_legal
   for each row execute function public.reporte_legal_solo_en_colombia();
+
+-- `reporte_legal_cambio` y `reporte_tra_cambio` dejan editar la fila: pasar un
+-- reporte a un huésped de otro edificio también pasa por la regla.
+drop trigger if exists reporte_tra_comprobar on public.reporte_tra;
+create trigger reporte_tra_comprobar
+  before insert or update of invitado_id on public.reporte_tra
+  for each row execute function public.puede_reportar_tra();
+
+-- ---------------------------------------------------------------------------
+-- Lo que lee la pantalla de la estancia: cualquiera de la vivienda
+-- ---------------------------------------------------------------------------
+-- `lo_que_trae_la_renta_corta` es del plan y solo responde a quien configura
+-- el alojamiento; los pasos de TRA/SIRE los ve también el resto de la
+-- vivienda y la administración.
+create or replace function public.reporta_tra_y_sire_de_la_unidad(p_unidad_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select public.reporta_tra_y_sire_en(public.condominio_de_unidad(p_unidad_id))
+     and (public.es_miembro_unidad(p_unidad_id)
+          or public.es_admin_condominio(public.condominio_de_unidad(p_unidad_id)));
+$$;
+comment on function public.reporta_tra_y_sire_de_la_unidad(uuid) is
+  'Si la vivienda reporta a la TRA y al SIRE (solo Colombia). Responde a los miembros de la vivienda y a la administración; al resto, false (04/12/2026).';
+revoke execute on function public.reporta_tra_y_sire_de_la_unidad(uuid) from public, anon;
+grant execute on function public.reporta_tra_y_sire_de_la_unidad(uuid) to authenticated, service_role;
 
 notify pgrst, 'reload schema';
