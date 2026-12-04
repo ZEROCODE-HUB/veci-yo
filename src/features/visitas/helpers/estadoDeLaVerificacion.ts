@@ -24,7 +24,13 @@ export type EstadoVerificacion =
   /** El anfitrión no la autorizó: la portería no la deja entrar. */
   | "rechazada";
 
-export type MotivoDeRevision = "hallazgo" | "sin_consulta" | "incapacidad" | "menor";
+export type MotivoDeRevision =
+  | "hallazgo"
+  | "sin_consulta"
+  | "incapacidad"
+  | "menor"
+  /** La vivienda no tenía verificaciones: no se consultó (04/12/2026). */
+  | "sin_verificar";
 
 export interface DatosDeVerificacion {
   esMenor: boolean;
@@ -32,6 +38,8 @@ export interface DatosDeVerificacion {
   resultado: string | null;
   incapacidadDeclarada: boolean;
   revision: "aprobada" | "rechazada" | null;
+  /** `invitado.sin_verificacion`: se quedó sin verificar por falta de cupo. */
+  sinVerificacion?: boolean;
   /** Lo que anotó la portería al recibir a un menor (14/10/2026). */
   revisionMenor?: "se_parece" | "no_se_parece_seguro" | "no_se_parece_revisar" | null;
 }
@@ -45,6 +53,8 @@ export function motivoDeRevision(d: DatosDeVerificacion): MotivoDeRevision | nul
   if (d.resultado === "rechazada") return "hallazgo";
   if (d.incapacidadDeclarada) return "incapacidad";
   if (d.resultado === "error_proveedor") return "sin_consulta";
+  // Si después sí se verificó, manda la verificación (igual que en la base).
+  if (d.sinVerificacion && d.resultado === null) return "sin_verificar";
   return null;
 }
 
@@ -69,4 +79,5 @@ export const TEXTO_DEL_MOTIVO: Record<MotivoDeRevision, string> = {
   sin_consulta: tx("No se pudo hacer la consulta (fuentes caídas o la persona no la autoriza)."),
   incapacidad: tx("El titular declaró que esta persona no puede hacer su registro."),
   menor: tx("En portería, el menor no se pareció a su documento."),
+  sin_verificar: tx("No te quedaban verificaciones de antecedentes, así que no se revisó."),
 };

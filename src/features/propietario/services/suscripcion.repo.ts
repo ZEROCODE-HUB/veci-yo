@@ -294,6 +294,9 @@ export interface Alojamiento {
   checkinDesde: string;
   checkinHasta: string;
   checkin24h: boolean;
+  /** Hora de salida del último día, `HH:mm`; vacía con `checkout24h`. */
+  checkoutHasta: string;
+  checkout24h: boolean;
   tieneAntirruido: boolean;
   tieneNoFumar: boolean;
   tieneSensor: boolean;
@@ -356,6 +359,14 @@ export async function guardarAlojamiento(
     { p_unidad_id: unidadId, p_cantidad: datos.estacionamientos as number },
   );
   if (errorEstacionamientos) throw errorEstacionamientos;
+
+  // La salida, aparte (04/12/2026): la base la hace cumplir en la portería.
+  const { error: errorSalida } = await supabase.rpc("guardar_horario_de_salida", {
+    p_unidad_id: unidadId,
+    p_cualquier_hora: datos.checkout24h,
+    p_hasta: datos.checkout24h ? undefined : datos.checkoutHasta,
+  });
+  if (errorSalida) throw errorSalida;
 }
 
 /** Lo guardado, para rellenar el formulario al abrirlo. */
@@ -365,7 +376,7 @@ export async function obtenerAlojamiento(unidadId: string) {
     // Literal de una pieza a proposito: concatenado, el tipo generado no lo
     // entiende y `data` se vuelve un error de tipos.
     .select(
-      "descripcion, num_habitaciones, max_huespedes, estacionamientos_huesped, estancia_minima_noches, estancia_maxima_noches, permite_mascotas, apto_ninos, visitas_de_huespedes, rnt, rnt_vence_en, ical_url, tiene_antirruido, tiene_no_fumar, tiene_sensor, ocultar_numero, ocultar_contacto, checkin_desde, checkin_hasta, checkin_24h",
+      "descripcion, num_habitaciones, max_huespedes, estacionamientos_huesped, estancia_minima_noches, estancia_maxima_noches, permite_mascotas, apto_ninos, visitas_de_huespedes, rnt, rnt_vence_en, ical_url, tiene_antirruido, tiene_no_fumar, tiene_sensor, ocultar_numero, ocultar_contacto, checkin_desde, checkin_hasta, checkin_24h, checkout_24h, checkout_hasta",
     )
     .eq("unidad_id", unidadId)
     .maybeSingle();
@@ -411,6 +422,8 @@ export async function obtenerAlojamiento(unidadId: string) {
     checkinDesde: (data.checkin_desde ?? "").slice(0, 5),
     checkinHasta: (data.checkin_hasta ?? "").slice(0, 5),
     checkin24h: data.checkin_24h ?? false,
+    checkoutHasta: (data.checkout_hasta ?? "").slice(0, 5),
+    checkout24h: data.checkout_24h,
     wifiNombre: libro?.wifi_nombre ?? "",
     // Las contraseñas no se releen: el formulario las deja en blanco y solo
     // las reemplaza quien escribe una nueva.

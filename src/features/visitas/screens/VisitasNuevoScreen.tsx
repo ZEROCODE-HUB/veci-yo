@@ -15,7 +15,7 @@ import { DiasDeTrabajo } from "../components/nuevo/DiasDeTrabajo";
 import { VehiculosVisita } from "../components/nuevo/VehiculosVisita";
 import { RegistroGuardia } from "../components/nuevo/RegistroGuardia";
 import { CantidadDeInvitados } from "../components/nuevo/CantidadDeInvitados";
-import { AtajoAlPlan } from "../components/AtajoAlPlan";
+import { ResumenDeRentaCorta } from "../components/ResumenDeRentaCorta";
 import { useAuthStore } from "@/stores";
 import { VisitaParaAdministracion } from "../components/nuevo/VisitaParaAdministracion";
 import { FechasDeLaVisita } from "../components/nuevo/FechasDeLaVisita";
@@ -147,9 +147,10 @@ export function VisitasNuevoScreen() {
         <>
           {/* Lo que le queda del plan, antes de crear la estancia (03/12/2026). */}
           {esHuespedTemporalSeleccionado && tieneSuscripcion && configuraLaVivienda && unidadActiva?.unidadId ? (
-            <AtajoAlPlan
+            <ResumenDeRentaCorta
               unidadId={unidadActiva.unidadId}
-              onPress={() => navigation.navigate("PlanDeRentaCorta")}
+              onVerPlan={() => navigation.navigate("PlanDeRentaCorta")}
+              onConfigurar={() => navigation.navigate("HuespedesTemporales")}
             />
           ) : null}
           <CantidadDeInvitados alta={alta} parametros={parametros} />

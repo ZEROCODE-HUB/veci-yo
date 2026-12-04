@@ -34,6 +34,12 @@ function conPlan(tieneSuscripcion: boolean, traYSireIlimitados = true) {
       comprar,
       comprando: false,
     },
+    historial: [
+      { id: "v1", ejecutadaEn: "2026-12-03T15:00:00Z", huesped: "Ana Pérez", origen: "paquete_base", resultado: "aprobada" },
+      { id: "v2", ejecutadaEn: "2026-12-02T15:00:00Z", huesped: "Luis Gil", origen: "paquete_complementario", resultado: "aprobada" },
+      { id: "v3", ejecutadaEn: "2026-12-01T15:00:00Z", huesped: "Eva Sol", origen: "paquete_base", resultado: "error_proveedor" },
+    ],
+    cargaDelHistorial: listo,
   };
 }
 
@@ -69,5 +75,18 @@ describe("MiPlanDeRentaCortaScreen", () => {
     expect(screen.queryByText("Comprar 10 verificaciones extra")).toBeNull();
     fireEvent.click(screen.getByText("Activar la renta corta"));
     expect(navegar).toHaveBeenCalledWith("HuespedesTemporales");
+  });
+
+  it("el historial dice de dónde se descontó cada una, cuándo se renueva y cómo comprar extras", () => {
+    // 04/12/2026, el cliente.
+    conPlan(true);
+    render(<MiPlanDeRentaCortaScreen />);
+    expect(screen.getByText("Historial de verificaciones")).toBeTruthy();
+    expect(screen.getByText("Ana Pérez")).toBeTruthy();
+    expect(screen.getByText("Plan mensual")).toBeTruthy();
+    expect(screen.getByText("Extra")).toBeTruthy();
+    expect(screen.getByText("No se descontó: la consulta falló")).toBeTruthy();
+    expect(screen.getByText(/^Tu plan se renueva el 01\/\d{2}\/\d{4}\./)).toBeTruthy();
+    expect(screen.getByText("Cómo comprar extras")).toBeTruthy();
   });
 });

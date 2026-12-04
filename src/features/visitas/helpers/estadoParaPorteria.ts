@@ -48,5 +48,16 @@ export function estadoParaPorteria(visita: VisitaItem): EstadoParaPorteria {
     return { texto: tx("Incompleto · preregistro sin terminar"), tono: "espera" };
   }
 
+  /*
+    El cliente (04/12/2026): si el anfitrión se quedó sin verificaciones y
+    aprobó a mano a su huésped, el guardia ve «Autorizado manualmente». Sigue
+    sin saber por qué: solo que lo autorizó el anfitrión.
+  */
+  if (
+    personas.some((p) => p.verificacion === "aprobada_manual" && p.motivoRevision === "sin_verificar")
+  ) {
+    return { texto: tx("Autorizado manualmente"), tono: "bien" };
+  }
+
   return { texto: tx("Preregistro completo"), tono: "bien" };
 }

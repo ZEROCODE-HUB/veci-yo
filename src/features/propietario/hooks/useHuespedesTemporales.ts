@@ -223,6 +223,7 @@ export function useHuespedesTemporales() {
     maxDias?: string;
     maxHuespedes?: string;
     checkinHasta?: string;
+    checkoutHasta?: string;
   }>({});
   /** 0 es el campo vacío: sin máximo (24/10/2026). */
   const [maxDias, setMaxDias] = useState(0);
@@ -258,6 +259,8 @@ export function useHuespedesTemporales() {
     limitaba —y **no habia pantalla donde ponerlas**.
   */
   const [checkin, setCheckin] = useState({ desde: "", hasta: "", todoElDia: false });
+  // La salida del último día (04/12/2026). Sin nada guardado, a cualquier hora.
+  const [checkout, setCheckout] = useState({ hasta: "", todoElDia: true });
   /*
     A quién avisar cuando un huésped no termina su preregistro, y con cuánta
     antelación. Parametrizable por decisión del cliente (03/10/2026). Los días
@@ -337,6 +340,7 @@ export function useHuespedesTemporales() {
       hasta: guardado.checkinHasta,
       todoElDia: guardado.checkin24h,
     });
+    setCheckout({ hasta: guardado.checkoutHasta, todoElDia: guardado.checkout24h });
 
     setPermiteVisitasHuespedes(guardado.visitasDeHuespedes);
     setLegal({ rnt: guardado.rnt, venceEn: guardado.rntVenceEn });
@@ -467,6 +471,10 @@ export function useHuespedesTemporales() {
           !checkin.todoElDia && checkin.desde && checkin.hasta && checkin.desde >= checkin.hasta
             ? tx("Tiene que ser después de la hora «Desde».")
             : undefined,
+        checkoutHasta:
+          !checkout.todoElDia && !checkout.hasta
+            ? tx("Escribe hasta qué hora puede quedarse el último día.")
+            : undefined,
       };
       setErroresConfig(errores);
       if (minDias < 1 || maxHuespedes < 1) {
@@ -477,6 +485,9 @@ export function useHuespedesTemporales() {
       }
       if (errores.checkinHasta) {
         throw new Error(tx("El horario de entrada termina antes de empezar."));
+      }
+      if (errores.checkoutHasta) {
+        throw new Error(errores.checkoutHasta);
       }
       await guardarAlojamiento(unidadId, {
         descripcion,
@@ -492,6 +503,8 @@ export function useHuespedesTemporales() {
         checkinDesde: checkin.todoElDia ? "" : checkin.desde,
         checkinHasta: checkin.todoElDia ? "" : checkin.hasta,
         checkin24h: checkin.todoElDia,
+        checkoutHasta: checkout.todoElDia ? "" : checkout.hasta,
+        checkout24h: checkout.todoElDia,
         tieneAntirruido: cumplimiento.antirruido,
         tieneNoFumar: cumplimiento.noFumar,
         tieneSensor: cumplimiento.sensor,
@@ -674,6 +687,8 @@ export function useHuespedesTemporales() {
     setEnlaces,
     checkin,
     setCheckin,
+    checkout,
+    setCheckout,
     recordatorios,
     setRecordatorios,
     calendario,

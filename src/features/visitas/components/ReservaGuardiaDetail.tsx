@@ -13,6 +13,7 @@ import { TIPO_VISITA_ASSETS } from "./tipoVisitaAssets";
 import { VisitaGuardiaDetail } from "./VisitaGuardiaDetail";
 import { EntradaDelHuesped } from "./EntradaDelHuesped";
 import { EstadoPorteria } from "./EstadoPorteria";
+import { useHorarioDeSalida } from "../hooks/useHorarioDeSalida";
 import { HistorialDeLaEstancia } from "./HistorialDeLaEstancia";
 import { bloqueoDeLlegada } from "../helpers/bloqueoDeLlegada";
 import { ahora, formatDateInput, formatTime } from "@/shared/utils";
@@ -97,6 +98,7 @@ export function ReservaGuardiaDetail({
     : [{ nombre: item.nombre, llego: Boolean(item.llego) }];
   const selectedGuest = selectedIndex === null ? null : guests[selectedIndex];
   const esHuespedTemporal = item.tipo === "huesped-temporal";
+  const horaDeSalida = useHorarioDeSalida(esHuespedTemporal ? item.unidadId : undefined);
 
   const horaActual = () => formatTime(ahora());
 
@@ -171,6 +173,12 @@ export function ReservaGuardiaDetail({
               icono="calendar-outline"
               etiqueta={tx("Hasta")}
               valor={item.fechaHasta}
+            />
+            {/* Pasada esta hora del último día la base no lo deja entrar (04/12/2026). */}
+            <Dato
+              icono="time-outline"
+              etiqueta={tx("Salida hasta las")}
+              valor={horaDeSalida ?? undefined}
             />
             <Dato
               icono="people-outline"

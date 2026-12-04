@@ -54,4 +54,20 @@ describe("estadoDeLaVerificacion", () => {
       motivoDeRevision({ ...base, esMenor: true, revisionMenor: "no_se_parece_revisar" }),
     ).toBe("menor");
   });
+
+  it("sin cupo y sin verificación: huésped no verificado, que el anfitrión aprueba a mano", () => {
+    const d = { ...base, sinVerificacion: true };
+    expect(motivoDeRevision(d)).toBe("sin_verificar");
+    expect(estadoDeLaVerificacion(d)).toBe("revision");
+    expect(estadoDeLaVerificacion({ ...d, revision: "aprobada" })).toBe("aprobada_manual");
+    // Sin la marca no se pide nada: la regla depende del dato.
+    expect(motivoDeRevision(base)).toBeNull();
+  });
+
+  it("si después sí se verificó, manda la verificación", () => {
+    expect(motivoDeRevision({ ...base, sinVerificacion: true, resultado: "aprobada" })).toBeNull();
+    expect(estadoDeLaVerificacion({ ...base, sinVerificacion: true, resultado: "aprobada" })).toBe(
+      "aprobada",
+    );
+  });
 });

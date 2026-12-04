@@ -292,6 +292,7 @@ export function VisitasHistorialScreen() {
                 ? () => navigation.navigate("PlanDeRentaCorta")
                 : undefined
             }
+            onConfigurar={() => navigation.navigate("HuespedesTemporales")}
             verificaciones={{
               verificaciones: consumoVerificaciones.datos,
               estado: consumoVerificaciones.estado,
