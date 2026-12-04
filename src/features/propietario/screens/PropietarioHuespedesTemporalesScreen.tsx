@@ -97,13 +97,6 @@ export function PropietarioHuespedesTemporalesScreen() {
 
         {/* Sin los parámetros no hay topes ni días que ofrecer: se espera. */}
         {/*
-          Dar de baja la renta corta, arriba y a la vista: estaba al final de la
-          configuración, como un enlace gris, y el cliente no lo encontraba
-          (29/10/2026).
-        */}
-        {renta.tieneSuscripcion && <BajaDeRentaCorta renta={renta} />}
-
-        {/*
           Lo guardado tarda en llegar: la pantalla quedaba en blanco y después
           los campos se llenaban solos. Ahora la silueta del formulario, y si la
           lectura falla, el aviso con «Reintentar» (antes no se decía).
@@ -140,6 +133,12 @@ export function PropietarioHuespedesTemporalesScreen() {
             ) : null}
           </SegunLaCarga>
         ) : null}
+
+        {/*
+          Dar de baja la renta corta va al final, después de guardar: así lo
+          pidió el cliente el 04/12/2026 (antes estaba arriba).
+        */}
+        {renta.tieneSuscripcion && <BajaDeRentaCorta renta={renta} />}
       </SegunLaCarga>
 
       <View className="h-6" />
