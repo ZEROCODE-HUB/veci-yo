@@ -60,4 +60,19 @@ describe("lo que ve la portería de una estancia", () => {
       ).texto,
     ).toBe("Incompleto · preregistro sin terminar");
   });
+
+  it("el huésped no verificado que el anfitrión aprobó a mano: «Autorizado manualmente»", () => {
+    const aprobado = persona({
+      timeline: cerrado,
+      verificacion: "aprobada_manual",
+      motivoRevision: "sin_verificar",
+    });
+    expect(estadoParaPorteria(estancia([aprobado])).texto).toBe("Autorizado manualmente");
+    // Antes de aprobarlo, espera al anfitrión; y sin la aprobación no lo dice.
+    expect(
+      estadoParaPorteria(
+        estancia([persona({ timeline: cerrado, verificacion: "revision", motivoRevision: "sin_verificar" })]),
+      ).texto,
+    ).toBe("Falta aprobación del anfitrión");
+  });
 });

@@ -18,6 +18,7 @@ import { ReglasDeConvivencia } from "../components/huespedes/configuracion/Regla
 import { EstacionamientosDelAlojamiento } from "../components/huespedes/configuracion/EstacionamientosDelAlojamiento";
 import { CalendariosDePlataformas } from "../components/huespedes/configuracion/CalendariosDePlataformas";
 import { HorarioDeEntrada } from "../components/huespedes/configuracion/HorarioDeEntrada";
+import { HorarioDeSalida } from "../components/huespedes/configuracion/HorarioDeSalida";
 import { RecordatoriosDelRegistro } from "../components/huespedes/configuracion/RecordatoriosDelRegistro";
 import { VisitasDeHuespedes } from "../components/huespedes/configuracion/VisitasDeHuespedes";
 import { CumplimientoLegal } from "../components/huespedes/configuracion/CumplimientoLegal";
@@ -115,6 +116,7 @@ export function PropietarioHuespedesTemporalesScreen() {
                 <EstacionamientosDelAlojamiento renta={renta} />
                 <CalendariosDePlataformas renta={renta} />
                 <HorarioDeEntrada renta={renta} />
+                <HorarioDeSalida renta={renta} />
                 <RecordatoriosDelRegistro renta={renta} parametros={parametros} />
                 <VisitasDeHuespedes renta={renta} />
                 <CumplimientoLegal renta={renta} esDueno={esDueno} />

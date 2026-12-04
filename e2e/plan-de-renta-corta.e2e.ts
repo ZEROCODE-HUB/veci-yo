@@ -95,7 +95,7 @@ test("desde Visitas › Huéspedes, el atajo lleva a «Mi plan de renta corta»"
   await page.getByText("Viviendas", { exact: true }).last().click();
   await page.getByText("Visitas", { exact: true }).last().click();
   await page.getByRole("tab", { name: "Huéspedes", exact: true }).click();
-  const atajo = page.getByRole("button", { name: "Mi plan de renta corta" }).filter({ visible: true }).first();
+  const atajo = page.getByRole("button", { name: "Tu plan", exact: true }).filter({ visible: true }).first();
   await expect(atajo).toBeVisible({ timeout: 30_000 });
   await expect(visible(page, /^Este mes te quedan \d+ verificaciones de antecedentes$/)).toBeVisible();
   await expect(page.getByText(/(TRA|SIRE) disponibles este mes/)).toHaveCount(0);
@@ -114,6 +114,7 @@ test("al crear un huésped temporal se ve lo que queda y lleva al plan", async (
   await expect(visible(page, "Cantidad de invitados")).toBeVisible();
   await page.waitForTimeout(500);
   if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-al-crear-huesped.png` });
-  await page.getByRole("button", { name: "Mi plan de renta corta" }).filter({ visible: true }).first().click();
+  await expect(visible(page, "Configuración de renta corta")).toBeVisible();
+  await page.getByRole("button", { name: "Tu plan", exact: true }).filter({ visible: true }).first().click();
   await esLaPantallaDelPlan(page);
 });

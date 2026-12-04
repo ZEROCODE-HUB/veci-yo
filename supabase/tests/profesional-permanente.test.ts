@@ -47,6 +47,8 @@ let marcela: Sesion; // administradora
 let conPermisos: Cuenta;
 let sinPermisos: Cuenta;
 const usuariosCreados: string[] = [];
+const llamadasCreadas: string[] = [];
+const visitasCreadas: string[] = [];
 
 async function crearCuenta(etiqueta: string): Promise<{ correo: string; usuarioId: string }> {
   const correo = `${etiqueta}-${Date.now().toString(36)}@veciyo.test`;
@@ -85,6 +87,10 @@ async function registrar(etiqueta: string, permisos: { citofono: boolean; visita
 }
 
 async function limpiar() {
+  for (const id of llamadasCreadas.splice(0)) {
+    const b = await servicio(`llamada_internet?id=eq.${id}`, { method: "DELETE" });
+    expect(b.ok, await b.text()).toBe(true);
+  }
   // Las visitas de la prueba (de cualquiera de las cuentas) y lo que cuelga.
   const r = await servicio(`invitado?select=visita_id&nombre=like.${encodeURIComponent(`${MARCA_PRUEBA} visita del profesional*`)}`);
   const visitas = [...new Set(((await r.json()) as { visita_id: string }[]).map((f) => f.visita_id))];
@@ -106,6 +112,10 @@ async function limpiar() {
     { method: "DELETE" },
   );
   expect(t.ok, await t.text()).toBe(true);
+  for (const id of visitasCreadas.splice(0)) {
+    const b = await servicio(`visita?id=eq.${id}`, { method: "DELETE" });
+    expect(b.ok, await b.text()).toBe(true);
+  }
   for (const id of usuariosCreados.splice(0)) {
     const b = await fetch(`${URL}/auth/v1/admin/users/${id}`, { method: "DELETE", headers: cabeceras });
     expect(b.ok, await b.text()).toBe(true);
@@ -195,6 +205,79 @@ describe("el profesional permanente con cuenta", () => {
     };
     expect(await suena(conPermisos.usuarioId)).toBe(true);
     expect(await suena(sinPermisos.usuarioId)).toBe(false);
+  });
+
+  it("con «Todos» le suena solo en su turno; elegido él solo, siempre (04/12/2026)", async () => {
+    const llamar = async (aUsuarioId: string | null) => {
+      // «terminada» para que el disparador no mande avisos a los celulares.
+      const r = await servicio("llamada_internet?select=id", {
+        method: "POST",
+        body: JSON.stringify({
+          condominio_id: CONDOMINIO,
+          de_usuario_id: marcela.usuarioId,
+          destino: "vivienda",
+          a_unidad_id: UNIDAD.u102,
+          origen: "administracion",
+          estado: "terminada",
+          a_usuario_id: aUsuarioId,
+        }),
+      });
+      const filas = (await r.json()) as { id: string }[];
+      expect(r.ok, JSON.stringify(filas)).toBe(true);
+      llamadasCreadas.push(filas[0].id);
+      return filas[0].id;
+    };
+    const reciben = async (llamadaId: string) => {
+      const r = await fetch(`${URL}/rest/v1/rpc/quienes_reciben_la_llamada`, {
+        method: "POST",
+        headers: cabeceras,
+        body: JSON.stringify({ p_llamada_id: llamadaId }),
+      });
+      expect(r.ok, await r.clone().text()).toBe(true);
+      return ((await r.json()) as { usuario_id: string }[]).map((f) => f.usuario_id);
+    };
+    // Cerca de la medianoche del edificio el día puede cambiar a mitad del caso.
+    const hoy = await fetch(`${URL}/rest/v1/rpc/hoy_en_el_edificio`, {
+      method: "POST",
+      headers: cabeceras,
+      body: JSON.stringify({ p_condominio_id: CONDOMINIO }),
+    });
+    const dia = new Date(`${(await hoy.json()) as string}T12:00:00Z`).getUTCDay();
+
+    const visita = await servicio("visita?select=id", {
+      method: "POST",
+      body: JSON.stringify({
+        condominio_id: CONDOMINIO,
+        unidad_id: UNIDAD.u102,
+        tipo: "permanente",
+        estado: "programada",
+        dias_trabajo: [dia],
+        registrada_por: sofia.usuarioId,
+      }),
+    });
+    const creada = (await visita.json()) as { id: string }[];
+    expect(visita.ok, JSON.stringify(creada)).toBe(true);
+    const visitaId = creada[0].id;
+    visitasCreadas.push(visitaId);
+    const unir = await servicio(`trabajador_de_la_vivienda?id=eq.${conPermisos.trabajadorId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ visita_id: visitaId }),
+    });
+    expect(unir.ok, await unir.text()).toBe(true);
+
+    const todos = await llamar(null);
+    const aEl = await llamar(conPermisos.usuarioId);
+    expect(await reciben(todos)).toContain(conPermisos.usuarioId);
+
+    const otroDia = await servicio(`visita?id=eq.${visitaId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ dias_trabajo: [(dia + 1) % 7] }),
+    });
+    expect(otroDia.ok, await otroDia.text()).toBe(true);
+    const sinEl = await reciben(todos);
+    expect(sinEl).not.toContain(conPermisos.usuarioId);
+    expect(sinEl).toContain(sofia.usuarioId);
+    expect(await reciben(aEl)).toContain(conPermisos.usuarioId);
   });
 
   it("ve los anuncios que van para los profesionales permanentes, y solo esos", async () => {

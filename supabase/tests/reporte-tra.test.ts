@@ -253,6 +253,19 @@ describe("quién lo ve", () => {
     );
     expect(delHuesped.datos).toHaveLength(0);
   });
+
+  it("si la vivienda reporta TRA/SIRE lo sabe toda la vivienda y la administración, no una vecina de otra", async () => {
+    const pedir = (sesion: Sesion) =>
+      rpc<boolean>(sesion, "reporta_tra_y_sire_de_la_unidad", { p_unidad_id: UNIDAD.u206 });
+    const [delAnfitrion, deLaAdministracion, deLaVecina] = await Promise.all([
+      pedir(guillermo),
+      pedir(marcela),
+      pedir(sofia),
+    ]);
+    expect(delAnfitrion.datos).toBe(true);
+    expect(deLaAdministracion.datos).toBe(true);
+    expect(deLaVecina.datos).toBe(false);
+  });
 });
 
 /**

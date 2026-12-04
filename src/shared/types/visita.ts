@@ -145,7 +145,7 @@ export interface Invitado {
     | "aprobada_manual"
     | "rechazada";
   /** Por que requiere la decision del anfitrion, si la requiere. */
-  motivoRevision?: "hallazgo" | "sin_consulta" | "incapacidad" | "menor";
+  motivoRevision?: "hallazgo" | "sin_consulta" | "incapacidad" | "menor" | "sin_verificar";
   /** Lo que anotó la portería al recibir a este menor. */
   revisionMenor?: "se_parece" | "no_se_parece_seguro" | "no_se_parece_revisar";
   /** Lo que escribio el anfitrion al decidir. */

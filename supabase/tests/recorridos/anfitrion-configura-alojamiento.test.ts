@@ -79,6 +79,8 @@ const configuracion: Alojamiento = {
   checkinDesde: "15:00",
   checkinHasta: "22:00",
   checkin24h: false,
+  checkoutHasta: "",
+  checkout24h: true,
   tieneAntirruido: true,
   tieneNoFumar: false,
   tieneSensor: true,

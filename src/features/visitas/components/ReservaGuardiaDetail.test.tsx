@@ -24,6 +24,10 @@ vi.mock("@/shared/hooks", async (importOriginal) => {
   };
 });
 
+// La hora de salida del último día se pide a la base (04/12/2026): se dobla.
+const salida = vi.hoisted(() => ({ hasta: null as string | null }));
+vi.mock("../hooks/useHorarioDeSalida", () => ({ useHorarioDeSalida: () => salida.hasta }));
+
 // Los tipos de vehículo y las plataformas son listas de la base (`useLista`),
 // que pide la red: se doblan con la semilla.
 vi.mock("@/shared/hooks/useLista", () => import("@/pruebas/listasDeLaBase"));
@@ -141,5 +145,18 @@ describe("la llegada de un huésped en portería", () => {
     expect(screen.getByText(/completar su registro/)).toBeTruthy();
     fireEvent.click(screen.getAllByRole("switch")[0]);
     expect(alMarcar).not.toHaveBeenCalled();
+  });
+
+  it("con hora de salida, la portería la ve", () => {
+    salida.hasta = "11:00";
+    pintar(reserva({ ciVerificado: true }));
+    expect(screen.getByText("Salida hasta las")).toBeTruthy();
+    expect(screen.getByText("11:00")).toBeTruthy();
+  });
+
+  it("a cualquier hora no enseña la salida", () => {
+    salida.hasta = null;
+    pintar(reserva({ ciVerificado: true }));
+    expect(screen.queryByText("Salida hasta las")).toBeNull();
   });
 });

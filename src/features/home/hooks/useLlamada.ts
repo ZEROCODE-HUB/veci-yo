@@ -22,10 +22,10 @@ import {
 } from "../services/llamadas.repo";
 import {
   llamarPorInternet,
+  obtenerQuienesContestan,
   sePuedeLlamarPorLaApp,
 } from "@/features/intercom/services/intercom.repo";
 import { useIntercomStore } from "@/features/intercom/intercom-store";
-import { obtenerContactosDeLaVivienda } from "@/features/directorio/services/contactos.repo";
 import {
   llamadaPorInternet,
   quienesContestanEnLaVivienda,
@@ -105,14 +105,13 @@ export function useLlamada() {
   });
 
   /*
-    Quiénes de la vivienda pueden contestar por la app (17/11/2026, pedido del
-    cliente: «hoy solo sale el departamento»). Es la misma lista que la ficha
-    de la vivienda en el directorio (`contactos_de_la_vivienda`, solo para la
-    administración y la portería). Si falla, se llama a todos, como antes.
+    Quiénes de la vivienda pueden contestar por la app, con su rol
+    (17/11/2026; el rol y el profesional permanente, 04/12/2026). Solo para la
+    administración y la portería. Si falla, se llama a todos, como antes.
   */
   const personas = useQuery({
     queryKey: [...LLAMADAS_QUERY_KEY, "personas", unidadId],
-    queryFn: () => obtenerContactosDeLaVivienda(unidadId),
+    queryFn: () => obtenerQuienesContestan(unidadId),
     enabled: aUnaVivienda && Boolean(unidadId),
   });
   const opcionesDeLaVivienda = aUnaVivienda
@@ -121,6 +120,10 @@ export function useLlamada() {
   const personaElegida = opcionesDeLaVivienda.find(
     (o) => o.value !== TODOS_EN_LA_VIVIENDA && o.value === aQuienDeLaVivienda,
   );
+  /** En la llamada en curso va solo el nombre: el rol es para elegir. */
+  const nombreElegido =
+    personas.data?.find((p) => p.usuarioId === personaElegida?.value)?.nombre.trim() ||
+    personaElegida?.label;
 
   const historial = useQuery({
     queryKey: [...LLAMADAS_QUERY_KEY, usuarioId],
@@ -136,7 +139,7 @@ export function useLlamada() {
   /** Lo que se ve en la llamada en curso: con el nombre completo, si se sabe (29/10/2026). */
   const etiquetaDeLaLlamada =
     aUnaVivienda && personaElegida && vivienda
-      ? `${personaElegida.label} · ${vivienda.label}`
+      ? `${nombreElegido} · ${vivienda.label}`
       : aUnaVivienda && contacto.data?.nombre && vivienda
         ? `${contacto.data.nombre} · ${vivienda.label}`
         : aQuien;

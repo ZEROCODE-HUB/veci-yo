@@ -8,6 +8,9 @@ import { precioDelPaquete } from "@/features/visitas/helpers/precioDelPaquete";
 import { SeccionDeConfiguracion } from "../components/huespedes/configuracion/SeccionDeConfiguracion";
 import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
 import { useMiPlanDeRentaCorta } from "../hooks/useMiPlanDeRentaCorta";
+import { HistorialDeVerificaciones } from "../components/plan/HistorialDeVerificaciones";
+import { proximaRenovacion } from "../services/historialDelPlan";
+import { ahora } from "@/shared/utils";
 
 /**
  * «Mi plan de renta corta» (03/12/2026, el cliente): lo que trae el plan, lo
@@ -27,7 +30,7 @@ export function MiPlanDeRentaCortaScreen() {
           <>
             <SeccionDeConfiguracion
               titulo={tx("Lo que te queda este mes")}
-              subtitulo={tx("Se renueva el día 1. Las extra no vencen y se usan cuando se acaba el mes.")}
+              subtitulo={tx`Tu plan se renueva el ${proximaRenovacion(ahora())}. Las extra no vencen y se usan cuando se acaba lo del mes.`}
             >
               <VerificacionesConsumo
                 verificaciones={mi.consumo.datos}
@@ -37,6 +40,20 @@ export function MiPlanDeRentaCortaScreen() {
                 comprando={mi.consumo.comprando}
                 precioDelPaquete={precioDelPaquete(mi.plan?.antecedentes)}
               />
+              <View className="mt-4 gap-1 rounded-xl bg-gray-50 p-3">
+                <Text className="text-xs font-bold text-gray-900">{tx("Cómo comprar extras")}</Text>
+                <Text className="text-xs leading-5 text-gray-700">
+                  {tx("Usa el botón de comprar de arriba y confirma. Se suman al momento, no vencen y se usan solo cuando se acaban las del mes.")}
+                </Text>
+              </View>
+            </SeccionDeConfiguracion>
+            <SeccionDeConfiguracion
+              titulo={tx("Historial de verificaciones")}
+              subtitulo={tx("Cada verificación de antecedentes y de dónde se descontó.")}
+            >
+              <SegunLaCarga estado={mi.cargaDelHistorial} texto={tx("el historial")} enLinea>
+                <HistorialDeVerificaciones historial={mi.historial} />
+              </SegunLaCarga>
             </SeccionDeConfiguracion>
             <LoQueIncluyeElPlan plan={mi.plan} estado={mi.cargaDelPlan} />
           </>
