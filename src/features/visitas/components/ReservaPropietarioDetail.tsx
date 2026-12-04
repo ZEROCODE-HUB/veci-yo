@@ -16,6 +16,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { obtenerSuscripcion } from "@/features/propietario/services/suscripcion.repo";
 import { useUIStore } from "@/stores";
 import { estadoDelPaso } from "../helpers/estadoDelPaso";
+import { pasosSegunLosReportes } from "../helpers/pasosSegunLosReportes";
 import { EnlacePrecheckin } from "./EnlacePrecheckin";
 import { CuantosVienen } from "./CuantosVienen";
 import { VisorDeDocumento } from "./VisorDeDocumento";
@@ -63,6 +64,8 @@ const PASOS_MENOR = [
 interface Props {
   item: VisitaItem;
   onBack: () => void;
+  /** Si la vivienda reporta a la TRA y al SIRE (solo Colombia): lo dice la base. */
+  reportaTraYSire: boolean;
   onUpdateInvitado: (index: number, patch: Partial<Invitado>) => void;
   /** El reporte ante la autoridad; lo escribe la base, no el estado local. */
   onReportTraSire: (
@@ -92,6 +95,7 @@ interface Props {
 
 export function ReservaPropietarioDetail({
   item,
+  reportaTraYSire,
   onUpdateInvitado,
   onReportTraSire,
   onAcceptTerms,
@@ -177,6 +181,7 @@ export function ReservaPropietarioDetail({
           <InvitadoReservaCard
             key={`${invitado.nombre}-${index}`}
             invitado={invitado}
+            reportaTraYSire={reportaTraYSire}
             onShowDocumentos={() => setDocumentosInvitado(invitado)}
             /*
               Los tres escribían en el estado local: la excepción de los
@@ -247,7 +252,7 @@ export function ReservaPropietarioDetail({
         ) : null}
       </View>
 
-      {item.uuid && traDe ? (
+      {reportaTraYSire && item.uuid && traDe ? (
         <ConfirmarTra
           visible
           visitaUuid={item.uuid}
@@ -421,6 +426,7 @@ export function ReservaPropietarioDetail({
 
 function InvitadoReservaCard({
   invitado,
+  reportaTraYSire,
   onShowDocumentos,
   onAcceptTerms,
   onResolverRevision,
@@ -430,6 +436,7 @@ function InvitadoReservaCard({
   onReportarTra,
 }: {
   invitado: Invitado;
+  reportaTraYSire: boolean;
   onShowDocumentos: () => void;
   onAcceptTerms: () => Promise<void> | void;
   onResolverRevision: (aprobar: boolean, nota?: string) => Promise<void>;
@@ -452,7 +459,7 @@ function InvitadoReservaCard({
     enseñan: ver un paso pendiente que nadie va a completar nunca se lee como
     un registro a medias.
   */
-  const pasos = invitado.esMenor ? PASOS_MENOR : PASOS;
+  const pasos = pasosSegunLosReportes(invitado.esMenor ? PASOS_MENOR : PASOS, reportaTraYSire);
 
   return (
     <View
@@ -657,40 +664,43 @@ function InvitadoReservaCard({
             </View>
           );
         })}
-        <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
-          <Badge status={invitado.traSireReported ? "Aceptado" : "Pendiente"}>
-            {invitado.traSireReported
-              ? tx("TRA/SIRE reportado")
-              : tx("TRA/SIRE pendiente")}
-          </Badge>
-          {!invitado.traSireReported && invitado.llego && (
-            <SmallAction
-              label={tx("Ya hice TRA/SIRE")}
-              color={theme.colors.textSecondary}
-              onPress={() => onReportTraSire("entrada")}
-            />
-          )}
-          {/*
-            La TRA, persona por persona y a mano (QA 23/10/2026): el titular
-            primero, porque los acompañantes van con su código.
-          */}
-          {invitado.traEstado ? (
-            <Badge status={invitado.traEstado === "enviado" ? "Aceptado" : invitado.traEstado === "fallido" ? "Rechazado" : "Pendiente"}>
-              {invitado.traEstado === "enviado"
-                ? tx("TRA ✓ enviada")
-                : invitado.traEstado === "fallido"
-                  ? tx("TRA falló")
-                  : tx("TRA simulada")}
+        {/* La TRA y el SIRE son trámites de Colombia: fuera, no se ofrecen (04/12/2026). */}
+        {reportaTraYSire ? (
+          <View className="flex-row items-center gap-2 mt-1 pt-2 border-t border-gray-200 flex-wrap">
+            <Badge status={invitado.traSireReported ? "Aceptado" : "Pendiente"}>
+              {invitado.traSireReported
+                ? tx("TRA/SIRE reportado")
+                : tx("TRA/SIRE pendiente")}
             </Badge>
-          ) : null}
-          {invitado.llego && invitado.traEstado !== "enviado" ? (
-            <SmallAction
-              label={tx("Reportar TRA")}
-              color={theme.colors.primary}
-              onPress={onReportarTra}
-            />
-          ) : null}
-        </View>
+            {!invitado.traSireReported && invitado.llego && (
+              <SmallAction
+                label={tx("Ya hice TRA/SIRE")}
+                color={theme.colors.textSecondary}
+                onPress={() => onReportTraSire("entrada")}
+              />
+            )}
+            {/*
+              La TRA, persona por persona y a mano (QA 23/10/2026): el titular
+              primero, porque los acompañantes van con su código.
+            */}
+            {invitado.traEstado ? (
+              <Badge status={invitado.traEstado === "enviado" ? "Aceptado" : invitado.traEstado === "fallido" ? "Rechazado" : "Pendiente"}>
+                {invitado.traEstado === "enviado"
+                  ? tx("TRA ✓ enviada")
+                  : invitado.traEstado === "fallido"
+                    ? tx("TRA falló")
+                    : tx("TRA simulada")}
+              </Badge>
+            ) : null}
+            {invitado.llego && invitado.traEstado !== "enviado" ? (
+              <SmallAction
+                label={tx("Reportar TRA")}
+                color={theme.colors.primary}
+                onPress={onReportarTra}
+              />
+            ) : null}
+          </View>
+        ) : null}
       </View>
     </View>
   );

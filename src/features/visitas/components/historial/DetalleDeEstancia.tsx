@@ -6,6 +6,7 @@ import { ReservaPropietarioDetail } from "../ReservaPropietarioDetail";
 import { ReservaAdministradorDetail } from "../ReservaAdministradorDetail";
 import type { useVisitas } from "../../hooks";
 import { uuidInvitado } from "../../helpers/uuidInvitado";
+import { useReportaTraYSire } from "@/features/propietario/hooks/useReportaTraYSire";
 
 interface Props {
   item: VisitaItem;
@@ -38,6 +39,8 @@ export function DetalleDeEstancia({
   onAsignarEstacionamiento,
 }: Props) {
   const uuid = item.uuid ?? "";
+  // La portería no ve nada de TRA/SIRE: a ella no se le pregunta.
+  const reportaTraYSire = useReportaTraYSire(esGuardia ? undefined : item.unidadId);
 
   if (esGuardia) {
     return (
@@ -93,6 +96,7 @@ export function DetalleDeEstancia({
       <ReservaPropietarioDetail
         item={item}
         onBack={onBack}
+        reportaTraYSire={reportaTraYSire}
         onUpdateInvitado={(index, patch) =>
           visitas.actualizarInvitado(uuidInvitado(item, index), patch)
         }
@@ -119,5 +123,5 @@ export function DetalleDeEstancia({
     );
   }
 
-  return <ReservaAdministradorDetail item={item} onBack={onBack} />;
+  return <ReservaAdministradorDetail item={item} onBack={onBack} reportaTraYSire={reportaTraYSire} />;
 }

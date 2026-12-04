@@ -173,6 +173,21 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
   if (errorExistente) return json({ error: errorExistente.message }, 500);
 
+  /*
+    Sin cupo del mes ni extras, `anotar_verificacion` no anota nada (y así no
+    se paga una consulta sin tener de dónde descontarla). Eso no puede quedar
+    sin rastro: la persona pasa a «Huésped no verificado» y el anfitrión la
+    aprueba a mano con una justificación (04/12/2026). La base comprueba ella
+    misma que de verdad no queda saldo; si el fallo era otro, no anota nada.
+    Devuelve si quedó anotada, o el motivo si no se pudo anotar.
+  */
+  const anotarSinVerificar = async (): Promise<boolean | string> => {
+    const { data, error } = await admin.rpc("anotar_sin_verificacion", {
+      p_invitado_id: invitadoId,
+    });
+    return error ? error.message : data === true;
+  };
+
   const usuario = Deno.env.get("TUSDATOS_USUARIO");
   const clave = Deno.env.get("TUSDATOS_CLAVE");
   let ajustes: Awaited<ReturnType<typeof ajustesDeTusdatos>>;
@@ -214,6 +229,7 @@ Deno.serve(async (req: Request) => {
       p_resultado: resultadoSiApagado,
       p_respuesta: { motivo },
     });
+    const sinVerificar = error ? await anotarSinVerificar() : null;
     return json(
       {
         consultado: false,
@@ -221,6 +237,7 @@ Deno.serve(async (req: Request) => {
         estado: resultadoSiApagado,
         anotada: !error,
         noSeAnoto: error?.message ?? null,
+        sinVerificar,
       },
       200,
     );
@@ -340,7 +357,8 @@ Deno.serve(async (req: Request) => {
           p_respuesta: { motivo: "Reservada antes de lanzar la consulta" },
         });
         if (error) {
-          return json({ consultado: false, motivo: error.message, anotada: false }, 200);
+          const sinVerificar = await anotarSinVerificar();
+          return json({ consultado: false, motivo: error.message, anotada: false, sinVerificar }, 200);
         }
       }
 

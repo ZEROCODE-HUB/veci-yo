@@ -12,6 +12,8 @@ import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
 import { useNavegacion } from "@/shared/hooks";
 import { useNotificaciones } from "../hooks/useNotificaciones";
 import { novedadesPorModulo } from "../helpers/novedadesPorModulo";
+import { ClaveDeLaPuertaGrande } from "@/features/huesped/components/inicio/ClaveDeLaPuertaGrande";
+import { useUnidadActiva } from "@/shared/hooks";
 
 const iconVivienda = require("@/assets/icons/home/vivienda.png");
 
@@ -46,6 +48,7 @@ export function ViviendaResumen() {
   } = useViviendaResumen();
   const estanciaTerminada = useAuthStore((s) => s.estanciaTerminada);
   const fotoDelEdificio = useFotoDelEdificio();
+  const unidadActiva = useUnidadActiva();
   const bloqueo = estanciaTerminada
     ? ESTANCIA_TERMINADA
     : HELP.propiedades.bloqueo;
@@ -64,6 +67,9 @@ export function ViviendaResumen() {
 
   return (
     <View className="px-4 gap-4 pt-5">
+      {rolActivo === "huesped-temporal" && !estanciaTerminada ? (
+        <ClaveDeLaPuertaGrande unidadId={unidadActiva?.unidadId} />
+      ) : null}
       <View
         className="bg-white rounded-xl p-5 items-center gap-2.5"
         style={{ boxShadow: theme.shadows.card }}

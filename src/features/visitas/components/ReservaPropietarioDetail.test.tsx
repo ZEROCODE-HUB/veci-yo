@@ -90,6 +90,7 @@ const pintar = (inv: Invitado, extra: Record<string, unknown> = {}) =>
     <ReservaPropietarioDetail
       item={visita(inv)}
       onBack={() => {}}
+      reportaTraYSire
       onUpdateInvitado={() => {}}
       onReportTraSire={() => {}}
       onAcceptTerms={() => {}}
@@ -392,6 +393,43 @@ describe("el precheckin, visto por la anfitriona", () => {
     expect(resolver).toHaveBeenCalledWith("i1", false, "Trae antecedentes");
   });
 
+  it("huésped no verificado: aprobarlo exige la justificación", async () => {
+    // 04/12/2026: el plan se quedó sin verificaciones y no se consultó.
+    const resolver = vi.fn().mockResolvedValue(undefined);
+    pintar(
+      invitado({ timeline: {}, verificacion: "revision", motivoRevision: "sin_verificar" }),
+      { onResolverRevision: resolver },
+    );
+    expect(screen.getByText(textoCompleto("Huésped no verificado"))).toBeDefined();
+
+    await userEvent.click(screen.getAllByText(textoCompleto("Aprobar"))[0]);
+    let botones = screen.getAllByText(textoCompleto("Aprobar"));
+    await userEvent.click(botones[botones.length - 1]);
+    expect(resolver).not.toHaveBeenCalled();
+    expect(
+      screen.getByText(textoCompleto("Escribe por qué lo apruebas sin verificar.")),
+    ).toBeDefined();
+
+    await userEvent.type(screen.getByLabelText(/^Justificación/), "Lo conozco");
+    await new Promise((r) => setTimeout(r, 650));
+    botones = screen.getAllByText(textoCompleto("Aprobar"));
+    await userEvent.click(botones[botones.length - 1]);
+    expect(resolver).toHaveBeenCalledWith("i1", true, "Lo conozco");
+  });
+
+  it("aprobado sin verificar: dice que no hubo verificación y la justificación", () => {
+    pintar(
+      invitado({
+        timeline: {},
+        verificacion: "aprobada_manual",
+        motivoRevision: "sin_verificar",
+        revisionNota: "Lo conozco",
+      }),
+    );
+    expect(screen.getByText(textoCompleto("No se hizo verificación de antecedentes"))).toBeDefined();
+    expect(screen.getByText(textoCompleto("Justificación: Lo conozco"))).toBeDefined();
+  });
+
   it("limpia o ya decidida, no ofrece decidir", () => {
     pintar(invitado({ timeline: {}, verificacion: "aprobada" }));
     expect(screen.queryByText(textoCompleto("Requiere tu aprobación"))).toBeNull();
@@ -478,6 +516,40 @@ describe("los reportes al ministerio", () => {
     expect(screen.queryByText(textoCompleto("Reportar al ministerio (TRA)"))).toBeNull();
     expect(screen.queryByText(textoCompleto("Reporte de extranjeros (SIRE)"))).toBeNull();
     expect(screen.getByText(textoCompleto("Reportar TRA"))).toBeDefined();
+  });
+});
+
+/**
+ * La TRA y el SIRE son trámites de Colombia (04/12/2026). En un edificio de
+ * Perú salían igual: los dos pasos del recorrido, que quedaban pendientes para
+ * siempre, «Ya hice TRA/SIRE» y «Reportar TRA». Si reporta lo dice la base;
+ * aquí se comprueban las dos mitades con el mismo huésped ya dentro.
+ */
+describe("la TRA y el SIRE, solo donde se reportan", () => {
+  const dentro = () => invitado({ llego: true, traEstado: "simulado" });
+  const deLaTra = [
+    "Ingreso al edificio (TRA/SIRE entrada)",
+    "Salida del edificio (TRA/SIRE salida)",
+    "TRA/SIRE pendiente",
+    "Ya hice TRA/SIRE",
+    "TRA simulada",
+    "Reportar TRA",
+  ];
+
+  it("en Colombia se ofrece todo", () => {
+    pintar(dentro());
+    for (const texto of deLaTra) {
+      expect(screen.getByText(textoCompleto(texto))).toBeDefined();
+    }
+  });
+
+  it("fuera de Colombia no sale nada, y el resto del registro sí", () => {
+    pintar(dentro(), { reportaTraYSire: false });
+    for (const texto of deLaTra) {
+      expect(screen.queryByText(textoCompleto(texto))).toBeNull();
+    }
+    expect(screen.queryAllByText(textoCompleto(/\bTRA\b|\bSIRE\b/))).toHaveLength(0);
+    expect(screen.getByText(textoCompleto("Verificación superada"))).toBeDefined();
   });
 });
 

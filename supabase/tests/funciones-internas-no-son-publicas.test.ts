@@ -49,6 +49,8 @@ const INTERNAS: { nombre: string; argumentos: Record<string, unknown> }[] = [
     argumentos: { p_visita_id: NADIE, p_tipo: "tra", p_invitados: [NADIE], p_simulado: true },
   },
   { nombre: "anotar_verificacion", argumentos: { p_invitado_id: NADIE } },
+  // 04/12/2026: marca a un huésped como «no verificado» y avisa al anfitrión.
+  { nombre: "anotar_sin_verificacion", argumentos: { p_invitado_id: NADIE } },
   /*
     La del 13/10/2026: escribe el resultado sobre una verificacion que ya
     existe. Abierta, cualquiera podria aprobar a un huesped con hallazgos.
@@ -106,6 +108,7 @@ const INTERNAS: { nombre: string; argumentos: Record<string, unknown> }[] = [
     argumentos: { p_condominio_id: NADIE, p_periodo: "2019-01-01" },
   },
   { nombre: "crear_cuotas_del_mes", argumentos: {} },
+  { nombre: "profesional_fuera_de_turno", argumentos: { p_usuario_id: NADIE, p_unidad_id: NADIE } },
 ];
 
 let vecina: Sesion;

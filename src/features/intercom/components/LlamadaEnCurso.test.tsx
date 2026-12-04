@@ -27,6 +27,11 @@ describe("la llamada en curso", () => {
     screen.getByText("01:05");
   });
 
+  it("dice que es una llamada del intercomunicador o citófono virtual (04/12/2026)", () => {
+    pintar();
+    screen.getByText("Llamada con intercomunicador o citófono virtual");
+  });
+
   it("mientras suena no enseña un reloj", () => {
     pintar({ situacion: "Llamando…", tiempo: undefined });
     screen.getByText("Llamando…");

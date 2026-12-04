@@ -64,7 +64,7 @@ const SELECT_VISITA = `
                        reglamento_aceptado_en, incapacidad_declaracion,
                        incapacidad_declarado_por_invitado_id,
                        revision_anfitrion, revision_anfitrion_nota, usuario_id,
-                       revision_menor,
+                       revision_menor, sin_verificacion,
                        llego, ingreso_en, salida_en,
                        verificacion:verificacion_documento (
                          estado, documento_original_path,
@@ -273,6 +273,7 @@ function mapearInvitado(
     incapacidadDeclarada: fila.incapacidad_declarado_por_invitado_id != null,
     revision: fila.revision_anfitrion ?? null,
     revisionMenor: fila.revision_menor ?? null,
+    sinVerificacion: fila.sin_verificacion != null,
   };
   const estadoVerificacion = estadoDeLaVerificacion(datosDeVerificacion);
   const antecedentesAprobados = verificacionSuperada(estadoVerificacion);
@@ -1246,6 +1247,20 @@ export async function horarioDeCheckin(
     desde: data?.checkin_desde ?? null,
     hasta: data?.checkin_hasta ?? null,
   };
+}
+
+/**
+ * La hora de salida del último día de una vivienda de renta corta, `HH:mm`, o
+ * nulo si puede salir a cualquier hora (04/12/2026). La base la hace cumplir:
+ * pasada esa hora no deja registrar la entrada (`no_entra_despues_de_la_salida`).
+ */
+export async function horarioDeSalida(unidadId: string): Promise<string | null> {
+  if (!unidadId) return null;
+  const { data, error } = await supabase
+    .rpc("horario_de_salida", { p_unidad_id: unidadId })
+    .maybeSingle();
+  if (error) throw error;
+  return data?.checkout_hasta ? data.checkout_hasta.slice(0, 5) : null;
 }
 
 /**

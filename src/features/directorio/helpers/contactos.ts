@@ -11,6 +11,8 @@ export const PAPEL_EN_LA_VIVIENDA: Record<string, string> = {
   corresidente: "Residente",
   coadministrador: "Anfitrión",
   huesped_temporal: "Huésped temporal",
+  // No es una membresía: el trabajador de la vivienda (04/12/2026).
+  profesional_permanente: "Profesional permanente",
 };
 
 /**
