@@ -30,6 +30,7 @@ import {
 import { terminarLlamadaNativa } from "../services/llamadasNativas";
 import { useLlamadaDesdeFuera } from "../hooks/useLlamadaDesdeFuera";
 import { LlamadaEnCurso } from "./LlamadaEnCurso";
+import { QueLlamadaEs } from "./QueLlamadaEs";
 
 /** Quién llama, para la llamada entrante. */
 function deQuien(l: LlamadaInternet): string {
@@ -396,6 +397,7 @@ export function Intercomunicador() {
     >
       <View className="gap-4 items-center">
         <Text className="text-lg font-bold text-gray-900">{tx`${deQuien(entrante)} te llama`}</Text>
+        <QueLlamadaEs />
         <View className="flex-row gap-2.5 w-full">
           <View className="flex-1">
             <Button

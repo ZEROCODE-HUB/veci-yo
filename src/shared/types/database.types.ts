@@ -8701,6 +8701,15 @@ export type Database = {
           visita_id: string
         }[]
       }
+      quienes_contestan_en_la_vivienda: {
+        Args: { p_unidad_id: string }
+        Returns: {
+          nombre: string
+          recibe_llamadas_app: boolean
+          rol: string
+          usuario_id: string
+        }[]
+      }
       quienes_reciben_la_llamada: {
         Args: { p_llamada_id: string }
         Returns: {
@@ -9013,6 +9022,7 @@ export type Database = {
       se_puede_llamar_por_la_app: {
         Args: {
           p_a_unidad_id?: string
+          p_a_usuario_id?: string
           p_condominio_id: string
           p_desde_unidad_id?: string
           p_destino: Database["public"]["Enums"]["destino_intercom"]

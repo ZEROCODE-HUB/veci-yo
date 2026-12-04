@@ -119,9 +119,36 @@ export async function sePuedeLlamarPorLaApp(
     p_condominio_id: datos.condominioId,
     p_a_unidad_id: datos.aUnidadId || undefined,
     p_desde_unidad_id: datos.desdeUnidadId || undefined,
+    p_a_usuario_id: datos.aUsuarioId || undefined,
   });
   if (error) throw error;
   return Boolean(data);
+}
+
+/** Alguien de la vivienda que puede contestar el citófono, con su rol (04/12/2026). */
+export interface QuienContesta {
+  usuarioId: string;
+  nombre: string;
+  /** `rol_unidad` o `profesional_permanente`. */
+  rol: string;
+  recibeLlamadasApp: boolean;
+}
+
+/**
+ * Quiénes de la vivienda pueden contestar el citófono, para «¿A quién de la
+ * vivienda?». Solo responde a la administración y a la portería.
+ */
+export async function obtenerQuienesContestan(unidadId: string): Promise<QuienContesta[]> {
+  const { data, error } = await supabase.rpc("quienes_contestan_en_la_vivienda", {
+    p_unidad_id: unidadId,
+  });
+  if (error) throw error;
+  return (data ?? []).map((f) => ({
+    usuarioId: f.usuario_id,
+    nombre: f.nombre ?? "",
+    rol: f.rol,
+    recibeLlamadasApp: f.recibe_llamadas_app,
+  }));
 }
 
 export async function contestarLlamada(id: string): Promise<void> {

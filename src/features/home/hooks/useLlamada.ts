@@ -22,10 +22,10 @@ import {
 } from "../services/llamadas.repo";
 import {
   llamarPorInternet,
+  obtenerQuienesContestan,
   sePuedeLlamarPorLaApp,
 } from "@/features/intercom/services/intercom.repo";
 import { useIntercomStore } from "@/features/intercom/intercom-store";
-import { obtenerContactosDeLaVivienda } from "@/features/directorio/services/contactos.repo";
 import {
   llamadaPorInternet,
   quienesContestanEnLaVivienda,
@@ -105,14 +105,13 @@ export function useLlamada() {
   });
 
   /*
-    Quiénes de la vivienda pueden contestar por la app (17/11/2026, pedido del
-    cliente: «hoy solo sale el departamento»). Es la misma lista que la ficha
-    de la vivienda en el directorio (`contactos_de_la_vivienda`, solo para la
-    administración y la portería). Si falla, se llama a todos, como antes.
+    Quiénes de la vivienda pueden contestar por la app, con su rol
+    (17/11/2026; el rol y el profesional permanente, 04/12/2026). Solo para la
+    administración y la portería. Si falla, se llama a todos, como antes.
   */
   const personas = useQuery({
     queryKey: [...LLAMADAS_QUERY_KEY, "personas", unidadId],
-    queryFn: () => obtenerContactosDeLaVivienda(unidadId),
+    queryFn: () => obtenerQuienesContestan(unidadId),
     enabled: aUnaVivienda && Boolean(unidadId),
   });
   const opcionesDeLaVivienda = aUnaVivienda
