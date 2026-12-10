@@ -9,6 +9,7 @@ import type { Porteria } from "@/stores/admin-store";
 import { porteriaSchema } from "../../schemas";
 import { TIPO_PORTERIA } from "@/shared/constants/enums";
 import type { PorteriaFormValues } from "../../types";
+import { mismosIds, torresMarcadasAlCrearGarita } from "../../helpers/enlacesDeArquitectura";
 
 type Props = {
   visible: boolean;
@@ -37,6 +38,7 @@ export function PorteriaFormModal({
     reset,
     watch,
     setValue,
+    getValues,
     // Mientras se guarda: el botón gira y no deja guardar dos veces (13/11/2026).
     formState: { isSubmitting },
   } =
@@ -85,7 +87,14 @@ export function PorteriaFormModal({
                 value,
                 label,
               }))}
-              onChange={(valor) => field.onChange(String(valor))}
+              onChange={(valor) => {
+                const nuevo = String(valor);
+                // En una garita nueva, las torres siguen al tipo mientras nadie las haya tocado.
+                if (!editing && mismosIds(getValues("torreIds"), torresMarcadasAlCrearGarita(field.value, torres))) {
+                  setValue("torreIds", torresMarcadasAlCrearGarita(nuevo, torres));
+                }
+                field.onChange(nuevo);
+              }}
             />
           )}
         />

@@ -2,13 +2,18 @@ import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { BottomSheet, BottomSheetOption, Button, Modal } from "@/shared/components";
+import { Badge, BottomSheet, BottomSheetOption, Button, Modal } from "@/shared/components";
 import { Pressable, Text, View } from "react-native";
 import type { Torre } from "@/stores/admin-store";
 import { emptyTower, towerToForm, type TowerFormValues } from "../../types";
 import { TorreFormModal } from "./TorreFormModal";
 import type { ConstruccionDeTorre, EnlacesDeTorre } from "../../services/arquitectura.repo";
-import { conteoDeTorre } from "../../helpers/cuadraTodo";
+import {
+  conteoDeTorre,
+  garitasMarcadasAlCrearTorre,
+  nivelesMarcadosAlCrearTorre,
+  torreSinGarita,
+} from "../../helpers/enlacesDeArquitectura";
 
 type Props = {
   towers: Torre[];
@@ -26,8 +31,8 @@ type Props = {
    */
   estacionamientos: Array<{ torreId: string | null; tipo: "visitante" | "privado"; codigo: string }>;
   /** Lo que se puede marcar en el formulario de la torre. */
-  garitas: Array<{ uuid?: string; nombre: string }>;
-  niveles: Array<{ uuid: string; nombre: string; nomenclatura: string }>;
+  garitas: Array<{ uuid?: string; nombre: string; tipo?: string }>;
+  niveles: Array<{ uuid: string; nombre: string; nomenclatura: string; torreIds: string[] }>;
   onIrAGaritas?: () => void;
   onIrANiveles?: () => void;
   onSelect: (tower: Torre) => void;
@@ -60,14 +65,19 @@ export function TorresTab({
   const viviendasDeLaTorre = deleting
     ? unidades.filter((u) => u.torreNumero === deleting.numero).length
     : 0;
-  // Una torre nueva arranca con todas las garitas marcadas: es lo que ve hoy
-  // cada guardia, y quitar una es una decisión, no un olvido.
+  // Una torre nueva ya viene enlazada con lo que atiende a todo el edificio:
+  // las garitas principales y vehiculares y los niveles compartidos o sin
+  // torre. Quitar uno es una decisión, no un olvido (10/12/2026).
   const initial = useMemo(
     () =>
       editing
         ? towerToForm(editing)
-        : { ...emptyTower, garitaIds: garitas.flatMap((g) => (g.uuid ? [g.uuid] : [])) },
-    [editing, garitas],
+        : {
+            ...emptyTower,
+            garitaIds: garitasMarcadasAlCrearTorre(garitas),
+            nivelIds: nivelesMarcadosAlCrearTorre(niveles),
+          },
+    [editing, garitas, niveles],
   );
 
   const closeForm = () => {
@@ -120,11 +130,14 @@ export function TorresTab({
         >
           <View className="flex-row gap-3">
             <View className="flex-1 gap-1">
-              <TowerValue
-                label={tx("Nombre")}
-                value={tower.nombre || `Torre N${tower.numero}`}
-                strong
-              />
+              <View className="flex-row flex-wrap items-center gap-2">
+                <TowerValue
+                  label={tx("Nombre")}
+                  value={tower.nombre || `Torre N${tower.numero}`}
+                  strong
+                />
+                {torreSinGarita(tower) ? <Badge status={tx("Sin garita")} /> : null}
+              </View>
               {/* Los dos datos declarados vuelven a la tarjeta (29/10/2026). */}
               <TowerValue label={tx("Dptos.")} value={tower.depto} />
               <TowerValue label={tx("Penthouse")} value={tower.penthouse} />

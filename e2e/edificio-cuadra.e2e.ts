@@ -1,12 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
-import { CONDOMINIO, CUENTA, UNIDAD, entrarComo, servicio, sinError } from "./apoyo";
+import {
+  CONDOMINIO,
+  CUENTA,
+  UNIDAD,
+  entrarComo,
+  retirarViviendaSinPropietario,
+  sembrarViviendaSinPropietario,
+  servicio,
+  sinError,
+} from "./apoyo";
 
 /**
  * El edificio cuadra (10/12/2026): garitas, niveles y torres enlazados.
  *
  * Como administradora, por la pantalla: crea una garita, un sótano compartido y
- * una torre que empieza en el piso 0, marcando las casillas, y mira «¿Cuadra
- * todo?». Como guardia, con y sin garita: ve solo lo de su garita, o todo si no
+ * una torre que empieza en el piso 0: los formularios nuevos ya vienen con lo
+ * que cuadra marcado. Como guardia, con y sin garita: ve solo lo de su garita, o todo si no
  * tiene.
  *
  * Todo lo que se crea lleva la marca y se retira por su id al terminar; el
@@ -30,6 +39,7 @@ let hoy = "";
 const ids = { garita: "", nivel: "", torre: "", visita1: "", visita2: "" };
 
 async function limpiar() {
+  await retirarViviendaSinPropietario(MARCA);
   const visitas = (await servicio.from("visita").select("id").eq("anotaciones_ingreso", MARCA_VISITA)).data ?? [];
   for (const v of visitas) {
     await servicio.from("notificacion").delete().eq("entidad_id", v.id);
@@ -56,6 +66,8 @@ async function ponerGarita(porteriaId: string | null) {
 
 test.beforeAll(async () => {
   await limpiar();
+  // La tarjeta del inicio solo sale con algún paso pendiente: una vivienda sin propietario lo deja.
+  await sembrarViviendaSinPropietario(MARCA);
   hoy = String(sinError("hoy", await servicio.rpc("hoy_en_el_edificio", { p_condominio_id: CONDOMINIO })));
   const { data: usuarios } = await servicio.auth.admin.listUsers({ perPage: 1000 });
   const guardia = usuarios.users.find((u) => u.email === CUENTA.guardia);
@@ -101,11 +113,26 @@ const visible = (page: Page, texto: string) => page.getByText(texto, { exact: tr
 const casilla = (page: Page, pregunta: string, opcion: string) =>
   page.getByRole("checkbox", { name: `${pregunta} ${opcion}`, exact: true });
 
+/** Un formulario nuevo trae todo marcado (10/12/2026): deja marcadas solo estas. */
+async function dejarMarcadas(page: Page, pregunta: string, opciones: string[]) {
+  const todas = page.getByRole("checkbox");
+  const total = await todas.count();
+  for (let i = 0; i < total; i++) {
+    const c = todas.nth(i);
+    const etiqueta = (await c.getAttribute("aria-label")) ?? "";
+    if (!etiqueta.startsWith(`${pregunta} `)) continue;
+    const marcada = (await c.getAttribute("aria-checked")) === "true";
+    if (marcada !== opciones.includes(etiqueta.slice(pregunta.length + 1))) await c.click();
+  }
+}
+
 async function abrirArquitectura(page: Page) {
+  // La tarjeta del inicio va plegada (actualización 169): se despliega para ver todos los pasos.
+  await page.getByRole("button", { name: /^Ver los \d+ pasos$/ }).click();
   await visible(page, "Registra las garitas").click();
 }
 
-test("la administradora crea garita, sótano y torre con piso 0, y mira «¿Cuadra todo?»", async ({ page }) => {
+test("la administradora crea garita, sótano y torre con piso 0, y todo viene enlazado por defecto", async ({ page }) => {
   test.setTimeout(100_000);
   await entrarComo(page, CUENTA.admin, "administrador");
   await abrirArquitectura(page);
@@ -114,7 +141,9 @@ test("la administradora crea garita, sótano y torre con piso 0, y mira «¿Cuad
   await page.getByText("+ Nueva garita", { exact: true }).click();
   await page.getByPlaceholder("Ej: Principal").fill(`${MARCA} garita`);
   await expect(page.getByText("¿Qué torres atiende?")).toBeVisible();
-  await casilla(page, "¿Qué torres atiende?", "Torre 1").click();
+  // Una garita principal nueva ya viene con todas las torres marcadas.
+  await expect(casilla(page, "¿Qué torres atiende?", "Torre 1")).toHaveAttribute("aria-checked", "true");
+  await dejarMarcadas(page, "¿Qué torres atiende?", ["Torre 1"]);
   await page.screenshot({ path: `${CAPTURA}-1-garita-con-casillas.png` });
   await page.getByText("Guardar", { exact: true }).last().click();
   await expect(page.getByText(`${MARCA} garita`).first()).toBeVisible();
@@ -127,8 +156,7 @@ test("la administradora crea garita, sótano y torre con piso 0, y mira «¿Cuad
   await page.getByText("+ Nuevo sótano o nivel", { exact: true }).click();
   await page.getByPlaceholder("Ej: Sótano 1").fill(`${MARCA} sótano`);
   await page.getByPlaceholder("Ej: AS1").fill("ZC1");
-  await casilla(page, "¿Qué torres usan este nivel?", "Torre 1").click();
-  await casilla(page, "¿Qué torres usan este nivel?", "Torre 2").click();
+  await dejarMarcadas(page, "¿Qué torres usan este nivel?", ["Torre 1", "Torre 2"]);
   await page.screenshot({ path: `${CAPTURA}-3-sotano-compartido.png` });
   await page.getByText("Guardar", { exact: true }).last().click();
   await expect(page.getByText(`${MARCA} sótano`).first()).toBeVisible();
@@ -144,9 +172,9 @@ test("la administradora crea garita, sótano y torre con piso 0, y mira «¿Cuad
   await page.getByLabel("¿Hasta qué piso?").fill("0");
   await page.getByLabel(/¿Cuántos por piso\?/).fill("2");
   await expect(page.getByText("¿Qué garitas la atienden?")).toBeVisible();
-  // Una torre nueva arranca con todas las garitas marcadas: es lo que ve hoy cada guardia.
+  // Una torre nueva ya viene con las garitas principales y los niveles compartidos marcados.
   await expect(casilla(page, "¿Qué garitas la atienden?", `${MARCA} garita`)).toHaveAttribute("aria-checked", "true");
-  await casilla(page, "¿Qué niveles o sótanos usa?", `${MARCA} sótano (ZC1)`).click();
+  await expect(casilla(page, "¿Qué niveles o sótanos usa?", `${MARCA} sótano (ZC1)`)).toHaveAttribute("aria-checked", "true");
   await page.screenshot({ path: `${CAPTURA}-4-torre-piso-0-con-casillas.png`, fullPage: true });
   await page.getByText("Crear torre", { exact: true }).click();
   await expect(page.getByText(`${MARCA} torre`).first()).toBeVisible();
@@ -161,11 +189,6 @@ test("la administradora crea garita, sótano y torre con piso 0, y mira «¿Cuad
   const enlaces = sinError("enlaces de la torre", await servicio.from("torre_porteria").select("porteria_id").eq("torre_id", ids.torre));
   expect(enlaces.map((e) => e.porteria_id)).toContain(ids.garita);
   await page.screenshot({ path: `${CAPTURA}-5-torres-con-conteos.png`, fullPage: true });
-
-  // --- ¿Cuadra todo? ---
-  await visible(page, "¿Cuadra todo?").click();
-  await expect(page.getByText(/Todo cuadra|Falta enlazar algo|Hay datos que se contradicen/).first()).toBeVisible();
-  await page.screenshot({ path: `${CAPTURA}-6-cuadra-todo.png`, fullPage: true });
 });
 
 test("el guardia con garita ve solo lo de su garita; sin garita, todo", async ({ page }) => {

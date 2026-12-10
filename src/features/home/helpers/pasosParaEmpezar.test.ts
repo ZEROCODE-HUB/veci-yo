@@ -19,7 +19,6 @@ const EDIFICIO_VACIO: DatosDelAdministrador = {
   viviendasConPropietario: 0,
   estacionamientos: 0,
   garitas: 0,
-  cuadra: false,
   guardias: 0,
   zonas: 0,
   reglamentos: 0,
@@ -31,7 +30,6 @@ const EDIFICIO_LISTO: DatosDelAdministrador = {
   viviendasConPropietario: 20,
   estacionamientos: 30,
   garitas: 1,
-  cuadra: true,
   guardias: 3,
   zonas: 4,
   reglamentos: 1,
@@ -44,27 +42,26 @@ describe("la administración", () => {
   it("un edificio recién creado tiene los siete pasos pendientes", () => {
     const pasos = pasosDelAdministrador(EDIFICIO_VACIO);
     expect(pasos.map((p) => p.id)).toEqual([
-      // En el orden de Configuración (10/12/2026): Arquitectura, Zonas comunes, Permisos, Seguridad.
+      // En el orden de Configuración (10/12/2026): Arquitectura, Permisos, Seguridad y Zonas comunes al final.
       "garitas",
       "niveles",
       "torres",
-      "cuadra",
       "propietarios",
-      "zonas",
       "reglamento",
       "guardias",
+      "zonas",
     ]);
     expect(hechos(pasos)).toEqual([]);
-    expect(cuentaDePasos(pasos)).toEqual({ hechos: 0, total: 8, completa: false });
+    expect(cuentaDePasos(pasos)).toEqual({ hechos: 0, total: 7, completa: false });
   });
 
   it("se agrupan por las secciones de Configuración, con su mismo título y en su mismo orden", () => {
     const tramos = agruparPasos(pasosDelAdministrador(EDIFICIO_VACIO));
     expect(tramos.map((t) => [t.grupo?.id, t.pasos.map((p) => p.id)])).toEqual([
-      ["arquitectura", ["garitas", "niveles", "torres", "cuadra", "propietarios"]],
-      ["zonas", ["zonas"]],
+      ["arquitectura", ["garitas", "niveles", "torres", "propietarios"]],
       ["permisos", ["reglamento"]],
       ["seguridad", ["guardias"]],
+      ["zonas", ["zonas"]],
     ]);
     // Cada grupo es una opción del menú: su título, y sus filas llevan a su pantalla.
     for (const tramo of tramos) {
@@ -82,13 +79,8 @@ describe("la administración", () => {
     expect(cuentaDePasos(pasosDelAdministrador(EDIFICIO_LISTO)).completa).toBe(true);
   });
 
-  it("«Revisa que todo cuadre» solo está hecho con torres y todo en verde", () => {
-    const cuadra = (d: DatosDelAdministrador) =>
-      pasosDelAdministrador(d).find((p) => p.id === "cuadra")?.hecho;
-    expect(cuadra(EDIFICIO_LISTO)).toBe(true);
-    expect(cuadra({ ...EDIFICIO_LISTO, cuadra: false })).toBe(false);
-    // Un edificio vacío está en verde (no hay nada suelto) pero no está hecho.
-    expect(cuadra({ ...EDIFICIO_VACIO, cuadra: true })).toBe(false);
+  it("ya no hay un paso aparte para revisar que todo cuadre: lo dicen las etiquetas de cada lista", () => {
+    expect(pasosDelAdministrador(EDIFICIO_LISTO).map((p) => p.id)).not.toContain("cuadra");
   });
 
   it("una torre sin departamentos no cuenta como hecha", () => {
@@ -116,10 +108,6 @@ describe("la administración", () => {
     expect(destinos.torres).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Torres" } });
     expect(destinos.niveles).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Niveles" } });
     expect(destinos.garitas).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Garitas" } });
-    expect(destinos.cuadra).toEqual({
-      ruta: "AdministradorArquitectura",
-      params: { pestana: "¿Cuadra todo?" },
-    });
     expect(destinos.guardias).toEqual({ ruta: "AdministradorSeguridad" });
     expect(destinos.zonas).toEqual({ ruta: "GestionZonas" });
     expect(destinos.reglamento).toEqual({ ruta: "AdministradorPermisos" });

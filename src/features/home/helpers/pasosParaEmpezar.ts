@@ -45,8 +45,6 @@ export interface DatosDelAdministrador {
   /** Todos los estacionamientos, privados y de visita. */
   estacionamientos: number;
   garitas: number;
-  /** «¿Cuadra todo?» en verde: nada suelto entre garitas, niveles y torres (10/12/2026). */
-  cuadra: boolean;
   guardias: number;
   zonas: number;
   /** Reglamentos vigentes del edificio. */
@@ -95,13 +93,6 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
       texto: tx("Crea las torres y sus departamentos"),
       hecho: d.torres > 0 && d.viviendas > 0,
       destino: arquitectura("Torres"),
-    },
-    {
-      id: "cuadra",
-      grupo: arq,
-      texto: tx("Revisa que todo cuadre"),
-      hecho: d.torres > 0 && d.cuadra,
-      destino: arquitectura("¿Cuadra todo?"),
     },
     {
       /*

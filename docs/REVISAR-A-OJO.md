@@ -4917,14 +4917,16 @@ cliente por cada una.
 201. ⏸️ **Garitas, sótanos y torres enlazados, y el guardia acotado a su garita.** (10/12/2026)
      Lo que el cliente decidió y se construyó: el orden guiado Garitas → Niveles
      → Torres (se enlaza desde los dos lados), enlaces muchos a muchos, piso 0
-     (mezanine) y «¿Cuadra todo?». Lo que **elegí yo** porque ni el KT ni la
+     (mezanine) y, al principio, la pestaña «¿Cuadra todo?» (quitada ese mismo día a pedido de Mijael: ahora lo dicen las etiquetas «Sin torres» / «Sin garita» en cada lista). Lo que **elegí yo** porque ni el KT ni la
      respuesta lo dicen:
      · **Un guardia sin garita ve todo el edificio, y una garita que no atiende
        ninguna torre tampoco acota.** Es para no dejar a nadie sin ver nada por
-       un olvido; sale en «¿Cuadra todo?» como «su guardia ve todo». ¿Prefieren
+       un olvido; la garita sin torres lleva la etiqueta «Sin torres». ¿Prefieren
        que una garita sin torres no deje ver nada?
-     · **Una torre nueva arranca con todas las garitas marcadas**, que es lo que
-       ve hoy cada guardia; quitar una es una decisión.
+     · **Una torre nueva arranca con las garitas principales y vehiculares y los
+       niveles compartidos o sin torre marcados** (la garita de otra torre no);
+       quitar uno es una decisión. Una garita principal o vehicular y un nivel
+       nuevos arrancan con todas las torres marcadas.
      · **Un guardia nuevo ya no arranca con la primera garita de la lista**:
        ahora la garita decide lo que ve, así que se elige a propósito.
      · **Quien administra y además es guardia no queda acotado.**

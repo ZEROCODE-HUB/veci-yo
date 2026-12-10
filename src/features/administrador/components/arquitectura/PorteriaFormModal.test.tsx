@@ -115,3 +115,35 @@ describe("las torres que atiende una garita", () => {
     expect(onSave.mock.calls[0][0].torreIds).toEqual([]);
   });
 });
+
+/**
+ * Lo que ya cuadra viene marcado (10/12/2026): una garita principal o
+ * vehicular atiende todas las torres; la de una torre, la que elijan.
+ */
+describe("las torres de una garita nueva", () => {
+  const TORRES = [
+    { uuid: "t1", numero: 1, nombre: "Torre A" },
+    { uuid: "t2", numero: 2, nombre: "Torre B" },
+  ];
+  const marcadas = () => screen.getAllByRole("checkbox").map((c) => c.getAttribute("aria-checked"));
+  const nueva = () => ({ ...porteriaToForm(null), torreIds: ["t1", "t2"] });
+
+  it("al cambiar a «garita de torre» se desmarcan, y al volver a principal se marcan de nuevo", async () => {
+    render(<PorteriaFormModal visible editing={null} initial={nueva()} torres={TORRES} onClose={() => {}} onSave={vi.fn()} />);
+    expect(marcadas()).toEqual(["true", "true"]);
+    await userEvent.click(screen.getByText("Entrada peatonal"));
+    await userEvent.click(screen.getByText("Garita de torre"));
+    expect(marcadas()).toEqual(["false", "false"]);
+    await userEvent.click(screen.getByText("Garita de torre"));
+    await userEvent.click(screen.getByText("Acceso vehicular"));
+    expect(marcadas()).toEqual(["true", "true"]);
+  });
+
+  it("si ya se desmarcó una torre, cambiar el tipo no pisa esa decisión", async () => {
+    render(<PorteriaFormModal visible editing={null} initial={nueva()} torres={TORRES} onClose={() => {}} onSave={vi.fn()} />);
+    await userEvent.click(screen.getByLabelText("¿Qué torres atiende? Torre B"));
+    await userEvent.click(screen.getByText("Entrada peatonal"));
+    await userEvent.click(screen.getByText("Acceso vehicular"));
+    expect(marcadas()).toEqual(["true", "false"]);
+  });
+});

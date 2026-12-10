@@ -10,8 +10,9 @@ describe("las secciones de Configuración del edificio", () => {
     expect(zonas?.screen).toBe("GestionZonas");
   });
 
-  it("va justo después de Arquitectura y antes de Permisos", () => {
-    expect(claves.slice(0, 4)).toEqual(["arquitectura", "zonas", "permisos", "seguridad"]);
+  it("va al final del menú, después de Centro de atención (pedido de Mijael, 10/12/2026)", () => {
+    expect(claves[claves.length - 1]).toBe("zonas");
+    expect(claves.slice(0, 3)).toEqual(["arquitectura", "permisos", "seguridad"]);
   });
 
   it("no repite claves ni pantallas", () => {

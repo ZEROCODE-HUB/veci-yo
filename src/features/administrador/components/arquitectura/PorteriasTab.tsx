@@ -4,6 +4,7 @@ import { Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
 import type { Porteria } from "@/stores/admin-store";
 import { porteriaToForm, type PorteriaFormValues } from "../../types";
+import { sinTorres, torresMarcadasAlCrearGarita } from "../../helpers/enlacesDeArquitectura";
 import { AdminRow } from "../AdminRow";
 import { AdminSectionCard } from "../AdminSectionCard";
 import { PorteriaFormModal } from "./PorteriaFormModal";
@@ -33,7 +34,11 @@ export function PorteriasTab({
   const [formOpen, setFormOpen] = useState(false);
   const [deleting, setDeleting] = useState<Porteria | null>(null);
   const [borrando, setBorrando] = useState(false);
-  const initial = useMemo(() => porteriaToForm(editing), [editing]);
+  // Una garita nueva arranca como entrada principal, que atiende a todas las torres.
+  const initial = useMemo(() => {
+    const form = porteriaToForm(editing);
+    return editing ? form : { ...form, torreIds: torresMarcadasAlCrearGarita(form.tipo, torres) };
+  }, [editing, torres]);
 
   const open = (item?: Porteria) => {
     setEditing(item || null);
@@ -49,7 +54,7 @@ export function PorteriasTab({
       .map((id) => torres.find((t) => t.uuid === id))
       .filter((t): t is { uuid?: string; numero: number; nombre: string } => Boolean(t))
       .map((t) => t.nombre || tx`Torre ${t.numero}`);
-    return nombres.length ? tx`Atiende: ${nombres.join(", ")}` : tx("Sin torres: su guardia ve todo el edificio");
+    return nombres.length ? tx`Atiende: ${nombres.join(", ")}` : "";
   };
 
   return (
@@ -78,6 +83,7 @@ export function PorteriasTab({
               ]
                 .filter(Boolean)
                 .join(" · ")}
+              status={sinTorres(item) ? tx("Sin torres") : undefined}
               onPress={() => open(item)}
               onDelete={() => setDeleting(item)}
             />
