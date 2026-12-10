@@ -2,6 +2,12 @@
   {
     "fecha": "2026-12-10",
     "puntos": [
+      "Administración › Arquitectura › Torres: la ficha de cada torre ahora es simple y solo dice lo que hay: pisos (por ejemplo «0 a 12»), departamentos, garitas por su nombre, estacionamientos («3 privados · 2 de visita») y niveles. Ya no salen líneas vacías ni con «-», ni Penthouse, Almacén ni los datos escritos a mano."
+    ]
+  },
+  {
+    "fecha": "2026-12-10",
+    "puntos": [
       "Administración › Arquitectura: se quitó la pestaña «¿Cuadra todo?» y el paso «Revisa que todo cuadre» de la tarjeta «Tu edificio, paso a paso». Ahora el aviso sale en su lugar: una garita o un sótano sin torres muestra «Sin torres», y una torre sin garita muestra «Sin garita».",
       "Administración: lo que ya cuadra viene marcado al crear. Una torre nueva trae marcadas las garitas principales y vehiculares y los sótanos compartidos o sin torre; una garita principal o vehicular y un sótano nuevos traen todas las torres marcadas. Se puede desmarcar lo que no corresponda."
     ]
