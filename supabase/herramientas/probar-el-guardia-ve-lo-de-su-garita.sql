@@ -1,7 +1,10 @@
 -- ============================================================================
--- Prueba en transaccion deshecha de las migraciones 20261210100000 y 20261210110000
+-- Prueba en transaccion deshecha de las migraciones 20261210100000, 20261210110000
+-- y 20261210120000
 -- ============================================================================
--- Se pega DESPUES del texto de las dos migraciones y se manda en una sola
+-- Se pega DESPUES del texto de las migraciones que aun no estan aplicadas (con
+-- todas aplicadas se manda sola: lo que prueba es lo que hay en la base) y se
+-- manda en una sola
 -- consulta (API de administracion de Supabase). Termina SIEMPRE con una
 -- excepcion: si todo va bien dice «TODO OK (se deshace)» y la excepcion deshace
 -- las migraciones y todo lo que la prueba escribio. No queda nada.
@@ -39,6 +42,10 @@ declare
   e1 uuid := gen_random_uuid();
   e3 uuid := gen_random_uuid();
   e0 uuid := gen_random_uuid();
+  e_n1 uuid := gen_random_uuid();
+  e_n2 uuid := gen_random_uuid();
+  nivel_a uuid := gen_random_uuid();
+  nivel_b uuid := gen_random_uuid();
   hoy date;
   n int;
   res text[] := '{}';
@@ -132,6 +139,12 @@ begin
 
   insert into public.estacionamiento (id, condominio_id, torre_id, codigo, tipo) values
     (e1, c, t1, 'tx-E1', 'visitante'), (e3, c, t3, 'tx-E3', 'visitante'), (e0, c, null, 'tx-E0', 'visitante');
+  -- Cupos sin torre dentro de un sotano: uno de la torre 1 y otro de la 3.
+  insert into public.nivel_estacionamiento (id, condominio_id, nombre, nomenclatura) values
+    (nivel_a, c, 'Sotano de T1', 'NA'), (nivel_b, c, 'Sotano de T3', 'NB');
+  insert into public.nivel_torre (condominio_id, nivel_id, torre_id) values (c, nivel_a, t1), (c, nivel_b, t3);
+  insert into public.estacionamiento (id, condominio_id, nivel_id, codigo, tipo) values
+    (e_n1, c, nivel_a, 'tx-EN1', 'visitante'), (e_n2, c, nivel_b, 'tx-EN2', 'visitante');
 
   -- -------------------------------------------------------------------------
   -- 2. Guardia con la garita A (atiende T1 y T2)
@@ -201,7 +214,13 @@ begin
   exception when insufficient_privilege then null;
   end;
   insert into public.asignacion_estacionamiento (estacionamiento_id, visita_id) values (e0, v1);
-  res := array_append(res, 'cupos: el de su torre y el compartido si, el de la torre 3 no'::text);
+  insert into public.asignacion_estacionamiento (estacionamiento_id, visita_id) values (e_n1, v1);
+  begin
+    insert into public.asignacion_estacionamiento (estacionamiento_id, visita_id) values (e_n2, v1);
+    raise exception 'FALLA 2n2: asigno un cupo sin torre de un sotano que solo usa la torre 3';
+  exception when insufficient_privilege then null;
+  end;
+  res := array_append(res, 'cupos: el de su torre, el compartido y el de un sotano de su torre si; el de la torre 3 y el de un sotano de la torre 3 no'::text);
 
   -- Las funciones que sacaban visitas por otro camino
   if public.estancia_por_codigo('TXCODIGO1') is distinct from v1 then
