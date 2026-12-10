@@ -682,12 +682,15 @@ export async function actualizarPorteria(uuid: string, datos: DatosPorteria) {
   if (datos.telefono !== undefined) fila.telefono = datos.telefono || null;
   if (datos.codigoPais !== undefined) fila.codigo_pais = datos.codigoPais || null;
 
-  const { data, error } = await supabase
-    .from("porteria")
-    .update(fila)
-    .eq("id", uuid)
-    .select("condominio_id")
-    .single();
+  /*
+    Un `update` sin columnas no devuelve fila y `.single()` revienta: corregir
+    solo las torres de una garita es un caso legitimo (las casillas).
+  */
+  const consulta =
+    Object.keys(fila).length > 0
+      ? supabase.from("porteria").update(fila).eq("id", uuid).select("condominio_id").single()
+      : supabase.from("porteria").select("condominio_id").eq("id", uuid).single();
+  const { data, error } = await consulta;
   if (error) throw error;
   if (datos.torreIds) {
     await sincronizarEnlaces("torre_porteria", "porteria_id", uuid, "torre_id", datos.torreIds, data.condominio_id);
