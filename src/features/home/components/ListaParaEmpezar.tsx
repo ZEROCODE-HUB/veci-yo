@@ -1,6 +1,6 @@
 import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
-import React from "react";
+import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Bloque, type EstadoDeLaCarga } from "@/shared/components";
@@ -31,6 +31,7 @@ interface Props {
 export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar }: Props) {
   const navigation = useNavegacion();
   const { hechos, total, completa } = cuentaDePasos(pasos);
+  const [abierta, setAbierta] = useState(false);
 
   if (carga.fallo) return null;
   if (!carga.cargando && (total === 0 || completa)) return null;
@@ -75,7 +76,8 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
               style={{ width: `${porcentaje}%`, backgroundColor: theme.colors.success }}
             />
           </View>
-          {agruparPasos(pasos).map((tramo) => (
+          {abierta ? null : <SiguientePaso pasos={pasos} onQuitarPaso={onQuitarPaso} />}
+          {(abierta ? agruparPasos(pasos) : []).map((tramo) => (
             <View key={tramo.grupo?.id ?? "suelto"}>
               {tramo.grupo ? (
                 <Text
@@ -100,9 +102,44 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
               ))}
             </View>
           ))}
+          <Pressable
+            onPress={() => setAbierta(!abierta)}
+            accessibilityRole="button"
+            aria-expanded={abierta}
+            accessibilityState={{ expanded: abierta }}
+            className="pt-3"
+          >
+            <Text className="text-sm font-semibold" style={{ color: theme.colors.secondary }}>
+              {abierta ? tx("Ver menos") : tx`Ver los ${total} pasos`}
+            </Text>
+          </Pressable>
         </>
       )}
     </View>
+  );
+}
+
+/** Plegada (pedido de Mijael, 10/12/2026): solo el próximo paso pendiente. */
+function SiguientePaso({
+  pasos,
+  onQuitarPaso,
+}: {
+  pasos: PasoParaEmpezar[];
+  onQuitarPaso?: (id: string) => void;
+}) {
+  const navigation = useNavegacion();
+  const paso = pasos.find((p) => !p.hecho);
+  if (!paso) return null;
+  return (
+    <FilaDelPaso
+      paso={paso}
+      onQuitar={onQuitarPaso ? () => onQuitarPaso(paso.id) : undefined}
+      onPress={
+        paso.destino
+          ? () => navigateToRoute(navigation, paso.destino!.ruta, paso.destino!.params)
+          : paso.accion
+      }
+    />
   );
 }
 

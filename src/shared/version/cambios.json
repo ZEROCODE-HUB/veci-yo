@@ -2,6 +2,7 @@
   {
     "fecha": "2026-12-10",
     "puntos": [
+      "Inicio de la administración: la tarjeta «Tu edificio, paso a paso» ahora es compacta: muestra solo el siguiente paso y un enlace para ver todos. Zonas comunes pasa al final, también en el menú Configuración.",
       "Administración › Arquitectura: el orden es Garitas, Niveles (sótanos) y Torres, y hay una pestaña «¿Cuadra todo?» que dice con un semáforo si falta enlazar algo. Una garita puede atender varias torres y un sótano lo pueden usar varias torres: se marca con casillas desde cualquiera de los dos lados.",
       "Administración: los estacionamientos de una torre ya no se escriben a mano, se cuentan solos de los que se crean. Los departamentos pueden empezar en el piso 0 (mezanine), con la numeración 001, 002… o 0A, 0B…",
       "Portería: el guardia que tiene una garita ve solo las visitas, la correspondencia y los chats de las torres de su garita, y asigna solo los estacionamientos de visita de esas torres. Sin garita asignada, sigue viendo todo el edificio. Las alarmas S.O.S. y las llamadas no cambian."
