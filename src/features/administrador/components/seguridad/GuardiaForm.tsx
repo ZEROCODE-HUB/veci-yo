@@ -17,7 +17,7 @@ import { useLista } from "@/shared/hooks/useLista";
 type Props = {
   editing: Guardia | null;
   initial: GuardiaFormValues;
-  porterias: { nombre: string }[];
+  porterias: { uuid?: string; nombre: string }[];
   /** Mientras la invitación se emite: el botón espera. */
   guardando?: boolean;
   onBack: () => void;
@@ -36,7 +36,7 @@ export function GuardiaForm({
   const { etiquetas: hourRanges, franjaDeEtiqueta } = useFranjasDeTurno();
   const cargos = useLista("cargos_de_porteria");
   const [validationError, setValidationError] = useState("");
-  const { control, handleSubmit, reset } = useForm<GuardiaFormValues>({
+  const { control, handleSubmit, reset, setValue } = useForm<GuardiaFormValues>({
     resolver: zodResolver(guardiaSchemaPara(esAlta)),
     defaultValues: initial,
   });
@@ -247,17 +247,24 @@ export function GuardiaForm({
           </Text>
           <Controller
             control={control}
-            name="garita"
+            name="porteriaId"
             render={({ field }) => (
               <Select
                 label={tx("Garita (opcional)")}
+                explicacion={tx("Con garita, el guardia ve solo lo de las torres que esa garita atiende. Sin garita, ve todo el edificio.")}
                 placeholder={tx("Seleccionar")}
-                value={field.value}
+                value={field.value ?? ""}
                 options={[
-                  ...porterias.map((item) => item.nombre),
-                  tx("Ubicación no fija / rotatorio"),
+                  { value: "", label: tx("Ubicación no fija / rotatorio") },
+                  ...porterias.flatMap((item) =>
+                    item.uuid ? [{ value: item.uuid, label: item.nombre }] : [],
+                  ),
                 ]}
-                onChange={field.onChange}
+                onChange={(valor) => {
+                  const id = String(valor);
+                  field.onChange(id);
+                  setValue("garita", porterias.find((p) => p.uuid === id)?.nombre ?? "");
+                }}
               />
             )}
           />

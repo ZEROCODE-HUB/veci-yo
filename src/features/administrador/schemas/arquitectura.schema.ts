@@ -39,12 +39,7 @@ export const towerSchema = z.object({
   nomenclaturaDesde: z.string(),
   nomenclaturaHasta: z.string(),
   pisos: conteo,
-  sotanos: conteo,
-  cocherasVisitas: conteo,
-  cocherasPrivadas: conteo,
   almacenPrivados: conteo,
-  entradasPeatonales: conteo,
-  entradasVehiculares: conteo,
   ubicacionParkingVisitas: z.string(),
   // Lo que se construye al crear (16/11/2026). Que el conjunto tenga sentido
   // --hasta no menor que desde, cuántos caben-- lo dice `planDeTorre`, que es
@@ -53,13 +48,19 @@ export const towerSchema = z.object({
   pisoHasta: conteo,
   porPiso: conteo,
   numeracion: z.enum(["numero", "letra"]),
-  cocherasPorNivel: z.record(z.string(), z.object({ privados: conteo, visita: conteo })),
-  nivelesNuevos: z.array(z.object({ nombre: z.string(), nomenclatura: z.string() })),
+  // Las casillas «¿Qué garitas la atienden?» y «¿Qué niveles usa?» (10/12/2026).
+  garitaIds: z.array(z.string()),
+  nivelIds: z.array(z.string()),
 });
 
 export const unitSchema = z.object({
   codigo: z.string().min(1, tx("El codigo es requerido")),
-  piso: z.string().min(1, tx("El piso es requerido")),
+  // Desde el 0 (mezanine); sin pisos negativos: los sótanos son niveles de
+  // estacionamiento, no pisos con viviendas (10/12/2026).
+  piso: z
+    .string()
+    .min(1, tx("El piso es requerido"))
+    .regex(/^\d{1,3}$/, tx("El piso va desde 0, solo con números")),
   estado: z.enum(Constants.public.Enums.estado_unidad),
   tipologiaId: z.string(),
   // Índice de votación en % del edificio (18/11/2026): vacío, o de más de 0 a 100.
@@ -84,17 +85,13 @@ export const estacionamientoSchema = z.object({
   unidadId: z.string(),
 });
 
-export const porteriaSchema = z
-  .object({
-    nombre: z.string().min(1, tx("El nombre es requerido")),
-    tipo: z.enum(Constants.public.Enums.tipo_porteria),
-    ubicacion: z.string(),
-    telefono: z.string(),
-    codigoPais: z.string(),
-    torreId: z.string(),
-  })
-  // Una garita de torre sin torre no dice de dónde es (16/11/2026).
-  .refine((v) => v.tipo !== "garita_torre" || v.torreId !== "", {
-    message: tx("Elige la torre"),
-    path: ["torreId"],
-  });
+export const porteriaSchema = z.object({
+  nombre: z.string().min(1, tx("El nombre es requerido")),
+  tipo: z.enum(Constants.public.Enums.tipo_porteria),
+  ubicacion: z.string(),
+  telefono: z.string(),
+  codigoPais: z.string(),
+  // La casilla «¿Qué torres atiende?» (10/12/2026). Puede quedar vacía: la
+  // garita se crea primero y las torres la enlazan después.
+  torreIds: z.array(z.string()),
+});

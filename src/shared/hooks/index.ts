@@ -11,3 +11,4 @@ export { useDocumentosDelEdificio, useDocumentosParaRegistrarse } from "./useDoc
 export { usePermisosEnLaVivienda } from "./usePermisosEnLaVivienda";
 export { useNombreDelCitofono } from "./useNombreDelCitofono";
 export { usePagoSimulado } from "./usePagoSimulado";
+export * from "./useAmbitoDeGarita";

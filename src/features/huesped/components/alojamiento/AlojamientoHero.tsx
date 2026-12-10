@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { etiquetaDePiso } from "@/shared/utils";
 import { theme } from "@/config";
 import { View, Text, Image } from "react-native";
 import type { Ubicacion } from "@/shared/types";
@@ -82,7 +83,7 @@ export function AlojamientoHero({
               <Text className="text-xs font-semibold text-gray-900">
                 🏠 {ubicacion.alias}
                 {/* El alias ya trae la torre («Torre 1 · 102»): solo falta el piso. */}
-                {unidad ? tx` · Piso ${unidad.piso}` : ""}
+                {unidad ? ` · ${etiquetaDePiso(unidad.piso)}` : ""}
               </Text>
             </View>
           ) : null}

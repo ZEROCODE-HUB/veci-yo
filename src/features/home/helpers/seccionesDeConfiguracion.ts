@@ -15,13 +15,13 @@ export interface SeccionDeConfiguracion {
 
 export const CONFIG_ADMIN_OPCIONES: readonly SeccionDeConfiguracion[] = [
   { key: "arquitectura", label: tx("ARQUITECTURA"), screen: "AdministradorArquitectura" },
-  { key: "zonas", label: tx("ZONAS COMUNES"), screen: "GestionZonas" },
   { key: "permisos", label: tx("PERMISOS"), screen: "AdministradorPermisos" },
   { key: "seguridad", label: tx("SEGURIDAD"), screen: "AdministradorSeguridad" },
   { key: "coadministradores", label: tx("COADMINISTRADORES"), screen: "Coadministradores" },
   { key: "canales", label: tx("CANALES DEL CHAT"), screen: "AdministradorCanales" },
   { key: "reportes", label: tx("REPORTES"), screen: "AdministradorReportes" },
   { key: "reclamos", label: tx("CENTRO DE ATENCIÓN"), screen: "Reclamos" },
+  { key: "zonas", label: tx("ZONAS COMUNES"), screen: "GestionZonas" },
 ];
 
 /** El grupo de la tarjeta «paso a paso» que corresponde a una sección del menú. */

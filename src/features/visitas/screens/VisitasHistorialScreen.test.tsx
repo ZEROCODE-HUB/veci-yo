@@ -88,6 +88,8 @@ vi.mock("@/shared/hooks", () => ({
     codigosDe: () => ["101", "102", "205"],
   }),
   useCondominioActivo: () => "c1",
+  // Un guardia sin garita (o fuera de la portería): sin límite (10/12/2026).
+  useAmbitoDeGarita: () => ({ torreIds: null, garita: "", cargando: false, acotado: false }),
   /*
     La navegacion tipada. Se dobla porque el doble de un modulo lo reemplaza
     **entero**: al aparecer un export nuevo en `@/shared/hooks`, las nueve

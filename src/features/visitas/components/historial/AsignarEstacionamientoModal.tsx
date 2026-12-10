@@ -25,7 +25,7 @@ interface Props {
  */
 export function AsignarEstacionamientoModal({ visita, onClose }: Props) {
   const { cupos, estado, asignar, asignando, liberar, liberando, liberandoUuid } =
-    useEstacionamientosVisita();
+    useEstacionamientosVisita({ deMiGarita: true });
   const [elegido, setElegido] = React.useState("");
 
   React.useEffect(() => {

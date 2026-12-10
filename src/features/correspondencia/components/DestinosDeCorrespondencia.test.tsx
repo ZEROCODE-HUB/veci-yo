@@ -18,6 +18,7 @@ const unidad = (
 ): UnidadDisponible => ({
   unidadId: `u-${codigo}`,
   condominioId: "edificio",
+  torreId: `t-${torreNumero}`,
   codigo,
   piso,
   torreNumero,

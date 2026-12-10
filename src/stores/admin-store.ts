@@ -14,16 +14,14 @@ export interface Torre {
   depto?: string;
   penthouse?: string;
   tipo?: string;
-  cocherasVisitas?: string;
-  cocherasPrivadas?: string;
   almacenPrivados?: string;
-  entradasPeatonales?: string;
-  entradasVehiculares?: string;
   pisos?: string;
-  sotanos?: string;
   ubicacionParkingVisitas?: string;
   nomenclaturaDesde?: string;
   nomenclaturaHasta?: string;
+  /** Las garitas que la atienden y los niveles que usa (10/12/2026). */
+  garitaIds?: string[];
+  nivelIds?: string[];
 }
 
 export interface Tipologia {
@@ -47,8 +45,8 @@ export interface Porteria {
   telefono?: string;
   /** El pais del telefono, en ISO 3166-1 alfa-2. */
   codigoPais?: string;
-  /** La torre de una garita de torre (16/11/2026). */
-  torreId?: string;
+  /** Las torres que atiende (10/12/2026). */
+  torreIds?: string[];
 }
 
 export interface Bloque {

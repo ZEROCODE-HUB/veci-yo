@@ -48,7 +48,7 @@ export function AdministradorSeguridadScreen() {
   const [view, setView] = useState<SecurityView>("list");
   const [editing, setEditing] = useState<Guardia | null>(null);
   const [draftForm, setDraftForm] = useState<GuardiaFormValues>(() =>
-    emptyGuardiaForm(porterias[0]?.nombre || ""),
+    emptyGuardiaForm(),
   );
   const [filterSchedule, setFilterSchedule] = useState("");
   const [filterShift, setFilterShift] = useState("");
@@ -101,7 +101,7 @@ export function AdministradorSeguridadScreen() {
 
   const openCreate = () => {
     setEditing(null);
-    setDraftForm(emptyGuardiaForm(porterias[0]?.nombre || ""));
+    setDraftForm(emptyGuardiaForm());
     setView("form");
   };
 
@@ -132,7 +132,7 @@ export function AdministradorSeguridadScreen() {
       nombre: form.nombre,
       correo: form.correo,
       documento: form.cedula,
-      porteriaId: porterias.find((p) => p.nombre === form.garita)?.uuid,
+      porteriaId: form.porteriaId || undefined,
       permisoChat: form.permisoChat ?? true,
       permisoLlamadas: form.permisoLlamadas ?? true,
       permisoReservas: form.permisoReservas ?? false,
@@ -156,8 +156,7 @@ export function AdministradorSeguridadScreen() {
     if (editing?.uuid) {
       setConfirmando(true);
       const datosOk = await updateGuardia(editing.uuid, {
-        porteriaId:
-          porterias.find((p) => p.nombre === draftForm.garita)?.uuid ?? null,
+        porteriaId: draftForm.porteriaId || null,
         documento: draftForm.cedula,
         // El cargo sale delante del nombre cuando un vecino elige a quién escribir (17/11/2026).
         cargo: draftForm.cargo ?? "",

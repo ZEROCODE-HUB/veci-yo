@@ -2872,6 +2872,52 @@ export type Database = {
           },
         ]
       }
+      nivel_torre: {
+        Row: {
+          condominio_id: string
+          creado_por: string | null
+          created_at: string
+          id: string
+          nivel_id: string
+          torre_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          condominio_id: string
+          creado_por?: string | null
+          created_at?: string
+          id?: string
+          nivel_id: string
+          torre_id: string
+          updated_at?: string
+        }
+        Update: {
+          condominio_id?: string
+          creado_por?: string | null
+          created_at?: string
+          id?: string
+          nivel_id?: string
+          torre_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nivel_torre_nivel_del_mismo_edificio"
+            columns: ["nivel_id", "condominio_id"]
+            isOneToOne: false
+            referencedRelation: "nivel_estacionamiento"
+            referencedColumns: ["id", "condominio_id"]
+          },
+          {
+            foreignKeyName: "nivel_torre_torre_del_mismo_edificio"
+            columns: ["torre_id", "condominio_id"]
+            isOneToOne: false
+            referencedRelation: "torre"
+            referencedColumns: ["id", "condominio_id"]
+          },
+        ]
+      }
       notificacion: {
         Row: {
           audiencia: Json | null
@@ -5094,6 +5140,52 @@ export type Database = {
           },
         ]
       }
+      torre_porteria: {
+        Row: {
+          condominio_id: string
+          creado_por: string | null
+          created_at: string
+          id: string
+          porteria_id: string
+          torre_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          condominio_id: string
+          creado_por?: string | null
+          created_at?: string
+          id?: string
+          porteria_id: string
+          torre_id: string
+          updated_at?: string
+        }
+        Update: {
+          condominio_id?: string
+          creado_por?: string | null
+          created_at?: string
+          id?: string
+          porteria_id?: string
+          torre_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "torre_porteria_porteria_del_mismo_edificio"
+            columns: ["porteria_id", "condominio_id"]
+            isOneToOne: false
+            referencedRelation: "porteria"
+            referencedColumns: ["id", "condominio_id"]
+          },
+          {
+            foreignKeyName: "torre_porteria_torre_del_mismo_edificio"
+            columns: ["torre_id", "condominio_id"]
+            isOneToOne: false
+            referencedRelation: "torre"
+            referencedColumns: ["id", "condominio_id"]
+          },
+        ]
+      }
       trabajador_de_la_vivienda: {
         Row: {
           aceptado_en: string | null
@@ -6213,6 +6305,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      ambito_de_mi_garita: {
+        Args: { p_condominio_id: string }
+        Returns: {
+          porteria_id: string
+          porteria_nombre: string
+          torre_id: string
+        }[]
+      }
       anotaciones_de_la_visita: {
         Args: { p_visita_id: string }
         Returns: {
@@ -7287,6 +7387,10 @@ export type Database = {
           reverso: boolean
         }[]
       }
+      garita_que_acota_al_guardia: {
+        Args: { p_condominio_id: string }
+        Returns: string
+      }
       gestiona_la_vivienda: { Args: { p_unidad_id: string }; Returns: boolean }
       gestiona_trabajadores_de: {
         Args: { p_unidad_id: string }
@@ -7535,6 +7639,7 @@ export type Database = {
         Returns: boolean
       }
       guardia_con_chat: { Args: { p_condominio_id: string }; Returns: boolean }
+      guardia_ve_unidad: { Args: { p_unidad_id: string }; Returns: boolean }
       guardias_de_turno: {
         Args: { p_condominio_id: string }
         Returns: {
@@ -8647,6 +8752,10 @@ export type Database = {
         Returns: boolean
       }
       puede_operar_unidad: { Args: { p_unidad_id: string }; Returns: boolean }
+      puede_operar_unidad_de_su_garita: {
+        Args: { p_unidad_id: string }
+        Returns: boolean
+      }
       puede_ver_conversacion: {
         Args: { p_conversacion_id: string }
         Returns: boolean

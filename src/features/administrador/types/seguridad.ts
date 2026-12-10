@@ -101,7 +101,7 @@ export function franjaDeEtiqueta(
 export const shifts = NOMBRES_DE_TURNO.map((t) => t.nombre);
 export const daysByIndex = ["Domingo", ...weekDays];
 
-export function emptyGuardiaForm(garita = ""): GuardiaFormValues {
+export function emptyGuardiaForm(garita = "", porteriaId = ""): GuardiaFormValues {
   return {
     nombre: "",
     correo: "",
@@ -109,6 +109,7 @@ export function emptyGuardiaForm(garita = ""): GuardiaFormValues {
     diasCalendario: "",
     turnos: [{ dia: "", horaInicio: "", horaFin: "" }],
     garita,
+    porteriaId,
     permisoChat: true,
     permisoLlamadas: true,
     permisoReservas: false,

@@ -7,38 +7,46 @@ import { AdminSectionCard } from "../AdminSectionCard";
 import { NivelFormModal } from "./NivelFormModal";
 import type { NivelDeEstacionamiento } from "../../services/arquitectura.repo";
 
-type Datos = { nombre: string; nomenclatura: string; torreId?: string | null };
-type TorreCorta = { uuid?: string; nombre: string };
+type Datos = { nombre: string; nomenclatura: string; torreIds?: string[] };
+type TorreCorta = { uuid?: string; numero: number; nombre: string };
 
 /**
- * Arquitectura › Estacionamientos (16/11/2026): los niveles del edificio.
+ * Arquitectura › Niveles (16/11/2026): los sótanos y niveles del edificio.
  *
  * Cada estacionamiento nuevo va en un nivel y su código lleva la nomenclatura
- * del nivel (S1-01). Desde el 17/11/2026 cada nivel es de una torre: el
- * cliente pidió «primero se crea la torre, luego recién el sótano», y que en
- * Estacionamiento diga en qué torre está. Por eso se fueron los «sugeridos»,
- * que salían de los sótanos escritos en la torre y no sabían de cuál. Los estacionamientos se siguen creando desde cada torre o
- * de golpe al crear la torre; aquí se ve cuántos hay en cada nivel.
+ * del nivel (S1-01). Desde el 10/12/2026 un nivel lo usan una o varias
+ * torres (casillas «¿Qué torres usan este nivel?»), y se puede crear antes
+ * que las torres: el orden guiado es garitas, niveles y torres, pero se puede
+ * enlazar desde cualquiera de los dos lados. Los estacionamientos se crean
+ * desde cada torre; aquí se ve cuántos hay en cada nivel.
  */
 export function EstacionamientosTab({
   niveles,
   estacionamientos,
   torres,
+  onCrearTorres,
   onCreate,
   onUpdate,
   onDelete,
 }: {
   niveles: NivelDeEstacionamiento[];
   estacionamientos: Array<{ nivelId: string | null }>;
-  /** Las torres del edificio: cada nivel es de una. */
+  /** Las torres que se pueden marcar en cada nivel. */
   torres: TorreCorta[];
+  /** Atajo a la pestaña de torres. */
+  onCrearTorres?: () => void;
   onCreate: (niveles: Datos[]) => Promise<boolean>;
   onUpdate: (uuid: string, datos: Datos) => Promise<boolean>;
   onDelete: (uuid: string) => Promise<boolean>;
 }) {
   const [formulario, setFormulario] = useState<{ editando: NivelDeEstacionamiento | null } | null>(null);
-  const nombreDeTorre = (uuid: string | null) =>
-    torres.find((t) => t.uuid === uuid)?.nombre ?? tx("Sin torre");
+  const torresDelNivel = (nivel: NivelDeEstacionamiento) => {
+    const nombres = nivel.torreIds
+      .map((id) => torres.find((t) => t.uuid === id))
+      .filter((t): t is TorreCorta => Boolean(t))
+      .map((t) => t.nombre || tx`Torre ${t.numero}`);
+    return nombres.length ? nombres.join(", ") : tx("Sin torre");
+  };
   const cuantos = (uuid: string) => estacionamientos.filter((e) => e.nivelId === uuid).length;
   const sinNivel = estacionamientos.filter((e) => !e.nivelId).length;
   const editando = formulario?.editando ?? null;
@@ -46,32 +54,23 @@ export function EstacionamientosTab({
   return (
     <View className="gap-3">
       <View className="flex-row justify-end gap-2">
-        <Button
-          size="sm"
-          disabled={!torres.length}
-          onPress={() => setFormulario({ editando: null })}
-        >
+        <Button size="sm" onPress={() => setFormulario({ editando: null })}>
           {tx("+ Nuevo sótano o nivel")}
         </Button>
       </View>
-      {torres.length ? null : (
-        <Text className="text-sm text-gray-500 text-center">
-          {tx("Primero crea una torre en la pestaña Torres. Después agregas aquí sus sótanos.")}
-        </Text>
-      )}
       <AdminSectionCard title={tx("Niveles de estacionamiento")}>
         {niveles.map((nivel) => (
           <AdminRow
             key={nivel.uuid}
             title={nivel.nombre}
-            subtitle={tx`${nombreDeTorre(nivel.torreId)} · Nomenclatura ${nivel.nomenclatura} · ${cuantos(nivel.uuid)} estacionamientos`}
+            subtitle={tx`${torresDelNivel(nivel)} · Nomenclatura ${nivel.nomenclatura} · ${cuantos(nivel.uuid)} estacionamientos`}
             onPress={() => setFormulario({ editando: nivel })}
             onDelete={() => onDelete(nivel.uuid)}
           />
         ))}
         {niveles.length ? null : (
           <Text className="text-sm text-gray-500 text-center">
-            {tx("Todavía no hay sótanos ni niveles.")}
+            {tx("Todavía no hay sótanos ni niveles. Créalos primero y después marca en cada torre cuáles usa.")}
           </Text>
         )}
         {sinNivel ? (
@@ -84,6 +83,7 @@ export function EstacionamientosTab({
         visible={formulario !== null}
         editando={editando}
         torres={torres}
+        onCrearTorres={onCrearTorres}
         nomenclaturasUsadas={niveles
           .filter((n) => n.uuid !== editando?.uuid)
           .map((n) => n.nomenclatura)}

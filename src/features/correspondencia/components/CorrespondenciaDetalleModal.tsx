@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { etiquetaDePiso } from "@/shared/utils";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text } from "react-native";
@@ -48,7 +49,7 @@ export function CorrespondenciaDetalleModal({
         <Text className="text-sm text-gray-500">
           {tx`Torre: ${item.torre || "-"}`}
         </Text>
-        <Text className="text-sm text-gray-500">{tx`Piso: ${item.piso || "-"}`}</Text>
+        <Text className="text-sm text-gray-500">{tx`Piso: ${etiquetaDePiso(item.piso, true) || "-"}`}</Text>
         <Text className="text-sm text-gray-500">
           {tx`Estado encomienda: ${item.estadoEncomienda || "-"}`}
         </Text>

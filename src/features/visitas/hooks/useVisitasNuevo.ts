@@ -78,7 +78,7 @@ export function useVisitasNuevo() {
     torres: torresReales,
     codigosDe,
     cargando: cargandoUnidades,
-  } = useUnidadesDisponibles();
+  } = useUnidadesDisponibles({ deMiGarita: true });
   /*
     La vivienda de quien registra, **desde la sesion**.
 
@@ -125,7 +125,7 @@ export function useVisitasNuevo() {
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   const ubicacionActiva = ubicaciones.find((u) => u.favorito) || ubicaciones[0];
   const { cupos: cuposDeVisita, asignar: asignarCupo } =
-    useEstacionamientosVisita();
+    useEstacionamientosVisita({ deMiGarita: true });
 
   const esGuardia = rolActivo === "guardia";
   const esAdmin = rolActivo === "administrador";

@@ -2,7 +2,9 @@ import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { supabase } from "@/shared/services/supabase";
-import { useCondominioActivo } from "@/shared/hooks";
+import { useAmbitoDeGarita, useCondominioActivo } from "@/shared/hooks";
+import { obtenerEnlacesDeNivel } from "@/shared/services/garita.repo";
+import { cupoEsDeMiGarita } from "../helpers/cuposDeMiGarita";
 import { useUIStore } from "@/stores";
 import { estadoDe } from "@/shared/components";
 import {
@@ -25,10 +27,25 @@ export interface CupoVisita {
   ocupado: boolean;
   /** Visita que lo ocupa ahora mismo, si lo esta. */
   visitaId: string | null;
+  torreId: string | null;
+  nivelId: string | null;
 }
 
-export function useEstacionamientosVisita() {
+/**
+ * `deMiGarita` (10/12/2026): para quien asigna cupos desde la portería. Un
+ * guardia con garita solo ve los cupos de las torres de su garita --y los
+ * compartidos--; la base le rechaza los demás. Sin garita, o fuera de la
+ * portería, ve todos.
+ */
+export function useEstacionamientosVisita(opciones: { deMiGarita?: boolean } = {}) {
   const condominioId = useCondominioActivo() ?? "";
+  const ambito = useAmbitoDeGarita();
+  const limitada = Boolean(opciones.deMiGarita) && ambito.acotado;
+  const enlacesDeNivel = useQuery({
+    queryKey: ["visitas", "enlaces-de-nivel", condominioId],
+    queryFn: () => obtenerEnlacesDeNivel(condominioId),
+    enabled: limitada && Boolean(condominioId),
+  });
   const queryClient = useQueryClient();
   const addToast = useUIStore((s) => s.addToast);
   const clave = ["visitas", "estacionamientos", condominioId];
@@ -50,7 +67,7 @@ export function useEstacionamientosVisita() {
         // En una sola pieza: Supabase deduce la forma del literal del `select`,
         // y concatenado devolvia `GenericStringError`.
         .select(
-          `id, codigo, ubicacion,
+          `id, codigo, ubicacion, torre_id, nivel_id,
            asignaciones:asignacion_estacionamiento ( visita_id, liberado_en )`,
         )
         .eq("condominio_id", condominioId)
@@ -63,6 +80,8 @@ export function useEstacionamientosVisita() {
         uuid: fila.id,
         codigo: fila.codigo,
         ubicacion: fila.ubicacion ?? "",
+        torreId: fila.torre_id,
+        nivelId: fila.nivel_id,
         ocupado: (fila.asignaciones ?? []).some(
           (a) => a.liberado_en === null,
         ),
@@ -114,7 +133,14 @@ export function useEstacionamientosVisita() {
     onError: (error: Error) => addToast(mensajeDeError(error, tx("No se pudo guardar el cambio")), "error"),
   });
 
-  const cupos = query.data ?? [];
+  const todos = query.data ?? [];
+  // Hasta que llega el ámbito no se enseña ninguno: serían los de todas las torres.
+  const esperando = Boolean(opciones.deMiGarita) && (ambito.cargando || (limitada && enlacesDeNivel.isLoading));
+  const cupos = esperando
+    ? []
+    : limitada
+      ? todos.filter((c) => cupoEsDeMiGarita(c, ambito.torreIds ?? [], enlacesDeNivel.data ?? []))
+      : todos;
 
   return {
     cupos,
@@ -129,7 +155,7 @@ export function useEstacionamientosVisita() {
       }
       return mapa;
     }, {}),
-    cargando: query.isLoading,
+    cargando: query.isLoading || esperando,
     /** Carga y fallo de la lista: sin esto, un fallo se leía «no hay cupos». */
     estado: estadoDe(query),
     asignando: asignar.isPending,
