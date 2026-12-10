@@ -16,7 +16,6 @@ import {
   obtenerResidentes,
   viviendaEnAlquiler,
 } from "@/features/propietario/services/residentes.repo";
-import { cuadraTodo } from "@/features/administrador/helpers/cuadraTodo";
 import { contarReglamentosVigentes } from "../services/home.repo";
 import {
   pasosDelAdministrador,
@@ -78,7 +77,6 @@ export function usePasosDelAdministrador(): PasosConCarga {
     viviendasConPropietario: (a?.unidades ?? []).filter((u) => u.estado !== "disponible").length,
     estacionamientos: a?.estacionamientos.length ?? 0,
     garitas: a?.porterias.length ?? 0,
-    cuadra: a ? cuadraTodo(a).semaforo === "verde" : false,
     guardias: guardias.data?.length ?? 0,
     zonas: Object.keys(zonas.data?.gestion ?? {}).length,
     reglamentos: reglamentos.data ?? 0,

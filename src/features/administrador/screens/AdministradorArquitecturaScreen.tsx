@@ -6,7 +6,6 @@ import { PageHeader } from "@/shared/layouts";
 import { SegunLaCarga, Tabs } from "@/shared/components";
 import {
   CondominioTab,
-  CuadraTodoTab,
   EstacionamientosTab,
   PorteriasTab,
   TorreDetailView,
@@ -14,13 +13,13 @@ import {
 } from "../components/arquitectura";
 import { useAdministradorArquitectura } from "../hooks";
 import { leerIndiceDeVotacion } from "../helpers/indiceDeVotacion";
-import { cuadraTodo } from "../helpers/cuadraTodo";
 
 /*
-  El orden guiado del cliente (10/12/2026): Garitas, Niveles (sótanos) y Torres,
-  y al final «¿Cuadra todo?». Se puede enlazar desde cualquier lado.
+  El orden guiado del cliente (10/12/2026): Garitas, Niveles (sótanos) y Torres.
+  Se puede enlazar desde cualquier lado; lo que queda suelto lo dice una
+  etiqueta en cada lista.
 */
-const TABS = ["Condominio", "Garitas", "Niveles", "Torres", "¿Cuadra todo?"];
+const TABS = ["Condominio", "Garitas", "Niveles", "Torres"];
 
 // Los nombres de antes: «Estacionamientos» y «Porterías».
 const NOMBRE_ANTERIOR: Record<string, string> = { Estacionamientos: "Niveles", Porterías: "Garitas" };
@@ -69,7 +68,6 @@ export function AdministradorArquitecturaScreen() {
     deleteNivel,
   } = useAdministradorArquitectura();
   const codigosDelEdificio = estacionamientos.map((e) => e.codigo);
-  const resumenDeCuadra = cuadraTodo({ torres, porterias, niveles, estacionamientos });
 
   const selectedTower = selectedTowerId
     ? torres.find((tower) => tower.uuid === selectedTowerId) || null
@@ -215,11 +213,6 @@ export function AdministradorArquitecturaScreen() {
             onUpdate={(tower, enlaces) => updateTower(tower.uuid ?? "", tower, enlaces)}
             onDelete={(tower) => deleteTower(tower.uuid ?? "")}
           />
-          </SegunLaCarga>
-        )}
-        {tab === "¿Cuadra todo?" && (
-          <SegunLaCarga estado={estado} texto={tx("el edificio")} forma="filas" enLinea>
-            <CuadraTodoTab resumen={resumenDeCuadra} onIr={setTab} />
           </SegunLaCarga>
         )}
       </ScrollView>

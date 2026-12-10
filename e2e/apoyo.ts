@@ -167,3 +167,27 @@ export async function crearDuenoDePrueba(etiqueta: string) {
     },
   };
 }
+
+/**
+ * El edificio de pruebas tiene todos los pasos de «Tu edificio, paso a paso»
+ * hechos, y entonces la tarjeta no sale. Una vivienda sin propietario deja
+ * «Asigna los propietarios» pendiente y la tarjeta a la vista. Lleva la marca
+ * en el código y se retira con `retirarViviendaSinPropietario`.
+ */
+export async function sembrarViviendaSinPropietario(marca: string) {
+  await retirarViviendaSinPropietario(marca);
+  sinError(
+    "vivienda sin propietario",
+    await servicio.from("unidad").insert({
+      condominio_id: CONDOMINIO,
+      torre_id: "22222222-2222-2222-2222-222222222221",
+      codigo: `${marca} 999`,
+      piso: 9,
+      estado: "disponible",
+    }),
+  );
+}
+
+export async function retirarViviendaSinPropietario(marca: string) {
+  sinError("retirar la vivienda", await servicio.from("unidad").delete().eq("condominio_id", CONDOMINIO).like("codigo", `${marca}%`));
+}

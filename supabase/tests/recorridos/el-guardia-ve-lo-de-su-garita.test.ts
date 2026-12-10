@@ -260,7 +260,7 @@ describe("sin garita, o con una garita que no atiende nada, ve todo el edificio"
     expect(data ?? []).toHaveLength(0);
   });
 
-  it("con una garita sin torres: no acota, y la administración lo ve en «¿Cuadra todo?»", async () => {
+  it("con una garita sin torres: no acota, y la lista de garitas la marca «Sin torres»", async () => {
     await ponerGarita(ids.garitaVacia);
     await entrarComo(GUARDIA);
     const ve = await visitasQueVe([ids.visitaA, ids.visitaB]);

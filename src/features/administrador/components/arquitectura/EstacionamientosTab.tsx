@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { Button } from "@/shared/components";
 import { AdminRow } from "../AdminRow";
 import { AdminSectionCard } from "../AdminSectionCard";
+import { sinTorres } from "../../helpers/enlacesDeArquitectura";
 import { NivelFormModal } from "./NivelFormModal";
 import type { NivelDeEstacionamiento } from "../../services/arquitectura.repo";
 
@@ -45,7 +46,7 @@ export function EstacionamientosTab({
       .map((id) => torres.find((t) => t.uuid === id))
       .filter((t): t is TorreCorta => Boolean(t))
       .map((t) => t.nombre || tx`Torre ${t.numero}`);
-    return nombres.length ? nombres.join(", ") : tx("Sin torre");
+    return nombres.join(", ");
   };
   const cuantos = (uuid: string) => estacionamientos.filter((e) => e.nivelId === uuid).length;
   const sinNivel = estacionamientos.filter((e) => !e.nivelId).length;
@@ -63,7 +64,14 @@ export function EstacionamientosTab({
           <AdminRow
             key={nivel.uuid}
             title={nivel.nombre}
-            subtitle={tx`${torresDelNivel(nivel)} · Nomenclatura ${nivel.nomenclatura} · ${cuantos(nivel.uuid)} estacionamientos`}
+            subtitle={[
+              torresDelNivel(nivel),
+              tx`Nomenclatura ${nivel.nomenclatura}`,
+              tx`${cuantos(nivel.uuid)} estacionamientos`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            status={sinTorres(nivel) ? tx("Sin torres") : undefined}
             onPress={() => setFormulario({ editando: nivel })}
             onDelete={() => onDelete(nivel.uuid)}
           />

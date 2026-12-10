@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { pasosDelAdministrador, type PasoParaEmpezar } from "../helpers/pasosParaEmpezar";
+import {
+  pasosDelAdministrador,
+  type DatosDelAdministrador,
+  type PasoParaEmpezar,
+} from "../helpers/pasosParaEmpezar";
 
 /**
  * «Tu edificio, paso a paso» (16/11/2026). El cliente: «una card indicando la
@@ -18,6 +22,17 @@ vi.mock("@/navigation/helpers/navigation.helpers", () => ({
 const { ListaParaEmpezar } = await import("./ListaParaEmpezar");
 
 const LISTA = { cargando: false };
+
+const EDIFICIO_VACIO: DatosDelAdministrador = {
+  torres: 0,
+  viviendas: 0,
+  viviendasConPropietario: 0,
+  estacionamientos: 0,
+  garitas: 0,
+  guardias: 0,
+  zonas: 0,
+  reglamentos: 0,
+};
 
 const activar = vi.fn();
 const PASOS: PasoParaEmpezar[] = [
@@ -44,26 +59,47 @@ beforeEach(() => {
   activar.mockClear();
 });
 
+const desplegar = (total: number) =>
+  fireEvent.click(screen.getByRole("button", { name: `Ver los ${total} pasos` }));
+
 describe("la lista para empezar", () => {
-  it("dice cuántos van y marca cada fila como lista o pendiente", () => {
+  it("plegada dice cuántos van y muestra solo el siguiente paso pendiente", () => {
     render(<ListaParaEmpezar titulo="Tu edificio, paso a paso" pasos={PASOS} carga={LISTA} />);
     expect(screen.getByText("Tu edificio, paso a paso")).toBeDefined();
     expect(screen.getByText("1 de 5 listos")).toBeDefined();
-    expect(screen.getByRole("button", { name: "Crea las torres y sus departamentos, listo" })).toBeDefined();
     expect(screen.getByRole("button", { name: "Asigna los propietarios, pendiente" })).toBeDefined();
     expect(screen.getByText("12 de 20 departamentos")).toBeDefined();
+    // Ni el que ya está hecho ni los que vienen después.
+    expect(screen.queryByRole("button", { name: /Crea las torres/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Invita a los guardias/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ver los 5 pasos" })).toBeDefined();
   });
 
-  it("al tocar una fila va a su pantalla, con la pestaña", () => {
+  it("«Ver los N pasos» despliega todos, hechos y pendientes, y «Ver menos» los pliega", () => {
+    render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
+    desplegar(5);
+    expect(screen.getByRole("button", { name: "Crea las torres y sus departamentos, listo" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Asigna los propietarios, pendiente" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Invita a los guardias, pendiente" })).toBeDefined();
+    expect(screen.queryByRole("button", { name: "Ver los 5 pasos" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver menos" }));
+    expect(screen.queryByRole("button", { name: /Invita a los guardias/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ver los 5 pasos" })).toBeDefined();
+  });
+
+  it("al tocar el paso va a su pantalla, con la pestaña", () => {
     render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
     fireEvent.click(screen.getByRole("button", { name: "Asigna los propietarios, pendiente" }));
     expect(navegar).toHaveBeenCalledWith("AdministradorArquitectura", { pestana: "Torres" });
+    desplegar(5);
     fireEvent.click(screen.getByRole("button", { name: "Invita a los guardias, pendiente" }));
     expect(navegar).toHaveBeenCalledWith("AdministradorSeguridad", undefined);
   });
 
   it("una fila con acción la hace en el sitio, sin navegar", () => {
     render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
+    desplegar(5);
     fireEvent.click(screen.getByRole("button", { name: "Activa los avisos en este celular, pendiente" }));
     expect(activar).toHaveBeenCalledTimes(1);
     expect(navegar).not.toHaveBeenCalled();
@@ -71,30 +107,31 @@ describe("la lista para empezar", () => {
 
   it("lo que hace la administración no es un botón", () => {
     render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
+    desplegar(5);
     expect(screen.queryByRole("button", { name: /Tu garita/ })).toBeNull();
     expect(screen.getByText("Pídeselo a la administración")).toBeDefined();
   });
 
-  it("sin grupos no pinta títulos de grupo", () => {
+  it("sin grupos no pinta títulos de grupo, ni plegada ni desplegada", () => {
     render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
+    expect(screen.queryByRole("heading")).toBeNull();
+    desplegar(5);
     expect(screen.queryByRole("heading")).toBeNull();
   });
 
-  it("la administración se pinta agrupada con los títulos de Configuración, en orden", () => {
-    const pasos = pasosDelAdministrador({
-      torres: 0,
-      viviendas: 0,
-      viviendasConPropietario: 0,
-      estacionamientos: 0,
-      garitas: 0,
-      cuadra: false,
-      guardias: 0,
-      zonas: 0,
-      reglamentos: 0,
-    });
-    render(<ListaParaEmpezar titulo="Tu edificio, paso a paso" pasos={pasos} carga={LISTA} />);
+  it("la administración, plegada, no pinta grupos: solo el primer paso", () => {
+    render(<ListaParaEmpezar titulo="T" pasos={pasosDelAdministrador(EDIFICIO_VACIO)} carga={LISTA} />);
+    expect(screen.queryAllByRole("heading")).toEqual([]);
+    expect(screen.getByRole("button", { name: "Registra las garitas, pendiente" })).toBeDefined();
+    expect(screen.queryByRole("button", { name: /Crea las torres/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ver los 7 pasos" })).toBeDefined();
+  });
+
+  it("la administración, desplegada, se pinta agrupada como Configuración y con Zonas comunes al final", () => {
+    render(<ListaParaEmpezar titulo="Tu edificio, paso a paso" pasos={pasosDelAdministrador(EDIFICIO_VACIO)} carga={LISTA} />);
+    desplegar(7);
     const titulos = screen.getAllByRole("heading").map((h) => h.textContent);
-    expect(titulos).toEqual(["ARQUITECTURA", "ZONAS COMUNES", "PERMISOS", "SEGURIDAD"]);
+    expect(titulos).toEqual(["ARQUITECTURA", "PERMISOS", "SEGURIDAD", "ZONAS COMUNES"]);
     // Cada fila bajo su título: lee el DOM en orden.
     const orden = [...document.querySelectorAll('[role="heading"], [role="button"]')].map(
       (n) => n.getAttribute("aria-label") ?? n.textContent,
@@ -104,14 +141,14 @@ describe("la lista para empezar", () => {
       "Registra las garitas, pendiente",
       "Crea los sótanos o niveles de estacionamiento, pendiente",
       "Crea las torres y sus departamentos, pendiente",
-      "Revisa que todo cuadre, pendiente",
       "Asigna los propietarios, pendiente",
-      "ZONAS COMUNES",
-      "Crea las zonas comunes, pendiente",
       "PERMISOS",
       "Sube el reglamento, pendiente",
       "SEGURIDAD",
       "Invita a los conserjes y guardias, pendiente",
+      "ZONAS COMUNES",
+      "Crea las zonas comunes, pendiente",
+      "Ver menos",
     ]);
   });
 
