@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-10",
+    "puntos": [
+      "Administración: la tarjeta «Tu edificio, paso a paso» ahora va agrupada como el menú Configuración (Arquitectura, Zonas comunes, Permisos y Seguridad).",
+      "Administración: el menú Configuración tiene «Zonas comunes», que abre la gestión de zonas comunes."
+    ]
+  },
+  {
     "fecha": "2026-12-04",
     "puntos": [
       "Renta corta: si no se pudo verificar los antecedentes de un huésped (por ejemplo, sin verificaciones en el plan), la ficha dice «Huésped no verificado» y el anfitrión puede aprobarlo a mano escribiendo el motivo. La portería lo ve como «Autorizado manualmente».",
