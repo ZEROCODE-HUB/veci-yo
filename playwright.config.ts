@@ -35,6 +35,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   outputDir: "e2e/resultados",
+  globalSetup: "./e2e/cerrojo.ts",
   webServer: process.env.E2E_URL
     ? undefined
     : {

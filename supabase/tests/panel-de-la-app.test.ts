@@ -346,10 +346,26 @@ describe("el correo de Veciyo", () => {
       body: JSON.stringify({ tipo: "invitacion", correo: "alguien@veciyo.test", nombre: "x", enlace }),
     });
 
-  it("sin sesión no manda nada; con sesión sí, y solo enlaces de la web de Veciyo", async () => {
-    expect((await pedir(CLAVE, "https://veciyo-web-seven.vercel.app/invitacion?token=x")).status).toBe(401);
+  /*
+    La web es un ajuste (`url_web`) y se cambia desde el panel: el 02/12/2026
+    pasó a otra dirección y este caso, que la tenía escrita, se puso rojo sin
+    que la función cambiara. Se pregunta a la base, como hace la función.
+  */
+  const laWeb = async () => {
+    const r = await fetch(`${URL}/rest/v1/rpc/parametro`, {
+      method: "POST",
+      headers: { apikey: CLAVE_SERVICIO, Authorization: `Bearer ${CLAVE_SERVICIO}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_clave: "url_web" }),
+    });
+    expect(r.status).toBe(200);
+    return String(await r.json()).replace(/\/$/, "");
+  };
 
-    const conSesion = await pedir(vecina.token, "https://veciyo-web-seven.vercel.app/invitacion?token=x");
+  it("sin sesión no manda nada; con sesión sí, y solo enlaces de la web de Veciyo", async () => {
+    const enlace = `${await laWeb()}/invitacion?token=x`;
+    expect((await pedir(CLAVE, enlace)).status).toBe(401);
+
+    const conSesion = await pedir(vecina.token, enlace);
     expect(conSesion.status).toBe(200);
     // A @veciyo.test no sale: se dice por qué.
     expect((await conSesion.json()).motivo).toMatch(/cuentas de prueba/);

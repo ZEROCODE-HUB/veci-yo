@@ -37,6 +37,8 @@ for (const u of cuentas) {
   await sb.from("invitado").update({ revision_anfitrion_por: null }).eq("revision_anfitrion_por", u.id);
   await sb.from("invitado").update({ revision_menor_por: null }).eq("revision_menor_por", u.id);
   await sb.from("contacto_condominio").update({ creado_por: null }).eq("creado_por", u.id);
+  // Las invitaciones que aceptó: `invitacion_aceptada_con_actor` no deja a null `aceptada_por`.
+  await sb.from("invitacion").delete().eq("aceptada_por", u.id);
   // Sus membresías, antes: al borrar la cuenta pasarían a no tener dueño, y
   // `membresia_unidad_con_acceso_requiere_cuenta` no deja una con acceso sin cuenta.
   await sb.from("membresia_unidad").delete().eq("usuario_id", u.id);
