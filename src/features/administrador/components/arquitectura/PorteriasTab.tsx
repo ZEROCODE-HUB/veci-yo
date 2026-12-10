@@ -7,15 +7,14 @@ import { porteriaToForm, type PorteriaFormValues } from "../../types";
 import { AdminRow } from "../AdminRow";
 import { AdminSectionCard } from "../AdminSectionCard";
 import { PorteriaFormModal } from "./PorteriaFormModal";
-import { ModeloDeGaritas } from "./ModeloDeGaritas";
 import { TIPO_PORTERIA } from "@/shared/constants/enums";
-import type { GaritaQueFalta } from "../../helpers/arquitectura.helpers";
 
 type Props = {
   items: Porteria[];
-  /** Para las garitas de torre (16/11/2026). */
+  /** Las torres que cada garita puede atender (10/12/2026). */
   torres: Array<{ uuid?: string; numero: number; nombre: string }>;
-  onCrearGaritas: (garitas: GaritaQueFalta[]) => Promise<boolean>;
+  /** Atajo a la pestaña de torres cuando todavía no hay ninguna. */
+  onCrearTorres?: () => void;
   /** `false` si falló: la ventana se queda abierta con lo escrito (13/11/2026). */
   onCreate: (form: PorteriaFormValues) => Promise<boolean>;
   onUpdate: (item: Porteria, form: PorteriaFormValues) => Promise<boolean>;
@@ -25,7 +24,7 @@ type Props = {
 export function PorteriasTab({
   items,
   torres,
-  onCrearGaritas,
+  onCrearTorres,
   onCreate,
   onUpdate,
   onDelete,
@@ -45,27 +44,25 @@ export function PorteriasTab({
     setEditing(null);
   };
 
-  const nombreDeTorre = (uuid?: string) => {
-    const torre = torres.find((t) => t.uuid === uuid);
-    return torre ? torre.nombre || `Torre ${torre.numero}` : "";
+  const torresQueAtiende = (item: Porteria) => {
+    const nombres = (item.torreIds ?? [])
+      .map((id) => torres.find((t) => t.uuid === id))
+      .filter((t): t is { uuid?: string; numero: number; nombre: string } => Boolean(t))
+      .map((t) => t.nombre || tx`Torre ${t.numero}`);
+    return nombres.length ? tx`Atiende: ${nombres.join(", ")}` : tx("Sin torres: su guardia ve todo el edificio");
   };
 
   return (
     <View className="gap-3">
-      <ModeloDeGaritas
-        torres={torres}
-        porterias={items}
-        onCrear={onCrearGaritas}
-      />
       <View className="items-end">
         <Button size="sm" onPress={() => open()}>
-          {tx("+ Nueva portería")}
+          {tx("+ Nueva garita")}
         </Button>
       </View>
       {/* Sin ninguna, la tarjeta salía en blanco (16/11/2026). */}
       {items.length === 0 ? (
         <Text className="px-1 text-sm text-gray-500">
-          {tx("Todavía no hay garitas. Elige arriba cómo son, o crea una con «+ Nueva portería».")}
+          {tx("Todavía no hay garitas. Empieza por aquí: crea la principal y las que tenga el edificio, y después marca qué torres atiende cada una.")}
         </Text>
       ) : (
         <AdminSectionCard>
@@ -75,7 +72,7 @@ export function PorteriasTab({
               title={item.nombre}
               subtitle={[
                 TIPO_PORTERIA[item.tipo as keyof typeof TIPO_PORTERIA] ?? "",
-                item.tipo === "garita_torre" ? nombreDeTorre(item.torreId) : "",
+                torresQueAtiende(item),
                 item.ubicacion,
                 item.telefono,
               ]
@@ -92,6 +89,7 @@ export function PorteriasTab({
         editing={editing}
         initial={initial}
         torres={torres}
+        onCrearTorres={onCrearTorres}
         onClose={close}
         onSave={async (form) => {
           const ok = editing
@@ -103,11 +101,11 @@ export function PorteriasTab({
       <Modal
         visible={!!deleting}
         onClose={() => setDeleting(null)}
-        title={tx("Eliminar porteria")}
+        title={tx("Eliminar garita")}
       >
         <View className="gap-4">
           <Text className="text-base text-gray-900 text-center">
-            {tx("Eliminar la porteria")}{" "}{deleting?.nombre}?
+            {tx("Eliminar la garita")}{" "}{deleting?.nombre}?
           </Text>
           <Button
             variant="danger"

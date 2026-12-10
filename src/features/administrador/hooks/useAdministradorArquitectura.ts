@@ -25,9 +25,9 @@ import {
   crearNiveles,
   actualizarNivel,
   eliminarNivel,
-  crearGaritas,
   type ConstruccionDeTorre,
   type DatosNivel,
+  type EnlacesDeTorre,
 } from "../services/arquitectura.repo";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { estadoDe } from "@/shared/components";
@@ -124,16 +124,20 @@ export function useAdministradorArquitectura() {
     de visita).
   */
   const editarTorre = useMutation({
-    mutationFn: ({ uuid, datos }: { uuid: string; datos: Partial<Torre> }) =>
-      actualizarTorre(uuid, datos),
-    onMutate: ({ uuid, datos }) => {
+    mutationFn: ({ uuid, datos, enlaces }: { uuid: string; datos: Partial<Torre>; enlaces?: EnlacesDeTorre }) =>
+      actualizarTorre(uuid, datos, enlaces),
+    onMutate: ({ uuid, datos, enlaces }) => {
       client.setQueryData<Awaited<ReturnType<typeof obtenerArquitectura>>>(
         [...arquitecturaQueryKey, condominioId],
         (antes) =>
           antes
             ? {
                 ...antes,
-                torres: antes.torres.map((t) => (t.uuid === uuid ? { ...t, ...datos } : t)),
+                torres: antes.torres.map((t) =>
+                  t.uuid === uuid
+                    ? { ...t, ...datos, garitaIds: enlaces?.garitaIds ?? t.garitaIds, nivelIds: enlaces?.nivelIds ?? t.nivelIds }
+                    : t,
+                ),
               }
             : antes,
       );
@@ -205,7 +209,7 @@ export function useAdministradorArquitectura() {
     ...opciones,
   });
 
-  // Niveles de estacionamiento y garitas de una vez (16/11/2026).
+  // Niveles de estacionamiento, de uno en uno o varios a la vez (16/11/2026).
   const nuevosNiveles = useMutation({
     mutationFn: (niveles: DatosNivel[]) => crearNiveles(condominioId, niveles),
     ...opciones,
@@ -216,10 +220,6 @@ export function useAdministradorArquitectura() {
   });
   const borrarNivel = useMutation({
     mutationFn: (uuid: string) => eliminarNivel(uuid),
-    ...opciones,
-  });
-  const nuevasGaritas = useMutation({
-    mutationFn: (garitas: Parameters<typeof crearGaritas>[1]) => crearGaritas(condominioId, garitas),
     ...opciones,
   });
 
@@ -250,14 +250,15 @@ export function useAdministradorArquitectura() {
     porterias: query.data?.porterias ?? [],
     estacionamientos: query.data?.estacionamientos ?? [],
     niveles: query.data?.niveles ?? [],
+    enlaces: query.data?.enlaces ?? { garitasDeTorre: [], nivelesDeTorre: [] },
     cargando: query.isLoading,
     /** Carga, fallo y reintento: sin esto, un fallo se leía como un edificio vacío. */
     estado: estadoDe(query),
 
     createTower: (datos: Partial<Torre>, construccion?: ConstruccionDeTorre) =>
       esperar(nuevaTorre.mutateAsync({ datos, construccion })),
-    updateTower: (uuid: string, datos: Partial<Torre>) =>
-      esperar(editarTorre.mutateAsync({ uuid, datos })),
+    updateTower: (uuid: string, datos: Partial<Torre>, enlaces?: EnlacesDeTorre) =>
+      esperar(editarTorre.mutateAsync({ uuid, datos, enlaces })),
     deleteTower: (uuid: string) => esperar(borrarTorre.mutateAsync(uuid)),
 
     /** Devuelve el id: el formulario sigue abierto para asignarle cosas. */
@@ -282,8 +283,6 @@ export function useAdministradorArquitectura() {
     updatePorteria: (uuid: string, datos: Parameters<typeof actualizarPorteria>[1]) =>
       esperar(editarPorteria.mutateAsync({ uuid, datos })),
     deletePorteria: (uuid: string) => esperar(borrarPorteria.mutateAsync(uuid)),
-    createGaritas: (garitas: Parameters<typeof crearGaritas>[1]) =>
-      esperar(nuevasGaritas.mutateAsync(garitas)),
 
     createNiveles: (niveles: DatosNivel[]) => esperar(nuevosNiveles.mutateAsync(niveles)),
     updateNivel: (uuid: string, datos: DatosNivel) => esperar(editarNivel.mutateAsync({ uuid, datos })),

@@ -6,6 +6,7 @@ import { PageHeader } from "@/shared/layouts";
 import { SegunLaCarga, Tabs } from "@/shared/components";
 import {
   CondominioTab,
+  CuadraTodoTab,
   EstacionamientosTab,
   PorteriasTab,
   TorreDetailView,
@@ -13,9 +14,20 @@ import {
 } from "../components/arquitectura";
 import { useAdministradorArquitectura } from "../hooks";
 import { leerIndiceDeVotacion } from "../helpers/indiceDeVotacion";
+import { cuadraTodo } from "../helpers/cuadraTodo";
 
-// «Estacionamientos»: los niveles del edificio (16/11/2026).
-const TABS = ["Condominio", "Torres", "Estacionamientos", "Porterías"];
+/*
+  El orden guiado del cliente (10/12/2026): Garitas, Niveles (sótanos) y Torres,
+  y al final «¿Cuadra todo?». Se puede enlazar desde cualquier lado.
+*/
+const TABS = ["Condominio", "Garitas", "Niveles", "Torres", "¿Cuadra todo?"];
+
+// Los nombres de antes: «Estacionamientos» y «Porterías».
+const NOMBRE_ANTERIOR: Record<string, string> = { Estacionamientos: "Niveles", Porterías: "Garitas" };
+const pestanaValida = (nombre?: string) => {
+  const actual = nombre ? NOMBRE_ANTERIOR[nombre] ?? nombre : undefined;
+  return actual && TABS.includes(actual) ? actual : undefined;
+};
 
 export function AdministradorArquitecturaScreen() {
   /*
@@ -23,9 +35,10 @@ export function AdministradorArquitecturaScreen() {
     pestaña del paso (16/11/2026). Una que no exista se ignora.
   */
   const pestana = useParametros("AdministradorArquitectura")?.pestana;
-  const [tab, setTab] = useState(pestana && TABS.includes(pestana) ? pestana : "Condominio");
+  const [tab, setTab] = useState(pestanaValida(pestana) ?? "Condominio");
   useEffect(() => {
-    if (pestana && TABS.includes(pestana)) setTab(pestana);
+    const valida = pestanaValida(pestana);
+    if (valida) setTab(valida);
   }, [pestana]);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   const {
@@ -51,12 +64,12 @@ export function AdministradorArquitecturaScreen() {
     createPorteria,
     updatePorteria,
     deletePorteria,
-    createGaritas,
     createNiveles,
     updateNivel,
     deleteNivel,
   } = useAdministradorArquitectura();
   const codigosDelEdificio = estacionamientos.map((e) => e.codigo);
+  const resumenDeCuadra = cuadraTodo({ torres, porterias, niveles, estacionamientos });
 
   const selectedTower = selectedTowerId
     ? torres.find((tower) => tower.uuid === selectedTowerId) || null
@@ -83,7 +96,8 @@ export function AdministradorArquitecturaScreen() {
           createUnit({
             torreId: selectedTower.uuid ?? "",
             codigo: form.codigo,
-            piso: Number(form.piso) || 1,
+            // El 0 es el mezanine: `|| 1` lo convertía en 1 sin avisar.
+            piso: Number(form.piso),
             tipologiaId: form.tipologiaId || undefined,
             indiceVotacion: leerIndiceDeVotacion(form.indiceVotacion),
           })
@@ -91,7 +105,7 @@ export function AdministradorArquitecturaScreen() {
         onUpdateUnit={(unit, form) =>
           updateUnit(unit.uuid ?? "", {
             codigo: form.codigo,
-            piso: Number(form.piso) || 1,
+            piso: Number(form.piso),
             estado: form.estado,
             tipologiaId: form.tipologiaId || null,
             indiceVotacion: leerIndiceDeVotacion(form.indiceVotacion),
@@ -158,37 +172,12 @@ export function AdministradorArquitecturaScreen() {
           Torres y porterías esperan a la lista: antes salían en blanco
           mientras cargaba, y en blanco para siempre si fallaba (13/11/2026).
         */}
-        {tab === "Torres" && (
-          <SegunLaCarga estado={estado} texto={tx("las torres")} forma="tarjetas" enLinea>
-          <TorresTab
-            towers={torres}
-            unidades={unidades}
-            estacionamientos={estacionamientos}
-            onSelect={(tower) => setSelectedTowerId(tower.uuid ?? null)}
-            onCreate={(form, construccion) => createTower(form, construccion)}
-            onUpdate={(tower) => updateTower(tower.uuid ?? "", tower)}
-            onDelete={(tower) => deleteTower(tower.uuid ?? "")}
-          />
-          </SegunLaCarga>
-        )}
-        {tab === "Estacionamientos" && (
-          <SegunLaCarga estado={estado} texto={tx("los niveles")} forma="filas" enLinea>
-          <EstacionamientosTab
-            niveles={niveles}
-            estacionamientos={estacionamientos}
-            torres={torres}
-            onCreate={(datos) => createNiveles(datos)}
-            onUpdate={(uuid, datos) => updateNivel(uuid, datos)}
-            onDelete={(uuid) => deleteNivel(uuid)}
-          />
-          </SegunLaCarga>
-        )}
-        {tab === "Porterías" && (
-          <SegunLaCarga estado={estado} texto={tx("las porterías")} forma="filas" enLinea>
+        {tab === "Garitas" && (
+          <SegunLaCarga estado={estado} texto={tx("las garitas")} forma="filas" enLinea>
           <PorteriasTab
             items={porterias}
             torres={torres}
-            onCrearGaritas={(garitas) => createGaritas(garitas)}
+            onCrearTorres={() => setTab("Torres")}
             // El tipo lo elige quien da de alta la porteria. Estaba escrito a
             // fuego aqui, asi que un edificio con garaje no podia registrar su
             // acceso vehicular.
@@ -196,6 +185,41 @@ export function AdministradorArquitecturaScreen() {
             onUpdate={(item, form) => updatePorteria(item.uuid ?? "", form)}
             onDelete={(uuid) => deletePorteria(uuid)}
           />
+          </SegunLaCarga>
+        )}
+        {tab === "Niveles" && (
+          <SegunLaCarga estado={estado} texto={tx("los niveles")} forma="filas" enLinea>
+          <EstacionamientosTab
+            niveles={niveles}
+            estacionamientos={estacionamientos}
+            torres={torres}
+            onCrearTorres={() => setTab("Torres")}
+            onCreate={(datos) => createNiveles(datos)}
+            onUpdate={(uuid, datos) => updateNivel(uuid, datos)}
+            onDelete={(uuid) => deleteNivel(uuid)}
+          />
+          </SegunLaCarga>
+        )}
+        {tab === "Torres" && (
+          <SegunLaCarga estado={estado} texto={tx("las torres")} forma="tarjetas" enLinea>
+          <TorresTab
+            towers={torres}
+            unidades={unidades}
+            estacionamientos={estacionamientos}
+            garitas={porterias}
+            niveles={niveles}
+            onIrAGaritas={() => setTab("Garitas")}
+            onIrANiveles={() => setTab("Niveles")}
+            onSelect={(tower) => setSelectedTowerId(tower.uuid ?? null)}
+            onCreate={(form, construccion) => createTower(form, construccion)}
+            onUpdate={(tower, enlaces) => updateTower(tower.uuid ?? "", tower, enlaces)}
+            onDelete={(tower) => deleteTower(tower.uuid ?? "")}
+          />
+          </SegunLaCarga>
+        )}
+        {tab === "¿Cuadra todo?" && (
+          <SegunLaCarga estado={estado} texto={tx("el edificio")} forma="filas" enLinea>
+            <CuadraTodoTab resumen={resumenDeCuadra} onIr={setTab} />
           </SegunLaCarga>
         )}
       </ScrollView>

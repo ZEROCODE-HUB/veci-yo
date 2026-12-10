@@ -4,6 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, CampoTelefono, Input, Modal, Select } from "@/shared/components";
 import { View } from "react-native";
+import { CasillasDeEnlace } from "./CasillasDeEnlace";
 import type { Porteria } from "@/stores/admin-store";
 import { porteriaSchema } from "../../schemas";
 import { TIPO_PORTERIA } from "@/shared/constants/enums";
@@ -13,8 +14,10 @@ type Props = {
   visible: boolean;
   editing: Porteria | null;
   initial: PorteriaFormValues;
-  /** Para elegir la torre de una garita de torre (16/11/2026). */
+  /** Las torres que se pueden marcar: «¿qué torres atiende?» (10/12/2026). */
   torres?: Array<{ uuid?: string; numero: number; nombre: string }>;
+  /** Atajo cuando todavía no hay torres: lleva a crearlas. */
+  onCrearTorres?: () => void;
   onClose: () => void;
   onSave: (form: PorteriaFormValues) => unknown;
 };
@@ -24,6 +27,7 @@ export function PorteriaFormModal({
   editing,
   initial,
   torres = [],
+  onCrearTorres,
   onClose,
   onSave,
 }: Props) {
@@ -49,7 +53,7 @@ export function PorteriaFormModal({
     <Modal
       visible={visible}
       onClose={onClose}
-      title={editing ? tx("Editar portería") : tx("Nueva portería")}
+      title={editing ? tx("Editar garita") : tx("Nueva garita")}
     >
       <View className="gap-3">
         <Controller
@@ -85,24 +89,29 @@ export function PorteriaFormModal({
             />
           )}
         />
-        {watch("tipo") === "garita_torre" ? (
-          <Controller
-            control={control}
-            name="torreId"
-            render={({ field, fieldState }) => (
-              <Select
-                label={tx("Torre *")}
-                value={field.value}
-                placeholder={tx("Elegir la torre…")}
-                options={torres
-                  .filter((t) => t.uuid)
-                  .map((t) => ({ value: t.uuid ?? "", label: t.nombre || tx`Torre ${t.numero}` }))}
-                onChange={(valor) => field.onChange(String(valor))}
-                error={fieldState.error?.message}
-              />
-            )}
-          />
-        ) : null}
+        {/*
+          Muchos a muchos (10/12/2026): una garita atiende varias torres y una
+          torre tiene varias garitas. Se puede dejar vacía: la garita se crea
+          primero y las torres la marcan después.
+        */}
+        <Controller
+          control={control}
+          name="torreIds"
+          render={({ field }) => (
+            <CasillasDeEnlace
+              titulo={tx("¿Qué torres atiende?")}
+              ayuda={tx("El guardia de esta garita ve solo lo de estas torres. Sin ninguna torre marcada, ve todo el edificio.")}
+              opciones={torres
+                .filter((t) => t.uuid)
+                .map((t) => ({ id: t.uuid ?? "", etiqueta: t.nombre || tx`Torre ${t.numero}` }))}
+              valor={field.value}
+              onChange={field.onChange}
+              vacio={tx("Todavía no hay torres. Crea la garita ahora y marca las torres cuando las crees.")}
+              textoDeCrear={onCrearTorres ? tx("Ir a crear torres") : undefined}
+              onCrear={onCrearTorres}
+            />
+          )}
+        />
         <Controller
           control={control}
           name="ubicacion"
