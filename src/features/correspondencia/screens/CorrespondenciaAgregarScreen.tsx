@@ -47,7 +47,7 @@ export function CorrespondenciaAgregarScreen() {
   const informarItem = parametros?.informar || null;
   const { agregar, creando, reportarIncidencia, informando } =
     useCorrespondencia();
-  const { torres, unidades, cargando: cargandoUnidades } = useUnidadesDisponibles();
+  const { torres, unidades, cargando: cargandoUnidades } = useUnidadesDisponibles({ deMiGarita: true });
   const { permisos: permisosDeEntrega, estado: cargaDePermisos } =
     usePermisosDeEntrega();
   const addToast = useUIStore((s) => s.addToast);

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { etiquetaDePiso } from "@/shared/utils";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -78,7 +79,7 @@ export function DirectorioDepartamentoCard({
           <Text className="text-base font-bold text-gray-900">
             {tx`Torre ${item.torreNumero} · Depto ${item.codigo}`}
           </Text>
-          <Text className="text-xs text-gray-500">{tx`Piso ${item.piso}`}</Text>
+          <Text className="text-xs text-gray-500">{etiquetaDePiso(item.piso)}</Text>
           {propietarios.length ? (
             <Text className="text-sm text-gray-900">
               {propietarios.length > 1

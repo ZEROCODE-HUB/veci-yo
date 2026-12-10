@@ -6,19 +6,15 @@ import type { TowerFormValues } from "../../types";
 
 /*
   Todos opcionales (pedido del cliente, 29/10/2026: lo obligatorio con «*», lo
-  demás con «(opcional)»). Vuelven «Departamentos por torre», «Penthouse» y las
-  dos cocheras: los dos primeros solo se muestran en la tarjeta; las cocheras
-  **crean** esa cantidad de estacionamientos con su código (ver
-  `completarCocheras`). Eran desplegables con listas fijas hasta el
-  20/10/2026: un número se escribe.
+  demás con «(opcional)»). «Departamentos por torre» y «Penthouse» solo se
+  muestran en la tarjeta.
 
-  Desde el 16/11/2026 las dos cocheras solo salen al **editar** una torre de
-  antes: al crear, los estacionamientos se piden por nivel
-  (`EstacionamientosPorNivel`). Y desde el 17/11/2026 ni eso ni «Sótanos»: el
-  cliente pidió quitar el sótano de la torre --se crea después, en
-  Estacionamientos, eligiendo de qué torre es--.
+  Desde el 10/12/2026 ya no se teclean los sótanos, las cocheras ni las
+  entradas: eran cifras que no tenían por qué coincidir con lo creado. Las
+  tarjetas cuentan los niveles, estacionamientos y garitas que de verdad
+  existen, y se enlazan con las casillas del formulario.
 */
-/** Los campos de texto del formulario (no las filas de niveles). */
+/** Los campos de texto del formulario (no las casillas de enlace). */
 type CampoDeTexto = {
   [K in keyof TowerFormValues]: TowerFormValues[K] extends string ? K : never;
 }[keyof TowerFormValues];
@@ -27,25 +23,11 @@ const towerFields: Array<[CampoDeTexto, string]> = [
   ["pisos", "Pisos (opcional)"],
   ["depto", tx("Departamentos por torre (opcional)")],
   ["penthouse", "Penthouse (opcional)"],
-  ["cocherasPrivadas", "Cocheras privadas (opcional)"],
-  ["cocherasVisitas", tx("Cocheras de visitas (opcional)")],
   ["almacenPrivados", "Almacenes privados (opcional)"],
-  ["entradasPeatonales", "Entradas peatonales (opcional)"],
-  ["entradasVehiculares", "Entradas vehiculares (opcional)"],
 ];
 
-const COCHERAS: CampoDeTexto[] = ["cocherasPrivadas", "cocherasVisitas"];
-
-export function TorreFieldGrid({
-  control,
-  conCocheras,
-}: {
-  control: Control<TowerFormValues>;
-  conCocheras: boolean;
-}) {
-  const campos = conCocheras
-    ? towerFields
-    : towerFields.filter(([name]) => !COCHERAS.includes(name));
+export function TorreFieldGrid({ control }: { control: Control<TowerFormValues> }) {
+  const campos = towerFields;
   return (
     <View className="gap-3">
       {Array.from({ length: Math.ceil(campos.length / 2) }).map(

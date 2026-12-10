@@ -5,9 +5,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { BottomSheet, BottomSheetOption, Button, Modal } from "@/shared/components";
 import { Pressable, Text, View } from "react-native";
 import type { Torre } from "@/stores/admin-store";
-import { towerToForm, type TowerFormValues } from "../../types";
+import { emptyTower, towerToForm, type TowerFormValues } from "../../types";
 import { TorreFormModal } from "./TorreFormModal";
-import type { ConstruccionDeTorre } from "../../services/arquitectura.repo";
+import type { ConstruccionDeTorre, EnlacesDeTorre } from "../../services/arquitectura.repo";
+import { conteoDeTorre } from "../../helpers/cuadraTodo";
 
 type Props = {
   towers: Torre[];
@@ -21,13 +22,18 @@ type Props = {
    * declaraba 10 y existian 0, mientras la pantalla de Inicio del mismo
    * administrador decia «1 de 1 disponibles» (R-35). Ahora se cuentan las
    * mismas plazas que la porteria puede asignar, igual que ya se hacia con
-   * las viviendas.
+   * las viviendas. Lo mismo con las garitas y los niveles (10/12/2026).
    */
-  estacionamientos: Array<{ torreNumero?: number | null; tipo?: string; codigo: string }>;
+  estacionamientos: Array<{ torreId: string | null; tipo: "visitante" | "privado"; codigo: string }>;
+  /** Lo que se puede marcar en el formulario de la torre. */
+  garitas: Array<{ uuid?: string; nombre: string }>;
+  niveles: Array<{ uuid: string; nombre: string; nomenclatura: string }>;
+  onIrAGaritas?: () => void;
+  onIrANiveles?: () => void;
   onSelect: (tower: Torre) => void;
   /** `false` si falló: la ventana se queda abierta con lo escrito (13/11/2026). */
   onCreate: (form: TowerFormValues, construccion: ConstruccionDeTorre) => Promise<boolean>;
-  onUpdate: (tower: Torre) => Promise<boolean>;
+  onUpdate: (tower: Torre, enlaces: EnlacesDeTorre) => Promise<boolean>;
   onDelete: (tower: Torre) => Promise<boolean>;
 };
 
@@ -35,6 +41,10 @@ export function TorresTab({
   towers,
   unidades,
   estacionamientos,
+  garitas,
+  niveles,
+  onIrAGaritas,
+  onIrANiveles,
   onSelect,
   onCreate,
   onUpdate,
@@ -50,7 +60,15 @@ export function TorresTab({
   const viviendasDeLaTorre = deleting
     ? unidades.filter((u) => u.torreNumero === deleting.numero).length
     : 0;
-  const initial = useMemo(() => towerToForm(editing), [editing]);
+  // Una torre nueva arranca con todas las garitas marcadas: es lo que ve hoy
+  // cada guardia, y quitar una es una decisión, no un olvido.
+  const initial = useMemo(
+    () =>
+      editing
+        ? towerToForm(editing)
+        : { ...emptyTower, garitaIds: garitas.flatMap((g) => (g.uuid ? [g.uuid] : [])) },
+    [editing, garitas],
+  );
 
   const closeForm = () => {
     setFormOpen(false);
@@ -58,7 +76,12 @@ export function TorresTab({
   };
 
   const save = async (form: TowerFormValues, construccion: ConstruccionDeTorre) => {
-    const ok = editing ? await onUpdate({ ...editing, ...form }) : await onCreate(form, construccion);
+    const ok = editing
+      ? await onUpdate(
+          { ...editing, ...form },
+          { garitaIds: construccion.garitaIds, nivelIds: construccion.nivelIds },
+        )
+      : await onCreate(form, construccion);
     if (ok) closeForm();
   };
   const borrar = async () => {
@@ -86,7 +109,9 @@ export function TorresTab({
           {tx("+ Nueva torre")}
         </Button>
       </View>
-      {towers.map((tower) => (
+      {towers.map((tower) => {
+        const conteo = conteoDeTorre(tower, estacionamientos);
+        return (
         <Pressable
           key={tower.id}
           onPress={() => onSelect(tower)}
@@ -111,30 +136,13 @@ export function TorresTab({
                 )}
               />
               <TowerValue label={tx("Pisos")} value={tower.pisos} />
-              <TowerValue label={tx("Sótanos")} value={tower.sotanos} />
+              <TowerValue label={tx("Garitas")} value={String(conteo.garitas)} />
+              <TowerValue label={tx("Niveles")} value={String(conteo.niveles)} />
             </View>
             <View className="flex-1 gap-1">
-              <TowerValue
-                label={tx("Cocheras V. creadas")}
-                value={String(
-                  estacionamientos.filter(
-                    (e) =>
-                      e.torreNumero === tower.numero && e.tipo === "visitante",
-                  ).length,
-                )}
-              />
-              <TowerValue
-                label={tx("Coch. priv. creadas")}
-                value={String(
-                  estacionamientos.filter(
-                    (e) =>
-                      e.torreNumero === tower.numero && e.tipo !== "visitante",
-                  ).length,
-                )}
-              />
+              <TowerValue label={tx("Cocheras V. creadas")} value={String(conteo.cocherasDeVisita)} />
+              <TowerValue label={tx("Coch. priv. creadas")} value={String(conteo.cocherasPrivadas)} />
               <TowerValue label={tx("Almacén")} value={tower.almacenPrivados} />
-              <TowerValue label={tx("Ent. veh.")} value={tower.entradasVehiculares} />
-              <TowerValue label={tx("Ent. peat.")} value={tower.entradasPeatonales} />
               <TowerValue label={tx("Estac. visita")} value={tower.ubicacionParkingVisitas} />
             </View>
             {/*
@@ -156,7 +164,8 @@ export function TorresTab({
             </Pressable>
           </View>
         </Pressable>
-      ))}
+        );
+      })}
       {/* Pegado al «⋮», como un menú (25/11/2026). */}
       <BottomSheet visible={!!menu} onClose={() => setMenu(null)}>
         <BottomSheetOption
@@ -181,6 +190,10 @@ export function TorresTab({
         editing={editing}
         nextNumber={nextNumber}
         initial={initial}
+        garitas={garitas}
+        niveles={niveles}
+        onIrAGaritas={onIrAGaritas}
+        onIrANiveles={onIrANiveles}
         onClose={closeForm}
         onSave={save}
       />

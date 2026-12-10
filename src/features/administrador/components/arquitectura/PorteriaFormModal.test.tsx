@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { PorteriaFormModal } from "./PorteriaFormModal";
 import { porteriaToForm } from "../../types";
 
@@ -55,5 +56,62 @@ describe("el formulario de una portería", () => {
     );
 
     expect(screen.getByText("Acceso vehicular")).toBeDefined();
+  });
+});
+
+/**
+ * Una garita atiende varias torres (10/12/2026). Antes solo la «garita de
+ * torre» se ligaba, y a una sola.
+ */
+describe("las torres que atiende una garita", () => {
+  const TORRES = [
+    { uuid: "t1", numero: 1, nombre: "Torre A" },
+    { uuid: "t2", numero: 2, nombre: "Torre B" },
+  ];
+
+  it("se marcan con casillas y se guardan todas, sea cual sea el tipo", async () => {
+    const onSave = vi.fn();
+    render(
+      <PorteriaFormModal
+        visible
+        editing={null}
+        initial={porteriaToForm(null)}
+        torres={TORRES}
+        onClose={() => {}}
+        onSave={onSave}
+      />,
+    );
+    expect(screen.getByText("¿Qué torres atiende?")).toBeDefined();
+    await userEvent.type(screen.getByPlaceholderText("Ej: Principal"), "Principal");
+    await userEvent.click(screen.getByLabelText("¿Qué torres atiende? Torre A"));
+    await userEvent.click(screen.getByLabelText("¿Qué torres atiende? Torre B"));
+    await userEvent.click(screen.getByText("Guardar"));
+    expect(onSave.mock.calls[0][0].torreIds).toEqual(["t1", "t2"]);
+  });
+
+  it("se abre con las torres que ya atiende (control: no las pierde al editar)", () => {
+    render(
+      <PorteriaFormModal
+        visible
+        editing={{ id: 1, nombre: "Barrera", tipo: "acceso_vehicular" }}
+        initial={porteriaToForm({ id: 1, nombre: "Barrera", tipo: "acceso_vehicular", torreIds: ["t2"] })}
+        torres={TORRES}
+        onClose={() => {}}
+        onSave={vi.fn()}
+      />,
+    );
+    const estados = screen.getAllByRole("checkbox").map((c) => c.getAttribute("aria-checked"));
+    expect(estados).toEqual(["false", "true"]);
+  });
+
+  it("se puede crear sin ninguna torre: la garita va primero", async () => {
+    const onSave = vi.fn();
+    render(
+      <PorteriaFormModal visible editing={null} initial={porteriaToForm(null)} torres={[]} onClose={() => {}} onSave={onSave} />,
+    );
+    expect(screen.getByText(/Todavía no hay torres/)).toBeDefined();
+    await userEvent.type(screen.getByPlaceholderText("Ej: Principal"), "Principal");
+    await userEvent.click(screen.getByText("Guardar"));
+    expect(onSave.mock.calls[0][0].torreIds).toEqual([]);
   });
 });

@@ -35,12 +35,7 @@ export type TowerFormValues = {
   nomenclaturaDesde: string;
   nomenclaturaHasta: string;
   pisos: string;
-  sotanos: string;
-  cocherasVisitas: string;
-  cocherasPrivadas: string;
   almacenPrivados: string;
-  entradasPeatonales: string;
-  entradasVehiculares: string;
   ubicacionParkingVisitas: string;
   /*
     Al crear (16/11/2026): «¿desde qué piso empiezan los departamentos?»,
@@ -51,10 +46,9 @@ export type TowerFormValues = {
   pisoHasta: string;
   porPiso: string;
   numeracion: "numero" | "letra";
-  /** Privados y de visita por nivel, con la nomenclatura del nivel como clave. */
-  cocherasPorNivel: Record<string, { privados: string; visita: string }>;
-  /** Niveles escritos a mano en el alta que todavía no existen. */
-  nivelesNuevos: Array<{ nombre: string; nomenclatura: string }>;
+  /** Las garitas que la atienden y los niveles que usa (10/12/2026). */
+  garitaIds: string[];
+  nivelIds: string[];
 };
 
 export type UnitFormValues = {
@@ -102,8 +96,8 @@ export type PorteriaFormValues = {
   telefono: string;
   /** El pais del telefono, en ISO 3166-1 alfa-2. */
   codigoPais: string;
-  /** La torre, solo para una garita de torre (16/11/2026). */
-  torreId: string;
+  /** Las torres que atiende (10/12/2026). */
+  torreIds: string[];
 };
 
 export type ArchitectureSnapshot = {
@@ -121,19 +115,14 @@ export const emptyTower: TowerFormValues = {
   nomenclaturaDesde: "",
   nomenclaturaHasta: "",
   pisos: "",
-  sotanos: "",
-  cocherasVisitas: "",
-  cocherasPrivadas: "",
   almacenPrivados: "",
-  entradasPeatonales: "",
-  entradasVehiculares: "",
   ubicacionParkingVisitas: "",
   pisoDesde: "",
   pisoHasta: "",
   porPiso: "",
   numeracion: "numero",
-  cocherasPorNivel: {},
-  nivelesNuevos: [],
+  garitaIds: [],
+  nivelIds: [],
 };
 
 export const defaultCondominio: CondominioFormValues = {
@@ -218,7 +207,7 @@ export function porteriaToForm(item?: Porteria | null): PorteriaFormValues {
         ubicacion: item.ubicacion || "",
         telefono: item.telefono || "",
         codigoPais: item.codigoPais || paisPorDefecto(),
-        torreId: item.torreId ?? "",
+        torreIds: item.torreIds ?? [],
       }
     : {
         nombre: "",
@@ -226,6 +215,6 @@ export function porteriaToForm(item?: Porteria | null): PorteriaFormValues {
         ubicacion: "",
         telefono: "",
         codigoPais: paisPorDefecto(),
-        torreId: "",
+        torreIds: [],
       };
 }
