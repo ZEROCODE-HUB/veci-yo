@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { grupoDeConfiguracion, type GrupoDePasos } from "./seccionesDeConfiguracion";
 import type { NavegacionApp } from "@/shared/types/navigation";
 
 /**
@@ -22,6 +23,8 @@ export interface PasoParaEmpezar {
   id: string;
   texto: string;
   hecho: boolean;
+  /** El grupo con título bajo el que se pinta; sin él, la lista va suelta. */
+  grupo?: GrupoDePasos;
   /** Una línea debajo: «12 de 20», «Pídeselo a la administración». */
   nota?: string;
   /** La pantalla donde se hace el paso. */
@@ -54,44 +57,37 @@ const arquitectura = (pestana: string): DestinoDelPaso => ({
 });
 
 export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar[] {
-  // En el orden que pidió el cliente (18/11/2026): Torres, Niveles, Garitas,
-  // Zonas comunes, Reglamento, Conserjes, Propietarios.
+  /*
+    Agrupados y en el orden de «Configuración» (pedido del cliente,
+    10/12/2026): Arquitectura, Zonas comunes, Permisos y Seguridad. Antes era
+    una lista corrida; «Asigna los propietarios» se hace en Arquitectura, así que
+    ahora va con ella en vez de al final.
+  */
+  const arq = grupoDeConfiguracion("arquitectura");
+  const zonas = grupoDeConfiguracion("zonas");
+  const permisos = grupoDeConfiguracion("permisos");
+  const seguridad = grupoDeConfiguracion("seguridad");
   return [
     {
       id: "torres",
+      grupo: arq,
       texto: tx("Crea las torres y sus departamentos"),
       hecho: d.torres > 0 && d.viviendas > 0,
       destino: arquitectura("Torres"),
     },
     {
       id: "estacionamientos",
+      grupo: arq,
       texto: tx("Crea los niveles y los estacionamientos"),
       hecho: d.estacionamientos > 0,
       destino: arquitectura("Estacionamientos"),
     },
     {
       id: "garitas",
+      grupo: arq,
       texto: tx("Registra las garitas"),
       hecho: d.garitas > 0,
       destino: arquitectura("Porterías"),
-    },
-    {
-      id: "zonas",
-      texto: tx("Crea las zonas comunes"),
-      hecho: d.zonas > 0,
-      destino: { ruta: "GestionZonas" },
-    },
-    {
-      id: "reglamento",
-      texto: tx("Sube el reglamento"),
-      hecho: d.reglamentos > 0,
-      destino: { ruta: "AdministradorPermisos" },
-    },
-    {
-      id: "guardias",
-      texto: tx("Invita a los conserjes y guardias"),
-      hecho: d.guardias > 0,
-      destino: { ruta: "AdministradorSeguridad" },
     },
     {
       /*
@@ -99,10 +95,32 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
         que hay» (cero) tengan propietario.
       */
       id: "propietarios",
+      grupo: arq,
       texto: tx("Asigna los propietarios"),
       hecho: d.viviendas > 0 && d.viviendasConPropietario >= d.viviendas,
       nota: d.viviendas > 0 ? tx`${d.viviendasConPropietario} de ${d.viviendas} departamentos` : undefined,
       destino: arquitectura("Torres"),
+    },
+    {
+      id: "zonas",
+      grupo: zonas,
+      texto: tx("Crea las zonas comunes"),
+      hecho: d.zonas > 0,
+      destino: { ruta: "GestionZonas" },
+    },
+    {
+      id: "reglamento",
+      grupo: permisos,
+      texto: tx("Sube el reglamento"),
+      hecho: d.reglamentos > 0,
+      destino: { ruta: "AdministradorPermisos" },
+    },
+    {
+      id: "guardias",
+      grupo: seguridad,
+      texto: tx("Invita a los conserjes y guardias"),
+      hecho: d.guardias > 0,
+      destino: { ruta: "AdministradorSeguridad" },
     },
   ];
 }
@@ -241,6 +259,27 @@ export function pasosDelGuardia(d: DatosDelGuardia): PasoParaEmpezar[] {
     },
     ...pasoDeAvisos(d.avisos),
   ];
+}
+
+export interface TramoDePasos {
+  /** Sin grupo: la lista va suelta, sin título. */
+  grupo?: GrupoDePasos;
+  pasos: PasoParaEmpezar[];
+}
+
+/**
+ * Junta los pasos que siguen uno detrás de otro con el mismo grupo, sin
+ * reordenar: el orden lo decide quien arma la lista. Un grupo que se quedó sin
+ * pasos (todos descartados) no deja título huérfano.
+ */
+export function agruparPasos(pasos: PasoParaEmpezar[]): TramoDePasos[] {
+  const tramos: TramoDePasos[] = [];
+  for (const paso of pasos) {
+    const ultimo = tramos[tramos.length - 1];
+    if (ultimo && ultimo.grupo?.id === paso.grupo?.id) ultimo.pasos.push(paso);
+    else tramos.push({ grupo: paso.grupo, pasos: [paso] });
+  }
+  return tramos;
 }
 
 /** «4 de 7 listos». */

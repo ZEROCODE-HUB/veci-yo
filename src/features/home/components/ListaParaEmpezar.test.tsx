@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import type { PasoParaEmpezar } from "../helpers/pasosParaEmpezar";
+import { pasosDelAdministrador, type PasoParaEmpezar } from "../helpers/pasosParaEmpezar";
 
 /**
  * «Tu edificio, paso a paso» (16/11/2026). El cliente: «una card indicando la
@@ -73,6 +73,44 @@ describe("la lista para empezar", () => {
     render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
     expect(screen.queryByRole("button", { name: /Tu garita/ })).toBeNull();
     expect(screen.getByText("Pídeselo a la administración")).toBeDefined();
+  });
+
+  it("sin grupos no pinta títulos de grupo", () => {
+    render(<ListaParaEmpezar titulo="T" pasos={PASOS} carga={LISTA} />);
+    expect(screen.queryByRole("heading")).toBeNull();
+  });
+
+  it("la administración se pinta agrupada con los títulos de Configuración, en orden", () => {
+    const pasos = pasosDelAdministrador({
+      torres: 0,
+      viviendas: 0,
+      viviendasConPropietario: 0,
+      estacionamientos: 0,
+      garitas: 0,
+      guardias: 0,
+      zonas: 0,
+      reglamentos: 0,
+    });
+    render(<ListaParaEmpezar titulo="Tu edificio, paso a paso" pasos={pasos} carga={LISTA} />);
+    const titulos = screen.getAllByRole("heading").map((h) => h.textContent);
+    expect(titulos).toEqual(["ARQUITECTURA", "ZONAS COMUNES", "PERMISOS", "SEGURIDAD"]);
+    // Cada fila bajo su título: lee el DOM en orden.
+    const orden = [...document.querySelectorAll('[role="heading"], [role="button"]')].map(
+      (n) => n.getAttribute("aria-label") ?? n.textContent,
+    );
+    expect(orden).toEqual([
+      "ARQUITECTURA",
+      "Crea las torres y sus departamentos, pendiente",
+      "Crea los niveles y los estacionamientos, pendiente",
+      "Registra las garitas, pendiente",
+      "Asigna los propietarios, pendiente",
+      "ZONAS COMUNES",
+      "Crea las zonas comunes, pendiente",
+      "PERMISOS",
+      "Sube el reglamento, pendiente",
+      "SEGURIDAD",
+      "Invita a los conserjes y guardias, pendiente",
+    ]);
   });
 
   it("con todo hecho desaparece", () => {

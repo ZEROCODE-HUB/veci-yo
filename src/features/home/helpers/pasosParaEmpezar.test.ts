@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { CONFIG_ADMIN_OPCIONES } from "./seccionesDeConfiguracion";
 import {
+  agruparPasos,
   cuentaDePasos,
   sinLosDescartados,
   pasosDelAdministrador,
@@ -40,17 +42,37 @@ describe("la administración", () => {
   it("un edificio recién creado tiene los siete pasos pendientes", () => {
     const pasos = pasosDelAdministrador(EDIFICIO_VACIO);
     expect(pasos.map((p) => p.id)).toEqual([
-      // En el orden que pidió el cliente (18/11/2026).
+      // En el orden de Configuración (10/12/2026): Arquitectura, Zonas comunes, Permisos, Seguridad.
       "torres",
       "estacionamientos",
       "garitas",
+      "propietarios",
       "zonas",
       "reglamento",
       "guardias",
-      "propietarios",
     ]);
     expect(hechos(pasos)).toEqual([]);
     expect(cuentaDePasos(pasos)).toEqual({ hechos: 0, total: 7, completa: false });
+  });
+
+  it("se agrupan por las secciones de Configuración, con su mismo título y en su mismo orden", () => {
+    const tramos = agruparPasos(pasosDelAdministrador(EDIFICIO_VACIO));
+    expect(tramos.map((t) => [t.grupo?.id, t.pasos.map((p) => p.id)])).toEqual([
+      ["arquitectura", ["torres", "estacionamientos", "garitas", "propietarios"]],
+      ["zonas", ["zonas"]],
+      ["permisos", ["reglamento"]],
+      ["seguridad", ["guardias"]],
+    ]);
+    // Cada grupo es una opción del menú: su título, y sus filas llevan a su pantalla.
+    for (const tramo of tramos) {
+      const opcion = CONFIG_ADMIN_OPCIONES.find((o) => o.key === tramo.grupo?.id);
+      expect(opcion?.label).toBe(tramo.grupo?.titulo);
+      expect(tramo.pasos.every((p) => p.destino?.ruta === opcion?.screen)).toBe(true);
+    }
+    // Y siguen el orden del menú.
+    const ordenDelMenu = CONFIG_ADMIN_OPCIONES.map((o) => o.key);
+    const posiciones = tramos.map((t) => ordenDelMenu.indexOf(t.grupo?.id ?? ""));
+    expect(posiciones).toEqual([...posiciones].sort((a, b) => a - b));
   });
 
   it("con todo dado de alta la lista está completa", () => {
@@ -88,6 +110,37 @@ describe("la administración", () => {
     expect(destinos.guardias).toEqual({ ruta: "AdministradorSeguridad" });
     expect(destinos.zonas).toEqual({ ruta: "GestionZonas" });
     expect(destinos.reglamento).toEqual({ ruta: "AdministradorPermisos" });
+  });
+});
+
+describe("agrupar pasos", () => {
+  const paso = (id: string, grupo?: string) => ({
+    id,
+    texto: id,
+    hecho: false,
+    grupo: grupo ? { id: grupo, titulo: grupo.toUpperCase() } : undefined,
+  });
+
+  it("junta los consecutivos del mismo grupo sin reordenar", () => {
+    const tramos = agruparPasos([paso("a", "x"), paso("b", "x"), paso("c", "y"), paso("d", "x")]);
+    expect(tramos.map((t) => t.pasos.map((p) => p.id))).toEqual([["a", "b"], ["c"], ["d"]]);
+  });
+
+  it("una lista sin grupos es un solo tramo suelto", () => {
+    const tramos = agruparPasos([paso("a"), paso("b")]);
+    expect(tramos).toHaveLength(1);
+    expect(tramos[0].grupo).toBeUndefined();
+  });
+
+  it("si se descartan todos los pasos de un grupo, su título desaparece", () => {
+    const pasos = sinLosDescartados(pasosDelAdministrador(EDIFICIO_VACIO), ["zonas"]);
+    expect(agruparPasos(pasos).map((t) => t.grupo?.id)).toEqual(["arquitectura", "permisos", "seguridad"]);
+  });
+
+  it("el propietario y el guardia no llevan grupos", () => {
+    const avisos = { disponible: true, permiso: false, activar: () => {} };
+    const delGuardia = pasosDelGuardia({ garita: "", turnos: 0, avisos });
+    expect(delGuardia.every((p) => p.grupo === undefined)).toBe(true);
   });
 });
 
