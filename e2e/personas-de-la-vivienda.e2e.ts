@@ -53,7 +53,16 @@ test.afterAll(async () => {
 test("el propietario anota a un niño que no usará la app", async ({ page }) => {
   await entrarComo(page, CUENTA.admin, "propietario");
   await page.getByText("Viviendas", { exact: true }).last().click();
+  /*
+    La lista de la vivienda tiene que haber llegado antes de agregar: si su
+    primera carga sigue en curso, TanStack Query no la repite al invalidarla y
+    se queda con la foto de antes del alta (04/12/2026, con la base lenta).
+  */
+  const listaCargada = page.waitForResponse(
+    (r) => r.url().includes("/rest/v1/perfil?select=id%2Cnombre%2Capellido%2Cidentificacion%2Ctelefono") && r.ok(),
+  );
   await page.getByText("Configuración", { exact: true }).first().click();
+  await listaCargada;
   await page.getByText("Invitar a alguien a la vivienda").first().click();
   await page.getByPlaceholder("Ej. Ana Restrepo").fill(`${MARCA} Pérez`);
   await page.getByText("No", { exact: true }).last().click();

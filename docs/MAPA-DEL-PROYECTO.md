@@ -44,7 +44,7 @@ Las otras fuentes, y para qué es cada una:
 
 ### Inicio (`features/home/components/InquilinoLiderHome.tsx`, el mismo componente para todos)
 
-Desde el 16/11/2026, administración, propietario y guardia tienen arriba la tarjeta «paso a paso» (`TuEdificioPasoAPaso` → `ListaParaEmpezar`; pasos en `helpers/pasosParaEmpezar.ts`). Cada fila lleva a su pantalla (Arquitectura con `pestana`: Torres, Estacionamientos o Porterías; Seguridad; Gestión de zonas; Permisos; Configuración; Configuración del propietario). La tarjeta desaparece cuando todo está hecho.
+Desde el 16/11/2026, administración, propietario y guardia tienen arriba la tarjeta «paso a paso» (`TuEdificioPasoAPaso` → `ListaParaEmpezar`; pasos en `helpers/pasosParaEmpezar.ts`). Cada fila lleva a su pantalla (Arquitectura con `pestana`: Torres, Estacionamientos o Porterías; Seguridad; Gestión de zonas; Permisos; Configuración; Configuración del propietario). La tarjeta desaparece cuando todo está hecho. Desde el 10/12/2026 la de la administración va **agrupada con los títulos y en el orden del menú Configuración** (`helpers/seccionesDeConfiguracion.ts`, única fuente de ambos): ARQUITECTURA (torres, niveles y estacionamientos, garitas, propietarios) → ZONAS COMUNES (crear zonas) → PERMISOS (reglamento) → SEGURIDAD (conserjes y guardias). La de propietario y guardia sigue sin grupos.
 
 | Rol | Qué hay → a dónde lleva |
 |---|---|
@@ -108,7 +108,7 @@ Ninguna sección interna es una ruta: son pestañas, vistas o modales dentro de 
 | CANALES DEL CHAT | `AdministradorCanalesScreen` | Canales y qué roles participan. No está en la maqueta: lo pidió el cliente |
 | REPORTES | `AdministradorReportesScreen` | Visitantes y vehículos, correspondencia, áreas comunes; a Excel. «Envío automático mensual»: encendido y día del mes (`condominio.reportes_mensuales_*`, hueco 7) |
 | CENTRO DE ATENCIÓN | `Reclamos` | PQRS del edificio |
-| (tarjeta Zonas Comunes) | `GestionZonas` → `GestionZonaForm` → `GestionZonaReservas` | Cada zona: horario, días, fechas especiales, duración, tiempo entre reservas, **capacidad y reservas a la misma hora**, costos, aprobación, estancia corta/larga, reglamento. No está en el menú: se llega por la tarjeta. Cada zona de la lista tiene a la vista «Ver reservas» y «Editar» (desde el 20/10; antes «Ver reservas» iba en un menú ⋯) |
+| ZONAS COMUNES (desde el 10/12/2026, justo después de ARQUITECTURA; también la tarjeta Zonas Comunes) | `GestionZonas` → `GestionZonaForm` → `GestionZonaReservas` | Cada zona: horario, días, fechas especiales, duración, tiempo entre reservas, **capacidad y reservas a la misma hora**, costos, aprobación, estancia corta/larga, reglamento. Se llega por el menú Configuración, por la tarjeta y por el paso «Crea las zonas comunes» del paso a paso. Cada zona de la lista tiene a la vista «Ver reservas» y «Editar» (desde el 20/10; antes «Ver reservas» iba en un menú ⋯) |
 
 ---
 

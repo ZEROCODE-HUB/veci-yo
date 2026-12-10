@@ -5,6 +5,7 @@ import {
   URL,
   api,
   entrar,
+  type Respuesta,
   type Sesion,
 } from "./apoyo";
 
@@ -50,6 +51,20 @@ const like = encodeURIComponent(PREFIJO + "%");
 */
 /** Los barridos de avisos huérfanos se quedan en el edificio de prueba. */
 const CONDOMINIO_DE_PRUEBA = "11111111-1111-1111-1111-111111111111";
+
+/**
+ * Las filas de una lectura, o ninguna diciendo por qué.
+ *
+ * Una lectura rechazada --un 429 del cupo de inicios, una sesión caída--
+ * devuelve un objeto de error, no una lista, y el `.map` de detrás tumbaba el
+ * cierre entero de la suite (04/12/2026: «map is not a function»). Se avisa y
+ * se sigue: la próxima corrida lo vuelve a barrer.
+ */
+function filas<T>(r: Respuesta<T[]>, que: string): T[] {
+  if (Array.isArray(r.datos)) return r.datos;
+  console.warn(`[limpieza] no se pudieron leer ${que}: ${r.estado} ${r.mensaje ?? ""}`);
+  return [];
+}
 
 export async function setup() {
   await barrer();
@@ -251,10 +266,14 @@ async function barrerAvisosHuerfanos(tabla: string) {
  *
  * Con la clave de servicio, que no pasa por RLS: si la porteria esta caida,
  * tampoco se puede arreglar desde la sesion de nadie.
+ *
+ * Solo en el edificio de prueba. Hasta el 04/12/2026 el filtro no llevaba
+ * condominio, y con edificios reales en la base cada corrida habria devuelto
+ * el alta a un guardia que su administracion dio de baja.
  */
 async function devolverLaPorteria() {
   await fetch(
-    `${URL}/rest/v1/membresia_condominio?rol=eq.guardia&activo=is.false`,
+    `${URL}/rest/v1/membresia_condominio?condominio_id=eq.${CONDOMINIO_DE_PRUEBA}&rol=eq.guardia&activo=is.false`,
     {
       method: "PATCH",
       headers: {
@@ -305,14 +324,14 @@ async function barrerReclamosDePrueba(marcela: Sesion) {
     marcela,
     `/rest/v1/reclamo?titulo=like.${like}&select=id`,
   );
-  const ids = (reclamos.datos ?? []).map((r) => r.id);
+  const ids = filas(reclamos, "reclamos").map((r) => r.id);
   if (!ids.length) return;
 
   const adjuntos = await api<Array<{ ruta: string }>>(
     marcela,
     `/rest/v1/adjunto_reclamo?reclamo_id=in.(${ids.join(",")})&select=ruta`,
   );
-  const rutas = (adjuntos.datos ?? []).map((a) => a.ruta).filter(Boolean);
+  const rutas = filas(adjuntos, "adjuntos").map((a) => a.ruta).filter(Boolean);
   if (rutas.length) {
     await fetch(`${URL}/storage/v1/object/pqrs`, {
       method: "DELETE",
@@ -362,7 +381,7 @@ async function comprobarQueNoQuedaNada(marcela: Sesion) {
       marcela,
       `/rest/v1/${tabla}?${columna}=like.${like}&select=id`,
     );
-    const n = (r.datos ?? []).length;
+    const n = filas(r, tabla).length;
     if (n > 0) {
       console.warn(`[limpieza] quedaron ${n} fila(s) de prueba en ${tabla}`);
     }
@@ -416,9 +435,9 @@ async function barrerVisitasDePrueba(marcela: Sesion) {
 
   const ids = [
     ...new Set([
-      ...(porProfesion.datos ?? []).map((v) => v.id),
-      ...(porAnotacion.datos ?? []).map((v) => v.id),
-      ...(porInvitado.datos ?? []).map((i) => i.visita_id).filter(Boolean),
+      ...filas(porProfesion, "visitas por profesión").map((v) => v.id),
+      ...filas(porAnotacion, "visitas por anotación").map((v) => v.id),
+      ...filas(porInvitado, "invitados").map((i) => i.visita_id).filter(Boolean),
     ]),
   ] as string[];
 
@@ -427,7 +446,7 @@ async function barrerVisitasDePrueba(marcela: Sesion) {
       marcela,
       `/rest/v1/invitado?visita_id=eq.${id}&select=id`,
     );
-    for (const { id: invitadoId } of invitados.datos ?? []) {
+    for (const { id: invitadoId } of filas(invitados, "invitados de la visita")) {
       /*
         El reporte legal se retira con la clave de **servicio**, y no por
         comodidad: `reporte_legal` solo tiene politicas de alta, cambio y
