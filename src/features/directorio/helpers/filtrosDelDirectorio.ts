@@ -26,6 +26,7 @@ export function comoDestino(unidad: Unidad, condominioId: string): UnidadDisponi
   return {
     unidadId: unidad.uuid ?? String(unidad.id),
     condominioId,
+    torreId: unidad.torreId ?? "",
     codigo: unidad.codigo,
     piso: unidad.piso,
     torreNumero: unidad.torreNumero,
