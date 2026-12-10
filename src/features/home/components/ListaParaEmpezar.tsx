@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Bloque, type EstadoDeLaCarga } from "@/shared/components";
 import { useNavegacion } from "@/shared/hooks";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
-import { cuentaDePasos, type PasoParaEmpezar } from "../helpers/pasosParaEmpezar";
+import { agruparPasos, cuentaDePasos, type PasoParaEmpezar } from "../helpers/pasosParaEmpezar";
 
 interface Props {
   titulo: string;
@@ -75,17 +75,30 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
               style={{ width: `${porcentaje}%`, backgroundColor: theme.colors.success }}
             />
           </View>
-          {pasos.map((paso) => (
-            <FilaDelPaso
-              key={paso.id}
-              paso={paso}
-              onQuitar={onQuitarPaso && !paso.hecho ? () => onQuitarPaso(paso.id) : undefined}
-              onPress={
-                paso.destino
-                  ? () => navigateToRoute(navigation, paso.destino!.ruta, paso.destino!.params)
-                  : paso.accion
-              }
-            />
+          {agruparPasos(pasos).map((tramo) => (
+            <View key={tramo.grupo?.id ?? "suelto"}>
+              {tramo.grupo ? (
+                <Text
+                  accessibilityRole="header"
+                  className="text-xs font-bold uppercase tracking-widest mt-4 mb-1"
+                  style={{ color: theme.colors.textSecondary }}
+                >
+                  {tramo.grupo.titulo}
+                </Text>
+              ) : null}
+              {tramo.pasos.map((paso) => (
+                <FilaDelPaso
+                  key={paso.id}
+                  paso={paso}
+                  onQuitar={onQuitarPaso && !paso.hecho ? () => onQuitarPaso(paso.id) : undefined}
+                  onPress={
+                    paso.destino
+                      ? () => navigateToRoute(navigation, paso.destino!.ruta, paso.destino!.params)
+                      : paso.accion
+                  }
+                />
+              ))}
+            </View>
           ))}
         </>
       )}

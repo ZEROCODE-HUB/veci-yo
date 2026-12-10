@@ -3,6 +3,7 @@ import { opcionesDeAdministracion } from "./opcionesDeAdministracion";
 
 const OPCIONES = [
   { key: "arquitectura" },
+  { key: "zonas" },
   { key: "seguridad" },
   { key: "coadministradores" },
   { key: "canales" },
@@ -21,6 +22,7 @@ describe("las tarjetas del panel de administración", () => {
     const coadmin = { rol: "coadministrador" as const, permisos: { modificarSeguridad: false, contestarChat: true } };
     expect(claves(opcionesDeAdministracion(OPCIONES, coadmin))).toEqual([
       "arquitectura",
+      "zonas",
       "canales",
       "reportes",
     ]);
