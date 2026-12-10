@@ -8,8 +8,8 @@ import type { Torre } from "@/stores/admin-store";
 import { emptyTower, towerToForm, type TowerFormValues } from "../../types";
 import { TorreFormModal } from "./TorreFormModal";
 import type { ConstruccionDeTorre, EnlacesDeTorre } from "../../services/arquitectura.repo";
+import { fichaDeTorre } from "../../helpers/fichaDeTorre";
 import {
-  conteoDeTorre,
   garitasMarcadasAlCrearTorre,
   nivelesMarcadosAlCrearTorre,
   torreSinGarita,
@@ -18,7 +18,7 @@ import {
 type Props = {
   towers: Torre[];
   /** Para contar cuantas viviendas tiene cada torre. */
-  unidades: Array<{ torreNumero?: number | null }>;
+  unidades: Array<{ torreNumero?: number | null; piso?: number | null }>;
   /**
    * Las plazas que existen de verdad, para contarlas por torre.
    *
@@ -119,9 +119,7 @@ export function TorresTab({
           {tx("+ Nueva torre")}
         </Button>
       </View>
-      {towers.map((tower) => {
-        const conteo = conteoDeTorre(tower, estacionamientos);
-        return (
+      {towers.map((tower) => (
         <Pressable
           key={tower.id}
           onPress={() => onSelect(tower)}
@@ -131,32 +129,17 @@ export function TorresTab({
           <View className="flex-row gap-3">
             <View className="flex-1 gap-1">
               <View className="flex-row flex-wrap items-center gap-2">
-                <TowerValue
-                  label={tx("Nombre")}
-                  value={tower.nombre || `Torre N${tower.numero}`}
-                  strong
-                />
+                <Text className="text-base font-semibold text-gray-900">
+                  {tower.nombre || `Torre N${tower.numero}`}
+                </Text>
                 {torreSinGarita(tower) ? <Badge status={tx("Sin garita")} /> : null}
               </View>
-              {/* Los dos datos declarados vuelven a la tarjeta (29/10/2026). */}
-              <TowerValue label={tx("Dptos.")} value={tower.depto} />
-              <TowerValue label={tx("Penthouse")} value={tower.penthouse} />
-              <TowerValue
-                label={tx("Viviendas")}
-                value={String(
-                  unidades.filter((u) => u.torreNumero === tower.numero)
-                    .length,
-                )}
-              />
-              <TowerValue label={tx("Pisos")} value={tower.pisos} />
-              <TowerValue label={tx("Garitas")} value={String(conteo.garitas)} />
-              <TowerValue label={tx("Niveles")} value={String(conteo.niveles)} />
-            </View>
-            <View className="flex-1 gap-1">
-              <TowerValue label={tx("Cocheras V. creadas")} value={String(conteo.cocherasDeVisita)} />
-              <TowerValue label={tx("Coch. priv. creadas")} value={String(conteo.cocherasPrivadas)} />
-              <TowerValue label={tx("Almacén")} value={tower.almacenPrivados} />
-              <TowerValue label={tx("Estac. visita")} value={tower.ubicacionParkingVisitas} />
+              {/* Solo lo que hay: una línea sin dato no se pinta (10/12/2026). */}
+              {fichaDeTorre({ torre: tower, unidades, estacionamientos, garitas, niveles }).map((linea) => (
+                <Text key={linea.clave} className="text-sm text-gray-500">
+                  {linea.etiqueta}: <Text className="text-gray-900">{linea.valor}</Text>
+                </Text>
+              ))}
             </View>
             {/*
               Solo lleva un icono: sin nombre, un lector de pantalla anuncia
@@ -177,8 +160,7 @@ export function TorresTab({
             </Pressable>
           </View>
         </Pressable>
-        );
-      })}
+      ))}
       {/* Pegado al «⋮», como un menú (25/11/2026). */}
       <BottomSheet visible={!!menu} onClose={() => setMenu(null)}>
         <BottomSheetOption
@@ -247,26 +229,5 @@ export function TorresTab({
         </View>
       </Modal>
     </View>
-  );
-}
-
-function TowerValue({
-  label,
-  value,
-  strong = false,
-}: {
-  label: string;
-  value?: string;
-  strong?: boolean;
-}) {
-  return (
-    <Text className="text-sm text-gray-500">
-      {label}:{" "}
-      <Text
-        className={strong ? "font-semibold text-gray-900" : "text-gray-900"}
-      >
-        {value || "-"}
-      </Text>
-    </Text>
   );
 }

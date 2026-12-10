@@ -9,9 +9,10 @@ vi.mock("@/shared/hooks", async (importOriginal) => ({
 }));
 
 /**
- * La tarjeta de la torre cuenta lo que de verdad existe (10/12/2026): garitas,
- * niveles y cocheras creadas. Las cifras tecleadas --sótanos, entradas-- se
- * fueron porque nada las obligaba a coincidir con lo creado.
+ * La ficha de una torre enseña solo lo que existe (10/12/2026, pedido de
+ * Mijael): pisos, departamentos, garitas por su nombre, estacionamientos
+ * creados y niveles. Nunca una línea con «-» o vacía, y los textos que alguien
+ * tecleó al dar de alta la torre ya no salen.
  */
 const TORRE = {
   uuid: "t1",
@@ -21,37 +22,87 @@ const TORRE = {
   garitaIds: ["g1", "g2"],
   nivelIds: ["n1"],
   // Lo que alguien tecleó alguna vez: ya no se enseña ni se lee.
+  pisos: "9",
+  depto: "40",
+  penthouse: "2",
+  almacenPrivados: "7",
+  ubicacionParkingVisitas: "Frente a la reja",
   sotanos: "9",
   entradasVehiculares: "9",
 } as never;
 
-describe("la tarjeta de una torre", () => {
-  it("cuenta garitas, niveles y cocheras reales", () => {
+const GARITAS_DE_LA_TORRE = [
+  { uuid: "g1", nombre: "Garita principal", tipo: "entrada_principal" },
+  { uuid: "g2", nombre: "Vehicular", tipo: "acceso_vehicular" },
+];
+const NIVELES_DE_LA_TORRE = [
+  { uuid: "n1", nombre: "Sótano 1", nomenclatura: "S1", torreIds: ["t1"] },
+];
+
+describe("la ficha de una torre", () => {
+  const montar = (props: Partial<React.ComponentProps<typeof TorresTab>> = {}) =>
     render(
       <TorresTab
         towers={[TORRE]}
-        unidades={[{ torreNumero: 1 }, { torreNumero: 1 }]}
+        unidades={[
+          { torreNumero: 1, piso: 0 },
+          { torreNumero: 1, piso: 1 },
+          { torreNumero: 1, piso: 12 },
+          { torreNumero: 2, piso: 30 },
+        ]}
         estacionamientos={[
           { codigo: "a", torreId: "t1", tipo: "privado" },
           { codigo: "b", torreId: "t1", tipo: "visitante" },
           { codigo: "c", torreId: "t1", tipo: "visitante" },
           { codigo: "d", torreId: "t2", tipo: "visitante" },
         ]}
-        garitas={[]}
-        niveles={[]}
+        garitas={GARITAS_DE_LA_TORRE}
+        niveles={NIVELES_DE_LA_TORRE}
         onSelect={vi.fn()}
         onCreate={vi.fn()}
         onUpdate={vi.fn()}
         onDelete={vi.fn()}
+        {...props}
       />,
     );
+
+  it("dice los pisos con su rango, los departamentos, las garitas por nombre, los estacionamientos y los niveles", () => {
+    montar();
     const texto = document.body.textContent ?? "";
-    expect(texto).toContain("Garitas: 2");
-    expect(texto).toContain("Niveles: 1");
-    expect(texto).toContain("Cocheras V. creadas: 2");
-    expect(texto).toContain("Coch. priv. creadas: 1");
-    expect(texto).not.toContain("Sótanos");
-    expect(texto).not.toContain("Ent. veh.");
+    expect(texto).toContain("Torre A");
+    expect(texto).toContain("Pisos: 0 a 12");
+    expect(texto).toContain("Departamentos: 3");
+    expect(texto).toContain("Garitas: Garita principal, Vehicular");
+    expect(texto).toContain("Estacionamientos: 1 privado · 2 de visita");
+    expect(texto).toContain("Niveles: Sótano 1");
+  });
+
+  it("no enseña los textos tecleados viejos ni penthouse ni almacén", () => {
+    montar();
+    const texto = document.body.textContent ?? "";
+    for (const viejo of ["Penthouse", "Almacén", "Dptos", "Estac. visita", "Frente a la reja", "Cocheras V.", "Coch. priv.", "Viviendas:"]) {
+      expect(texto).not.toContain(viejo);
+    }
+  });
+
+  it("una torre sin datos solo lleva su nombre: ninguna línea vacía ni con «-»", () => {
+    const vacia = { uuid: "t9", id: 9, numero: 9, nombre: "Torre vacía", garitaIds: [], nivelIds: [] } as never;
+    montar({ towers: [vacia], unidades: [], estacionamientos: [] });
+    const texto = document.body.textContent ?? "";
+    expect(texto).toContain("Torre vacía");
+    expect(texto).toContain("Sin garita");
+    expect(texto).not.toMatch(/: ?-/);
+    for (const etiqueta of ["Pisos", "Departamentos", "Garitas", "Estacionamientos", "Niveles"]) {
+      expect(texto).not.toContain(`${etiqueta}:`);
+    }
+  });
+
+  it("sin viviendas usa los pisos declarados, y sin plazas no pone la línea de estacionamientos", () => {
+    montar({ unidades: [], estacionamientos: [] });
+    const texto = document.body.textContent ?? "";
+    expect(texto).toContain("Pisos: 9");
+    expect(texto).not.toContain("Departamentos:");
+    expect(texto).not.toContain("Estacionamientos:");
   });
 });
 
