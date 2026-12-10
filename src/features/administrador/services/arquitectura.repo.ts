@@ -10,12 +10,7 @@ import type {
   Unidad,
 } from "@/stores/admin-store";
 import type { Database } from "@/shared/types/database.types";
-import {
-  planDeEstacionamientos,
-  planDeTorre,
-  type PedidoDeNivel,
-  type PedidoDeTorre,
-} from "../helpers/arquitectura.helpers";
+import { planDeTorre, type PedidoDeTorre } from "../helpers/arquitectura.helpers";
 
 type TipoPorteriaDB = Database["public"]["Enums"]["tipo_porteria"];
 type EstadoUnidadDB = Database["public"]["Enums"]["estado_unidad"];
@@ -60,12 +55,7 @@ function mapearTorre(fila: Fila<"torre">): Torre {
     nombre: fila.nombre,
     descripcion: fila.descripcion ?? "",
     pisos: txt(fila.pisos),
-    sotanos: txt(fila.sotanos),
-    cocherasVisitas: txt(fila.cocheras_visitas),
-    cocherasPrivadas: txt(fila.cocheras_privadas),
     almacenPrivados: txt(fila.almacenes_privados),
-    entradasPeatonales: txt(fila.entradas_peatonales),
-    entradasVehiculares: txt(fila.entradas_vehiculares),
     depto: txt(fila.departamentos_declarados),
     penthouse: txt(fila.penthouses),
     nomenclaturaDesde: fila.nomenclatura_desde ?? "",
@@ -74,17 +64,18 @@ function mapearTorre(fila: Fila<"torre">): Torre {
   } as Torre;
 }
 
+/*
+  Sótanos, cocheras y entradas ya no se escriben (10/12/2026): eran cifras
+  tecleadas que no tenían por qué coincidir con lo creado. Se cuentan de los
+  estacionamientos, niveles y garitas que de verdad existen. Las columnas se
+  quedan en la base porque las apps instaladas todavía las leen.
+*/
 function torreHaciaFila(datos: Partial<Torre>) {
   return {
     nombre: datos.nombre,
     descripcion: datos.descripcion || null,
     pisos: num(datos.pisos),
-    sotanos: num(datos.sotanos),
-    cocheras_visitas: num(datos.cocherasVisitas) ?? 0,
-    cocheras_privadas: num(datos.cocherasPrivadas) ?? 0,
     almacenes_privados: num(datos.almacenPrivados) ?? 0,
-    entradas_peatonales: num(datos.entradasPeatonales) ?? 0,
-    entradas_vehiculares: num(datos.entradasVehiculares) ?? 0,
     // Solo se muestran en la tarjeta (29/10/2026).
     departamentos_declarados: num(datos.depto),
     penthouses: num(datos.penthouse),
@@ -105,8 +96,14 @@ export interface NivelDeEstacionamiento {
   nombre: string;
   nomenclatura: string;
   orden: number;
-  /** La torre del sótano (17/11/2026); vacía en los de antes. */
-  torreId: string | null;
+  /** Las torres que usan este nivel (10/12/2026). Vacío = todavía sin enlazar. */
+  torreIds: string[];
+}
+
+/** Garita ↔ torre y nivel ↔ torre, tal como están en la base. */
+export interface EnlacesDeArquitectura {
+  garitasDeTorre: Array<{ porteriaId: string; torreId: string }>;
+  nivelesDeTorre: Array<{ nivelId: string; torreId: string }>;
 }
 
 export interface Arquitectura {
@@ -115,6 +112,7 @@ export interface Arquitectura {
   depositos: Deposito[];
   porterias: Porteria[];
   niveles: NivelDeEstacionamiento[];
+  enlaces: EnlacesDeArquitectura;
   estacionamientos: Array<{
     uuid: string;
     codigo: string;
@@ -123,6 +121,7 @@ export interface Arquitectura {
     unidadId: string | null;
     torreNumero: number | null;
     ocupado: boolean;
+    torreId: string | null;
     /** El nivel donde está; vacío en los de antes del 16/11/2026. */
     nivelId: string | null;
     /** Su nombre («Sótano 1»), para enseñarlo junto al código. */
@@ -154,11 +153,13 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
       respuesta **del literal** del `select`.
     */
     .select(
-      `id, codigo, ubicacion, tipo, unidad_id, nivel_id,
+      `id, codigo, ubicacion, tipo, unidad_id, nivel_id, torre_id,
        torre:torre_id ( numero ),
        asignaciones:asignacion_estacionamiento ( liberado_en )`,
     );
-  let nivelQ = supabase.from("nivel_estacionamiento").select("id, nombre, nomenclatura, orden, torre_id");
+  let nivelQ = supabase.from("nivel_estacionamiento").select("id, nombre, nomenclatura, orden");
+  let garitaTorreQ = supabase.from("torre_porteria").select("porteria_id, torre_id");
+  let nivelTorreQ = supabase.from("nivel_torre").select("nivel_id, torre_id");
   if (condominioId) {
     torreQ = torreQ.eq("condominio_id", condominioId);
     unidadQ = unidadQ.eq("condominio_id", condominioId);
@@ -166,9 +167,11 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
     porteriaQ = porteriaQ.eq("condominio_id", condominioId);
     estacionamientoQ = estacionamientoQ.eq("condominio_id", condominioId);
     nivelQ = nivelQ.eq("condominio_id", condominioId);
+    garitaTorreQ = garitaTorreQ.eq("condominio_id", condominioId);
+    nivelTorreQ = nivelTorreQ.eq("condominio_id", condominioId);
   }
 
-  const [torres, unidades, depositos, porterias, estacionamientos, niveles] =
+  const [torres, unidades, depositos, porterias, estacionamientos, niveles, garitaTorre, nivelTorre] =
     await Promise.all([
       torreQ.order("numero"),
       unidadQ.order("codigo"),
@@ -176,10 +179,21 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
       porteriaQ.order("nombre"),
       estacionamientoQ.order("codigo"),
       nivelQ.order("orden").order("nombre"),
+      garitaTorreQ,
+      nivelTorreQ,
     ]);
-  for (const r of [torres, unidades, depositos, porterias, estacionamientos, niveles]) {
+  for (const r of [torres, unidades, depositos, porterias, estacionamientos, niveles, garitaTorre, nivelTorre]) {
     if (r.error) throw r.error;
   }
+
+  const enlaces: EnlacesDeArquitectura = {
+    garitasDeTorre: (garitaTorre.data ?? []).map((e) => ({ porteriaId: e.porteria_id, torreId: e.torre_id })),
+    nivelesDeTorre: (nivelTorre.data ?? []).map((e) => ({ nivelId: e.nivel_id, torreId: e.torre_id })),
+  };
+  const torresDe = (lista: Array<{ id: string; torreId: string }>, id: string) =>
+    lista.filter((e) => e.id === id).map((e) => e.torreId);
+  const deGarita = enlaces.garitasDeTorre.map((e) => ({ id: e.porteriaId, torreId: e.torreId }));
+  const deNivel = enlaces.nivelesDeTorre.map((e) => ({ id: e.nivelId, torreId: e.torreId }));
 
   // El nombre del nivel va junto al código en todas partes (16/11/2026): se
   // pide aparte y se cruza aquí, una vez.
@@ -203,7 +217,11 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
   }
 
   return {
-    torres: (torres.data ?? []).map(mapearTorre),
+    torres: (torres.data ?? []).map((f) => ({
+      ...mapearTorre(f),
+      garitaIds: enlaces.garitasDeTorre.filter((e) => e.torreId === f.id).map((e) => e.porteriaId),
+      nivelIds: enlaces.nivelesDeTorre.filter((e) => e.torreId === f.id).map((e) => e.nivelId),
+    })),
     unidades: (unidades.data ?? []).map((f) => {
       const privados = privadosPorUnidad.get(f.id) ?? [];
       return {
@@ -240,15 +258,16 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
       ubicacion: f.ubicacion ?? "",
       telefono: f.telefono ?? "",
       codigoPais: f.codigo_pais ?? paisPorDefecto(),
-      torreId: f.torre_id ?? undefined,
+      torreIds: torresDe(deGarita, f.id),
     })) as unknown as Porteria[],
     niveles: (niveles.data ?? []).map((n) => ({
       uuid: n.id,
       nombre: n.nombre,
       nomenclatura: n.nomenclatura,
       orden: n.orden,
-      torreId: n.torre_id,
+      torreIds: torresDe(deNivel, n.id),
     })),
+    enlaces,
     estacionamientos: (estacionamientos.data ?? []).map((f) => ({
       uuid: f.id,
       codigo: f.codigo,
@@ -258,6 +277,7 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
       torreNumero: f.torre?.numero ?? null,
       // Ocupado = tiene una asignacion sin liberar.
       ocupado: (f.asignaciones ?? []).some((a) => a.liberado_en === null),
+      torreId: f.torre_id,
       nivelId: f.nivel_id,
       nivel: f.nivel_id ? nombreDelNivel.get(f.nivel_id) ?? "" : "",
     })),
@@ -280,15 +300,64 @@ export interface ReglasDeTorre {
   viviendasMaximo: number;
 }
 
-/** Lo que el alta de una torre construye además de la torre (16/11/2026). */
+/** Lo que el alta de una torre construye además de la torre. */
 export interface ConstruccionDeTorre {
   /** «Del piso X al Y, N por piso», con números o letras. */
   departamentos?: PedidoDeTorre;
-  /**
-   * Las filas «Nivel · privados · de visita». Un nivel que no existe todavía
-   * se crea con su nombre y su nomenclatura.
-   */
-  estacionamientos?: PedidoDeNivel[];
+  /** Las garitas que la atienden (10/12/2026). */
+  garitaIds?: string[];
+  /** Los niveles o sótanos de estacionamiento que usa (10/12/2026). */
+  nivelIds?: string[];
+}
+
+/** Lo que se enlaza al editar una torre; lo que no viene no se toca. */
+export interface EnlacesDeTorre {
+  garitaIds?: string[];
+  nivelIds?: string[];
+}
+
+/**
+ * Deja la lista de enlaces de `tabla` para `ladoFijo = id` igual a `quieren`:
+ * agrega los que faltan y quita los que sobran. Un solo camino para las seis
+ * combinaciones (garita, nivel y torre desde cada lado).
+ */
+async function sincronizarEnlaces(
+  tabla: "torre_porteria" | "nivel_torre",
+  ladoFijo: "torre_id" | "porteria_id" | "nivel_id",
+  id: string,
+  otroLado: "torre_id" | "porteria_id" | "nivel_id",
+  quieren: string[],
+  condominioId: string,
+) {
+  const { data: hay, error } = await supabase.from(tabla).select("*").eq(ladoFijo as never, id);
+  if (error) throw error;
+  const actuales = new Map(
+    ((hay ?? []) as unknown as Array<Record<string, string>>).map((f) => [f[otroLado], f.id]),
+  );
+  const nuevos = [...new Set(quieren)].filter((x) => !actuales.has(x));
+  const sobran = [...actuales.entries()].filter(([otro]) => !quieren.includes(otro)).map(([, fila]) => fila);
+
+  if (sobran.length) {
+    const { error: errorQuitar } = await supabase.from(tabla).delete().in("id", sobran);
+    if (errorQuitar) throw errorQuitar;
+  }
+  if (nuevos.length) {
+    const { error: errorAgregar } = await supabase
+      .from(tabla)
+      .insert(
+        nuevos.map((otro) => ({ condominio_id: condominioId, [ladoFijo]: id, [otroLado]: otro })) as never,
+      );
+    if (errorAgregar) throw errorAgregar;
+  }
+}
+
+async function enlazarTorre(condominioId: string, torreId: string, enlaces: EnlacesDeTorre) {
+  if (enlaces.garitaIds) {
+    await sincronizarEnlaces("torre_porteria", "torre_id", torreId, "porteria_id", enlaces.garitaIds, condominioId);
+  }
+  if (enlaces.nivelIds) {
+    await sincronizarEnlaces("nivel_torre", "torre_id", torreId, "nivel_id", enlaces.nivelIds, condominioId);
+  }
 }
 
 export async function crearTorre(
@@ -331,24 +400,6 @@ export async function crearTorre(
     }
   }
 
-  // Los códigos de estacionamiento siguen los que ya hay en el edificio: el
-  // código es único en el condominio, no en la torre.
-  const filas = (construccion.estacionamientos ?? []).filter(
-    (f) => f.privados > 0 || f.visita > 0,
-  );
-  let existentes: string[] = [];
-  if (filas.length) {
-    const { data, error: errorCodigos } = await supabase
-      .from("estacionamiento")
-      .select("codigo")
-      .eq("condominio_id", condominioId);
-    if (errorCodigos) throw errorCodigos;
-    existentes = (data ?? []).map((e) => e.codigo);
-  }
-  const planCocheras = planDeEstacionamientos(filas, existentes);
-  const privados = planCocheras.reduce((s, n) => s + n.codigosPrivados.length, 0);
-  const deVisita = planCocheras.reduce((s, n) => s + n.codigosVisita.length, 0);
-
   // El numero es correlativo dentro del condominio; lo calcula la base al leer
   // el maximo actual, no el cliente.
   const { data: ultimas } = await supabase
@@ -372,8 +423,6 @@ export async function crearTorre(
       // Lo que la tarjeta de la torre enseña; ya no genera nada por sí solo.
       nomenclatura_desde: primera ?? null,
       nomenclatura_hasta: ultima ?? null,
-      cocheras_privadas: privados,
-      cocheras_visitas: deVisita,
     })
     .select("id")
     .single();
@@ -397,110 +446,17 @@ export async function crearTorre(
     if (errorViviendas) throw errorViviendas;
   }
 
-  if (planCocheras.length > 0) {
-    const idDelNivel = await asegurarNiveles(condominioId, planCocheras);
-    const nuevas = planCocheras.flatMap((n) => [
-      ...n.codigosPrivados.map((codigo) => ({ codigo, tipo: "privado" as const, nivel: n.nomenclatura })),
-      ...n.codigosVisita.map((codigo) => ({ codigo, tipo: "visitante" as const, nivel: n.nomenclatura })),
-    ]);
-    const { error: errorCocheras } = await supabase.from("estacionamiento").insert(
-      nuevas.map((n) => ({
-        condominio_id: condominioId,
-        torre_id: creada.id,
-        codigo: n.codigo,
-        tipo: n.tipo,
-        nivel_id: idDelNivel.get(n.nivel) ?? null,
-      })),
-    );
-    if (errorCocheras) throw errorCocheras;
-  }
+  await enlazarTorre(condominioId, creada.id, {
+    garitaIds: construccion.garitaIds ?? [],
+    nivelIds: construccion.nivelIds ?? [],
+  });
 }
 
-/**
- * Los niveles de las filas pedidas, creando los que falten. Devuelve
- * nomenclatura → id.
- */
-async function asegurarNiveles(
-  condominioId: string,
-  filas: Array<{ nombre: string; nomenclatura: string }>,
-): Promise<Map<string, string>> {
-  const { data: hay, error } = await supabase
-    .from("nivel_estacionamiento")
-    .select("id, nomenclatura, orden")
-    .eq("condominio_id", condominioId);
-  if (error) throw error;
-  const ids = new Map((hay ?? []).map((n) => [n.nomenclatura, n.id]));
-  let orden = Math.max(0, ...(hay ?? []).map((n) => n.orden));
-  const faltan = filas.filter(
-    (f, i) => !ids.has(f.nomenclatura) && filas.findIndex((g) => g.nomenclatura === f.nomenclatura) === i,
-  );
-  if (faltan.length) {
-    const { data: creados, error: errorCrear } = await supabase
-      .from("nivel_estacionamiento")
-      .insert(
-        faltan.map((f) => ({
-          condominio_id: condominioId,
-          nombre: f.nombre.trim(),
-          nomenclatura: f.nomenclatura,
-          orden: (orden += 1),
-        })),
-      )
-      .select("id, nomenclatura");
-    if (errorCrear) throw errorCrear;
-    for (const n of creados ?? []) ids.set(n.nomenclatura, n.id);
-  }
-  return ids;
-}
-
-/**
- * Crea las cocheras que la torre declara y todavía no existen (29/10/2026).
- *
- * Desde el 16/11/2026 la torre nueva crea sus estacionamientos por nivel
- * (`crearTorre`); esto queda para **editar** las torres de antes, que se
- * dieron de alta con los dos números: subir el número crea las que faltan.
- *
- * El cliente volvió a pedir «Cocheras privadas» y «Cocheras de visitas» en la
- * torre, y que el número que se ponga **cree** esas cocheras con su código:
- * `T{n}-P01…` las privadas y `V{n}-01…` las de visita (el número de la torre
- * va delante porque el código es único en el edificio). Al editar subiendo el
- * número se crean las que faltan; bajando no se borra ninguna, que podría
- * estar asignada.
- */
-async function completarCocheras(condominioId: string, torreId: string, datos: Partial<Torre>) {
-  const { data: torre, error: errorTorre } = await supabase
-    .from("torre")
-    .select("numero")
-    .eq("id", torreId)
-    .single();
-  if (errorTorre) throw errorTorre;
-  const { data: existentes, error: errorExistentes } = await supabase
-    .from("estacionamiento")
-    .select("codigo, tipo")
-    .eq("torre_id", torreId);
-  if (errorExistentes) throw errorExistentes;
-
-  const pedidos: Array<{ tipo: "visitante" | "privado"; cuantas: number; prefijo: string }> = [
-    { tipo: "visitante", cuantas: Number(datos.cocherasVisitas || 0), prefijo: `V${torre.numero}-` },
-    { tipo: "privado", cuantas: Number(datos.cocherasPrivadas || 0), prefijo: `T${torre.numero}-P` },
-  ];
-  const usados = new Set((existentes ?? []).map((e) => e.codigo));
-  const nuevas: Array<{ condominio_id: string; torre_id: string; codigo: string; tipo: "visitante" | "privado" }> = [];
-  for (const { tipo, cuantas, prefijo } of pedidos) {
-    let faltan = cuantas - (existentes ?? []).filter((e) => e.tipo === tipo).length;
-    for (let i = 1; faltan > 0 && i < 1000; i++) {
-      const codigo = `${prefijo}${String(i).padStart(2, "0")}`;
-      if (usados.has(codigo)) continue;
-      usados.add(codigo);
-      nuevas.push({ condominio_id: condominioId, torre_id: torreId, codigo, tipo });
-      faltan--;
-    }
-  }
-  if (nuevas.length === 0) return;
-  const { error } = await supabase.from("estacionamiento").insert(nuevas);
-  if (error) throw error;
-}
-
-export async function actualizarTorre(uuid: string, datos: Partial<Torre>) {
+export async function actualizarTorre(
+  uuid: string,
+  datos: Partial<Torre>,
+  enlaces: EnlacesDeTorre = {},
+) {
   const { data, error } = await supabase
     .from("torre")
     .update(torreHaciaFila(datos))
@@ -508,8 +464,7 @@ export async function actualizarTorre(uuid: string, datos: Partial<Torre>) {
     .select("condominio_id")
     .single();
   if (error) throw error;
-  // Subir el número de cocheras crea las que faltan (29/10/2026).
-  await completarCocheras(data.condominio_id, uuid, datos);
+  await enlazarTorre(data.condominio_id, uuid, enlaces);
 }
 
 /** Borrado logico: las unidades historicas siguen apuntando a la torre. */
@@ -674,7 +629,7 @@ export async function eliminarDeposito(uuid: string) {
 // Porterias
 // ---------------------------------------------------------------------------
 
-interface DatosPorteria {
+export interface DatosPorteria {
   nombre?: string;
   tipo?: TipoPorteriaDB;
   ubicacion?: string;
@@ -685,48 +640,32 @@ interface DatosPorteria {
    * llamar a la garita desde fuera del pais era imposible.
    */
   codigoPais?: string;
-  /** La torre de una garita de torre; vacía en las demás (16/11/2026). */
-  torreId?: string | null;
+  /**
+   * Las torres que atiende (10/12/2026). `undefined` no toca los enlaces. La
+   * columna vieja `porteria.torre_id` ya no se escribe: la leen las apps
+   * instaladas, pero lo que manda es `torre_porteria`.
+   */
+  torreIds?: string[];
 }
-
-/** Solo la garita de torre lleva torre: en las demás se guarda vacía. */
-const torreDeLaPorteria = (datos: DatosPorteria) =>
-  datos.tipo === "garita_torre" ? datos.torreId || null : null;
 
 export async function crearPorteria(
   condominioId: string,
   datos: DatosPorteria & { nombre: string; tipo: TipoPorteriaDB },
 ) {
-  const { error } = await supabase.from("porteria").insert({
-    condominio_id: condominioId,
-    nombre: datos.nombre,
-    tipo: datos.tipo,
-    torre_id: torreDeLaPorteria(datos),
-    ubicacion: datos.ubicacion || null,
-    telefono: datos.telefono || null,
-    codigo_pais: datos.codigoPais || null,
-  });
-  if (error) throw error;
-}
-
-/**
- * Las garitas del modelo elegido que faltaban, de una vez y con los nombres
- * que se dejaron escritos (16/11/2026).
- */
-export async function crearGaritas(
-  condominioId: string,
-  garitas: Array<{ nombre: string; tipo: TipoPorteriaDB; torreId: string | null }>,
-) {
-  if (!garitas.length) return;
-  const { error } = await supabase.from("porteria").insert(
-    garitas.map((g) => ({
+  const { data, error } = await supabase
+    .from("porteria")
+    .insert({
       condominio_id: condominioId,
-      nombre: g.nombre.trim(),
-      tipo: g.tipo,
-      torre_id: g.tipo === "garita_torre" ? g.torreId : null,
-    })),
-  );
+      nombre: datos.nombre,
+      tipo: datos.tipo,
+      ubicacion: datos.ubicacion || null,
+      telefono: datos.telefono || null,
+      codigo_pais: datos.codigoPais || null,
+    })
+    .select("id")
+    .single();
   if (error) throw error;
+  await sincronizarEnlaces("torre_porteria", "porteria_id", data.id, "torre_id", datos.torreIds ?? [], condominioId);
 }
 
 export async function actualizarPorteria(uuid: string, datos: DatosPorteria) {
@@ -738,16 +677,24 @@ export async function actualizarPorteria(uuid: string, datos: DatosPorteria) {
   */
   const fila: Partial<Fila<"porteria">> = {};
   if (datos.nombre !== undefined) fila.nombre = datos.nombre;
-  if (datos.tipo !== undefined) {
-    fila.tipo = datos.tipo;
-    fila.torre_id = torreDeLaPorteria(datos);
-  }
+  if (datos.tipo !== undefined) fila.tipo = datos.tipo;
   if (datos.ubicacion !== undefined) fila.ubicacion = datos.ubicacion || null;
   if (datos.telefono !== undefined) fila.telefono = datos.telefono || null;
   if (datos.codigoPais !== undefined) fila.codigo_pais = datos.codigoPais || null;
 
-  const { error } = await supabase.from("porteria").update(fila).eq("id", uuid);
+  /*
+    Un `update` sin columnas no devuelve fila y `.single()` revienta: corregir
+    solo las torres de una garita es un caso legitimo (las casillas).
+  */
+  const consulta =
+    Object.keys(fila).length > 0
+      ? supabase.from("porteria").update(fila).eq("id", uuid).select("condominio_id").single()
+      : supabase.from("porteria").select("condominio_id").eq("id", uuid).single();
+  const { data, error } = await consulta;
   if (error) throw error;
+  if (datos.torreIds) {
+    await sincronizarEnlaces("torre_porteria", "porteria_id", uuid, "torre_id", datos.torreIds, data.condominio_id);
+  }
 }
 
 export async function eliminarPorteria(uuid: string) {
@@ -833,8 +780,11 @@ export async function actualizarEstacionamiento(
 export interface DatosNivel {
   nombre: string;
   nomenclatura: string;
-  /** Primero la torre, después el sótano (17/11/2026). */
-  torreId?: string | null;
+  /**
+   * Las torres que usan el nivel (10/12/2026). `undefined` no toca los
+   * enlaces. La columna vieja `nivel_estacionamiento.torre_id` ya no se escribe.
+   */
+  torreIds?: string[];
 }
 
 /** Crea uno o varios («Crear los sugeridos»), al final del orden. */
@@ -846,34 +796,43 @@ export async function crearNiveles(condominioId: string, niveles: DatosNivel[]) 
     .eq("condominio_id", condominioId);
   if (errorHay) throw errorHay;
   let orden = Math.max(0, ...(hay ?? []).map((n) => n.orden));
-  const { error } = await supabase.from("nivel_estacionamiento").insert(
-    niveles.map((n) => ({
-      condominio_id: condominioId,
-      nombre: n.nombre.trim(),
-      nomenclatura: n.nomenclatura,
-      orden: (orden += 1),
-      torre_id: n.torreId ?? null,
-    })),
-  );
+  const { data: creados, error } = await supabase
+    .from("nivel_estacionamiento")
+    .insert(
+      niveles.map((n) => ({
+        condominio_id: condominioId,
+        nombre: n.nombre.trim(),
+        nomenclatura: n.nomenclatura,
+        orden: (orden += 1),
+      })),
+    )
+    .select("id, nomenclatura");
   if (error?.code === "23505") {
     throw new Error(tx("Ya hay un nivel con esa nomenclatura en el edificio."));
   }
   if (error) throw error;
+  for (const nivel of creados ?? []) {
+    const torreIds = niveles.find((n) => n.nomenclatura === nivel.nomenclatura)?.torreIds;
+    if (torreIds?.length) {
+      await sincronizarEnlaces("nivel_torre", "nivel_id", nivel.id, "torre_id", torreIds, condominioId);
+    }
+  }
 }
 
 export async function actualizarNivel(uuid: string, datos: DatosNivel) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("nivel_estacionamiento")
-    .update({
-      nombre: datos.nombre.trim(),
-      nomenclatura: datos.nomenclatura,
-      ...(datos.torreId === undefined ? {} : { torre_id: datos.torreId }),
-    })
-    .eq("id", uuid);
+    .update({ nombre: datos.nombre.trim(), nomenclatura: datos.nomenclatura })
+    .eq("id", uuid)
+    .select("condominio_id")
+    .single();
   if (error?.code === "23505") {
     throw new Error(tx("Ya hay un nivel con esa nomenclatura en el edificio."));
   }
   if (error) throw error;
+  if (datos.torreIds) {
+    await sincronizarEnlaces("nivel_torre", "nivel_id", uuid, "torre_id", datos.torreIds, data.condominio_id);
+  }
 }
 
 /** Un nivel con estacionamientos no se quita: se dice cuántos tiene. */

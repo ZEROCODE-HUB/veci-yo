@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   codigoConNivel,
-  garitasQueFaltan,
-  nivelesSugeridos,
-  planDeEstacionamientos,
   planDeTorre,
-  resumenDeEstacionamientos,
   resumenDeTorre,
   siguientesCodigos,
 } from "./arquitectura.helpers";
@@ -61,6 +57,36 @@ describe("los departamentos de una torre", () => {
     expect(planDeTorre({ desde: "1", hasta: "50", porPiso: "20", numeracion: "numero" }, tope).motivo).toMatch(/máximo 500/);
   });
 
+  it("el piso 0 (mezanine) se puede: 001, 002 con números y 0A, 0B con letras", () => {
+    const numeros = planDeTorre({ desde: 0, hasta: 1, porPiso: 2, numeracion: "numero" }, 500);
+    expect(numeros.motivo).toBe("");
+    expect(numeros.viviendas).toEqual([
+      { codigo: "001", piso: 0 },
+      { codigo: "002", piso: 0 },
+      { codigo: "101", piso: 1 },
+      { codigo: "102", piso: 1 },
+    ]);
+    const letras = planDeTorre({ desde: "0", hasta: "0", porPiso: "2", numeracion: "letra" }, 500);
+    expect(letras.viviendas).toEqual([
+      { codigo: "0A", piso: 0 },
+      { codigo: "0B", piso: 0 },
+    ]);
+  });
+
+  it("un piso negativo no se acepta: los sótanos son niveles, no pisos con departamentos", () => {
+    const { viviendas, motivo } = planDeTorre({ desde: "-1", hasta: "3", porPiso: "2", numeracion: "numero" }, 500);
+    expect(viviendas).toEqual([]);
+    expect(motivo).toMatch(/desde el 0/);
+    expect(planDeTorre({ desde: "0", hasta: "-2", porPiso: "2", numeracion: "numero" }, 500).viviendas).toEqual([]);
+  });
+
+  it("la vista previa nombra el piso 0 como mezanine", () => {
+    const { viviendas } = planDeTorre({ desde: 0, hasta: 2, porPiso: 1, numeracion: "numero" }, 500);
+    expect(resumenDeTorre(viviendas)).toBe(
+      "Se crearán 3 departamentos: pisos 0 (mezanine) a 2, 1 por piso (001, 101, 201)",
+    );
+  });
+
   it("la vista previa cuenta y enseña los tramos de cada piso", () => {
     const { viviendas } = planDeTorre({ desde: 5, hasta: 7, porPiso: 3, numeracion: "numero" }, 500);
     expect(resumenDeTorre(viviendas)).toBe(
@@ -91,78 +117,8 @@ describe("los códigos de los estacionamientos de un nivel", () => {
     expect(siguientesCodigos("S2", "privado", 1, hay)).toEqual(["S2-16"]);
   });
 
-  it("el plan reparte por filas, salta las vacías y lo resume", () => {
-    const plan = planDeEstacionamientos(
-      [
-        { nombre: "Sótano 1", nomenclatura: "S1", privados: 20, visita: 5 },
-        { nombre: "Sótano 2", nomenclatura: "S2", privados: 0, visita: 0 },
-      ],
-      [],
-    );
-    expect(plan).toHaveLength(1);
-    expect(plan[0].codigosPrivados[19]).toBe("S1-20");
-    expect(resumenDeEstacionamientos(plan)).toBe(
-      "Se crearán 25 estacionamientos: S1-01 a S1-20, S1-V01 a S1-V05",
-    );
-  });
-
-  it("dos filas del mismo nivel no chocan", () => {
-    const plan = planDeEstacionamientos(
-      [
-        { nombre: "Sótano 1", nomenclatura: "S1", privados: 2, visita: 0 },
-        { nombre: "Sótano 1", nomenclatura: "S1", privados: 1, visita: 0 },
-      ],
-      ["S1-01"],
-    );
-    expect(plan.flatMap((p) => p.codigosPrivados)).toEqual(["S1-02", "S1-03", "S1-04"]);
-  });
-
   it("el código se muestra con su nivel", () => {
     expect(codigoConNivel("S1-03", "Sótano 1")).toBe("S1-03 · Sótano 1");
     expect(codigoConNivel("T1-P01", null)).toBe("T1-P01");
-  });
-});
-
-describe("los niveles sugeridos", () => {
-  it("Sótano 1…N y Primer piso, sin repetir los que ya hay", () => {
-    expect(nivelesSugeridos(2, []).map((n) => n.nomenclatura)).toEqual(["S1", "S2", "P1"]);
-    expect(nivelesSugeridos(2, [{ nomenclatura: "S1" }]).map((n) => n.nombre)).toEqual([
-      "Sótano 2",
-      "Primer piso",
-    ]);
-    expect(nivelesSugeridos(0, []).map((n) => n.nombre)).toEqual(["Primer piso"]);
-  });
-});
-
-describe("las garitas que faltan", () => {
-  const torres = [
-    { uuid: "t1", numero: 1, nombre: "Torre 1" },
-    { uuid: "t2", numero: 2, nombre: "Los Pinos" },
-  ];
-
-  it("modelo A: la principal y una por torre", () => {
-    expect(garitasQueFaltan("por_torre", torres, []).map((g) => g.nombre)).toEqual([
-      "Garita principal",
-      "Garita Torre 1",
-      "Garita Los Pinos",
-    ]);
-  });
-
-  it("modelo B: la principal y la vehicular", () => {
-    expect(garitasQueFaltan("vehicular", torres, []).map((g) => [g.nombre, g.tipo])).toEqual([
-      ["Garita principal", "entrada_principal"],
-      ["Garita vehicular", "acceso_vehicular"],
-    ]);
-  });
-
-  it("solo crea las que faltan", () => {
-    const hay = [
-      { tipo: "entrada_principal" },
-      { tipo: "garita_torre", torreId: "t1" },
-    ];
-    expect(garitasQueFaltan("por_torre", torres, hay)).toEqual([
-      { clave: "torre:t2", nombre: "Garita Los Pinos", tipo: "garita_torre", torreId: "t2" },
-    ]);
-    expect(garitasQueFaltan("vehicular", torres, [...hay, { tipo: "acceso_vehicular" }])).toEqual([]);
   });
 });

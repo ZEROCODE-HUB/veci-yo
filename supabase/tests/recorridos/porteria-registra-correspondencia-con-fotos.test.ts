@@ -47,6 +47,7 @@ const FOTO = {
 const unidadDe = (unidadId: string, codigo: string) => ({
   unidadId,
   condominioId: CONDOMINIO,
+  torreId: "torre-1",
   codigo,
   piso: 1,
   torreNumero: 1,

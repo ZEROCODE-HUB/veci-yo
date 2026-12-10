@@ -45,6 +45,8 @@ export interface DatosDelAdministrador {
   /** Todos los estacionamientos, privados y de visita. */
   estacionamientos: number;
   garitas: number;
+  /** «¿Cuadra todo?» en verde: nada suelto entre garitas, niveles y torres (10/12/2026). */
+  cuadra: boolean;
   guardias: number;
   zonas: number;
   /** Reglamentos vigentes del edificio. */
@@ -68,6 +70,25 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
   const permisos = grupoDeConfiguracion("permisos");
   const seguridad = grupoDeConfiguracion("seguridad");
   return [
+    /*
+      Garitas, niveles y torres, en ese orden (cliente, 10/12/2026): primero lo
+      que las torres van a enlazar. Se puede hacer al revés, porque el enlace se
+      marca desde los dos lados.
+    */
+    {
+      id: "garitas",
+      grupo: arq,
+      texto: tx("Registra las garitas"),
+      hecho: d.garitas > 0,
+      destino: arquitectura("Garitas"),
+    },
+    {
+      id: "niveles",
+      grupo: arq,
+      texto: tx("Crea los sótanos o niveles de estacionamiento"),
+      hecho: d.estacionamientos > 0,
+      destino: arquitectura("Niveles"),
+    },
     {
       id: "torres",
       grupo: arq,
@@ -76,18 +97,11 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
       destino: arquitectura("Torres"),
     },
     {
-      id: "estacionamientos",
+      id: "cuadra",
       grupo: arq,
-      texto: tx("Crea los niveles y los estacionamientos"),
-      hecho: d.estacionamientos > 0,
-      destino: arquitectura("Estacionamientos"),
-    },
-    {
-      id: "garitas",
-      grupo: arq,
-      texto: tx("Registra las garitas"),
-      hecho: d.garitas > 0,
-      destino: arquitectura("Porterías"),
+      texto: tx("Revisa que todo cuadre"),
+      hecho: d.torres > 0 && d.cuadra,
+      destino: arquitectura("¿Cuadra todo?"),
     },
     {
       /*

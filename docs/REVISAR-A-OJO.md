@@ -4913,3 +4913,34 @@ cliente por cada una.
        su consulta hecha y nadie espera al anfitrión. El QR se ve en
        `/qr/<código>` de la web. A los correos `.test`, `.example` y
        `@ejemplo.` no se manda (las pruebas cierran preregistros a diario).
+
+201. ⏸️ **Garitas, sótanos y torres enlazados, y el guardia acotado a su garita.** (10/12/2026)
+     Lo que el cliente decidió y se construyó: el orden guiado Garitas → Niveles
+     → Torres (se enlaza desde los dos lados), enlaces muchos a muchos, piso 0
+     (mezanine) y «¿Cuadra todo?». Lo que **elegí yo** porque ni el KT ni la
+     respuesta lo dicen:
+     · **Un guardia sin garita ve todo el edificio, y una garita que no atiende
+       ninguna torre tampoco acota.** Es para no dejar a nadie sin ver nada por
+       un olvido; sale en «¿Cuadra todo?» como «su guardia ve todo». ¿Prefieren
+       que una garita sin torres no deje ver nada?
+     · **Una torre nueva arranca con todas las garitas marcadas**, que es lo que
+       ve hoy cada guardia; quitar una es una decisión.
+     · **Un guardia nuevo ya no arranca con la primera garita de la lista**:
+       ahora la garita decide lo que ve, así que se elige a propósito.
+     · **Quien administra y además es guardia no queda acotado.**
+     · **Paquetes y chat de seguridad**, que el KT no define, se acotan igual que
+       las visitas (por la torre de la vivienda). **S.O.S., llamadas, directorio
+       de residentes y vehículos, reservas de zonas, búsqueda por placa y avisos
+       no se acotan**: una alarma o una llamada que no llega por ser de otra torre
+       es peor que una de más. ¿Se quieren acotar alguno?
+     · **Un cupo de visita sin torre sigue a las torres de su sótano**; sin torre
+       y sin sótano (o con el sótano sin enlazar) es de todos.
+     · Los **enlaces iniciales** se copiaron de lo que había: garita principal y
+       vehicular a todas las torres, garita de torre a su torre (el guardia de
+       «Garita Torre A», de Torres Sky, ve desde hoy solo la Torre A), nivel con
+       torre a esa torre, nivel sin torre a todas.
+     · Si algún departamento de planta baja se guardó como piso 1 por el `|| 1`
+       de antes, no hay forma de saberlo: conviene revisarlos.
+     · `sotanos`, `cocheras_*` y `entradas_*` de la torre ya no se escriben ni se
+       ven (las columnas siguen por las apps instaladas); `almacenes_privados` y
+       la ubicación de las cocheras de visita se quedan.

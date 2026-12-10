@@ -3,10 +3,13 @@ import { supabase } from "@/shared/services/supabase";
 import { useAuthStore } from "@/stores/auth-store";
 import { useUbicacionStore } from "@/stores/ubicacion-store";
 import { condominioDelRol } from "./condominioDelRol";
+import { limitarAMiGarita } from "@/shared/utils/ambitoDeGarita";
+import { useAmbitoDeGarita } from "./useAmbitoDeGarita";
 
 export interface UnidadDisponible {
   unidadId: string;
   condominioId: string;
+  torreId: string;
   codigo: string;
   piso: number;
   torreNumero: number;
@@ -27,8 +30,14 @@ export interface UnidadDisponible {
  * Reemplaza a las constantes `TORRES` y `DEPARTAMENTOS` de `src/data`, que eran
  * listas fijas: con ellas se podía elegir una combinación torre/departamento
  * que no existe.
+ *
+ * `deMiGarita` (10/12/2026): para quien registra visitas y paquetes en la
+ * portería. Un guardia con garita solo elige entre las viviendas de las torres
+ * de su garita --la base le rechaza las demás--; sin garita, o con la garita
+ * sin torres, ve todas. Las llamadas, los chats y el resto siguen pidiendo
+ * todas, que es lo que pidió el cliente.
  */
-export function useUnidadesDisponibles() {
+export function useUnidadesDisponibles(opciones: { deMiGarita?: boolean } = {}) {
   /*
     Del edificio del rol activo (20/11/2026). RLS deja ver las viviendas de
     **todos** los edificios donde la persona tiene un rol: con la cuenta
@@ -41,13 +50,14 @@ export function useUnidadesDisponibles() {
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   const elegida = ubicaciones.find((u) => u.favorito) ?? ubicaciones[0];
   const condominioId = condominioDelRol(rolActivo, condominios, misUnidades, elegida);
+  const ambito = useAmbitoDeGarita();
 
   const query = useQuery({
     queryKey: ["unidades-disponibles", condominioId],
     queryFn: async (): Promise<UnidadDisponible[]> => {
       let consulta = supabase
         .from("unidad")
-        .select("id, codigo, piso, condominio_id, torre:torre_id ( numero, nombre )")
+        .select("id, codigo, piso, condominio_id, torre_id, torre:torre_id ( numero, nombre )")
         .is("deleted_at", null);
       if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
       const { data, error } = await consulta.order("codigo");
@@ -57,6 +67,7 @@ export function useUnidadesDisponibles() {
       return (data ?? []).map((fila) => ({
         unidadId: fila.id,
         condominioId: fila.condominio_id,
+        torreId: fila.torre_id,
         codigo: fila.codigo,
         piso: fila.piso,
         torreNumero: fila.torre?.numero ?? 0,
@@ -66,11 +77,20 @@ export function useUnidadesDisponibles() {
     },
   });
 
-  const unidades = query.data ?? [];
+  const todas = query.data ?? [];
+  const limitada = Boolean(opciones.deMiGarita) && ambito.acotado;
+  // Mientras no llega el ámbito no se enseña nada: sería enseñar un instante
+  // lo de todas las torres a quien solo ve algunas.
+  const esperandoAmbito = Boolean(opciones.deMiGarita) && ambito.cargando;
+  const unidades = esperandoAmbito
+    ? []
+    : limitada
+      ? limitarAMiGarita(todas, ambito.torreIds)
+      : todas;
 
   return {
     unidades,
-    cargando: query.isLoading,
+    cargando: query.isLoading || esperandoAmbito,
     /** Torres distintas, ordenadas, para alimentar el selector. */
     torres: [...new Set(unidades.map((u) => u.torre))].sort(),
     /** Códigos de unidad de una torre; sin torre, todos. */

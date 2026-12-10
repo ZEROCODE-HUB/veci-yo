@@ -6,7 +6,7 @@ import { Badge, Button, Modal, SegunLaCarga, estadoDe, juntarCargas } from "@/sh
 import { useUIStore } from "@/stores/ui-store";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { ESTADO_UNIDAD } from "@/shared/constants";
-import { desdeLaBase, formatDate } from "@/shared/utils";
+import { desdeLaBase, etiquetaDePiso, formatDate } from "@/shared/utils";
 import { useAdminStore, type Deposito, type Torre, type Unidad } from "@/stores/admin-store";
 import { obtenerContactosDeLaVivienda } from "@/features/directorio/services/contactos.repo";
 import { PAPEL_EN_LA_VIVIENDA } from "@/features/directorio/helpers/contactos";
@@ -97,7 +97,7 @@ export function UnidadDetalleModal({
 
         <Seccion titulo={tx("Información general")}>
           <Dato etiqueta={tx("Torre")} valor={tower.nombre || `Torre ${tower.numero}`} />
-          <Dato etiqueta={tx("Piso")} valor={String(unit.piso)} />
+          <Dato etiqueta={tx("Piso")} valor={etiquetaDePiso(unit.piso, true)} />
           <Dato
             etiqueta={tx("Tipología")}
             valor={

@@ -68,7 +68,7 @@ export function VisitaFilters({
 }: VisitaFiltersProps) {
   // `TORRES` era ['Torre 1','Torre 2','Torre 3'] fijo, asi que se podia filtrar
   // por una torre que no existe en este condominio.
-  const { codigosDe, torres } = useUnidadesDisponibles();
+  const { codigosDe, torres } = useUnidadesDisponibles({ deMiGarita: true });
   const hoy = formatDateInput(ahora());
   const manana = formatDateInput(new Date(ahoraMs() + 86400000));
 

@@ -87,6 +87,7 @@ describe("la lista para empezar", () => {
       viviendasConPropietario: 0,
       estacionamientos: 0,
       garitas: 0,
+      cuadra: false,
       guardias: 0,
       zonas: 0,
       reglamentos: 0,
@@ -100,9 +101,10 @@ describe("la lista para empezar", () => {
     );
     expect(orden).toEqual([
       "ARQUITECTURA",
-      "Crea las torres y sus departamentos, pendiente",
-      "Crea los niveles y los estacionamientos, pendiente",
       "Registra las garitas, pendiente",
+      "Crea los sótanos o niveles de estacionamiento, pendiente",
+      "Crea las torres y sus departamentos, pendiente",
+      "Revisa que todo cuadre, pendiente",
       "Asigna los propietarios, pendiente",
       "ZONAS COMUNES",
       "Crea las zonas comunes, pendiente",

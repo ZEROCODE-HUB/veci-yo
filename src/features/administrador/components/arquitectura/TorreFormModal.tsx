@@ -8,6 +8,7 @@ import { towerSchema } from "../../schemas";
 import type { Torre } from "@/stores/admin-store";
 import { emptyTower, type TowerFormValues } from "../../types";
 import { TorreFieldGrid } from "./TorreFieldGrid";
+import { CasillasDeEnlace } from "./CasillasDeEnlace";
 import { planDeTorre, resumenDeTorre } from "../../helpers/arquitectura.helpers";
 import type { ConstruccionDeTorre } from "../../services/arquitectura.repo";
 import { useParametrosDeLaBase } from "@/shared/hooks";
@@ -17,6 +18,12 @@ type Props = {
   editing: Torre | null;
   nextNumber: number;
   initial: TowerFormValues;
+  /** Las garitas y niveles que se pueden marcar (10/12/2026). */
+  garitas?: Array<{ uuid?: string; nombre: string }>;
+  niveles?: Array<{ uuid: string; nombre: string; nomenclatura: string }>;
+  /** Atajos a crear lo que falta, cuando todavía no hay ninguna. */
+  onIrAGaritas?: () => void;
+  onIrANiveles?: () => void;
   onClose: () => void;
   onSave: (form: TowerFormValues, construccion: ConstruccionDeTorre) => unknown;
 };
@@ -31,6 +38,10 @@ export function TorreFormModal({
   editing,
   nextNumber,
   initial,
+  garitas = [],
+  niveles = [],
+  onIrAGaritas,
+  onIrANiveles,
   onClose,
   onSave,
 }: Props) {
@@ -53,8 +64,7 @@ export function TorreFormModal({
 
   /*
     La vista previa usa las mismas funciones que el guardado
-    (`planDeTorre`, `planDeEstacionamientos`): lo que se promete es lo que se
-    crea. Sin el tope de la base todavía, no se promete nada.
+    (`planDeTorre`): lo que se promete es lo que se crea. Sin el tope de la base todavía, no se promete nada.
   */
   const pedidoDepartamentos = {
     desde: watch("pisoDesde"),
@@ -78,19 +88,15 @@ export function TorreFormModal({
   const vistaPrevia = plan ? plan.motivo || resumenDeTorre(plan.viviendas) : "";
 
 
-  const guardar = (form: TowerFormValues) =>
-    onSave(
-      form,
-      editing
-        ? {}
-        : /*
-            Los estacionamientos ya no se piden aquí (17/11/2026): el cliente
-            quiere «primero se crea la torre, luego recién el sótano». Se
-            agregan después en Estacionamientos (el sótano, con su torre) y
-            en la torre (cada estacionamiento).
-          */
-          { departamentos: pedidoDepartamentos, estacionamientos: [] },
-    );
+  /*
+    Los estacionamientos no se piden aquí: se crean desde su torre y se
+    cuentan solos. Aquí solo se marca con qué garitas y niveles se enlaza
+    (10/12/2026).
+  */
+  const guardar = (form: TowerFormValues) => {
+    const enlaces = { garitaIds: form.garitaIds, nivelIds: form.nivelIds };
+    return onSave(form, editing ? enlaces : { ...enlaces, departamentos: pedidoDepartamentos });
+  };
 
   return (
     <Modal
@@ -171,11 +177,48 @@ export function TorreFormModal({
               </View>
             ) : null}
             <Text className="text-xs text-gray-500">
+              {tx("Escribe 0 si los departamentos empiezan en el mezanine (piso 0). Los sótanos no son pisos: se crean como niveles de estacionamiento.")}
+            </Text>
+            <Text className="text-xs text-gray-500">
               {tx("Si algún piso tiene una cantidad distinta, después puedes agregar o eliminar departamentos uno por uno en la torre.")}
             </Text>
           </View>
         )}
-        <TorreFieldGrid control={control} conCocheras={Boolean(editing)} />
+        <TorreFieldGrid control={control} />
+        <Controller
+          control={control}
+          name="garitaIds"
+          render={({ field }) => (
+            <CasillasDeEnlace
+              titulo={tx("¿Qué garitas la atienden?")}
+              ayuda={tx("Una torre puede tener más de una garita. El guardia de una garita ve solo lo de las torres que atiende.")}
+              opciones={garitas
+                .filter((g) => g.uuid)
+                .map((g) => ({ id: g.uuid ?? "", etiqueta: g.nombre }))}
+              valor={field.value}
+              onChange={field.onChange}
+              vacio={tx("Todavía no hay garitas. Puedes crear la torre ahora y enlazarla cuando existan.")}
+              textoDeCrear={onIrAGaritas ? tx("Ir a crear garitas") : undefined}
+              onCrear={onIrAGaritas}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="nivelIds"
+          render={({ field }) => (
+            <CasillasDeEnlace
+              titulo={tx("¿Qué niveles o sótanos usa?")}
+              ayuda={tx("Un sótano puede ser compartido por varias torres: márcalo en cada una.")}
+              opciones={niveles.map((n) => ({ id: n.uuid, etiqueta: `${n.nombre} (${n.nomenclatura})` }))}
+              valor={field.value}
+              onChange={field.onChange}
+              vacio={tx("Todavía no hay niveles ni sótanos. Puedes crear la torre ahora y enlazarla cuando existan.")}
+              textoDeCrear={onIrANiveles ? tx("Ir a crear niveles") : undefined}
+              onCrear={onIrANiveles}
+            />
+          )}
+        />
         <Button
           fullWidth
           loading={isSubmitting}

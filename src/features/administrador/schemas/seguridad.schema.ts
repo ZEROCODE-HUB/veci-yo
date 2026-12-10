@@ -26,6 +26,9 @@ const base = z.object({
     diasCalendario: z.string(),
     turnos: z.array(turnoSchema),
     garita: z.string(),
+    // La garita se asigna por su id y no por su nombre (10/12/2026): dos
+    // garitas pueden llamarse igual, y ahora la garita decide lo que ve el guardia.
+    porteriaId: z.string().optional(),
     permisoChat: z.boolean().optional(),
     permisoLlamadas: z.boolean().optional(),
     permisoReservas: z.boolean().optional(),
