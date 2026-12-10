@@ -7,11 +7,8 @@ import { hayInquilinoLiderActivo } from "@/features/propietario/services/residen
 import { useAuthStore } from "@/stores/auth-store";
 import { useUbicacionStore } from "@/stores/ubicacion-store";
 import { useUnidadActiva, useNavegacion } from "@/shared/hooks";
-import {
-  CONFIG_ADMIN_OPCIONES,
-  GUESTBOOK_MODULE,
-  MODULOS_CONFIG,
-} from "../constants";
+import { GUESTBOOK_MODULE, MODULOS_CONFIG } from "../constants";
+import { CONFIG_ADMIN_OPCIONES } from "../helpers/seccionesDeConfiguracion";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
 import { opcionesDeAdministracion } from "../helpers/opcionesDeAdministracion";
 import {

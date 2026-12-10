@@ -1,7 +1,8 @@
 import { tx } from "@/shared/idioma";
 /**
  * Constantes de presentacion del Home: los modulos de la cuadricula y las
- * opciones del panel de administracion.
+ * opciones del panel de administracion
+ * (estas, en `helpers/seccionesDeConfiguracion.ts`).
  *
  * El archivo se llamaba `constants.ts` y contenia, ademas, notificaciones,
  * agenda, cuadro de honor y reputacion inventados. Todo eso salio a la base en
@@ -22,12 +23,3 @@ export const MODULOS_CONFIG = [
 
 export const GUESTBOOK_MODULE = { id: 'mi-alojamiento', label: tx("Mi alojamiento"), icon: require('@/assets/icons/home/finales/alojamiento-casa.png'), screen: 'MiAlojamiento', helpKey: 'mi-alojamiento' };
 
-export const CONFIG_ADMIN_OPCIONES = [
-  { key: 'arquitectura', label: 'ARQUITECTURA', screen: 'AdministradorArquitectura' },
-  { key: 'permisos', label: 'PERMISOS', screen: 'AdministradorPermisos' },
-  { key: 'seguridad', label: 'SEGURIDAD', screen: 'AdministradorSeguridad' },
-  { key: 'coadministradores', label: 'COADMINISTRADORES', screen: 'Coadministradores' },
-  { key: 'canales', label: tx("CANALES DEL CHAT"), screen: 'AdministradorCanales' },
-  { key: 'reportes', label: 'REPORTES', screen: 'AdministradorReportes' },
-  { key: 'reclamos', label: tx("CENTRO DE ATENCIÓN"), screen: 'Reclamos' },
-];
