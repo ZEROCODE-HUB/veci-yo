@@ -116,13 +116,6 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
       destino: arquitectura("Torres"),
     },
     {
-      id: "zonas",
-      grupo: zonas,
-      texto: tx("Crea las zonas comunes"),
-      hecho: d.zonas > 0,
-      destino: { ruta: "GestionZonas" },
-    },
-    {
       id: "reglamento",
       grupo: permisos,
       texto: tx("Sube el reglamento"),
@@ -135,6 +128,13 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
       texto: tx("Invita a los conserjes y guardias"),
       hecho: d.guardias > 0,
       destino: { ruta: "AdministradorSeguridad" },
+    },
+    {
+      id: "zonas",
+      grupo: zonas,
+      texto: tx("Crea las zonas comunes"),
+      hecho: d.zonas > 0,
+      destino: { ruta: "GestionZonas" },
     },
   ];
 }
