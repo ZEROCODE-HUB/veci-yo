@@ -108,6 +108,17 @@ export async function setup() {
       });
       comprobar(`alta de ${p.correo}`, error);
       id = data.user!.id;
+    } else {
+      /*
+        La cuenta puede existir sin esta clave: los recorridos del navegador
+        abren la de Laura con un enlace mágico (`generate_link`), y si no
+        existía la crean sin contraseña. El 04/12/2026 eso tumbó 16 archivos
+        con «Invalid login credentials».
+      */
+      comprobar(
+        `clave de ${p.correo}`,
+        (await servicio.auth.admin.updateUserById(id, { password: CLAVE_PRUEBA, email_confirm: true })).error,
+      );
     }
 
     comprobar(`perfil de ${p.correo}`, (await servicio.from("perfil").upsert({ id, nombre: p.nombre, apellido: p.apellido })).error);
@@ -164,6 +175,14 @@ export async function teardown() {
     await servicio.from("invitado").update({ revision_anfitrion_por: null }).eq("revision_anfitrion_por", id);
     await servicio.from("invitado").update({ revision_menor_por: null }).eq("revision_menor_por", id);
     await servicio.from("contacto_condominio").update({ creado_por: null }).eq("creado_por", id);
+    /*
+      Las invitaciones que aceptó. `aceptada_por` se pone a null al borrar la
+      cuenta y `invitacion_aceptada_con_actor` lo rechaza: Auth responde
+      «Database error deleting user» y la cuenta se queda (04/12/2026, Invitado
+      y Propietario Nuevo). Son invitaciones de la suite: estas cuentas solo
+      existen mientras corre.
+    */
+    await servicio.from("invitacion").delete().eq("aceptada_por", id);
     // Sus membresías, antes: al borrar la cuenta pasarían a no tener dueño, y
     // `membresia_unidad_con_acceso_requiere_cuenta` no deja una con acceso sin cuenta.
     await servicio.from("membresia_unidad").delete().eq("usuario_id", id);

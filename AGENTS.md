@@ -2634,3 +2634,27 @@ Dos cosas:
   · **Después de restaurar se comprueba que la mutación ya no está**, leyendo
     la función otra vez. El «RESTAURADA» de un script no prueba nada si nadie
     mira que salió.
+
+### Dos corridas a la vez se borran las personas entre sí
+
+El 04/12/2026, entre las 08:56 y las 09:09, varias sesiones lanzaron
+`test:rls` (a veces con un solo archivo) contra «Las Barranqueras 246» al
+mismo tiempo. `personas-de-prueba.ts` crea a los huéspedes, a la residente, a
+la inquilina líder y a la coadministradora al empezar y los **borra al
+terminar**: el cierre de una corrida se los llevó mientras otra seguía, y una
+tercera sesión que recorría al huésped en el navegador se quedó sin él. Se
+leyó como «desaparecieron las membresías que no son de propietario». No era
+un defecto del producto: es el estado normal del edificio entre corridas.
+
+Se encontró en los registros de la API (`/v1/projects/{ref}/analytics/endpoints/logs`,
+tabla `logs`): ráfagas de `POST /auth/v1/admin/users` al empezar y de
+`DELETE membresia_unidad?usuario_id=…` al terminar, solapadas.
+
+Desde ese día `test:rls` y `test:e2e` toman un **cerrojo**
+(`supabase/tests/cerrojo-de-la-suite.ts`, un archivo en la carpeta temporal
+que comparten los worktrees) y la segunda corrida no arranca: dice quién lo
+tiene. Y quien necesite huéspedes para recorrer la app a mano no los espera
+en la base: los trae él, o recorre mientras no corre nada.
+
+De paso salió que `devolverLaPorteria` reactivaba a **todo** guardia dado de
+baja, de cualquier edificio: ahora solo el del edificio de prueba.

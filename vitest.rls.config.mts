@@ -20,8 +20,9 @@ export default defineConfig({
     // Borra las reservas marcadas antes de empezar; ningun archivo
     // tiene que acordarse de hacerlo.
     // Y crea las personas de prueba que la base ya no guarda (20/10/2026), y
-    // las borra al terminar.
-    globalSetup: ["./supabase/tests/limpieza-global.ts", "./supabase/tests/personas-de-prueba.ts", "./supabase/tests/noches-del-anfitrion.ts"],
+    // las borra al terminar. El cerrojo va primero: dos corridas a la vez se
+    // borran las personas entre si (04/12/2026).
+    globalSetup: ["./supabase/tests/cerrojo-de-la-suite.ts", "./supabase/tests/limpieza-global.ts", "./supabase/tests/personas-de-prueba.ts", "./supabase/tests/noches-del-anfitrion.ts"],
   },
   resolve: {
     /*
