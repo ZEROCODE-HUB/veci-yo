@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
 import { limpiarNomenclatura } from "../../helpers/arquitectura.helpers";
+import { torresMarcadasAlCrearNivel } from "../../helpers/enlacesDeArquitectura";
 import { CasillasDeEnlace } from "./CasillasDeEnlace";
 
 /**
@@ -41,8 +42,8 @@ export function NivelFormModal({
     if (!visible) return;
     setNombre(editando?.nombre ?? "");
     setNomenclatura(editando?.nomenclatura ?? "");
-    // Con una sola torre, ya viene marcada: no hay nada que decidir.
-    setTorreIds(editando?.torreIds ?? (torres.length === 1 && torres[0].uuid ? [torres[0].uuid] : []));
+    // Un nivel nuevo ya trae todas las torres marcadas; se desmarcan las que no lo usan.
+    setTorreIds(editando?.torreIds ?? torresMarcadasAlCrearNivel(torres));
   }, [visible, editando, torres]);
 
   const repetida = nomenclaturasUsadas.includes(nomenclatura);
