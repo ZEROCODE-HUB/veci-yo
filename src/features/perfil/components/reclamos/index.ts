@@ -4,3 +4,5 @@ export * from './ReclamoExitoModal';
 export * from './ReclamoFormulario';
 export * from './ReclamoTarjeta';
 
+export * from './DatosDeContactoReclamo';
+export * from './ResolverReclamoModal';
