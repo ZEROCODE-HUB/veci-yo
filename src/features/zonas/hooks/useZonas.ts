@@ -59,6 +59,7 @@ export function useZonas() {
   const zonas = useQuery({
     queryKey: [...ZONAS_QUERY_KEY, condominioDeLasZonas],
     queryFn: () => obtenerZonas(condominioDeLasZonas),
+    enabled: Boolean(condominioDeLasZonas),
   });
   /*
     El ambito lo decide el rol con el que se entro, igual que en las visitas.
@@ -77,8 +78,9 @@ export function useZonas() {
   const unidadIds = useUnidadElegidaDelRol();
 
   const reservas = useQuery({
-    queryKey: [...RESERVAS_QUERY_KEY, ambito, ...unidadIds],
-    queryFn: () => obtenerReservas({ ambito, unidadIds }),
+    queryKey: [...RESERVAS_QUERY_KEY, ambito, condominioDeLasZonas, ...unidadIds],
+    queryFn: () =>
+      obtenerReservas({ ambito, unidadIds, condominioId: condominioDeLasZonas || undefined }),
   });
 
   const invalidar = () => {

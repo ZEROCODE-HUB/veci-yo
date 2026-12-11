@@ -17,6 +17,7 @@ import {
   modulosVedadosConInquilinoLider,
 } from "../helpers/noResidente";
 import { modulosDelTrabajador } from "../helpers/modulosDelTrabajador";
+import { membresiaDelRol } from "@/shared/hooks/condominioDelRol";
 
 // El huesped ve lo de su estancia, no lo de la comunidad: el cuadro de honor es
 // del residente, y RLS ya se lo niega, asi que dejarlo en el menu solo llevaria
@@ -39,6 +40,7 @@ export function useViviendaResumen() {
   const [popupKey, setPopupKey] = useState<string | null>(null);
   const rolActivo = useAuthStore((state) => state.rolActivo);
   const condominios = useAuthStore((state) => state.condominios);
+  const edificioElegido = useAuthStore((state) => state.edificioElegido);
   const ubicaciones = useUbicacionStore((state) => state.ubicaciones);
   /*
     Si las viviendas de verdad ya llegaron. Hasta entonces la pantalla no puede
@@ -191,7 +193,8 @@ export function useViviendaResumen() {
     // Solo las que puede usar: el coadministrador según sus permisos (hueco 32).
     opcionesConfiguracion: opcionesDeAdministracion(
       CONFIG_ADMIN_OPCIONES,
-      condominios.find((c) => c.rol === "administrador" || c.rol === "coadministrador"),
+      // La del edificio elegido arriba, no la primera (11/12/2026).
+      membresiaDelRol("administrador", condominios, edificioElegido),
     ),
     handleConfiguracion,
     abrirModulo,

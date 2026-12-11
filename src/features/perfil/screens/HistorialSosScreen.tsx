@@ -4,7 +4,7 @@ import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { SegunLaCarga, estadoDe } from "@/shared/components";
-import { useNavegacion } from "@/shared/hooks";
+import { useCondominioActivo, useNavegacion } from "@/shared/hooks";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
 import { desdeLaBase, formatDateTime } from "@/shared/utils";
 import { historialSos, type AlarmaDelHistorial } from "../services/sos.repo";
@@ -26,9 +26,11 @@ const ESTADO: Record<NonNullable<AlarmaDelHistorial["cierre"]> | "abierta", { te
  */
 export function HistorialSosScreen() {
   const navigation = useNavegacion();
+  const condominioId = useCondominioActivo() ?? "";
   const consulta = useQuery({
-    queryKey: ["sos", "historial"],
-    queryFn: () => historialSos(100),
+    queryKey: ["sos", "historial", condominioId],
+    queryFn: () => historialSos(condominioId, 100),
+    enabled: Boolean(condominioId),
   });
   const alarmas = consulta.data ?? [];
 

@@ -2,6 +2,12 @@
   {
     "fecha": "2026-12-11",
     "puntos": [
+      "Quien trabaja en varios edificios (administración o portería) ahora ve solo lo del edificio elegido arriba: visitas, ingresos y salidas, correspondencia, reservas, chat, anuncios y votaciones, PQRS, alarmas S.O.S. y notificaciones. Antes se mezclaban los de todos sus edificios.",
+      "Las opciones de Configuración de la administración salen según el edificio elegido, no el primero."
+    ]
+  },  {
+    "fecha": "2026-12-11",
+    "puntos": [
       "Quien administra (o es guardia en) dos edificios ya puede pasar de uno a otro desde la barra de arriba: antes elegir el segundo no hacía nada. La app recuerda el último elegido."
     ]
   },  {

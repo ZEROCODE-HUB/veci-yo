@@ -4,6 +4,7 @@ import { estadoDe } from "@/shared/components";
 import { useQuery } from "@tanstack/react-query";
 import { pasaElFiltroDePorteria } from "./filtroDePorteria";
 import { useAuthStore } from "@/stores";
+import { useCondominioActivo } from "@/shared/hooks";
 import { obtenerConversaciones } from "../services/chat.repo";
 
 interface UseChatConversationsParams {
@@ -37,12 +38,13 @@ export function useChatConversations({
 
   const unidadIds = useAuthStore((s) => s.unidades).map((u) => u.unidadId);
   const comoPersonal = rolActivo === "guardia" || rolActivo === "administrador";
+  const condominioId = useCondominioActivo() ?? "";
 
   const query = useQuery({
-    queryKey: [...CHAT_QUERY_KEY, usuarioId, comoPersonal],
+    queryKey: [...CHAT_QUERY_KEY, usuarioId, comoPersonal, condominioId],
     queryFn: () =>
-      obtenerConversaciones({ usuarioId, comoPersonal, unidadIds }),
-    enabled: Boolean(usuarioId),
+      obtenerConversaciones({ usuarioId, comoPersonal, unidadIds, condominioId }),
+    enabled: Boolean(usuarioId && condominioId),
   });
 
   const conversations = listaDe(query.data);

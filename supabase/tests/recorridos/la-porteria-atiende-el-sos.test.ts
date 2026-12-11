@@ -52,12 +52,12 @@ afterAll(async () => {
 describe("el S.O.S. en la portería", () => {
   it("la portería la ve abierta, con su vivienda; alguien de otro edificio no", async () => {
     await entrarComo(GUARDIA);
-    const abiertas = await sosActivas();
+    const abiertas = await sosActivas(CONDOMINIO);
     await salir();
     expect(abiertas.find((a) => a.id === alarmaId)?.unidad).toBe("102");
 
     await entrarComo(AJENA);
-    const ajenas = await sosActivas();
+    const ajenas = await sosActivas(CONDOMINIO);
     await salir();
     expect(ajenas.find((a) => a.id === alarmaId)).toBeUndefined();
   });
@@ -110,7 +110,7 @@ describe("el S.O.S. en la portería", () => {
 
   it("y queda en el historial: la portería lo ve con su incidencia, la vecina el suyo, otro edificio no", async () => {
     await entrarComo(GUARDIA);
-    const dePorteria = await historialSos(200);
+    const dePorteria = await historialSos(CONDOMINIO, 200);
     await salir();
     const vista = dePorteria.find((a) => a.id === alarmaId);
     expect(vista?.cierre).toBe("atendida");
@@ -118,12 +118,12 @@ describe("el S.O.S. en la portería", () => {
     expect(vista?.unidad).toBe("102");
 
     await entrarComo(VECINA);
-    const suyas = await historialSos(200);
+    const suyas = await historialSos(CONDOMINIO, 200);
     await salir();
     expect(suyas.find((a) => a.id === alarmaId)?.esMia).toBe(true);
 
     await entrarComo(AJENA);
-    const ajenas = await historialSos(200);
+    const ajenas = await historialSos(CONDOMINIO, 200);
     await salir();
     expect(ajenas.find((a) => a.id === alarmaId)).toBeUndefined();
   });

@@ -8,6 +8,7 @@ import {
   obtenerNotificaciones,
 } from "../services/notificaciones.repo";
 import { useAuthStore, useUIStore } from "@/stores";
+import { useCondominioActivo } from "@/shared/hooks";
 import { esParaElRol } from "@/shared/utils/audienciaPorRol";
 import type { Notificacion } from "../types/home";
 
@@ -16,6 +17,13 @@ import type { Notificacion } from "../types/home";
   (Para Claude 157, 29/10/2026): con varios roles, el de la portería no tiene
   que salirle a quien entra como propietario.
 */
+/** Con un rol de edificio, el edificio en el que se trabaja; si no, toda la bandeja. */
+function useEdificioDeLaBandeja(): string | undefined {
+  const rolActivo = useAuthStore((s) => s.rolActivo);
+  const condominioId = useCondominioActivo() ?? undefined;
+  return rolActivo === "administrador" || rolActivo === "guardia" ? condominioId : undefined;
+}
+
 function soloLosDeMiRol(lista: Notificacion[], rol: Parameters<typeof esParaElRol>[1]) {
   return lista.filter((n) => !n.audiencia || esParaElRol(n.audiencia, rol));
 }
@@ -34,9 +42,10 @@ export function useNotificaciones() {
   const refrescar = () =>
     queryClient.invalidateQueries({ queryKey: ["notificaciones"] });
 
+  const edificio = useEdificioDeLaBandeja();
   const query = useQuery({
-    queryKey: ["notificaciones"],
-    queryFn: obtenerNotificaciones,
+    queryKey: ["notificaciones", "lista", edificio],
+    queryFn: () => obtenerNotificaciones(edificio),
   });
 
   const addToast = useUIStore((s) => s.addToast);
@@ -52,7 +61,7 @@ export function useNotificaciones() {
   });
 
   const marcarTodas = useMutation({
-    mutationFn: marcarTodasLeidas,
+    mutationFn: () => marcarTodasLeidas(edificio),
     onSuccess: refrescar,
     onError: alFallar,
   });
@@ -75,14 +84,15 @@ export function useNotificaciones() {
 /** Contador de la campana de la barra superior. */
 export function useNotificacionesSinLeer() {
   const rolActivo = useAuthStore((s) => s.rolActivo);
+  const edificio = useEdificioDeLaBandeja();
   const { data: total } = useQuery({
-    queryKey: ["notificaciones", "sin-leer"],
-    queryFn: contarSinLeer,
+    queryKey: ["notificaciones", "sin-leer", edificio],
+    queryFn: () => contarSinLeer(edificio),
   });
   // Lo que se le esconde con este rol no cuenta en la campana.
   const { data: lista } = useQuery({
-    queryKey: ["notificaciones"],
-    queryFn: obtenerNotificaciones,
+    queryKey: ["notificaciones", "lista", edificio],
+    queryFn: () => obtenerNotificaciones(edificio),
   });
   if (!lista) return total ?? 0;
   const escondidas = lista.filter((n) => !n.leida && n.audiencia && !esParaElRol(n.audiencia, rolActivo)).length;

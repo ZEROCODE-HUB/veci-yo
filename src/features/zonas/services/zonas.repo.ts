@@ -776,6 +776,11 @@ export type AmbitoReservas = "condominio" | "unidad";
 export async function obtenerReservas(params: {
   ambito: AmbitoReservas;
   unidadIds: string[];
+  /**
+   * Con `condominio`, cuál (11/12/2026): quien administra o cuida varios
+   * edificios veía en uno lo de todos.
+   */
+  condominioId?: string;
 }): Promise<ReservaZona[]> {
   /**
    * `esMia` se resuelve aqui, comparando `solicitada_por` con quien tiene la
@@ -789,6 +794,17 @@ export async function obtenerReservas(params: {
   const usuarioId = sesion.session?.user.id;
 
   let consulta = consultaDeReservas();
+  // La reserva no lleva edificio: lo tiene su zona. Sin `!inner` en el select,
+  // que a un vecino le quitaría las reservas de zonas que ya no puede ver.
+  if (params.ambito === "condominio" && params.condominioId) {
+    const { data: zonas, error: errorZonas } = await supabase
+      .from("zona_comun")
+      .select("id")
+      .eq("condominio_id", params.condominioId);
+    if (errorZonas) throw errorZonas;
+    if (!zonas?.length) return [];
+    consulta = consulta.in("zona_id", zonas.map((z) => z.id));
+  }
   if (params.ambito === "unidad") {
     // `in` con una lista vacía es sintaxis inválida en PostgREST: responde con
     // un error, no con cero filas.

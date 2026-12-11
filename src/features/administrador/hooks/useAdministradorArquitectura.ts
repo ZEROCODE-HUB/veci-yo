@@ -56,6 +56,8 @@ export function useAdministradorArquitectura() {
   const query = useQuery({
     queryKey: [...arquitecturaQueryKey, condominioId],
     queryFn: () => obtenerArquitectura(condominioId),
+    // Sin edificio, la consulta traería la de todos los que deja RLS (11/12/2026).
+    enabled: Boolean(condominioId),
   });
 
   const invalidar = () => {

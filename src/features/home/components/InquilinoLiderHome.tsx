@@ -25,7 +25,7 @@ import { BuscarEnPorteria } from "./BuscarEnPorteria";
 import { AvisoFinDeTurno } from "@/features/perfil/components/turno/AvisoFinDeTurno";
 import { AvisosDeMisHuespedes } from "./AvisosDeMisHuespedes";
 import { EstacionamientosDeVisitaModal } from "./EstacionamientosDeVisitaModal";
-import { useNavegacion } from "@/shared/hooks";
+import { useCondominioActivo, useNavegacion } from "@/shared/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { obtenerReservas } from "@/features/zonas/services/zonas.repo";
 import { ahora, formatDateInput } from "@/shared/utils";
@@ -88,10 +88,12 @@ export function InquilinoLiderHome() {
     sin entrar a otra pantalla.
   */
   const hoyIso = formatDateInput(ahora());
+  const edificioDelRol = useCondominioActivo() ?? undefined;
   const consultaReservas = useQuery({
-    queryKey: ["zonas", "reservas-de-hoy-en-inicio", hoyIso],
-    queryFn: () => obtenerReservas({ ambito: "condominio", unidadIds: [] }),
-    enabled: esGuardia || esAdmin,
+    queryKey: ["zonas", "reservas-de-hoy-en-inicio", edificioDelRol, hoyIso],
+    queryFn: () =>
+      obtenerReservas({ ambito: "condominio", unidadIds: [], condominioId: edificioDelRol }),
+    enabled: (esGuardia || esAdmin) && Boolean(edificioDelRol),
     refetchInterval: 60_000,
   });
   const reservas = consultaReservas.data ?? [];
