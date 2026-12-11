@@ -2,6 +2,11 @@
   {
     "fecha": "2026-12-11",
     "puntos": [
+      "Centro de atención: el botón «Crear PQRS» ahora es grande, de ancho completo y fijo abajo de la pantalla (antes era chico, arriba a la derecha)."
+    ]
+  },  {
+    "fecha": "2026-12-11",
+    "puntos": [
       "Quien trabaja en varios edificios (administración o portería) ahora ve solo lo del edificio elegido arriba: visitas, ingresos y salidas, correspondencia, reservas, chat, anuncios y votaciones, PQRS, alarmas S.O.S. y notificaciones. Antes se mezclaban los de todos sus edificios.",
       "Las opciones de Configuración de la administración salen según el edificio elegido, no el primero."
     ]
