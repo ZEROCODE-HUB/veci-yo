@@ -8,7 +8,7 @@ import { towerSchema } from "../../schemas";
 import type { Torre } from "@/stores/admin-store";
 import { emptyTower, type TowerFormValues } from "../../types";
 import { CasillasDeEnlace } from "./CasillasDeEnlace";
-import { planDeTorre, resumenDeTorre } from "../../helpers/arquitectura.helpers";
+import { planDeTorre, prefijoDeTorre, resumenDeTorre } from "../../helpers/arquitectura.helpers";
 import type { ConstruccionDeTorre } from "../../services/arquitectura.repo";
 import { useParametrosDeLaBase } from "@/shared/hooks";
 
@@ -70,6 +70,8 @@ export function TorreFormModal({
     hasta: watch("pisoHasta"),
     porPiso: watch("porPiso"),
     numeracion: watch("numeracion"),
+    // Desde la segunda torre, sus números llevan la letra delante: «B-101».
+    prefijo: nextNumber > 1 ? prefijoDeTorre(watch("nombre") ?? "", nextNumber) : "",
   };
   // El tope por piso es del panel (17/11/2026, el cliente: «cuántos máximo
   // por piso al crear torre»); se dice junto al campo y lo aplica el plan.

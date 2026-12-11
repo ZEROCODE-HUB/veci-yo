@@ -838,7 +838,7 @@
  "Eliminar coadministrador": "Delete co-administrator",
  "¿Eliminar a": "Delete",
  "Perderá todos los privilegios de administración.": "They will lose all administration privileges.",
- "Ya hay viviendas con esos números en el edificio ({0}{1}). Elige otros pisos o la otra numeración.": "There are already homes with those numbers in the building ({0}{1}). Pick other floors or the other numbering.",
+ "Ya hay viviendas con esos números en el edificio ({0}{1}). Cambia el nombre de la torre o los pisos.": "There are already homes with those numbers in the building ({0}{1}). Change the tower name or the floors.",
  "Ya existe un departamento {0} en el edificio.": "Apartment {0} already exists in the building.",
  "Esta vivienda tiene residentes. Dalos de baja antes de eliminarla.": "This home has residents. Remove them before deleting it.",
  "No tienes permiso para eliminar esa vivienda.": "You don't have permission to delete that home.",

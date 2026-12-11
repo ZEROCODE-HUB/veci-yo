@@ -2,6 +2,11 @@
   {
     "fecha": "2026-12-11",
     "puntos": [
+      "Nueva torre: desde la segunda torre los departamentos llevan la letra de la torre delante (B-101, B-102…), así ya no chocan con los números de la primera."
+    ]
+  },  {
+    "fecha": "2026-12-11",
+    "puntos": [
       "Nueva torre: formulario más limpio y alineado; se quitan los campos escritos a mano (pisos, departamentos por torre, penthouse, almacenes y ubicación del estacionamiento de visitas): la torre cuenta lo que de verdad existe."
     ]
   }, {

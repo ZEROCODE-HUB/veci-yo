@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   codigoConNivel,
   planDeTorre,
+  prefijoDeTorre,
   resumenDeTorre,
   siguientesCodigos,
 } from "./arquitectura.helpers";
@@ -120,5 +121,20 @@ describe("los códigos de los estacionamientos de un nivel", () => {
   it("el código se muestra con su nivel", () => {
     expect(codigoConNivel("S1-03", "Sótano 1")).toBe("S1-03 · Sótano 1");
     expect(codigoConNivel("T1-P01", null)).toBe("T1-P01");
+  });
+});
+
+describe("prefijoDeTorre (11/12/2026: la segunda torre no podía tener su 101)", () => {
+  it("usa la letra o el número corto del nombre", () => {
+    expect(prefijoDeTorre("Torre B", 2)).toBe("B-");
+    expect(prefijoDeTorre("Bloque 2", 2)).toBe("2-");
+  });
+  it("con un nombre largo o vacío usa el número de torre", () => {
+    expect(prefijoDeTorre("Torre Norte", 3)).toBe("T3-");
+    expect(prefijoDeTorre("", 2)).toBe("T2-");
+  });
+  it("el plan pone el prefijo delante de cada número", () => {
+    const { viviendas } = planDeTorre({ desde: 1, hasta: 1, porPiso: 2, numeracion: "numero", prefijo: "B-" }, 50);
+    expect(viviendas.map((v) => v.codigo)).toEqual(["B-101", "B-102"]);
   });
 });

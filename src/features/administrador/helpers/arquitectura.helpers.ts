@@ -21,6 +21,8 @@ export interface PedidoDeTorre {
   hasta: string | number;
   porPiso: string | number;
   numeracion: Numeracion;
+  /** Lo que va delante del número desde la segunda torre: «B-» (11/12/2026). */
+  prefijo?: string;
 }
 
 export interface ViviendaPlaneada {
@@ -50,7 +52,7 @@ export function planDeTorre(
   /** `torre_viviendas_por_piso_maximo` (17/11/2026). */
   topePorPiso = 99,
 ): { viviendas: ViviendaPlaneada[]; motivo: string } {
-  const { desde, hasta, porPiso, numeracion } = pedido;
+  const { desde, hasta, porPiso, numeracion, prefijo = "" } = pedido;
   if (vacio(desde) && vacio(hasta) && vacio(porPiso)) return { viviendas: [], motivo: "" };
 
   const inicio = Number(desde);
@@ -90,10 +92,26 @@ export function planDeTorre(
   for (let piso = inicio; piso <= fin; piso++) {
     for (let n = 1; n <= cuantos; n++) {
       const puerta = numeracion === "letra" ? LETRAS[n - 1] : String(n).padStart(2, "0");
-      viviendas.push({ codigo: `${piso}${puerta}`, piso });
+      viviendas.push({ codigo: `${prefijo}${piso}${puerta}`, piso });
     }
   }
   return { viviendas, motivo: "" };
+}
+
+/**
+ * Lo que va delante de los números de una torre que no es la primera.
+ *
+ * El número de una vivienda es único en todo el edificio, así que la segunda
+ * torre no podía tener su 101 (11/12/2026, el cliente lo topó). Con la letra
+ * delante --«B-101»-- cada torre tiene sus números y en la portería no se
+ * confunde uno con otro. Sale de la última palabra del nombre si es corta
+ * («Torre B» → «B-», «Bloque 2» → «2-»); si no, del número de torre («T3-»).
+ */
+export function prefijoDeTorre(nombre: string, numero: number): string {
+  const ultima = nombre.trim().split(/\s+/).pop() ?? "";
+  const limpia = ultima.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const base = limpia && limpia.length <= 3 ? limpia : `T${numero}`;
+  return `${base}-`;
 }
 
 /**
