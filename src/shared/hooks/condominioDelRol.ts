@@ -4,6 +4,33 @@ interface MembresiaDeEdificio {
   condominioId: string;
   rol: string;
 }
+/**
+ * La membresía de edificio con la que trabaja el rol activo: la del edificio
+ * que eligió arriba, si tiene ese rol ahí, y si no la primera (11/12/2026).
+ *
+ * Antes era siempre la primera: quien administra dos edificios no podía pasar
+ * al segundo --elegirlo en la barra no hacía nada--. Lo vio el cliente con la
+ * cuenta multirol, administradora de Roble y de Arce.
+ */
+export function membresiaDelRol<M extends MembresiaDeEdificio>(
+  rolActivo: RolActivo | null,
+  condominios: readonly M[],
+  edificioElegido?: string | null,
+): M | undefined {
+  const roles =
+    rolActivo === "administrador"
+      ? ["administrador", "coadministrador"]
+      : rolActivo === "guardia"
+        ? ["guardia"]
+        : [];
+  const delRol = condominios.filter((c) => roles.includes(c.rol));
+  return (
+    delRol.find((c) => c.condominioId === edificioElegido) ??
+    delRol.find((c) => c.rol === roles[0]) ??
+    delRol[0]
+  );
+}
+
 interface Vivienda {
   unidadId?: string;
   condominioId?: string;
@@ -28,17 +55,10 @@ export function condominioDelRol(
   condominios: readonly MembresiaDeEdificio[],
   unidades: readonly { unidadId: string; condominioId: string }[],
   viviendaElegida: Vivienda | undefined,
+  edificioElegido?: string | null,
 ): string | null {
-  if (rolActivo === "administrador") {
-    const admin =
-      condominios.find((c) => c.rol === "administrador") ??
-      condominios.find((c) => c.rol === "coadministrador");
-    if (admin) return admin.condominioId;
-  }
-  if (rolActivo === "guardia") {
-    const guardia = condominios.find((c) => c.rol === "guardia");
-    if (guardia) return guardia.condominioId;
-  }
+  const deEdificio = membresiaDelRol(rolActivo, condominios, edificioElegido);
+  if (deEdificio) return deEdificio.condominioId;
   if (rolActivo && rolActivo !== "administrador" && rolActivo !== "guardia") {
     if (viviendaElegida?.condominioId) return viviendaElegida.condominioId;
     const deLaVivienda = unidades.find((u) => u.unidadId === viviendaElegida?.unidadId);

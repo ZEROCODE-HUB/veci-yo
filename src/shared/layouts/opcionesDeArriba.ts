@@ -11,6 +11,8 @@ export interface OpcionDeArriba {
   rol: NonNullable<RolActivo>;
   /** La vivienda que se elige con esa fila; los roles de edificio no tienen. */
   ubicacionId?: number;
+  /** El edificio que se elige con esa fila; solo los roles de edificio. */
+  condominioId?: string;
   activa: boolean;
 }
 
@@ -31,12 +33,15 @@ export function opcionesDeArriba({
   condominios,
   ubicaciones,
   ubicacionActivaId,
+  condominioActivoId,
 }: {
   rolActivo: RolActivo;
   rolesDisponibles: RolActivo[];
   condominios: MembresiaCondominio[];
   ubicaciones: Ubicacion[];
   ubicacionActivaId?: number;
+  /** El edificio del rol de edificio activo (`membresiaDelRol`). */
+  condominioActivoId?: string;
 }): OpcionDeArriba[] {
   const opciones: OpcionDeArriba[] = [];
   const vistas = new Set<string>();
@@ -52,13 +57,13 @@ export function opcionesDeArriba({
     const clave = `${rol}:${c.condominioId}`;
     if (vistas.has(clave)) continue;
     // La barra nombra el primer edificio del rol: esa es la fila activa.
-    const primeraDelRol = !opciones.some((o) => o.rol === rol);
     vistas.add(clave);
     opciones.push({
       clave,
       etiqueta: `${rol === "guardia" ? "Guardia" : "Admin"} · ${c.condominioNombre}`,
       rol,
-      activa: rolActivo === rol && primeraDelRol,
+      condominioId: c.condominioId,
+      activa: rolActivo === rol && c.condominioId === condominioActivoId,
     });
   }
 

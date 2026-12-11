@@ -45,11 +45,12 @@ export function useUnidadesDisponibles(opciones: { deMiGarita?: boolean } = {}) 
     edificio fallaba («No puedes llamar a ese destino desde aquí»).
   */
   const rolActivo = useAuthStore((s) => s.rolActivo);
+  const edificioElegido = useAuthStore((s) => s.edificioElegido);
   const condominios = useAuthStore((s) => s.condominios);
   const misUnidades = useAuthStore((s) => s.unidades);
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   const elegida = ubicaciones.find((u) => u.favorito) ?? ubicaciones[0];
-  const condominioId = condominioDelRol(rolActivo, condominios, misUnidades, elegida);
+  const condominioId = condominioDelRol(rolActivo, condominios, misUnidades, elegida, edificioElegido);
   const ambito = useAmbitoDeGarita();
 
   const query = useQuery({

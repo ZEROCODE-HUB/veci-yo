@@ -16,7 +16,8 @@ import { useNotificacionesSinLeer } from "@/features/home/hooks/useNotificacione
 import { VeloModal } from "@/shared/components/ui/VeloModal";
 import { useElegirVivienda, useNavegacion } from "@/shared/hooks";
 import { etiquetaDeRol, nombreDeVivienda } from "@/shared/services/nombreDeVivienda";
-import { cambiarDeRol } from "./SelectorDeRol";
+import { cambiarDeEdificio, cambiarDeRol } from "./SelectorDeRol";
+import { membresiaDelRol } from "@/shared/hooks/condominioDelRol";
 import { opcionesDeArriba, type OpcionDeArriba } from "./opcionesDeArriba";
 
 type TopBarProps = {
@@ -36,7 +37,7 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
   const navigation = navigationProp ?? contextNavigation;
   const { ubicaciones } = useUbicacionStore();
   const elegirVivienda = useElegirVivienda();
-  const { rolActivo, condominios, rolesDisponibles } = useAuthStore();
+  const { rolActivo, condominios, rolesDisponibles, edificioElegido, elegirEdificio } = useAuthStore();
   const sinLeer = useNotificacionesSinLeer();
   const insets = useSafeAreaInsets();
 
@@ -79,12 +80,8 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
     vive ese dato.
   */
   // El del rol activo, no el primero de la lista (20/11/2026, cuenta con varios edificios).
-  const condominioDelRolActivo =
-    rolActivo === "administrador"
-      ? (condominios.find((c) => c.rol === "administrador") ?? condominios.find((c) => c.rol === "coadministrador"))
-      : rolActivo === "guardia"
-        ? condominios.find((c) => c.rol === "guardia")
-        : undefined;
+  // Y, con el mismo rol en varios edificios, el que eligió arriba (11/12/2026).
+  const condominioDelRolActivo = membresiaDelRol(rolActivo, condominios, edificioElegido);
   const nombreEdificio =
     condominioDelRolActivo?.condominioNombre ||
     ubicacionActiva?.direccion ||
@@ -119,6 +116,7 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
     condominios,
     ubicaciones,
     ubicacionActivaId: ubicacionActiva?.id,
+    condominioActivoId: condominioDelRolActivo?.condominioId,
   });
 
   const handleLocationPress = () => {
@@ -136,8 +134,12 @@ export function TopBar({ navigation: navigationProp }: TopBarProps) {
     // Primero se cierra el desplegable; el cambio de rol espera a que se vaya (219).
     setOpen(false);
     if (opcion.activa) return;
-    const { ubicacionId } = opcion;
-    if (opcion.rol !== rolActivo) {
+    const { ubicacionId, condominioId } = opcion;
+    if (condominioId !== undefined) {
+      // Un rol de edificio: el mismo rol en otro edificio también cambia (11/12/2026).
+      if (opcion.rol !== rolActivo) cambiarDeRol(opcion.rol, () => elegirEdificio(condominioId));
+      else cambiarDeEdificio(condominioId);
+    } else if (opcion.rol !== rolActivo) {
       cambiarDeRol(
         opcion.rol,
         ubicacionId !== undefined ? () => elegirVivienda(ubicacionId) : undefined,

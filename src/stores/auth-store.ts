@@ -1,4 +1,9 @@
-import { leerRolRecordado, recordarRol } from "@/shared/services/rolRecordado";
+import {
+  leerEdificioRecordado,
+  leerRolRecordado,
+  recordarEdificio,
+  recordarRol,
+} from "@/shared/services/rolRecordado";
 import { create } from 'zustand';
 import { Usuario, ModoAuth, RolActivo } from '@/shared/types';
 import { useUbicacionStore } from './ubicacion-store';
@@ -22,6 +27,8 @@ interface AuthState {
   /** Id en auth.users del usuario autenticado. */
   usuarioId: string | null;
   rolActivo: RolActivo;
+  /** El edificio elegido arriba, para quien tiene el mismo rol en varios. Ver `membresiaDelRol`. */
+  edificioElegido: string | null;
   turnoTerminado: boolean;
   mostrarBienvenida: boolean;
 
@@ -85,6 +92,7 @@ interface AuthState {
   cerrarBienvenida: () => void;
   terminarTurno: () => void;
   setRolActivo: (rol: RolActivo) => void;
+  elegirEdificio: (condominioId: string) => void;
 }
 
 /*
@@ -118,6 +126,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   usuario: null,
   usuarioId: null,
   rolActivo: null,
+  edificioElegido: null,
   turnoTerminado: false,
   mostrarBienvenida: false,
   rolesDisponibles: [],
@@ -175,6 +184,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       desde la barra de arriba.
     */
     const recordado = contexto.usuarioId ? await leerRolRecordado(contexto.usuarioId) : null;
+    const edificioRecordado = contexto.usuarioId
+      ? await leerEdificioRecordado(contexto.usuarioId)
+      : null;
     const rolDeEntrada =
       recordado && contexto.rolesDisponibles.includes(recordado)
         ? recordado
@@ -190,6 +202,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       condominios: contexto.condominios,
       unidades: contexto.unidades,
       rolActivo: rolDeEntrada,
+      edificioElegido: edificioRecordado,
     });
     // Que la vivienda activa sea una de ese rol, como al elegirlo a mano.
     if (rolDeEntrada) get().setRolActivo(rolDeEntrada);
@@ -248,6 +261,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       usuarioId: null,
       modo: null,
       rolActivo: null,
+      edificioElegido: null,
       autenticado: false,
       turnoTerminado: false,
       rolesDisponibles: [],
@@ -289,6 +303,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
    * presentaba la vivienda equivocada y anunciaba que su guestbook estaba
    * vacio, cuando el libro estaba cargado en la otra.
    */
+  elegirEdificio: (condominioId) => {
+    set({ edificioElegido: condominioId });
+    const usuarioId = get().usuarioId;
+    if (usuarioId) void recordarEdificio(usuarioId, condominioId);
+  },
   setRolActivo: (rol) => {
     set({ rolActivo: rol });
     const usuarioId = get().usuarioId;

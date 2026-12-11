@@ -21,6 +21,7 @@ describe("opcionesDeArriba", () => {
     condominios: [condominio("administrador"), condominio("guardia")],
     ubicaciones: [vivienda(1, "propietario-no-residente", "103", true)],
     ubicacionActivaId: 1,
+    condominioActivoId: "c1",
   };
 
   it("una fila por rol y sitio, cada una con su rol, sin repetir el activo", () => {
@@ -63,6 +64,25 @@ describe("opcionesDeArriba", () => {
     expect(opciones.map((o) => o.etiqueta)).toEqual([
       "Propietario · Green Tower 2 · 101",
       "Propietario · Green Tower 2 · 102",
+    ]);
+  });
+
+  // 11/12/2026: con dos edificios, la fila de cada uno lleva su id y la activa es la elegida.
+  it("administradora de dos edificios: una fila por edificio, activa la elegida", () => {
+    const dos = [
+      condominio("administrador"),
+      { ...condominio("administrador"), condominioId: "c2", condominioNombre: "Roble" },
+    ];
+    const opciones = opcionesDeArriba({
+      rolActivo: "administrador",
+      rolesDisponibles: ["administrador"],
+      condominios: dos,
+      ubicaciones: [],
+      condominioActivoId: "c2",
+    });
+    expect(opciones.map((o) => [o.etiqueta, o.condominioId, o.activa])).toEqual([
+      ["Admin · Green Tower 2", "c1", false],
+      ["Admin · Roble", "c2", true],
     ]);
   });
 });
