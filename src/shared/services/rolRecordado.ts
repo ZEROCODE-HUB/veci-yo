@@ -25,3 +25,25 @@ export async function recordarRol(usuarioId: string, rol: RolActivo) {
     // Si no se puede recordar, la próxima vez entra con el primero: no pasa nada.
   }
 }
+
+/*
+  El edificio con el que trabaja quien tiene el mismo rol en varios (por
+  ejemplo, administra dos): el último que eligió arriba (11/12/2026).
+*/
+const claveDelEdificio = (usuarioId: string) => `veciyo.edificio.${usuarioId}`;
+
+export async function leerEdificioRecordado(usuarioId: string): Promise<string | null> {
+  try {
+    return (await almacenamientoLocal.getItem(claveDelEdificio(usuarioId))) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function recordarEdificio(usuarioId: string, condominioId: string) {
+  try {
+    await almacenamientoLocal.setItem(claveDelEdificio(usuarioId), condominioId);
+  } catch {
+    // Si no se puede recordar, la próxima vez entra con el primero.
+  }
+}

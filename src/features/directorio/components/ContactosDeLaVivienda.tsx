@@ -4,6 +4,7 @@ import { Linking, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Badge, Cargando } from "@/shared/components";
+import { membresiaDelRol } from "@/shared/hooks/condominioDelRol";
 import { useAuthStore, useUIStore } from "@/stores";
 import { useCondominioActivo, useNavegacion, useNombreDelCitofono } from "@/shared/hooks";
 import { mensajeDeError } from "@/shared/utils/error.util";
@@ -41,11 +42,13 @@ export function ContactosDeLaVivienda({ unidadId, onAbrirChat }: Props) {
   const rolActivo = useAuthStore((s) => s.rolActivo);
   const usuarioId = useAuthStore((s) => s.usuarioId ?? "");
   const condominios = useAuthStore((s) => s.condominios);
+  const edificioElegido = useAuthStore((s) => s.edificioElegido);
   const condominioId = useCondominioActivo() ?? "";
   const addToast = useUIStore((s) => s.addToast);
   const { puedeLlamar } = permisosDeComunicacion({
     rolActivo,
-    permisos: condominios.find((c) => c.rol === "guardia")?.permisos,
+    // Los de la garita del edificio elegido, no los de la primera (11/12/2026).
+    permisos: membresiaDelRol(rolActivo, condominios, edificioElegido)?.permisos,
   });
 
   const contactos = useQuery({
