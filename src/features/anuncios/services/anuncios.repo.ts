@@ -138,12 +138,17 @@ function mapear(
   } as Anuncio;
 }
 
-export async function obtenerAnuncios(): Promise<Anuncio[]> {
-  const { data, error } = await supabase
+/**
+ * Los anuncios del edificio del rol activo (11/12/2026): quien administra o
+ * vive en varios edificios veía en uno los anuncios y votaciones de todos.
+ */
+export async function obtenerAnuncios(condominioId?: string): Promise<Anuncio[]> {
+  let consulta = supabase
     .from("publicacion")
     .select(SELECT)
-    .is("deleted_at", null)
-    .order("publicada_desde", { ascending: false });
+    .is("deleted_at", null);
+  if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
+  const { data, error } = await consulta.order("publicada_desde", { ascending: false });
 
   if (error) throw error;
   const filas = data ?? [];

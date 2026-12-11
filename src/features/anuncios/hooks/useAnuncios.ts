@@ -42,10 +42,12 @@ export function useAnuncios() {
   const addToast = useUIStore((s) => s.addToast);
   // La categoría llega como código; se busca también por su nombre.
   const { etiquetaDe: nombreDeCategoria } = useLista("categorias_de_anuncio");
+  const edificio = useCondominioActivo() ?? "";
 
   const query = useQuery({
-    queryKey: anunciosQueryKey,
-    queryFn: obtenerAnuncios,
+    queryKey: [...anunciosQueryKey, edificio],
+    queryFn: () => obtenerAnuncios(edificio),
+    enabled: Boolean(edificio),
   });
 
   const [filtros, setFiltros] = useState<AnunciosFiltros>({
@@ -190,8 +192,9 @@ export function useAnuncioDetalle(uuid: string) {
   const unidadActiva = useUnidadActiva();
 
   const anuncios = useQuery({
-    queryKey: anunciosQueryKey,
-    queryFn: obtenerAnuncios,
+    queryKey: [...anunciosQueryKey, condominioId],
+    queryFn: () => obtenerAnuncios(condominioId),
+    enabled: Boolean(condominioId),
   });
 
   const nominal = useQuery({

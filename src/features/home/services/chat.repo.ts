@@ -51,6 +51,11 @@ export async function obtenerConversaciones(params: {
   comoPersonal: boolean;
   /** Unidades propias; con ellas se limita el ámbito cuando no es personal. */
   unidadIds: string[];
+  /**
+   * El edificio del rol activo (11/12/2026): quien es personal o vecino de
+   * varios edificios veía en uno los hilos de todos.
+   */
+  condominioId?: string;
 }): Promise<Conversation[]> {
   const { usuarioId } = params;
 
@@ -63,6 +68,8 @@ export async function obtenerConversaciones(params: {
        mensajes:mensaje ( id, texto, enviado_en, autor_id, autor_nombre )`,
     )
     .is("mensajes.deleted_at", null);
+
+  if (params.condominioId) consulta = consulta.eq("condominio_id", params.condominioId);
 
   if (!params.comoPersonal) {
     // Los grupos y las directas no llevan unidad; los hilos de área, sí, y

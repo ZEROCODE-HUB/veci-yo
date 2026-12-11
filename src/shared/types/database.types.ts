@@ -7665,7 +7665,7 @@ export type Database = {
         }[]
       }
       historial_sos: {
-        Args: { p_limite?: number }
+        Args: { p_condominio_id?: string; p_limite?: number }
         Returns: {
           activada_en: string
           cerrada_en: string
@@ -9223,7 +9223,7 @@ export type Database = {
       }
       solo_es_guardia: { Args: { p_condominio_id: string }; Returns: boolean }
       sos_activas: {
-        Args: Record<PropertyKey, never>
+        Args: { p_condominio_id?: string }
         Returns: {
           activada_en: string
           id: string

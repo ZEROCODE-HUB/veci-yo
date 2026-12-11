@@ -72,10 +72,17 @@ function etiquetaFecha(fecha: Date): string {
   return formatDate(fecha);
 }
 
-export async function obtenerNotificaciones(): Promise<Notificacion[]> {
-  const { data, error } = await supabase
+/*
+  `condominioId`: con un rol de edificio (administración o portería), solo los
+  avisos de ese edificio (11/12/2026). Quien administra dos veía en uno los del
+  otro, y «marcar todas» se los daba por leídos.
+*/
+export async function obtenerNotificaciones(condominioId?: string): Promise<Notificacion[]> {
+  let consulta = supabase
     .from("notificacion")
-    .select("id, tipo, titulo, mensaje, entidad_tipo, entidad_id, leida_en, created_at, audiencia")
+    .select("id, tipo, titulo, mensaje, entidad_tipo, entidad_id, leida_en, created_at, audiencia");
+  if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
+  const { data, error } = await consulta
     .order("created_at", { ascending: false })
     .limit(50);
 
@@ -180,21 +187,25 @@ export async function marcarNotificacionLeida(id: string) {
   if (error) throw error;
 }
 
-export async function marcarTodasLeidas() {
-  const { error } = await supabase
+export async function marcarTodasLeidas(condominioId?: string) {
+  let consulta = supabase
     .from("notificacion")
     .update({ leida_en: haciaLaBase(ahora()) })
     .is("leida_en", null);
+  if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
+  const { error } = await consulta;
 
   if (error) throw error;
 }
 
 /** Cuántas quedan sin leer, para el punto de la campana. */
-export async function contarSinLeer(): Promise<number> {
-  const { count, error } = await supabase
+export async function contarSinLeer(condominioId?: string): Promise<number> {
+  let consulta = supabase
     .from("notificacion")
     .select("id", { count: "exact", head: true })
     .is("leida_en", null);
+  if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
+  const { count, error } = await consulta;
 
   if (error) throw error;
   return count ?? 0;

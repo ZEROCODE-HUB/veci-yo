@@ -48,6 +48,12 @@ export async function obtenerIngresosSalidas(
    * deje: la portería ve el edificio.
    */
   unidadIds?: string[],
+  /**
+   * El edificio del rol activo (regla 8). Sin él, la portería o la
+   * administración de varios edificios veía las visitas de todos: Arce, vacío,
+   * enseñaba las de Roble y Pino (11/12/2026).
+   */
+  condominioId?: string,
 ): Promise<IngresoSalida[]> {
   if (unidadIds && unidadIds.length === 0) return [];
   let consulta = supabase
@@ -60,6 +66,7 @@ export async function obtenerIngresosSalidas(
     .eq("fecha_desde", dia)
     .is("deleted_at", null);
   if (unidadIds) consulta = consulta.in("unidad_id", unidadIds);
+  if (condominioId) consulta = consulta.eq("condominio_id", condominioId);
   const { data, error } = await consulta;
 
   if (error) throw error;

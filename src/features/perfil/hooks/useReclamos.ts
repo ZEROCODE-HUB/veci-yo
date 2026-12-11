@@ -43,8 +43,8 @@ export function useReclamos() {
   const unidadId = unidadActiva?.unidadId ?? null;
 
   const query = useQuery({
-    queryKey: [...RECLAMOS_QUERY_KEY, ambito, usuarioId, unidadId],
-    queryFn: () => obtenerReclamos({ ambito, usuarioId, unidadId }),
+    queryKey: [...RECLAMOS_QUERY_KEY, ambito, usuarioId, unidadId, condominioId],
+    queryFn: () => obtenerReclamos({ ambito, usuarioId, unidadId, condominioId }),
     enabled: Boolean(usuarioId),
   });
 

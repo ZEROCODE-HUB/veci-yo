@@ -200,8 +200,16 @@ export type AmbitoCorrespondencia = "condominio" | "unidad";
 export async function obtenerCorrespondencia(params: {
   ambito: AmbitoCorrespondencia;
   unidadIds: string[];
+  /**
+   * Con `condominio`, cuál (11/12/2026): quien administra o cuida varios
+   * edificios veía en uno lo de todos.
+   */
+  condominioId?: string;
 }): Promise<CorrespondenciaItem[]> {
   let consulta = consultaDeCorrespondencia().is("deleted_at", null);
+  if (params.ambito === "condominio" && params.condominioId) {
+    consulta = consulta.eq("condominio_id", params.condominioId);
+  }
 
   if (params.ambito === "unidad") {
     /*

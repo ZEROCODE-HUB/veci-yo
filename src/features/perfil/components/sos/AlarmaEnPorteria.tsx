@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Input, Modal } from "@/shared/components";
 import { supabase } from "@/shared/services/supabase";
 import { useUIStore } from "@/stores";
+import { useCondominioActivo } from "@/shared/hooks";
 import { desdeLaBase, formatDateTime, mensajeDeError } from "@/shared/utils";
 import { atenderSos, sosActivas, type AlarmaAbierta } from "../../services/sos.repo";
 import { sonarAlarma } from "./sonidoDeAlarma";
@@ -32,9 +33,12 @@ export function AlarmaEnPorteria() {
   const [intentado, setIntentado] = useState(false);
   const [enviando, setEnviando] = useState(false);
 
+  // Las del edificio en el que se trabaja, no las de todos (11/12/2026).
+  const condominioId = useCondominioActivo() ?? "";
   const { data: alarmas = [] } = useQuery({
-    queryKey: ["sos", "activas"],
-    queryFn: sosActivas,
+    queryKey: ["sos", "activas", condominioId],
+    queryFn: () => sosActivas(condominioId),
+    enabled: Boolean(condominioId),
     refetchInterval: 20_000,
   });
 
