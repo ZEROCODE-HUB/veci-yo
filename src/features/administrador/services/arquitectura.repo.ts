@@ -29,12 +29,6 @@ type TipoEstacionamientoDB = Database["public"]["Enums"]["tipo_estacionamiento"]
  *    auditar y liberar sin condiciones de carrera.
  */
 
-const num = (v?: string | null) => {
-  if (v === undefined || v === null || v === "") return undefined;
-  const n = Number(String(v).match(/-?\d+/)?.[0]);
-  return Number.isFinite(n) ? n : undefined;
-};
-
 const txt = (v?: number | null) => (v === null || v === undefined ? "" : String(v));
 
 function idNumerico(uuid: string): number {
@@ -69,20 +63,18 @@ function mapearTorre(fila: Fila<"torre">): Torre {
   tecleadas que no tenían por qué coincidir con lo creado. Se cuentan de los
   estacionamientos, niveles y garitas que de verdad existen. Las columnas se
   quedan en la base porque las apps instaladas todavía las leen.
+
+  Lo mismo con pisos, departamentos por torre, penthouse, almacenes y la
+  ubicación del estacionamiento de visitas (11/12/2026, el cliente no entendía
+  para qué estaban): no se escriben más. Al no mandarlos, editar una torre no
+  borra lo que ya había.
 */
 function torreHaciaFila(datos: Partial<Torre>) {
   return {
     nombre: datos.nombre,
     descripcion: datos.descripcion || null,
-    pisos: num(datos.pisos),
-    almacenes_privados: num(datos.almacenPrivados) ?? 0,
-    // Solo se muestran en la tarjeta (29/10/2026).
-    departamentos_declarados: num(datos.depto),
-    penthouses: num(datos.penthouse),
     nomenclatura_desde: datos.nomenclaturaDesde || null,
     nomenclatura_hasta: datos.nomenclaturaHasta || null,
-    // Se escribía en la ficha y no tenía columna (16/10/2026).
-    ubicacion_cocheras_visitas: datos.ubicacionParkingVisitas?.trim() || null,
   };
 }
 

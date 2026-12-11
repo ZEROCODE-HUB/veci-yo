@@ -7,7 +7,6 @@ import { Text, View } from "react-native";
 import { towerSchema } from "../../schemas";
 import type { Torre } from "@/stores/admin-store";
 import { emptyTower, type TowerFormValues } from "../../types";
-import { TorreFieldGrid } from "./TorreFieldGrid";
 import { CasillasDeEnlace } from "./CasillasDeEnlace";
 import { planDeTorre, resumenDeTorre } from "../../helpers/arquitectura.helpers";
 import type { ConstruccionDeTorre } from "../../services/arquitectura.repo";
@@ -134,12 +133,14 @@ export function TorreFormModal({
             <View className="flex-row gap-2">
               {(
                 [
-                  ["pisoDesde", tx("¿Desde qué piso empiezan?"), "5"],
-                  ["pisoHasta", "¿Hasta qué piso?", "7"],
-                  ["porPiso", topePorPiso ? tx`¿Cuántos por piso? (máx. ${topePorPiso})` : "¿Cuántos por piso?", "3"],
+                  // Rótulos cortos y de una línea: con tres columnas, uno largo
+                  // bajaba su caja y quedaban desalineadas (11/12/2026).
+                  ["pisoDesde", tx("Desde el piso"), "5"],
+                  ["pisoHasta", tx("Hasta el piso"), "7"],
+                  ["porPiso", tx("Por piso"), "3"],
                 ] as const
               ).map(([nombre, etiqueta, ejemplo]) => (
-                <View key={nombre} className="flex-1">
+                <View key={nombre} className="flex-1 justify-end">
                   <Controller
                     control={control}
                     name={nombre}
@@ -176,6 +177,11 @@ export function TorreFormModal({
                 <Text className="text-sm text-blue-700 text-center">{vistaPrevia}</Text>
               </View>
             ) : null}
+            {topePorPiso ? (
+              <Text className="text-xs text-gray-500">
+                {tx`Hasta ${topePorPiso} departamentos por piso.`}
+              </Text>
+            ) : null}
             <Text className="text-xs text-gray-500">
               {tx("Escribe 0 si los departamentos empiezan en el mezanine (piso 0). Los sótanos no son pisos: se crean como niveles de estacionamiento.")}
             </Text>
@@ -184,7 +190,6 @@ export function TorreFormModal({
             </Text>
           </View>
         )}
-        <TorreFieldGrid control={control} />
         <Controller
           control={control}
           name="garitaIds"

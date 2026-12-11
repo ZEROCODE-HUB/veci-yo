@@ -2,6 +2,11 @@
   {
     "fecha": "2026-12-11",
     "puntos": [
+      "Nueva torre: formulario más limpio y alineado; se quitan los campos escritos a mano (pisos, departamentos por torre, penthouse, almacenes y ubicación del estacionamiento de visitas): la torre cuenta lo que de verdad existe."
+    ]
+  }, {
+    "fecha": "2026-12-11",
+    "puntos": [
       "PQRS: la administración ve quién la escribió, cómo contactarla y contra qué vivienda va.",
       "PQRS: escribir la respuesta de la administración ya no se come letras.",
       "PQRS: la que crea la administración ya no queda con una vivienda de otro edificio.",
