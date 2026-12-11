@@ -139,7 +139,7 @@ describe("la lista para empezar", () => {
     expect(orden).toEqual([
       "ARQUITECTURA",
       "Registra las garitas, pendiente",
-      "Crea los sótanos o niveles de estacionamiento, pendiente",
+      "Crea los niveles de estacionamiento, pendiente",
       "Crea las torres y sus departamentos, pendiente",
       "Asigna los propietarios, pendiente",
       "PERMISOS",

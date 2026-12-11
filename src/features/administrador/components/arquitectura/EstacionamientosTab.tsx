@@ -56,7 +56,7 @@ export function EstacionamientosTab({
     <View className="gap-3">
       <View className="flex-row justify-end gap-2">
         <Button size="sm" onPress={() => setFormulario({ editando: null })}>
-          {tx("+ Nuevo sótano o nivel")}
+          {tx("+ Nuevo nivel de estacionamiento")}
         </Button>
       </View>
       <AdminSectionCard title={tx("Niveles de estacionamiento")}>
@@ -78,7 +78,7 @@ export function EstacionamientosTab({
         ))}
         {niveles.length ? null : (
           <Text className="text-sm text-gray-500 text-center">
-            {tx("Todavía no hay sótanos ni niveles. Créalos primero y después marca en cada torre cuáles usa.")}
+            {tx("Todavía no hay niveles de estacionamiento. Créalos primero y después marca en cada torre cuáles usa.")}
           </Text>
         )}
         {sinNivel ? (

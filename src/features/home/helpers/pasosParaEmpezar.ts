@@ -83,7 +83,7 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
     {
       id: "niveles",
       grupo: arq,
-      texto: tx("Crea los sótanos o niveles de estacionamiento"),
+      texto: tx("Crea los niveles de estacionamiento"),
       hecho: d.estacionamientos > 0,
       destino: arquitectura("Niveles"),
     },

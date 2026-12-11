@@ -49,11 +49,11 @@ export function NivelFormModal({
   const repetida = nomenclaturasUsadas.includes(nomenclatura);
 
   return (
-    <Modal visible={visible} onClose={onClose} title={editando ? tx("Editar nivel") : tx("Nuevo nivel")}>
+    <Modal visible={visible} onClose={onClose} title={editando ? tx("Editar nivel de estacionamiento") : tx("Nuevo nivel de estacionamiento")}>
       <View className="gap-3">
-        <Input label={tx("Nombre *")} value={nombre} onChangeText={setNombre} placeholder={tx("Ej: Sótano 1")} />
+        <Input label={tx("Nombre *")} value={nombre} onChangeText={setNombre} placeholder={tx("Ej: Sótano 1 o Planta baja")} />
         <Input
-          label={tx("Nomenclatura *")}
+          label={tx("Código corto *")}
           explicacion={tx("Un código corto del nivel, como AS1. Va al principio del código de cada estacionamiento del nivel: AS1-01, AS1-V01.")}
           value={nomenclatura}
           onChangeText={(v) => setNomenclatura(limpiarNomenclatura(v))}
@@ -62,7 +62,7 @@ export function NivelFormModal({
         />
         <CasillasDeEnlace
           titulo={tx("¿Qué torres usan este nivel?")}
-          ayuda={tx("Un sótano puede ser compartido: marca todas las torres que lo usan. Si aún no hay torres, las enlazas después desde la torre.")}
+          ayuda={tx("Un nivel de estacionamiento puede ser compartido: marca todas las torres que lo usan. Si aún no hay torres, las enlazas después desde la torre.")}
           opciones={torres
             .filter((t) => t.uuid)
             .map((t) => ({ id: t.uuid ?? "", etiqueta: t.nombre || tx`Torre ${t.numero}` }))}

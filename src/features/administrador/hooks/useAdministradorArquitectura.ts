@@ -287,6 +287,18 @@ export function useAdministradorArquitectura() {
     deletePorteria: (uuid: string) => esperar(borrarPorteria.mutateAsync(uuid)),
 
     createNiveles: (niveles: DatosNivel[]) => esperar(nuevosNiveles.mutateAsync(niveles)),
+    /*
+      Desde el formulario de la torre (11/12/2026): devuelven el id de lo
+      creado para marcarlo enseguida, o null si falló (el aviso ya salió).
+    */
+    crearGaritaRapida: (nombre: string) =>
+      nuevaPorteria
+        .mutateAsync({ nombre, tipo: "entrada_principal" })
+        .then((id) => id, () => null),
+    crearNivelRapido: (nombre: string, nomenclatura: string) =>
+      nuevosNiveles
+        .mutateAsync([{ nombre, nomenclatura }])
+        .then((ids) => ids[0] ?? null, () => null),
     updateNivel: (uuid: string, datos: DatosNivel) => esperar(editarNivel.mutateAsync({ uuid, datos })),
     deleteNivel: (uuid: string) => esperar(borrarNivel.mutateAsync(uuid)),
 

@@ -2,6 +2,12 @@
   {
     "fecha": "2026-12-11",
     "puntos": [
+      "Nueva torre: ahora puedes agregar una garita o un nivel de estacionamiento ahí mismo, sin cambiar de pantalla. Lo que agregas queda marcado para la torre.",
+      "Se llama igual en toda la app: «Nivel de estacionamiento» (antes también «sótano o nivel»). El código corto se propone solo: Sótano 1 → S1."
+    ]
+  },  {
+    "fecha": "2026-12-11",
+    "puntos": [
       "Nueva torre: desde la segunda torre los departamentos llevan la letra de la torre delante (B-101, B-102…), así ya no chocan con los números de la primera."
     ]
   },  {
