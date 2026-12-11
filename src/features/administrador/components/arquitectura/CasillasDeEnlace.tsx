@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { Button, Checkbox } from "@/shared/components";
 
@@ -19,6 +20,8 @@ type Props = {
   /** Un atajo a crear lo que falta, si quien llama sabe adónde llevarlo. */
   textoDeCrear?: string;
   onCrear?: () => void;
+  /** Algo al final, siempre visible: «+ Agregar garita» (11/12/2026). */
+  pie?: ReactNode;
 };
 
 /**
@@ -35,6 +38,7 @@ export function CasillasDeEnlace({
   vacio,
   textoDeCrear,
   onCrear,
+  pie,
 }: Props) {
   const alternar = (id: string, marcada: boolean) =>
     onChange(marcada ? [...new Set([...valor, id])] : valor.filter((v) => v !== id));
@@ -63,6 +67,7 @@ export function CasillasDeEnlace({
           />
         ))
       )}
+      {pie}
     </View>
   );
 }

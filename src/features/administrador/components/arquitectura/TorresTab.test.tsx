@@ -152,8 +152,8 @@ describe("las torres y sus enlaces", () => {
     expect(marcada("¿Qué garitas la atienden?", "Principal")).toBe("true");
     expect(marcada("¿Qué garitas la atienden?", "Barrera")).toBe("true");
     expect(marcada("¿Qué garitas la atienden?", "Garita torre A")).toBe("false");
-    expect(marcada("¿Qué niveles o sótanos usa?", "Sótano libre (S0)")).toBe("true");
-    expect(marcada("¿Qué niveles o sótanos usa?", "Sótano propio (S1)")).toBe("false");
-    expect(marcada("¿Qué niveles o sótanos usa?", "Sótano común (S2)")).toBe("true");
+    expect(marcada("¿Qué niveles de estacionamiento usa?", "Sótano libre (S0)")).toBe("true");
+    expect(marcada("¿Qué niveles de estacionamiento usa?", "Sótano propio (S1)")).toBe("false");
+    expect(marcada("¿Qué niveles de estacionamiento usa?", "Sótano común (S2)")).toBe("true");
   });
 });

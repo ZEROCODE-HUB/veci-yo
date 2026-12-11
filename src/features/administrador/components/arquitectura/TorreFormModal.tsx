@@ -7,6 +7,7 @@ import { Text, View } from "react-native";
 import { towerSchema } from "../../schemas";
 import type { Torre } from "@/stores/admin-store";
 import { emptyTower, type TowerFormValues } from "../../types";
+import { AgregarAlVuelo } from "./AgregarAlVuelo";
 import { CasillasDeEnlace } from "./CasillasDeEnlace";
 import { planDeTorre, prefijoDeTorre, resumenDeTorre } from "../../helpers/arquitectura.helpers";
 import type { ConstruccionDeTorre } from "../../services/arquitectura.repo";
@@ -20,9 +21,9 @@ type Props = {
   /** Las garitas y niveles que se pueden marcar (10/12/2026). */
   garitas?: Array<{ uuid?: string; nombre: string }>;
   niveles?: Array<{ uuid: string; nombre: string; nomenclatura: string }>;
-  /** Atajos a crear lo que falta, cuando todavía no hay ninguna. */
-  onIrAGaritas?: () => void;
-  onIrANiveles?: () => void;
+  /** Crear una garita o un nivel sin salir de aquí; devuelven su id o null. */
+  onCrearGarita?: (nombre: string) => Promise<string | null>;
+  onCrearNivel?: (nombre: string, nomenclatura: string) => Promise<string | null>;
   onClose: () => void;
   onSave: (form: TowerFormValues, construccion: ConstruccionDeTorre) => unknown;
 };
@@ -39,8 +40,8 @@ export function TorreFormModal({
   initial,
   garitas = [],
   niveles = [],
-  onIrAGaritas,
-  onIrANiveles,
+  onCrearGarita,
+  onCrearNivel,
   onClose,
   onSave,
 }: Props) {
@@ -204,9 +205,18 @@ export function TorreFormModal({
                 .map((g) => ({ id: g.uuid ?? "", etiqueta: g.nombre }))}
               valor={field.value}
               onChange={field.onChange}
-              vacio={tx("Todavía no hay garitas. Puedes crear la torre ahora y enlazarla cuando existan.")}
-              textoDeCrear={onIrAGaritas ? tx("Ir a crear garitas") : undefined}
-              onCrear={onIrAGaritas}
+              vacio={tx("Todavía no hay garitas.")}
+              pie={
+                onCrearGarita ? (
+                  <AgregarAlVuelo
+                    textoDelBoton={tx("+ Agregar garita")}
+                    etiquetaDelNombre={tx("Nombre de la garita *")}
+                    ejemploDelNombre={tx("Ej: Entrada principal")}
+                    onCrear={(nombre) => onCrearGarita(nombre)}
+                    onCreado={(id) => field.onChange([...new Set([...field.value, id])])}
+                  />
+                ) : null
+              }
             />
           )}
         />
@@ -215,14 +225,24 @@ export function TorreFormModal({
           name="nivelIds"
           render={({ field }) => (
             <CasillasDeEnlace
-              titulo={tx("¿Qué niveles o sótanos usa?")}
-              ayuda={tx("Un sótano puede ser compartido por varias torres: márcalo en cada una.")}
+              titulo={tx("¿Qué niveles de estacionamiento usa?")}
+              ayuda={tx("Un nivel de estacionamiento puede ser compartido por varias torres: márcalo en cada una.")}
               opciones={niveles.map((n) => ({ id: n.uuid, etiqueta: `${n.nombre} (${n.nomenclatura})` }))}
               valor={field.value}
               onChange={field.onChange}
-              vacio={tx("Todavía no hay niveles ni sótanos. Puedes crear la torre ahora y enlazarla cuando existan.")}
-              textoDeCrear={onIrANiveles ? tx("Ir a crear niveles") : undefined}
-              onCrear={onIrANiveles}
+              vacio={tx("Todavía no hay niveles de estacionamiento. Si el edificio no tiene, déjalo así.")}
+              pie={
+                onCrearNivel ? (
+                  <AgregarAlVuelo
+                    textoDelBoton={tx("+ Agregar nivel de estacionamiento")}
+                    etiquetaDelNombre={tx("Nombre del nivel *")}
+                    ejemploDelNombre={tx("Ej: Sótano 1 o Planta baja")}
+                    conCodigo
+                    onCrear={onCrearNivel}
+                    onCreado={(id) => field.onChange([...new Set([...field.value, id])])}
+                  />
+                ) : null
+              }
             />
           )}
         />

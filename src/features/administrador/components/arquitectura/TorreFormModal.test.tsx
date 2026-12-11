@@ -97,7 +97,7 @@ describe("el alta de una torre", () => {
   it("pregunta con qué garitas y niveles se enlaza, y marca las garitas que le pasan", () => {
     montar(vi.fn(), { ...emptyTower, garitaIds: ["g1", "g2"] });
     expect(screen.getByText("¿Qué garitas la atienden?")).toBeDefined();
-    expect(screen.getByText("¿Qué niveles o sótanos usa?")).toBeDefined();
+    expect(screen.getByText("¿Qué niveles de estacionamiento usa?")).toBeDefined();
     const garitas = screen
       .getAllByRole("checkbox")
       .filter((c) => c.getAttribute("aria-label")?.startsWith("¿Qué garitas la atienden?"))
@@ -119,7 +119,7 @@ describe("el alta de una torre", () => {
     await userEvent.type(screen.getByPlaceholderText("Ej: Torre A"), "Torre Norte");
     await escribirPisos();
     await userEvent.click(screen.getByLabelText("¿Qué garitas la atienden? Garita vehicular"));
-    await userEvent.click(screen.getByLabelText("¿Qué niveles o sótanos usa? Sótano 1 (S1)"));
+    await userEvent.click(screen.getByLabelText("¿Qué niveles de estacionamiento usa? Sótano 1 (S1)"));
     await userEvent.click(screen.getByText("Crear torre"));
     expect(onSave).toHaveBeenCalledTimes(1);
     expect(onSave.mock.calls[0][1].garitaIds).toEqual(["g2"]);

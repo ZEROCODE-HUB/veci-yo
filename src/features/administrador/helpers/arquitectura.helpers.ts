@@ -149,6 +149,18 @@ export function limpiarNomenclatura(texto: string): string {
   return texto.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 }
 
+/**
+ * El código que se propone al escribir el nombre de un nivel: la inicial de
+ * cada palabra y los números («Sótano 1» → «S1», «Planta baja» → «PB»).
+ * Se puede cambiar; es para no hacer pensar a quien no sabe qué poner.
+ */
+export function sugerirNomenclatura(nombre: string): string {
+  const sinTildes = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const partes = sinTildes.trim().split(/\s+/).filter(Boolean);
+  const codigo = partes.map((p) => (/^\d+$/.test(p) ? p : p[0])).join("");
+  return limpiarNomenclatura(codigo);
+}
+
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**

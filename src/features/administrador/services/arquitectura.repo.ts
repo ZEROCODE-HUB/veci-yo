@@ -658,6 +658,7 @@ export async function crearPorteria(
     .single();
   if (error) throw error;
   await sincronizarEnlaces("torre_porteria", "porteria_id", data.id, "torre_id", datos.torreIds ?? [], condominioId);
+  return data.id;
 }
 
 export async function actualizarPorteria(uuid: string, datos: DatosPorteria) {
@@ -780,8 +781,8 @@ export interface DatosNivel {
 }
 
 /** Crea uno o varios («Crear los sugeridos»), al final del orden. */
-export async function crearNiveles(condominioId: string, niveles: DatosNivel[]) {
-  if (!niveles.length) return;
+export async function crearNiveles(condominioId: string, niveles: DatosNivel[]): Promise<string[]> {
+  if (!niveles.length) return [];
   const { data: hay, error: errorHay } = await supabase
     .from("nivel_estacionamiento")
     .select("orden")
@@ -809,6 +810,7 @@ export async function crearNiveles(condominioId: string, niveles: DatosNivel[]) 
       await sincronizarEnlaces("nivel_torre", "nivel_id", nivel.id, "torre_id", torreIds, condominioId);
     }
   }
+  return (creados ?? []).map((n) => n.id);
 }
 
 export async function actualizarNivel(uuid: string, datos: DatosNivel) {
