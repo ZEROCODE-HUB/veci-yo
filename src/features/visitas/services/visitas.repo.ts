@@ -539,8 +539,16 @@ export type AmbitoVisitas = "condominio" | "unidad";
 export async function obtenerVisitas(params: {
   ambito: AmbitoVisitas;
   unidadIds: string[];
+  /**
+   * Con `condominio`, cuál (11/12/2026): quien administra o cuida varios
+   * edificios veía en uno las visitas de todos.
+   */
+  condominioId?: string;
 }): Promise<VisitaItem[]> {
   let consulta = consultaDeVisitas().is("deleted_at", null);
+  if (params.ambito === "condominio" && params.condominioId) {
+    consulta = consulta.eq("condominio_id", params.condominioId);
+  }
 
   if (params.ambito === "unidad") {
     /*

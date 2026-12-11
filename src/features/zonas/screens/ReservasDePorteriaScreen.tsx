@@ -54,8 +54,10 @@ export function ReservasDePorteriaScreen() {
   }, [navegacion, puedeAprobar]);
 
   const reservas = useQuery({
-    queryKey: CLAVE,
-    queryFn: () => obtenerReservas({ ambito: "condominio", unidadIds: [] }),
+    queryKey: [...CLAVE, condominioActivo],
+    queryFn: () =>
+      obtenerReservas({ ambito: "condominio", unidadIds: [], condominioId: condominioActivo ?? undefined }),
+    enabled: Boolean(condominioActivo),
     // Respaldo por si el aviso en vivo no llega.
     refetchInterval: 15_000,
   });

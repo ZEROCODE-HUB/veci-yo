@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores/ui-store";
 import { useAuthStore } from "@/stores";
-import { useUnidadElegidaDelRol } from "@/shared/hooks";
+import { useCondominioActivo, useUnidadElegidaDelRol } from "@/shared/hooks";
 import {
   ESTADO_HACIA_BASE,
   actualizarEstadoVisita,
@@ -85,12 +85,14 @@ export function useVisitas() {
   */
   // Y de esas, la elegida en el selector de arriba: una vivienda cada vez.
   const unidadIds = useUnidadElegidaDelRol();
+  // Y el edificio del rol, que con dos edificios no es «todo lo que deje RLS».
+  const condominioId = useCondominioActivo() ?? undefined;
 
   const query = useQuery({
     // El ambito y las unidades entran en la clave: al cambiar de rol sin salir
     // de la pantalla, la lista se vuelve a pedir en vez de servir la de antes.
-    queryKey: [...VISITAS_QUERY_KEY, ambito, ...unidadIds],
-    queryFn: () => obtenerVisitas({ ambito, unidadIds }),
+    queryKey: [...VISITAS_QUERY_KEY, ambito, condominioId, ...unidadIds],
+    queryFn: () => obtenerVisitas({ ambito, unidadIds, condominioId }),
     /*
       Esta lista la cambian **otras personas**: el huésped termina su
       preregistro desde su teléfono y la portería marca la llegada desde el

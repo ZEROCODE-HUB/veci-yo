@@ -110,6 +110,8 @@ export async function obtenerReclamos(params: {
   ambito: AmbitoReclamos;
   usuarioId: string;
   unidadId?: string | null;
+  /** Con `condominio`, cuál: la del rol activo, no todas las suyas (11/12/2026). */
+  condominioId?: string;
 }): Promise<Reclamo[]> {
   let consulta = supabase
     .from("reclamo")
@@ -123,6 +125,8 @@ export async function obtenerReclamos(params: {
     consulta = consulta.or(
       `creado_por.eq.${params.usuarioId},unidad_id.eq.${params.unidadId}`,
     );
+  } else if (params.condominioId) {
+    consulta = consulta.eq("condominio_id", params.condominioId);
   }
 
   const { data, error } = await consulta.order("created_at", {

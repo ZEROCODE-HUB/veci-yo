@@ -92,9 +92,12 @@ export interface AlarmaAbierta {
   telefono: string | null;
 }
 
-/** Las alarmas abiertas de mi edificio, si soy portería o administración. */
-export async function sosActivas(): Promise<AlarmaAbierta[]> {
-  const { data, error } = await supabase.rpc("sos_activas");
+/**
+ * Las alarmas abiertas de mi edificio, si soy portería o administración: el
+ * del rol activo, no todos los míos (11/12/2026).
+ */
+export async function sosActivas(condominioId: string): Promise<AlarmaAbierta[]> {
+  const { data, error } = await supabase.rpc("sos_activas", { p_condominio_id: condominioId });
   if (error) throw error;
   return (data ?? []).map((fila) => ({
     id: fila.id,
@@ -143,8 +146,14 @@ export interface AlarmaDelHistorial {
  * El historial de S.O.S. (hueco 15): la portería y la administración, el de
  * su edificio; cada quien, las suyas. Lo decide la base.
  */
-export async function historialSos(limite = 50): Promise<AlarmaDelHistorial[]> {
-  const { data, error } = await supabase.rpc("historial_sos", { p_limite: limite });
+export async function historialSos(
+  condominioId: string,
+  limite = 50,
+): Promise<AlarmaDelHistorial[]> {
+  const { data, error } = await supabase.rpc("historial_sos", {
+    p_limite: limite,
+    p_condominio_id: condominioId,
+  });
   if (error) throw error;
   return (data ?? []).map((fila) => ({
     id: fila.id,

@@ -5,7 +5,7 @@ import { FILTROS_ESTADO } from "../constants";
 import type { CorrespondenciaItem } from "@/shared/types";
 import { useAuthStore } from "@/stores";
 import { useUIStore } from "@/stores/ui-store";
-import { useUnidadElegidaDelRol } from "@/shared/hooks";
+import { useCondominioActivo, useUnidadElegidaDelRol } from "@/shared/hooks";
 import { supabase } from "@/shared/services/supabase";
 import {
   cambiarEstadoCorrespondencia,
@@ -55,12 +55,13 @@ export function useCorrespondencia() {
       : "unidad";
   // Y de esas, la elegida en el selector de arriba: una vivienda cada vez.
   const unidadIds = useUnidadElegidaDelRol();
+  const condominioId = useCondominioActivo() ?? undefined;
 
   const query = useQuery({
     // El ambito y las unidades entran en la clave: al cambiar de rol sin salir
     // de la pantalla, la lista se vuelve a pedir en vez de servir la de antes.
-    queryKey: [...correspondenciaQueryKey, ambito, ...unidadIds],
-    queryFn: () => obtenerCorrespondencia({ ambito, unidadIds }),
+    queryKey: [...correspondenciaQueryKey, ambito, condominioId, ...unidadIds],
+    queryFn: () => obtenerCorrespondencia({ ambito, unidadIds, condominioId }),
   });
 
   const invalidar = () => {

@@ -135,8 +135,9 @@ export function useInquilinoLiderHome() {
   }, [planDia]);
 
   const consultaIngresos = useQuery({
-    queryKey: ["home", "ingresos-salidas", diaConsultado],
-    queryFn: () => obtenerIngresosSalidas(diaConsultado),
+    queryKey: ["home", "ingresos-salidas", condominioId, diaConsultado],
+    queryFn: () => obtenerIngresosSalidas(diaConsultado, undefined, condominioId),
+    enabled: Boolean(condominioId),
   });
   const sourceData = consultaIngresos.data ?? [];
 
