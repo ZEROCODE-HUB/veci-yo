@@ -387,7 +387,7 @@ export async function crearTorre(
       throw new Error(
         tx`Ya hay viviendas con esos números en el edificio (${lista}${
           ocupados.length > 6 ? "…" : ""
-        }). Elige otros pisos o la otra numeración.`,
+        }). Cambia el nombre de la torre o los pisos.`,
       );
     }
   }

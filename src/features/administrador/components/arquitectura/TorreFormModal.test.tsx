@@ -37,7 +37,7 @@ function montar(onSave = vi.fn(), inicial = emptyTower) {
     <TorreFormModal
       visible
       editing={null}
-      nextNumber={4}
+      nextNumber={1}
       initial={inicial}
       garitas={GARITAS}
       niveles={NIVELES}
@@ -107,7 +107,7 @@ describe("el alta de una torre", () => {
 
   it("dice el tope por piso y no deja pasarlo", async () => {
     montar();
-    expect(screen.getByText(/máx\. 20/)).toBeDefined();
+    expect(screen.getByText("Hasta 20 departamentos por piso.")).toBeDefined();
     await userEvent.type(screen.getByPlaceholderText("5"), "5");
     await userEvent.type(screen.getByPlaceholderText("7"), "7");
     await userEvent.type(screen.getByPlaceholderText("3"), "21");
@@ -129,6 +129,7 @@ describe("el alta de una torre", () => {
       hasta: "7",
       porPiso: "3",
       numeracion: "numero",
+      prefijo: "",
     });
   });
 });
