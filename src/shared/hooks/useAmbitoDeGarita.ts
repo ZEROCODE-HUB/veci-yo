@@ -15,13 +15,14 @@ import { condominioDelRol } from "./condominioDelRol";
  */
 export function useAmbitoDeGarita(): AmbitoDeGarita & { cargando: boolean; acotado: boolean } {
   const rolActivo = useAuthStore((s) => s.rolActivo);
+  const edificioElegido = useAuthStore((s) => s.edificioElegido);
   const condominios = useAuthStore((s) => s.condominios);
   const misUnidades = useAuthStore((s) => s.unidades);
   const ubicaciones = useUbicacionStore((s) => s.ubicaciones);
   const elegida = ubicaciones.find((u) => u.favorito) ?? ubicaciones[0];
   // El mismo edificio que `useUnidadesDisponibles`, sin pasar por
   // `useCondominioActivo`, que depende de él y haría un círculo.
-  const condominioId = condominioDelRol(rolActivo, condominios, misUnidades, elegida) ?? "";
+  const condominioId = condominioDelRol(rolActivo, condominios, misUnidades, elegida, edificioElegido) ?? "";
   const aplica = rolActivo === "guardia" && Boolean(condominioId);
 
   const query = useQuery({

@@ -94,6 +94,19 @@ export function cambiarDeRol(rol: RolActivo, justoAntes?: () => void, despues?: 
 }
 
 /**
+ * El mismo rol en otro edificio (quien administra dos, 11/12/2026): vuelve al
+ * inicio y cambia de edificio, con las mismas esperas que `cambiarDeRol`.
+ */
+export function cambiarDeEdificio(condominioId: string) {
+  const { edificioElegido, elegirEdificio } = useAuthStore.getState();
+  if (condominioId === edificioElegido) return;
+  setTimeout(() => {
+    irAlInicio();
+    setTimeout(() => elegirEdificio(condominioId), ESPERA_AL_SALIR_MS);
+  }, ESPERA_AL_CERRAR_MS);
+}
+
+/**
  * Los roles de la persona y dónde tiene cada uno, para cambiar sin salir
  * (Para Claude 174, 30/10/2026).
  */

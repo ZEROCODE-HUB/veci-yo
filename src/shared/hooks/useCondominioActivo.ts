@@ -11,6 +11,7 @@ import { condominioDelRol } from "./condominioDelRol";
  */
 export function useCondominioActivo(): string | null {
   const rolActivo = useAuthStore((s) => s.rolActivo);
+  const edificioElegido = useAuthStore((s) => s.edificioElegido);
   const condominios = useAuthStore((s) => s.condominios);
   const unidades = useAuthStore((s) => s.unidades);
   const { unidades: unidadesDelEdificio } = useUnidadesDisponibles();
@@ -18,7 +19,7 @@ export function useCondominioActivo(): string | null {
   const elegida = ubicaciones.find((u) => u.favorito) ?? ubicaciones[0];
 
   return (
-    condominioDelRol(rolActivo, condominios, unidades, elegida) ??
+    condominioDelRol(rolActivo, condominios, unidades, elegida, edificioElegido) ??
     unidadesDelEdificio[0]?.condominioId ??
     ubicaciones.find((u) => u.condominioId)?.condominioId ??
     null

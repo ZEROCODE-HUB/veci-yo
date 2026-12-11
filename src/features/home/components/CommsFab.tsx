@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
+import { membresiaDelRol } from "@/shared/hooks/condominioDelRol";
 import { useAuthStore } from "@/stores";
 import { permisosDeComunicacion } from "./permisosComunicacion";
 import { useNavegacion } from "@/shared/hooks";
@@ -42,12 +43,14 @@ export function CommsFab({ abajo = 80, abrir }: Props = {}) {
   const [expanded, setExpanded] = useState(false);
   const rolActivo = useAuthStore((s) => s.rolActivo);
   const condominios = useAuthStore((s) => s.condominios);
+  const edificioElegido = useAuthStore((s) => s.edificioElegido);
 
   // La regla vive en `permisosDeComunicacion`, aparte, para poder invertirla en
   // una prueba: si no, sería otra casilla que nadie comprueba.
   const { puedeChatear, puedeLlamar } = permisosDeComunicacion({
     rolActivo,
-    permisos: condominios.find((c) => c.rol === "guardia")?.permisos,
+    // Los de la garita del edificio elegido, no los de la primera (11/12/2026).
+    permisos: membresiaDelRol(rolActivo, condominios, edificioElegido)?.permisos,
   });
 
   // Sin ninguna de las dos, el boton no tiene nada que ofrecer.
