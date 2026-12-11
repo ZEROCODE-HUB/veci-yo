@@ -5,7 +5,6 @@ export { EstacionamientosTab } from "./EstacionamientosTab";
 export { PorteriaFormModal } from "./PorteriaFormModal";
 export { PorteriasTab } from "./PorteriasTab";
 export { TorreDetailView } from "./TorreDetailView";
-export { TorreFieldGrid } from "./TorreFieldGrid";
 export { TorreFormModal } from "./TorreFormModal";
 export { TorresTab } from "./TorresTab";
 export { TipologiasSection } from "./TipologiasSection";
