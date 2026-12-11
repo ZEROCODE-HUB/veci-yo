@@ -43,3 +43,22 @@ export function estaEnElInicio(): boolean {
   const pila = pestanas.routes[0]?.state;
   return !pila || (pila.index ?? 0) === 0;
 }
+
+/**
+ * Abre una pantalla compartida en la pestaña que la persona tiene abierta,
+ * para lo que vive encima de todas (el botón de chat y llamadas, 11/12/2026).
+ * Las tres pestañas registran las compartidas.
+ */
+export function abrirEnLaPestanaActual(pantalla: string) {
+  if (!navegacionGlobal.isReady()) return;
+  const raiz = navegacionGlobal.getRootState();
+  const app = raiz?.routes[raiz.index ?? 0];
+  if (app?.name !== "App") return;
+  const pestanas = app.state;
+  const pestana = pestanas?.routes[pestanas.index ?? 0]?.name ?? pestanas?.routeNames?.[0];
+  if (!pestana) return;
+  (navegacionGlobal.navigate as (nombre: string, params?: object) => void)("App", {
+    screen: pestana,
+    params: { screen: pantalla },
+  });
+}

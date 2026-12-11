@@ -1,6 +1,7 @@
 import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, Image, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { InfoButton } from "@/shared/components/ui/InfoButton";
 import { ModuloBloqueado } from "@/shared/components/ui/ModuloEstado";
 import { Cargando } from "@/shared/components/ui/Cargando";
@@ -139,18 +140,18 @@ export function ViviendaResumen() {
             >
               {tx("Configuración")}
             </Text>
+            {/*
+              Centrada a la altura del texto. Era una «↓» de texto movida a mano,
+              que al girarla quedaba arriba y corrida (cliente, 11/12/2026).
+            */}
             {!sinPropiedades && esAdministrador && (
-              <Text
-                className="absolute font-bold right-4 top-4 text-xs text-gray-900"
-                style={{
-                  transform: [
-                    { translateY: -6 },
-                    { rotate: configOpen ? "180deg" : "0deg" },
-                  ],
-                }}
-              >
-                ↓
-              </Text>
+              <View className="absolute bottom-0 justify-center right-5 top-0">
+                <Ionicons
+                  name={configOpen ? "chevron-up" : "chevron-down"}
+                  size={18}
+                  color={theme.colors.text}
+                />
+              </View>
             )}
           </Pressable>
         )}
