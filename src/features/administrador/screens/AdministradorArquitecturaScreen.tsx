@@ -66,6 +66,8 @@ export function AdministradorArquitecturaScreen() {
     createNiveles,
     updateNivel,
     deleteNivel,
+    crearGaritaRapida,
+    crearNivelRapido,
   } = useAdministradorArquitectura();
   const codigosDelEdificio = estacionamientos.map((e) => e.codigo);
 
@@ -206,8 +208,8 @@ export function AdministradorArquitecturaScreen() {
             estacionamientos={estacionamientos}
             garitas={porterias}
             niveles={niveles}
-            onIrAGaritas={() => setTab("Garitas")}
-            onIrANiveles={() => setTab("Niveles")}
+            onCrearGarita={crearGaritaRapida}
+            onCrearNivel={crearNivelRapido}
             onSelect={(tower) => setSelectedTowerId(tower.uuid ?? null)}
             onCreate={(form, construccion) => createTower(form, construccion)}
             onUpdate={(tower, enlaces) => updateTower(tower.uuid ?? "", tower, enlaces)}

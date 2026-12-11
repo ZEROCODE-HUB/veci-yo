@@ -33,8 +33,8 @@ type Props = {
   /** Lo que se puede marcar en el formulario de la torre. */
   garitas: Array<{ uuid?: string; nombre: string; tipo?: string }>;
   niveles: Array<{ uuid: string; nombre: string; nomenclatura: string; torreIds: string[] }>;
-  onIrAGaritas?: () => void;
-  onIrANiveles?: () => void;
+  onCrearGarita?: (nombre: string) => Promise<string | null>;
+  onCrearNivel?: (nombre: string, nomenclatura: string) => Promise<string | null>;
   onSelect: (tower: Torre) => void;
   /** `false` si falló: la ventana se queda abierta con lo escrito (13/11/2026). */
   onCreate: (form: TowerFormValues, construccion: ConstruccionDeTorre) => Promise<boolean>;
@@ -48,8 +48,8 @@ export function TorresTab({
   estacionamientos,
   garitas,
   niveles,
-  onIrAGaritas,
-  onIrANiveles,
+  onCrearGarita,
+  onCrearNivel,
   onSelect,
   onCreate,
   onUpdate,
@@ -187,8 +187,8 @@ export function TorresTab({
         initial={initial}
         garitas={garitas}
         niveles={niveles}
-        onIrAGaritas={onIrAGaritas}
-        onIrANiveles={onIrANiveles}
+        onCrearGarita={onCrearGarita}
+        onCrearNivel={onCrearNivel}
         onClose={closeForm}
         onSave={save}
       />
