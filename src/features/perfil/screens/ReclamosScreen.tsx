@@ -61,11 +61,19 @@ export function ReclamosScreen() {
   };
 
   return (
-    <View className="flex-1 bg-gray-50">
     <DesplazableConTeclado
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-2.5"
     >
+      {/*
+        Grande y arriba de la búsqueda (11/12/2026, cliente): en el encabezado
+        era chico. También la administración registra una PQRS desde aquí,
+        eligiendo el departamento (16/10/2026).
+      */}
+      <Button size="lg" fullWidth onPress={() => navigation.navigate("ReclamoNuevo")}>
+        {tx("+ Crear PQRS")}
+      </Button>
+
       {/* Card de búsqueda + filtros */}
       <View
         className="rounded-2xl p-3"
@@ -178,23 +186,12 @@ export function ReclamosScreen() {
               {reclamos.length === 0
                 ? esAdmin
                   ? tx("Todavía no hay solicitudes en el condominio.")
-                  : tx("Todavía no has enviado ninguna solicitud. Usa el botón «Crear PQRS» de abajo para escribir una.")
+                  : tx("Todavía no has enviado ninguna solicitud. Usa el botón «Crear PQRS» de arriba para escribir una.")
                 : tx("Ninguna solicitud coincide con lo que buscas.")}
             </Text>
           </SegunLaCarga>
         </View>
       )}
     </DesplazableConTeclado>
-      {/*
-        Grande y fijo abajo (11/12/2026, cliente): arriba en el encabezado era
-        chico y quedaba lejos del pulgar. También la administración registra
-        una PQRS desde aquí, eligiendo el departamento (16/10/2026).
-      */}
-      <View className="px-4 py-3 bg-white border-t border-gray-100">
-        <Button size="lg" fullWidth onPress={() => navigation.navigate("ReclamoNuevo")}>
-          {tx("+ Crear PQRS")}
-        </Button>
-      </View>
-    </View>
   );
 }
