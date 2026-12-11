@@ -63,7 +63,12 @@ export function useReclamos() {
         adjuntos,
         visitaId,
         condominioId,
-        unidadId: unidadActiva?.unidadId ?? null,
+        // La administración y la portería no escriben desde una vivienda: la
+        // favorita podía ser de otro edificio (11/12/2026, revisión de PQRS).
+        unidadId:
+          rolActivo === "administrador" || rolActivo === "guardia"
+            ? null
+            : (unidadActiva?.unidadId ?? null),
         usuarioId,
         nombre: [usuario?.nombre, usuario?.apellido].filter(Boolean).join(" "),
       }),

@@ -72,6 +72,13 @@ export interface Reclamo {
   fechaRevision: string;
   resolucionAdmin?: string;
   modelo?: string;
+  /** Lo que escribió para que la contacten (11/12/2026: la administración no lo veía). */
+  destinatario?: string;
+  correo?: string;
+  telefono?: string;
+  medioContacto?: string;
+  /** La vivienda contra la que va, si va contra una. */
+  unidadDenunciada?: string;
 }
 
 /**
@@ -96,7 +103,10 @@ export interface Reclamo {
 */
 const SELECT_RECLAMO = `id, numero, titulo, descripcion, area, tipo, estado,
    resolucion, modelo_dispositivo, creado_por_nombre, created_at, resuelto_en,
-   unidad:unidad!reclamo_unidad_id_fkey ( codigo )` as const;
+   destinatario, correo_contacto, telefono_contacto, codigo_pais_contacto,
+   medio_contacto_preferido,
+   unidad:unidad!reclamo_unidad_id_fkey ( codigo ),
+   denunciada:unidad!reclamo_unidad_denunciada_fkey ( codigo )` as const;
 
 /**
  * `anfitrion`: las propias y las de su vivienda que le tocan --las de su
@@ -157,6 +167,13 @@ export async function obtenerReclamos(params: {
       : "",
     resolucionAdmin: fila.resolucion ?? undefined,
     modelo: fila.modelo_dispositivo ?? undefined,
+    destinatario: fila.destinatario ? DESTINATARIOS[fila.destinatario] : undefined,
+    correo: fila.correo_contacto ?? undefined,
+    telefono: fila.telefono_contacto ?? undefined,
+    medioContacto: fila.medio_contacto_preferido
+      ? MEDIOS_CONTACTO[fila.medio_contacto_preferido]
+      : undefined,
+    unidadDenunciada: fila.denunciada?.codigo ?? undefined,
   }));
 }
 
@@ -232,7 +249,8 @@ export async function crearReclamo(params: {
       escribia**. En una PQRS el telefono es para que la administracion llame,
       asi que un numero sin pais es medio dato.
     */
-    codigo_pais_contacto: params.datos.codigoPais || null,
+    // Sin teléfono no hay país que guardar (11/12/2026).
+    codigo_pais_contacto: params.datos.telefono.trim() ? params.datos.codigoPais || null : null,
     medio_contacto_preferido: claveDe(
       MEDIOS_CONTACTO,
       params.datos.medioContacto,
