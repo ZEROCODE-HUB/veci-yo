@@ -1,5 +1,11 @@
 [
   {
+    "fecha": "2026-12-11",
+    "puntos": [
+      "El botón de chat y llamadas (el amarillo de abajo a la derecha) ahora está en todas las pantallas, no solo en Inicio y Vivienda. No sale dentro del chat ni de la llamada.",
+      "Vivienda › Configuración (administración): la flecha del botón ahora queda centrada y cambia de ↓ a ↑ al abrirlo."
+    ]
+  },  {
     "fecha": "2026-12-10",
     "puntos": [
       "Administración › Arquitectura › Torres: la ficha de cada torre ahora es simple y solo dice lo que hay: pisos (por ejemplo «0 a 12»), departamentos, garitas por su nombre, estacionamientos («3 privados · 2 de visita») y niveles. Ya no salen líneas vacías ni con «-», ni Penthouse, Almacén ni los datos escritos a mano."
