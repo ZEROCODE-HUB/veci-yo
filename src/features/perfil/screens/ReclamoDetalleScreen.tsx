@@ -9,9 +9,6 @@ import { useAuthStore, useUIStore } from "@/stores";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import {
   Select,
-  Input,
-  Button,
-  Modal,
   Cargando,
   SegunLaCarga,
   estadoDe,
@@ -19,7 +16,11 @@ import {
 import type { PerfilStackParamList } from "@/shared/types";
 import { useReclamos } from "../hooks/useReclamos";
 import { useLista } from "@/shared/hooks/useLista";
-import { AdjuntosReclamo } from "../components/reclamos";
+import {
+  AdjuntosReclamo,
+  DatosDeContactoReclamo,
+  ResolverReclamoModal,
+} from "../components/reclamos";
 
 type RouteProps = RouteProp<PerfilStackParamList, "ReclamoDetalle">;
 
@@ -39,7 +40,6 @@ export function ReclamoDetalleScreen() {
   const esAdmin = rolActivo === "administrador";
 
   const [resolucionOpen, setResolucionOpen] = useState(false);
-  const [mensajeResolucion, setMensajeResolucion] = useState("");
 
   /*
     Pendiente → En curso en cuanto la administración lo abre.
@@ -106,23 +106,18 @@ export function ReclamoDetalleScreen() {
     La ventana se cierra **cuando se guardó**. Se cerraba y vaciaba el mensaje
     antes de saber nada: si fallaba, lo escrito se había perdido.
   */
-  const handleResolver = () => {
-    if (!mensajeResolucion.trim() || resolver.isPending) return;
+  const handleResolver = (mensaje: string) =>
     resolver
-      .mutateAsync({
-        id: reclamo.id,
-        estado: "Resuelto",
-        mensaje: mensajeResolucion.trim(),
-      })
+      .mutateAsync({ id: reclamo.id, estado: "Resuelto", mensaje })
       .then(() => {
         setResolucionOpen(false);
-        setMensajeResolucion("");
         addToast(tx("PQRS resuelta"), "success");
+        return true;
       })
-      .catch((fallo) =>
-        addToast(mensajeDeError(fallo, tx("No se pudo resolver la PQRS")), "error"),
-      );
-  };
+      .catch((fallo) => {
+        addToast(mensajeDeError(fallo, tx("No se pudo resolver la PQRS")), "error");
+        return false;
+      });
 
   const estadoColor = reclamo.estado === "Resuelto" ? theme.colors.successLight : theme.colors.warningSoft;
   const estadoTextColor = reclamo.estado === "Resuelto" ? theme.colors.success : theme.colors.iconAmberDark;
@@ -166,6 +161,8 @@ export function ReclamoDetalleScreen() {
           {tx("Descripción:")}
         </Text>
         <Text className="text-base text-gray-900">{reclamo.descripcion}</Text>
+
+        {esAdmin ? <DatosDeContactoReclamo reclamo={reclamo} /> : null}
 
         {reclamo.resolucionAdmin && (
           <>
@@ -235,7 +232,11 @@ export function ReclamoDetalleScreen() {
           elevation: 3,
         }}
       >
-        <AdjuntosReclamo reclamoId={reclamo.id} puedeEditar={!esAdmin} />
+        {/* Resuelta, ya no se le cuelgan archivos (11/12/2026). */}
+        <AdjuntosReclamo
+          reclamoId={reclamo.id}
+          puedeEditar={!esAdmin && reclamo.estado !== "Resuelto"}
+        />
       </View>
 
       {/*
@@ -254,30 +255,12 @@ export function ReclamoDetalleScreen() {
         )}
       </View>
 
-      <Modal
+      <ResolverReclamoModal
         visible={resolucionOpen}
+        enviando={resolver.isPending}
         onClose={() => setResolucionOpen(false)}
-        title={tx("Resolver PQRS")}
-      >
-        <View className="gap-4">
-          <Input
-            label={tx("Mensaje de resolución*")}
-            value={mensajeResolucion}
-            onChangeText={setMensajeResolucion}
-            placeholder={tx("Describe cómo se resolvió…")}
-            multiline
-          />
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!mensajeResolucion.trim()}
-            loading={resolver.isPending}
-            onPress={handleResolver}
-          >
-            {tx("Marcar como resuelta")}
-          </Button>
-        </View>
-      </Modal>
+        onResolver={handleResolver}
+      />
     </DesplazableConTeclado>
   );
 }
