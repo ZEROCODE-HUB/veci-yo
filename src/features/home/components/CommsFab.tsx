@@ -30,7 +30,14 @@ import { useNavegacion } from "@/shared/hooks";
  * interruptores en la pantalla de Seguridad. Solo se aplica a la porteria:
  * para un residente estas dos vias no dependen de ningun permiso.
  */
-export function CommsFab() {
+interface Props {
+  /** Distancia desde abajo de quien lo monta. */
+  abajo?: number;
+  /** Cómo abrir la pantalla elegida, si no es con la navegación de la pantalla. */
+  abrir?: (ruta: "Llamada" | "Chat") => void;
+}
+
+export function CommsFab({ abajo = 80, abrir }: Props = {}) {
   const navigation = useNavegacion();
   const [expanded, setExpanded] = useState(false);
   const rolActivo = useAuthStore((s) => s.rolActivo);
@@ -48,7 +55,8 @@ export function CommsFab() {
 
   const ir = (ruta: "Llamada" | "Chat") => {
     setExpanded(false);
-    navigateToRoute(navigation, ruta);
+    if (abrir) abrir(ruta);
+    else navigateToRoute(navigation, ruta);
   };
 
   return (
@@ -64,7 +72,7 @@ export function CommsFab() {
         style={{
           position: "absolute",
           // Si cambia, cambia también `ESPACIO_PARA_EL_FLOTANTE` en ScreenLayout.
-          bottom: 80,
+          bottom: abajo,
           right: 16,
           zIndex: 99,
           alignItems: "flex-end",

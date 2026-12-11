@@ -46,7 +46,8 @@ export function ScreenLayout({
   const margenAbajo =
     enPestanas || edges.includes("bottom") ? 0 : margenes.bottom;
   const rellenoAbajo =
-    (floatingChild ? ESPACIO_PARA_EL_FLOTANTE : padding ? 16 : 0) + margenAbajo;
+    // En las pestañas siempre está el botón de chat y llamadas (`BotonDeComunicaciones`).
+    (floatingChild || enPestanas ? ESPACIO_PARA_EL_FLOTANTE : padding ? 16 : 0) + margenAbajo;
   /*
     Deslizar hacia abajo vuelve a leer lo que la pantalla tiene abierto: un
     cambio hecho en otro dispositivo tardaba en verse y no había cómo pedirlo

@@ -4,7 +4,6 @@ import { ScreenLayout } from "@/shared/layouts";
 import { BienvenidaModal } from "../components/BienvenidaModal";
 import { ViviendaResumen } from "../components/ViviendaResumen";
 import { InquilinoLiderHome } from "../components/InquilinoLiderHome";
-import { CommsFab } from "../components/CommsFab";
 import { InvitacionesPendientes } from "../components/InvitacionesPendientes";
 import { InvitacionDeHuesped } from "../components/InvitacionDeHuesped";
 import { InvitacionesDelEdificio } from "../components/InvitacionesDelEdificio";
@@ -18,7 +17,7 @@ export function HomeScreen() {
 
   return (
     // El profesional permanente no chatea: no lleva el botón de mensajes.
-    <ScreenLayout padding={false} floatingChild={rolActivo === "trabajador" ? undefined : <CommsFab />}>
+    <ScreenLayout padding={false}>
       {/* Arriba de todo, la invitación a una vivienda que falta aceptar (183). */}
       <InvitacionesPendientes />
       {/* Y las del edificio: guardia, coadministración (13/11/2026). */}

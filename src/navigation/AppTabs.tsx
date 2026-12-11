@@ -18,6 +18,7 @@ import { TOPE_DE_LETRA } from "@/app/topeDeLetra";
 import { useFueraDeTurno } from "@/features/perfil/hooks/useFueraDeTurno";
 import { AvisoFueraDeTurno } from "@/features/perfil/components/turno/AvisoFueraDeTurno";
 import { veLasPantallasDeLaVivienda } from "@/shared/services/capacidadesDelRol";
+import { BotonDeComunicaciones } from "./BotonDeComunicaciones";
 
 const Tab = createBottomTabNavigator<AppTabsParamList>();
 
@@ -67,6 +68,7 @@ export function AppTabs() {
   */
   const { fontScale } = useWindowDimensions();
   const crecimiento = Math.round((Math.min(Math.max(fontScale, 1), TOPE_DE_LETRA) - 1) * 20);
+  const alturaDeLaBarra = 70 + crecimiento + Math.max(0, insets.bottom - 10);
 
   // El S.O.S. llega en vivo a la portería y a la administración (14/10/2026).
   const atiendeSos = esGuardia || rolActivo === "administrador";
@@ -88,7 +90,7 @@ export function AppTabs() {
           borderTopColor: theme.colors.borderLight,
           paddingBottom: Math.max(10, insets.bottom),
           paddingTop: 6,
-          height: 70 + crecimiento + Math.max(0, insets.bottom - 10),
+          height: alturaDeLaBarra,
         },
       }}
     >
@@ -142,6 +144,7 @@ export function AppTabs() {
         }}
       />
     </Tab.Navigator>
+    <BotonDeComunicaciones alturaDeLaBarra={alturaDeLaBarra} />
     </>
   );
 }
