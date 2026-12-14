@@ -168,13 +168,13 @@ test("la administradora crea garita, sótano y torre con piso 0, y todo viene en
   await visible(page, "Torres").click();
   await page.getByText("+ Nueva torre", { exact: true }).click();
   await page.getByPlaceholder("Ej: Torre A").fill(`${MARCA} torre`);
-  await page.getByLabel("¿Desde qué piso empiezan?").fill("0");
-  await page.getByLabel("¿Hasta qué piso?").fill("0");
-  await page.getByLabel(/¿Cuántos por piso\?/).fill("2");
+  await page.getByLabel("Desde el piso", { exact: true }).fill("0");
+  await page.getByLabel("Hasta el piso", { exact: true }).fill("0");
+  await page.getByLabel("Por piso", { exact: true }).fill("2");
   await expect(page.getByText("¿Qué garitas la atienden?")).toBeVisible();
   // Una torre nueva ya viene con las garitas principales y los niveles compartidos marcados.
   await expect(casilla(page, "¿Qué garitas la atienden?", `${MARCA} garita`)).toHaveAttribute("aria-checked", "true");
-  await expect(casilla(page, "¿Qué niveles o sótanos usa?", `${MARCA} sótano (ZC1)`)).toHaveAttribute("aria-checked", "true");
+  await expect(casilla(page, "¿Qué niveles de estacionamiento usa?", `${MARCA} sótano (ZC1)`)).toHaveAttribute("aria-checked", "true");
   await page.screenshot({ path: `${CAPTURA}-4-torre-piso-0-con-casillas.png`, fullPage: true });
   await page.getByText("Crear torre", { exact: true }).click();
   await expect(page.getByText(`${MARCA} torre`).first()).toBeVisible();
@@ -185,7 +185,8 @@ test("la administradora crea garita, sótano y torre con piso 0, y todo viene en
   expect(unidades.length).toBeGreaterThan(0);
   expect(unidades.every((u) => u.piso >= 0)).toBe(true);
   expect(unidades.some((u) => u.piso === 0)).toBe(true);
-  expect(unidades.filter((u) => u.piso === 0).map((u) => u.codigo)).toEqual(["001", "002"]);
+  // Desde el 11/12/2026, desde la segunda torre el código lleva delante la letra de la torre (T4-001).
+  expect(unidades.filter((u) => u.piso === 0).map((u) => u.codigo.replace(/^.*-/, ""))).toEqual(["001", "002"]);
   const enlaces = sinError("enlaces de la torre", await servicio.from("torre_porteria").select("porteria_id").eq("torre_id", ids.torre));
   expect(enlaces.map((e) => e.porteria_id)).toContain(ids.garita);
   await page.screenshot({ path: `${CAPTURA}-5-torres-con-conteos.png`, fullPage: true });
