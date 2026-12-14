@@ -70,9 +70,13 @@ export const SEMILLA: Partial<Record<NombreDeLista, OpcionDeLista[]>> = {
     op("24_horas", "24 horas", { desde: "00:00", hasta: "23:59" }),
   ],
   equipamiento_obligatorio: [
-    op("antirruido", "Dispositivo antirruido", { icono: "🔇", clave_en_codigo: "antirruido" }),
+    op("camara_exterior", "Cámara de seguridad exterior", { icono: "📹", clave_en_codigo: "camaraExterior" }),
+    op("antirruido", "Monitor de decibeles de ruido activo", { icono: "🔇", clave_en_codigo: "antirruido" }),
+    op("detector_co", "Detector de monóxido de carbono", { icono: "⚠️", clave_en_codigo: "detectorCo" }),
+    op("sensor", "Detector de humo", { icono: "💨", clave_en_codigo: "sensor" }),
     op("no_fumar", "Señalética de no fumar", { icono: "🚭", clave_en_codigo: "noFumar" }),
-    op("sensor", "Sensor de incendio/gas/CO2", { icono: "🔥", clave_en_codigo: "sensor" }),
+    op("fuga_agua", "Dispositivos de detección de fugas de agua", { icono: "💧", clave_en_codigo: "fugaAgua" }),
+    op("fuga_gas", "Dispositivos de detección de fugas de gas", { icono: "🔥", clave_en_codigo: "fugaGas" }),
   ],
 };
 

@@ -139,17 +139,18 @@ describe("el cupo de verificaciones es del mes", () => {
   });
 });
 
-describe("los extra no vencen", () => {
-  it("un paquete con la fecha ya pasada sigue contando", async () => {
+describe("los extra vencen a los 90 días (14/12/2026)", () => {
+  it("un paquete con la fecha ya pasada deja de contar", async () => {
     const antes = await consumo();
     const { error } = await servicio
       .from("paquete_verificaciones")
       .insert({ unidad_id: U102, cantidad: 3, referencia: MARCA, vence_en: "2020-01-01" });
     if (error) throw new Error(error.message);
-    expect((await consumo()).suplementarias).toBe(antes.suplementarias + 3);
+    expect((await consumo()).suplementarias).toBe(antes.suplementarias);
   });
 
-  it("uno comprado por su botón nace sin fecha, y no hay vencimiento que enseñar", async () => {
+  it("uno comprado por su botón nace con fecha, y es la que se enseña", async () => {
+    // Desde el 14/12/2026 los extra vencen a los 90 días (antes no vencían).
     const tamano = await tamanoDelPaquete();
     const antes = await consumo();
     const id = await paquetes.comprar(() =>
@@ -157,8 +158,8 @@ describe("los extra no vencen", () => {
     );
     const despues = await consumo();
     expect(despues.suplementarias).toBe(antes.suplementarias + tamano);
-    expect(despues.vencimiento_suplementarias).toBeNull();
     const { data } = await servicio.from("paquete_verificaciones").select("vence_en").eq("id", id).single();
-    expect(data!.vence_en).toBeNull();
+    expect(data!.vence_en).toBeTruthy();
+    expect(despues.vencimiento_suplementarias! <= data!.vence_en!).toBe(true);
   });
 });

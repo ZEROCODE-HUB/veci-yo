@@ -6,6 +6,8 @@ export { Badge } from './Badge';
 export { Card } from './Card';
 export { Toggle } from './Toggle';
 export { Checkbox } from './Checkbox';
+export { EleccionEnTarjetas } from './EleccionEnTarjetas';
+export type { OpcionEnTarjeta } from './EleccionEnTarjetas';
 export { SearchBar } from './SearchBar';
 export { Select } from './Select';
 export { Calendar } from './Calendar';

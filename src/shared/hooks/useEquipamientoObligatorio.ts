@@ -1,9 +1,9 @@
 import { useMemo } from "react";
+import {
+  CLAVES_DE_EQUIPAMIENTO as CLAVES,
+  type ClaveDeEquipamiento,
+} from "@/shared/utils/equipamiento.util";
 import { useLista, type OpcionDeLista } from "./useLista";
-
-/** Las tres casillas que existen: una columna `tiene_*` de la base por cada una. */
-const CLAVES = ["antirruido", "noFumar", "sensor"] as const;
-export type ClaveDeEquipamiento = (typeof CLAVES)[number];
 
 export interface ItemDeEquipamiento {
   clave: ClaveDeEquipamiento;
@@ -16,10 +16,10 @@ export interface ItemDeEquipamiento {
  * `equipamiento_obligatorio` (28/10/2026).
  *
  * Del administrador salen el nombre, el icono, el orden y si se muestra.
- * **Qué** casillas hay no: cada una es una columna fija de
- * `suscripcion_renta_corta` --`tiene_antirruido`, `tiene_no_fumar`,
- * `tiene_sensor`--, y `extra.clave_en_codigo` dice a cuál corresponde. Una
- * opción con una clave que no es de las tres se ignora: no tendría dónde
+ * **Qué** casillas hay no: cada una es una columna fija `tiene_*` de
+ * `suscripcion_renta_corta` (siete desde el 14/12/2026, ver
+ * `equipamiento.util.ts`), y `extra.clave_en_codigo` dice a cuál corresponde.
+ * Una opción con una clave que no es de esas se ignora: no tendría dónde
  * guardarse.
  *
  * Los nombres vivían escritos en tres pantallas, y no coincidían: «Sensor de

@@ -1,4 +1,5 @@
 import { supabase } from "@/shared/services/supabase";
+import { equipamientoDeLaFila } from "@/shared/utils";
 import type { DepartamentoRentaCorta } from "../types/reglas";
 
 /**
@@ -47,11 +48,7 @@ export async function obtenerUnidadesRentaCorta(params: {
     telAnfitrion: fila.anfitrion_tel ?? undefined,
     telPropietario: fila.propietario_tel ?? undefined,
     mascotas: fila.permite_mascotas,
-    cumplimiento: {
-      antirruido: fila.tiene_antirruido,
-      noFumar: fila.tiene_no_fumar,
-      sensor: fila.tiene_sensor,
-    },
+    cumplimiento: equipamientoDeLaFila(fila),
     verificadaEn: fila.verificada_en,
     verificadaPor: fila.verificada_por_nombre,
   }));

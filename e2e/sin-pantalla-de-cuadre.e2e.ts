@@ -92,8 +92,8 @@ test("la tarjeta va plegada, sin el paso de cuadrar, y las listas avisan lo que 
 
   // --- Un nivel nuevo, igual ---
   await visible(page, "Niveles").click();
-  await page.getByText("+ Nuevo sótano o nivel", { exact: true }).click();
-  await page.getByPlaceholder("Ej: Sótano 1").fill(`${MARCA} nivel`);
+  await page.getByText("+ Nuevo nivel de estacionamiento", { exact: true }).click();
+  await page.getByPlaceholder("Ej: Sótano 1 o Planta baja").fill(`${MARCA} nivel`);
   await page.getByPlaceholder("Ej: AS1").fill("ZS1");
   await expect(page.getByRole("checkbox", { name: /^¿Qué torres usan este nivel\? / }).first()).toHaveAttribute("aria-checked", "true");
   await desmarcarTodas(page, "¿Qué torres usan este nivel?");

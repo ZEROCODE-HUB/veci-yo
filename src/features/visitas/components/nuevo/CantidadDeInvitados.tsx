@@ -3,7 +3,7 @@ import React from "react";
 import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
-import { Checkbox, Contador, Select } from "@/shared/components";
+import { Contador, EleccionEnTarjetas, Select } from "@/shared/components";
 import type { useParametrosDeLaBase } from "@/shared/hooks";
 import type { AltaDeVisita } from "./tipos";
 
@@ -61,21 +61,28 @@ export function CantidadDeInvitados({
       {/*
         En una estancia el número es opcional (15/10/2026): sin él, el huésped
         dice en su preregistro quiénes vienen, y el tope es el aforo del
-        alojamiento.
+        alojamiento. Las dos opciones a la vista (14/12/2026): con una sola
+        casilla, quien no sabía el número no veía que podía dejarlo abierto.
       */}
       {esHuesped && (
-        <View className="gap-1 pt-1">
-          <Checkbox
-            checked={v.fijarCuantos}
-            onChange={v.setFijarCuantos}
-            label={tx("Sé cuántas personas vienen")}
-          />
-          {!v.fijarCuantos && (
-            <Text className="text-xs text-gray-500 leading-5">
-              {tx("El huésped dirá en su preregistro quiénes vienen —adultos, menores y vehículos—, hasta el aforo del alojamiento.")}
-            </Text>
-          )}
-        </View>
+        <EleccionEnTarjetas
+          valor={v.fijarCuantos ? "sabe" : "no-sabe"}
+          onCambiar={(x) => v.setFijarCuantos(x === "sabe")}
+          opciones={[
+            {
+              valor: "sabe",
+              titulo: tx("Sé cuántas personas vienen"),
+              detalle: tx("Pones el número ahora."),
+            },
+            {
+              valor: "no-sabe",
+              titulo: tx("No sé cuántas personas vienen"),
+              detalle: v.aforoDelAlojamiento
+                ? tx`El huésped lo dirá en su preregistro. Se permitirán como máximo ${v.aforoDelAlojamiento} personas, lo que configuraste en tu alojamiento.`
+                : tx("El huésped lo dirá en su preregistro. Se permitirá como máximo lo que configures en tu alojamiento."),
+            },
+          ]}
+        />
       )}
 
       {v.tipoSeleccionado !== "permanente" && parametros.listo && (!esHuesped || v.fijarCuantos) && (
