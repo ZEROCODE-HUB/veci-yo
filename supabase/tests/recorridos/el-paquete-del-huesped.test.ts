@@ -109,6 +109,12 @@ beforeAll(async () => {
       documento_numero: DOCUMENTO,
       usuario_id: tomasId,
       orden: 99,
+      /*
+        Ya entró: desde el 14/12/2026 un huésped que espera el check-in no ve
+        la correspondencia (Mijael, punto 10). Eso lo cubre
+        `huesped-antes-del-checkin.test.ts`.
+      */
+      llego: true,
     })
     .select("id")
     .single();

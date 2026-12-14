@@ -295,8 +295,9 @@ describe("el anfitrión recorre el precheckin", () => {
       .eq("id", id)
       .single();
     expect(data!.cantidad).toBe(tamano);
-    // Los extra no vencen (01/12/2026). Antes duraban 180 días.
-    expect(data!.vence_en).toBeNull();
+    // Los extra vencen a los 90 días desde el 14/12/2026 (antes, del 01/12,
+    // no vencían). El número exacto lo comprueba `un-aviso-por-huesped-y-extras-que-vencen`.
+    expect(data!.vence_en).toBeTruthy();
     // Dinero con su moneda (regla 5): un importe sin moneda no dice nada.
     expect(Number(data!.monto)).toBeGreaterThan(0);
     expect(String(data!.moneda).trim()).toBeTruthy();
