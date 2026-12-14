@@ -462,5 +462,11 @@
  "Yo": "Me",
  "Zona común": "Common area",
  "Zona horaria": "Time zone",
- "Zonas comunes": "Common areas"
+ "Zonas comunes": "Common areas",
+ "Cámara de seguridad exterior": "Outdoor security camera",
+ "Monitor de decibeles de ruido activo": "Active noise decibel monitor",
+ "Detector de monóxido de carbono": "Carbon monoxide detector",
+ "Detector de humo": "Smoke detector",
+ "Dispositivos de detección de fugas de agua": "Water leak detection devices",
+ "Dispositivos de detección de fugas de gas": "Gas leak detection devices"
 }

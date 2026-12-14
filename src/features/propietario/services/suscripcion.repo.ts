@@ -2,9 +2,12 @@ import { tx } from "@/shared/idioma";
 import {
   ahora,
   desdeLaBase,
+  equipamientoDeLaFila,
+  equipamientoHaciaLaBase,
   formatDateInput,
   formatDateTime,
   haciaLaBase as instanteHaciaLaBase,
+  type EquipamientoDeclarado,
 } from "@/shared/utils";
 import { motivoDeLaFuncion } from "@/shared/services/errorDeFuncion";
 import { supabase } from "@/shared/services/supabase";
@@ -297,9 +300,8 @@ export interface Alojamiento {
   /** Hora de salida del último día, `HH:mm`; vacía con `checkout24h`. */
   checkoutHasta: string;
   checkout24h: boolean;
-  tieneAntirruido: boolean;
-  tieneNoFumar: boolean;
-  tieneSensor: boolean;
+  /** «Seguridad del huésped»: los equipos que declara tener. */
+  equipamiento: EquipamientoDeclarado;
   ocultarNumero: boolean;
   ocultarContacto: boolean;
   wifiNombre: string;
@@ -328,9 +330,7 @@ export async function guardarAlojamiento(
     p_checkin_desde: datos.checkinDesde,
     p_checkin_hasta: datos.checkinHasta,
     p_checkin_24h: datos.checkin24h,
-    p_tiene_antirruido: datos.tieneAntirruido,
-    p_tiene_no_fumar: datos.tieneNoFumar,
-    p_tiene_sensor: datos.tieneSensor,
+    ...equipamientoHaciaLaBase(datos.equipamiento),
     p_ocultar_numero: datos.ocultarNumero,
     p_ocultar_contacto: datos.ocultarContacto,
     p_wifi_nombre: datos.wifiNombre,
@@ -367,15 +367,25 @@ export async function guardarAlojamiento(
   if (errorSalida) throw errorSalida;
 }
 
+/*
+  Literal de una pieza, con `as const`: concatenado, el tipo generado no lo
+  entiende y `data` se vuelve un error de tipos.
+*/
+const SELECT_ALOJAMIENTO = `
+  descripcion, num_habitaciones, max_huespedes, estacionamientos_huesped,
+  estancia_minima_noches, estancia_maxima_noches, permite_mascotas, apto_ninos,
+  visitas_de_huespedes, rnt, rnt_vence_en, ical_url,
+  tiene_antirruido, tiene_no_fumar, tiene_sensor, tiene_camara_exterior,
+  tiene_detector_co, tiene_fuga_agua, tiene_fuga_gas,
+  ocultar_numero, ocultar_contacto,
+  checkin_desde, checkin_hasta, checkin_24h, checkout_24h, checkout_hasta
+` as const;
+
 /** Lo guardado, para rellenar el formulario al abrirlo. */
 export async function obtenerAlojamiento(unidadId: string) {
   const { data, error } = await supabase
     .from("suscripcion_renta_corta")
-    // Literal de una pieza a proposito: concatenado, el tipo generado no lo
-    // entiende y `data` se vuelve un error de tipos.
-    .select(
-      "descripcion, num_habitaciones, max_huespedes, estacionamientos_huesped, estancia_minima_noches, estancia_maxima_noches, permite_mascotas, apto_ninos, visitas_de_huespedes, rnt, rnt_vence_en, ical_url, tiene_antirruido, tiene_no_fumar, tiene_sensor, ocultar_numero, ocultar_contacto, checkin_desde, checkin_hasta, checkin_24h, checkout_24h, checkout_hasta",
-    )
+    .select(SELECT_ALOJAMIENTO)
     .eq("unidad_id", unidadId)
     .maybeSingle();
   if (error) throw error;
@@ -406,9 +416,7 @@ export async function obtenerAlojamiento(unidadId: string) {
     rnt: data.rnt ?? "",
     rntVenceEn: data.rnt_vence_en ?? "",
     icalUrl: data.ical_url ?? "",
-    tieneAntirruido: data.tiene_antirruido ?? false,
-    tieneNoFumar: data.tiene_no_fumar ?? false,
-    tieneSensor: data.tiene_sensor ?? false,
+    equipamiento: equipamientoDeLaFila(data),
     ocultarNumero: data.ocultar_numero ?? false,
     ocultarContacto: data.ocultar_contacto ?? false,
     /*

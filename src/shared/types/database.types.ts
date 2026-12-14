@@ -4855,6 +4855,10 @@ export type Database = {
           rnt_vence_en: string | null
           sire_base: number
           tiene_antirruido: boolean
+          tiene_camara_exterior: boolean
+          tiene_detector_co: boolean
+          tiene_fuga_agua: boolean
+          tiene_fuga_gas: boolean
           tiene_no_fumar: boolean
           tiene_sensor: boolean
           tra_armado: boolean
@@ -4908,6 +4912,10 @@ export type Database = {
           rnt_vence_en?: string | null
           sire_base?: number
           tiene_antirruido?: boolean
+          tiene_camara_exterior?: boolean
+          tiene_detector_co?: boolean
+          tiene_fuga_agua?: boolean
+          tiene_fuga_gas?: boolean
           tiene_no_fumar?: boolean
           tiene_sensor?: boolean
           tra_armado?: boolean
@@ -4960,6 +4968,10 @@ export type Database = {
           rnt_vence_en?: string | null
           sire_base?: number
           tiene_antirruido?: boolean
+          tiene_camara_exterior?: boolean
+          tiene_detector_co?: boolean
+          tiene_fuga_agua?: boolean
+          tiene_fuga_gas?: boolean
           tiene_no_fumar?: boolean
           tiene_sensor?: boolean
           tra_armado?: boolean
@@ -7455,6 +7467,10 @@ export type Database = {
           p_puerta_password?: string
           p_rnt?: string
           p_tiene_antirruido?: boolean
+          p_tiene_camara_exterior?: boolean
+          p_tiene_detector_co?: boolean
+          p_tiene_fuga_agua?: boolean
+          p_tiene_fuga_gas?: boolean
           p_tiene_no_fumar?: boolean
           p_tiene_sensor?: boolean
           p_unidad_id: string
@@ -9328,6 +9344,10 @@ export type Database = {
           propietario: string
           propietario_tel: string
           tiene_antirruido: boolean
+          tiene_camara_exterior: boolean
+          tiene_detector_co: boolean
+          tiene_fuga_agua: boolean
+          tiene_fuga_gas: boolean
           tiene_no_fumar: boolean
           tiene_sensor: boolean
           torre_numero: number

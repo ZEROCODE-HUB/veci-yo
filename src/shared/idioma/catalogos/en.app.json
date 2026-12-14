@@ -4360,5 +4360,14 @@
  "Cada huésped usa 1 al completar su registro.": "Each guest uses 1 when they complete their registration.",
  "Ocultar {0}": "Hide {0}",
  "Mostrar {0}": "Show {0}",
- "Personalizado": "Custom"
+ "Personalizado": "Custom",
+ "Calendarios de Airbnb, Booking y tu PMS": "Airbnb, Booking and your PMS calendars",
+ "Pega el enlace iCal de cada uno y traemos tus reservas.": "Paste the iCal link of each one and we bring in your bookings.",
+ "tu PMS u otra plataforma": "your PMS or another platform",
+ "Seguridad del huésped": "Guest safety",
+ "Marca los equipos que tiene tu departamento. La administración puede subir a comprobarlos. Si cambias alguno después, hay que comprobarlo de nuevo.": "Tick the devices your apartment has. The management can come up to check them. If you change any later, they have to be checked again.",
+ "Pones el número ahora.": "You enter the number now.",
+ "No sé cuántas personas vienen": "I don’t know how many people are coming",
+ "El huésped lo dirá en su preregistro. Se permitirán como máximo {0} personas, lo que configuraste en tu alojamiento.": "The guest will say it in their pre-registration. At most {0} people will be allowed, as set up in your rental.",
+ "El huésped lo dirá en su preregistro. Se permitirá como máximo lo que configures en tu alojamiento.": "The guest will say it in their pre-registration. At most what you set up in your rental will be allowed."
 }

@@ -17,8 +17,8 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
   const { enlaces, setEnlaces, calendario } = r;
   return (
     <SeccionDeConfiguracion
-      titulo={tx("Calendarios de Airbnb, Booking y otras")}
-      subtitulo={tx("Pega el enlace iCal de cada plataforma y traemos tus reservas.")}
+      titulo={tx("Calendarios de Airbnb, Booking y tu PMS")}
+      subtitulo={tx("Pega el enlace iCal de cada uno y traemos tus reservas.")}
     >
       {/*
         Un calendario por plataforma (21/10/2026). Antes había un solo enlace,
@@ -42,17 +42,19 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
           onCambiar={(booking) => setEnlaces({ ...enlaces, booking })}
           estado={calendario.de("booking")}
         />
-        {/* Otra plataforma solo si ya hay una guardada: no se ofrece de entrada. */}
-        {calendario.de("otra") || enlaces.otra ? (
-          <CalendarioDePlataforma
-            nombre="otra plataforma"
-            plataforma="otra"
-            ejemplo="https://..."
-            valor={enlaces.otra}
-            onCambiar={(otra) => setEnlaces({ ...enlaces, otra })}
-            estado={calendario.de("otra")}
-          />
-        ) : null}
+        {/*
+          El PMS (14/12/2026): Mijael pidió dónde pegar el iCal del PMS. Va en
+          la plataforma «otra», que ya se leía igual que las demás y antes solo
+          salía si había un enlace guardado.
+        */}
+        <CalendarioDePlataforma
+          nombre={tx("tu PMS u otra plataforma")}
+          plataforma="otra"
+          ejemplo="https://..."
+          valor={enlaces.otra}
+          onCambiar={(otra) => setEnlaces({ ...enlaces, otra })}
+          estado={calendario.de("otra")}
+        />
 
         {/*
           Desde el 09/10/2026 se leen solos. Se dice, porque si no el anfitrión

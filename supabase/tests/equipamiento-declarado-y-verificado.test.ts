@@ -52,9 +52,21 @@ interface Fila {
   tiene_antirruido: boolean;
   tiene_no_fumar: boolean;
   tiene_sensor: boolean;
+  tiene_camara_exterior: boolean;
+  tiene_detector_co: boolean;
+  tiene_fuga_agua: boolean;
+  tiene_fuga_gas: boolean;
   verificada_en: string | null;
   verificada_por: string | null;
 }
+
+/** Las cuatro casillas que llegaron con «Seguridad del huésped» (14/12/2026). */
+const NUEVAS = [
+  "tiene_camara_exterior",
+  "tiene_detector_co",
+  "tiene_fuga_agua",
+  "tiene_fuga_gas",
+] as const;
 
 /**
  * La fila entera, no solo lo que este archivo piensa tocar.
@@ -78,7 +90,9 @@ function servicio(ruta: string, opciones: RequestInit = {}) {
 }
 
 const CAMPOS =
-  "descripcion,tiene_antirruido,tiene_no_fumar,tiene_sensor,verificada_en,verificada_por";
+  "descripcion,tiene_antirruido,tiene_no_fumar,tiene_sensor," +
+  "tiene_camara_exterior,tiene_detector_co,tiene_fuga_agua,tiene_fuga_gas," +
+  "verificada_en,verificada_por";
 
 /** La fila cruda. Con la clave de servicio: es la foto previa, no el asunto. */
 async function filaCruda(): Promise<Fila> {
@@ -95,6 +109,10 @@ async function comoLoVeLaLista(sesion: Sesion) {
     {
       unidad_id: string;
       tiene_antirruido: boolean;
+      tiene_camara_exterior: boolean;
+      tiene_detector_co: boolean;
+      tiene_fuga_agua: boolean;
+      tiene_fuga_gas: boolean;
       verificada_en: string | null;
       verificada_por_nombre: string | null;
     }[]
@@ -113,10 +131,10 @@ async function comoLoVeLaLista(sesion: Sesion) {
  * y pasar por `guardar_alojamiento` metería sus veintidós campos en medio. El
  * límite de quién puede verificar se comprueba arriba, con sesiones de verdad.
  */
-async function elAnfitrionDeclara(valor: boolean) {
+async function elAnfitrionDeclara(valor: boolean, columna: keyof Fila = "tiene_sensor") {
   await servicio(`suscripcion_renta_corta?unidad_id=eq.${UNIDAD.u102}`, {
     method: "PATCH",
-    body: JSON.stringify({ tiene_sensor: valor }),
+    body: JSON.stringify({ [columna]: valor }),
   });
 }
 
@@ -229,6 +247,21 @@ describe("la verificación caduca cuando cambia lo verificado", () => {
     expect(despues.verificada_por).toBeNull();
   });
 
+  it.each(NUEVAS)("también al cambiar «%s», que llegó el 14/12/2026", async (columna) => {
+    await rpc(marcela, "verificar_equipamiento", {
+      p_unidad_id: UNIDAD.u102,
+      p_verificada: true,
+    });
+    const antes = await filaCruda();
+    expect(antes.verificada_en, "control: queda verificada").toBeTruthy();
+
+    await elAnfitrionDeclara(!antes[columna], columna);
+
+    const despues = await filaCruda();
+    expect(despues[columna]).toBe(!antes[columna]);
+    expect(despues.verificada_en).toBeNull();
+  });
+
   it("no se borra por guardar otra cosa de la vivienda", async () => {
     /*
       El control positivo del caso anterior. Sin él, un disparador que borrase
@@ -248,5 +281,15 @@ describe("la verificación caduca cuando cambia lo verificado", () => {
 
     const fila = await filaCruda();
     expect(fila.verificada_en).toBeTruthy();
+  });
+});
+
+describe("la lista de renta corta trae las siete casillas", () => {
+  it("lo que declara el anfitrión llega a la administración", async () => {
+    await elAnfitrionDeclara(true, "tiene_camara_exterior");
+    await elAnfitrionDeclara(false, "tiene_fuga_gas");
+    const enLaLista = await comoLoVeLaLista(marcela);
+    expect(enLaLista?.tiene_camara_exterior).toBe(true);
+    expect(enLaLista?.tiene_fuga_gas).toBe(false);
   });
 });

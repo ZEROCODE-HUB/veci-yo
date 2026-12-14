@@ -87,6 +87,11 @@ test("«Configurar la renta corta» queda solo con la configuración", async ({ 
   await expect(visible(page, "Guardar configuración")).toBeAttached();
   await expect(page.getByText("Lo que te queda este mes", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/disponibles este mes/)).toHaveCount(0);
+  // 14/12/2026: el iCal del PMS siempre a la vista y «Seguridad del huésped» con siete equipos.
+  await expect(visible(page, "Enlace de iCal de tu PMS u otra plataforma")).toBeAttached();
+  await expect(visible(page, "Seguridad del huésped")).toBeAttached();
+  await expect(page.getByText("Confianza del departamento")).toHaveCount(0);
+  await expect(visible(page, "Dispositivos de detección de fugas de gas")).toBeAttached();
   await page.waitForTimeout(500);
   if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/configurar-renta-corta.png` });
 });
@@ -113,6 +118,13 @@ test("al crear un huésped temporal se ve lo que queda y lleva al plan", async (
   await page.getByText("Huésped Temporal", { exact: true }).filter({ visible: true }).first().click();
   await expect(visible(page, /^Este mes te quedan \d+ verificaciones de antecedentes$/)).toBeVisible({ timeout: 30_000 });
   await expect(visible(page, "Cantidad de invitados")).toBeVisible();
+  // 14/12/2026: las dos opciones a la vista, «Sé cuántas» elegida de entrada.
+  const sabe = page.getByRole("radio", { name: "Sé cuántas personas vienen" }).filter({ visible: true }).first();
+  const noSabe = page.getByRole("radio", { name: "No sé cuántas personas vienen" }).filter({ visible: true }).first();
+  await expect(sabe).toHaveAttribute("aria-checked", "true");
+  await noSabe.click();
+  await expect(visible(page, /Se permitir(á|án) como máximo/)).toBeVisible();
+  await sabe.click();
   await page.waitForTimeout(500);
   if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-al-crear-huesped.png` });
   await expect(visible(page, "Configuración de renta corta")).toBeVisible();

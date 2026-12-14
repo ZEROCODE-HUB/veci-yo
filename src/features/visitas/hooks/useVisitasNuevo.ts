@@ -182,10 +182,10 @@ export function useVisitasNuevo() {
   /*
     En una estancia, cuántos vienen es **opcional** (15/10/2026): si el
     anfitrión no lo sabe, lo dice el huésped en su preregistro —personas,
-    menores y vehículos— y el único tope es el aforo del alojamiento. Viene
-    así de entrada; el anfitrión puede fijar el número si lo sabe.
+    menores y vehículos— y el único tope es el aforo del alojamiento. Desde
+    el 14/12/2026 viene marcado «Sé cuántas personas vienen», lo más común.
   */
-  const [fijarCuantos, setFijarCuantos] = useState(false);
+  const [fijarCuantos, setFijarCuantos] = useState(true);
   // De dónde viene una estancia creada a mano (16/10/2026).
   const [plataforma, setPlataforma] = useState<PlataformaReserva>("directo");
   const [selectedDate, setSelectedDate] = useState(ahora());

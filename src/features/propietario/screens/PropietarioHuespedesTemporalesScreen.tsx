@@ -22,7 +22,7 @@ import { HorarioDeSalida } from "../components/huespedes/configuracion/HorarioDe
 import { RecordatoriosDelRegistro } from "../components/huespedes/configuracion/RecordatoriosDelRegistro";
 import { VisitasDeHuespedes } from "../components/huespedes/configuracion/VisitasDeHuespedes";
 import { CumplimientoLegal } from "../components/huespedes/configuracion/CumplimientoLegal";
-import { ConfianzaDelDepartamento } from "../components/huespedes/configuracion/ConfianzaDelDepartamento";
+import { SeguridadDelHuesped } from "../components/huespedes/configuracion/SeguridadDelHuesped";
 import { LibroDelAlojamiento } from "../components/huespedes/configuracion/LibroDelAlojamiento";
 import { BajaDeRentaCorta } from "../components/huespedes/configuracion/BajaDeRentaCorta";
 import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
@@ -155,7 +155,7 @@ export function PropietarioHuespedesTemporalesScreen() {
                   explicacion={tx("Registro legal y equipos del departamento.")}
                 >
                   <CumplimientoLegal renta={renta} esDueno={esDueno} />
-                  <ConfianzaDelDepartamento renta={renta} />
+                  <SeguridadDelHuesped renta={renta} />
                 </PasoDeConfiguracion>
 
                 <Button
