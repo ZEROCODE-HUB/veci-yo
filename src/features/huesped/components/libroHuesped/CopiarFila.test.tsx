@@ -42,4 +42,12 @@ describe("copiar una credencial", () => {
     expect(screen.getByText(textoCompleto("Red"))).toBeDefined();
     expect(screen.getByText(textoCompleto("ChicHomes_102"))).toBeDefined();
   });
+
+  it("oculta, copia igual el valor sin enseñarlo (14/12/2026)", async () => {
+    setStringAsync.mockClear();
+    render(<CopiarFila label="Código de la puerta" value="9876" mono oculto />);
+    expect(screen.queryByText("9876")).toBeNull();
+    await userEvent.click(screen.getByText(textoCompleto("Copiar")));
+    expect(setStringAsync).toHaveBeenCalledWith("9876");
+  });
 });

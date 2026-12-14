@@ -8,6 +8,10 @@ const consumo: { datos: { incluidas: number; suscritasUsadas: number; suplementa
 vi.mock("../hooks/useConsumoVerificaciones", () => ({
   useConsumoVerificaciones: () => consumo,
 }));
+const periodo: { valor: { dias: number; sinCobro: boolean } | null } = { valor: null };
+vi.mock("@/features/propietario/hooks/usePeriodoDelPlan", () => ({
+  usePeriodoDelPlan: () => periodo.valor,
+}));
 
 /**
  * El resumen de la renta corta (Visitas › Huéspedes y al crear un huésped
@@ -47,5 +51,20 @@ describe("ResumenDeRentaCorta", () => {
     expect(screen.getByText("Lo que te queda, lo usado y comprar extras")).toBeTruthy();
     expect(screen.queryByText(/te quedan \d/)).toBeNull();
     expect(screen.queryByText("Huésped no verificado")).toBeNull();
+  });
+
+  it("dice cuántos días le quedan a la prueba gratis (14/12/2026)", () => {
+    periodo.valor = { dias: 12, sinCobro: true };
+    render(<ResumenDeRentaCorta unidadId="u" onVerPlan={() => {}} onConfigurar={() => {}} />);
+    expect(screen.getByText("Prueba gratis: te quedan 12 días")).toBeTruthy();
+    periodo.valor = null;
+  });
+
+  it("con el plan pagado no habla de prueba gratis (control)", () => {
+    periodo.valor = { dias: 12, sinCobro: false };
+    render(<ResumenDeRentaCorta unidadId="u" onVerPlan={() => {}} onConfigurar={() => {}} />);
+    expect(screen.getByText("Tu plan: te quedan 12 días")).toBeTruthy();
+    expect(screen.queryByText(/Prueba gratis/)).toBeNull();
+    periodo.valor = null;
   });
 });

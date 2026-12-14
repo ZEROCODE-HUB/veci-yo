@@ -88,7 +88,6 @@ const configuracion: Alojamiento = {
   ocultarContacto: true,
   wifiNombre: "[prueba] VeciYo-102",
   wifiPassword: "clave-wifi-de-prueba",
-  puertaPassword: "4321",
   instrucciones: "[prueba] La puerta es la segunda a la derecha.",
   notas: "[prueba] Cubo de basura los martes.",
 };
@@ -154,7 +153,7 @@ describe("la configuración del alojamiento", () => {
     expect(leido).not.toBeNull();
 
     // Se comparan todos menos las contraseñas, que no se releen a propósito.
-    const { wifiPassword, puertaPassword, ...esperado } = configuracion;
+    const { wifiPassword, ...esperado } = configuracion;
     for (const [campo, valor] of Object.entries(esperado)) {
       expect(
         { campo, valor: (leido as any)[campo] },
@@ -193,12 +192,11 @@ describe("la configuración del alojamiento", () => {
     expect(otra!.permiteMascotas).toBe(false);
   });
 
-  it("las contraseñas no se releen: viven en Vault", async () => {
+  it("la contraseña del wifi no se relee: vive en Vault", async () => {
     // Que vuelvan vacías es lo correcto. Si algún día volvieran con su valor,
     // significaría que alguien las sacó del Vault para rellenar un formulario.
     const leido = await obtenerAlojamiento(U102);
     expect(leido!.wifiPassword ?? "").toBe("");
-    expect(leido!.puertaPassword ?? "").toBe("");
   });
 
   it("y el dueño de otra vivienda no puede configurar esta", async () => {

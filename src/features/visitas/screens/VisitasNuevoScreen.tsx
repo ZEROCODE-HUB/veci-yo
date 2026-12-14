@@ -110,6 +110,7 @@ export function VisitasNuevoScreen() {
         }
         visitaUuid={visitaCreadaId}
         datosDelMensaje={datosDelMensaje}
+        unidadDelPlan={configuraLaVivienda ? unidadActiva?.unidadId : undefined}
         onVolver={() => navigation.goBack()}
       />
     );

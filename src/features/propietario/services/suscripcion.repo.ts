@@ -304,7 +304,6 @@ export interface Alojamiento {
   ocultarContacto: boolean;
   wifiNombre: string;
   wifiPassword: string;
-  puertaPassword: string;
   instrucciones: string;
   notas: string;
 }
@@ -338,7 +337,6 @@ export async function guardarAlojamiento(
     // Vacío no borra la que hay: el formulario llega vacío porque la
     // contraseña no se puede releer, no porque se quiera quitar.
     p_wifi_password: datos.wifiPassword || undefined,
-    p_puerta_password: datos.puertaPassword || undefined,
     p_instrucciones: datos.instrucciones,
     p_notas: datos.notas,
   });
@@ -428,7 +426,6 @@ export async function obtenerAlojamiento(unidadId: string) {
     // Las contraseñas no se releen: el formulario las deja en blanco y solo
     // las reemplaza quien escribe una nueva.
     wifiPassword: "",
-    puertaPassword: "",
     instrucciones: libro?.instrucciones ?? "",
     notas: libro?.notas ?? "",
   };

@@ -300,7 +300,6 @@ export function useHuespedesTemporales() {
   const [guestbook, setGuestbook] = useState({
     wifiName: "",
     wifiPassword: "",
-    doorPassword: "",
     instructions: "",
     notes: "",
   });
@@ -358,7 +357,6 @@ export function useHuespedesTemporales() {
       wifiName: guardado.wifiNombre,
       // Las contrasenas no se releen; el campo vacio no las borra.
       wifiPassword: "",
-      doorPassword: "",
       instructions: guardado.instrucciones,
       notes: guardado.notas,
     });
@@ -514,7 +512,6 @@ export function useHuespedesTemporales() {
         ocultarContacto,
         wifiNombre: guestbook.wifiName,
         wifiPassword: guestbook.wifiPassword,
-        puertaPassword: guestbook.doorPassword,
         instrucciones: guestbook.instructions,
         notas: guestbook.notes,
       });

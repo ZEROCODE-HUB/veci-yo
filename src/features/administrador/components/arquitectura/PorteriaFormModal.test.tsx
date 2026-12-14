@@ -147,3 +147,32 @@ describe("las torres de una garita nueva", () => {
     expect(marcadas()).toEqual(["true", "false"]);
   });
 });
+
+/**
+ * El tipo «Personalizado» (14/12/2026): la administración escribe qué acceso
+ * es, y sin ese nombre no se guarda.
+ */
+describe("una garita de acceso personalizado", () => {
+  it("pide el nombre del acceso y lo guarda", async () => {
+    const onSave = vi.fn();
+    render(<PorteriaFormModal visible editing={null} initial={porteriaToForm(null)} onClose={() => {}} onSave={onSave} />);
+    expect(screen.queryByText(/¿Qué tipo de acceso es\?/)).toBeNull();
+    await userEvent.type(screen.getByPlaceholderText("Ej: Principal"), "Servicio");
+    await userEvent.click(screen.getByText("Entrada peatonal"));
+    await userEvent.click(screen.getByText("Personalizado"));
+    await userEvent.type(screen.getByPlaceholderText("Ej: Acceso de servicio"), "Acceso de proveedores");
+    await userEvent.click(screen.getByText("Guardar"));
+    expect(onSave.mock.calls[0][0]).toMatchObject({ tipo: "personalizado", tipoPersonalizado: "Acceso de proveedores" });
+  });
+
+  it("sin el nombre no se guarda (control: el campo sí manda)", async () => {
+    const onSave = vi.fn();
+    render(<PorteriaFormModal visible editing={null} initial={porteriaToForm(null)} onClose={() => {}} onSave={onSave} />);
+    await userEvent.type(screen.getByPlaceholderText("Ej: Principal"), "Servicio");
+    await userEvent.click(screen.getByText("Entrada peatonal"));
+    await userEvent.click(screen.getByText("Personalizado"));
+    await userEvent.click(screen.getByText("Guardar"));
+    expect(await screen.findByText("Escribe qué tipo de acceso es")).toBeDefined();
+    expect(onSave).not.toHaveBeenCalled();
+  });
+});

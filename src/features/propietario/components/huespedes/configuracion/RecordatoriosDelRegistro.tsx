@@ -28,7 +28,7 @@ export function RecordatoriosDelRegistro({
   return (
     <SeccionDeConfiguracion
       titulo={tx("Recordatorios del registro")}
-      subtitulo={tx("A quién avisar cuando un huésped no ha terminado su preregistro, y con cuánta antelación.")}
+      subtitulo={tx("A quién avisamos si un huésped no termina su registro, y cuándo.")}
     >
       <Toggle
         value={recordatorios.alHuesped}

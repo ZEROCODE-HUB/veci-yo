@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "@/stores";
-import { useCondominioActivo, useUnidadActiva } from "@/shared/hooks";
+import { useCondominioActivo, useReleerAlVolver, useUnidadActiva } from "@/shared/hooks";
 import { estadoDe, juntarCargas, type EstadoDeLaCarga } from "@/shared/components";
 import {
   obtenerArquitectura,
@@ -68,6 +68,15 @@ export function usePasosDelAdministrador(): PasosConCarga {
     queryKey: ["home", "reglamentos-vigentes", condominioId],
     queryFn: () => contarReglamentosVigentes(condominioId),
     enabled: habilitado,
+  });
+
+  // Cada paso se completa en otra pantalla: al volver, se mira de nuevo.
+  useReleerAlVolver(() => {
+    if (!habilitado) return;
+    void arquitectura.refetch();
+    void guardias.refetch();
+    void zonas.refetch();
+    void reglamentos.refetch();
   });
 
   const a = arquitectura.data;

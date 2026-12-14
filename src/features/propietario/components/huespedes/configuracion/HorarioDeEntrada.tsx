@@ -21,7 +21,7 @@ export function HorarioDeEntrada({ renta: r }: { renta: RentaCorta }) {
   return (
     <SeccionDeConfiguracion
       titulo={tx("Horario de entrada")}
-      subtitulo={tx("A qué horas puede llegar un huésped a tu vivienda. Lo ve él antes de viajar, y la portería al recibirlo.")}
+      subtitulo={tx("A qué hora puede llegar tu huésped. Lo ven él y la portería.")}
     >
       <Toggle
         value={checkin.todoElDia}

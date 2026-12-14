@@ -213,11 +213,16 @@ export function ViviendaResumen() {
       <View className="flex-row flex-wrap justify-between gap-y-3">
         {visibleModules.map((modulo) => {
           const help = HELP[modulo.helpKey];
+          // El huésped antes del check-in (14/12/2026): apagado y sin abrir.
+          const bloqueado = "bloqueado" in modulo && modulo.bloqueado === true;
           return (
             <Pressable
               key={modulo.id}
+              disabled={bloqueado}
+              accessibilityState={{ disabled: bloqueado || sinPropiedades }}
+              aria-disabled={bloqueado || sinPropiedades}
               onPress={
-                sinPropiedades
+                sinPropiedades || bloqueado
                   ? undefined
                   : () => {
                       verNovedades(modulo.id);
@@ -229,10 +234,10 @@ export function ViviendaResumen() {
                 width: "48%",
                 aspectRatio: 1,
                 boxShadow: theme.shadows.card,
-                opacity: sinPropiedades ? 0.5 : 1,
+                opacity: sinPropiedades ? 0.5 : bloqueado ? 0.4 : 1,
               }}
             >
-              {help && !sinPropiedades && (
+              {help && !sinPropiedades && !bloqueado && (
                 <View
                   style={{ position: "absolute", top: 8, right: 8, zIndex: 10 }}
                 >
@@ -279,6 +284,11 @@ export function ViviendaResumen() {
               >
                 {modulo.label}
               </Text>
+              {bloqueado ? (
+                <Text className="text-xs font-semibold text-gray-700 text-center mt-0.5">
+                  {tx("Se habilita al hacer check-in")}
+                </Text>
+              ) : null}
             </Pressable>
           );
         })}

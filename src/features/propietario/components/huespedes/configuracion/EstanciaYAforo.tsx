@@ -11,7 +11,7 @@ export function EstanciaYAforo({ renta: r, parametros }: { renta: RentaCorta; pa
   const tope = (clave: string, v: string) =>
     Math.min(parametros.numero(clave), Number(v.replace(/\D/g, "")) || 0);
   return (
-    <SeccionDeConfiguracion titulo={tx("Parámetros de estancia y aforo")}>
+    <SeccionDeConfiguracion titulo={tx("Noches y huéspedes")}>
       {/* Sin los límites decía «el edificio no ha fijado un mínimo» (13/11/2026). */}
       <SegunLaCarga
         estado={r.cargaDeLimites}

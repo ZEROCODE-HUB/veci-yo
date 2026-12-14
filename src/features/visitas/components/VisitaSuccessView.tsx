@@ -7,6 +7,7 @@ import { Badge, Button } from "@/shared/components";
 import { TIPO_LABELS } from "../constants";
 import { formatDate, formatDateIso } from "@/shared/utils";
 import { EnlacePrecheckin } from "./EnlacePrecheckin";
+import { VerificacionesDeLaReserva } from "./VerificacionesDeLaReserva";
 import type { DatosDelMensaje } from "../helpers/mensajeDePreregistro";
 
 interface VisitaSuccessViewProps {
@@ -34,6 +35,8 @@ interface VisitaSuccessViewProps {
   /** La estancia recién creada: su enlace va en el mensaje para el huésped. */
   visitaUuid?: string | null;
   datosDelMensaje?: DatosDelMensaje;
+  /** La vivienda, si quien registra responde por ella: ve cuántas verificaciones le quedan. */
+  unidadDelPlan?: string;
 }
 
 export function VisitaSuccessView({
@@ -47,6 +50,7 @@ export function VisitaSuccessView({
   onVolver,
   visitaUuid,
   datosDelMensaje,
+  unidadDelPlan,
 }: VisitaSuccessViewProps) {
   const tipoLabel = tipoSeleccionado
     ? TIPO_LABELS[tipoSeleccionado] || tipoSeleccionado
@@ -127,6 +131,8 @@ export function VisitaSuccessView({
         23/10/2026): antes aquí salía un texto sin enlace, y en la ficha el
         enlace sin texto.
       */}
+      {esHT && unidadDelPlan ? <VerificacionesDeLaReserva unidadId={unidadDelPlan} /> : null}
+
       {esHT && visitaUuid ? (
         <View className="w-full">
           <EnlacePrecheckin

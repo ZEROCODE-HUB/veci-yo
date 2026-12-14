@@ -85,6 +85,7 @@ export function useReglaDetalle(tipo?: string) {
     */
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: ["reglamento", condominioId] });
+      void client.invalidateQueries({ queryKey: ["home", "reglamentos-vigentes", condominioId] });
       addToast(tx("Reglamento actualizado"), "success");
       setElegido(null);
       setUploadOpen(false);
@@ -120,7 +121,6 @@ export function useReglaDetalle(tipo?: string) {
     uploadOpen,
     setUploadOpen,
     cerrarCarga,
-    isTemporaryGuest: role === "huesped-temporal",
     // El reglamento del edificio lo pone la administración, igual que la
     // política de la tabla y la del bucket. El botón no se le ofrecía solo al
     // huésped temporal, así que cualquier residente lo veía y no funcionaba.

@@ -30,6 +30,7 @@ export function useMiPlanDeRentaCorta() {
   });
 
   return {
+    unidadId,
     tieneSuscripcion,
     cargaDeLaSuscripcion: estadoDe(consultaSuscripcion),
     plan,

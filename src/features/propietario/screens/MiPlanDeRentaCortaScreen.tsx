@@ -11,6 +11,7 @@ import { useMiPlanDeRentaCorta } from "../hooks/useMiPlanDeRentaCorta";
 import { HistorialDeVerificaciones } from "../components/plan/HistorialDeVerificaciones";
 import { proximaRenovacion } from "../services/historialDelPlan";
 import { ahora } from "@/shared/utils";
+import { DiasDelPlan } from "../components/plan/DiasDelPlan";
 
 /**
  * «Mi plan de renta corta» (03/12/2026, el cliente): lo que trae el plan, lo
@@ -28,9 +29,10 @@ export function MiPlanDeRentaCortaScreen() {
       <SegunLaCarga estado={mi.cargaDeLaSuscripcion} texto={tx("tu plan")} forma="tarjetas" cuantos={2} enLinea>
         {mi.tieneSuscripcion ? (
           <>
+            <DiasDelPlan unidadId={mi.unidadId} />
             <SeccionDeConfiguracion
               titulo={tx("Lo que te queda este mes")}
-              subtitulo={tx`Tu plan se renueva el ${proximaRenovacion(ahora())}. Las extra no vencen y se usan cuando se acaba lo del mes.`}
+              subtitulo={tx`Tu plan se renueva el ${proximaRenovacion(ahora())}. Las extra duran 90 días y se usan cuando se acaba lo del mes.`}
             >
               <VerificacionesConsumo
                 verificaciones={mi.consumo.datos}
@@ -43,7 +45,7 @@ export function MiPlanDeRentaCortaScreen() {
               <View className="mt-4 gap-1 rounded-xl bg-gray-50 p-3">
                 <Text className="text-xs font-bold text-gray-900">{tx("Cómo comprar extras")}</Text>
                 <Text className="text-xs leading-5 text-gray-700">
-                  {tx("Usa el botón de comprar de arriba y confirma. Se suman al momento, no vencen y se usan solo cuando se acaban las del mes.")}
+                  {tx("Usa el botón de comprar de arriba y confirma. Se suman al momento, duran 90 días y se usan solo cuando se acaban las del mes.")}
                 </Text>
               </View>
             </SeccionDeConfiguracion>

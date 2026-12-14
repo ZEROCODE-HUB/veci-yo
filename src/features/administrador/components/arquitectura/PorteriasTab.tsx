@@ -8,7 +8,7 @@ import { sinTorres, torresMarcadasAlCrearGarita } from "../../helpers/enlacesDeA
 import { AdminRow } from "../AdminRow";
 import { AdminSectionCard } from "../AdminSectionCard";
 import { PorteriaFormModal } from "./PorteriaFormModal";
-import { TIPO_PORTERIA } from "@/shared/constants/enums";
+import { tipoDeGarita } from "../../helpers/tipoDeGarita";
 
 type Props = {
   items: Porteria[];
@@ -76,7 +76,7 @@ export function PorteriasTab({
               key={item.id}
               title={item.nombre}
               subtitle={[
-                TIPO_PORTERIA[item.tipo as keyof typeof TIPO_PORTERIA] ?? "",
+                tipoDeGarita(item),
                 torresQueAtiende(item),
                 item.ubicacion,
                 item.telefono,

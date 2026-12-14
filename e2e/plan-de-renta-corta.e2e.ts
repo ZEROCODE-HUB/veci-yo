@@ -73,7 +73,8 @@ test("Viviendas › Configuración › «Mi plan de renta corta»: lo que queda,
   if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/mi-plan-comprar-extra.png` });
   await page.getByText("Pagar (modo de pruebas)", { exact: true }).click();
 
-  await expect(visible(page, "Verificaciones extra (no vencen)")).toBeVisible();
+  // Vence a los 90 días de comprarlo (14/12/2026).
+  await expect(visible(page, /^Verificaciones extra \(vencen el \d{2}\/\d{2}\/\d{4}\)$/)).toBeVisible();
   await expect
     .poll(async () => (await paquetesDeLa102()).find((p) => !antes.includes(p.id))?.simulado)
     .toBe(true);

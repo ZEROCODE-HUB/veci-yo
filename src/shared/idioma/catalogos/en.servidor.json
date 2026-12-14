@@ -482,6 +482,7 @@
  "La clave \"{0}\" va en minúsculas, con guiones bajos y sin espacios.": "The key \"{0}\" is lowercase, with underscores and no spaces.",
  "La condicion de menor no se cambia: se da de baja y se vuelve a registrar": "A minor's status cannot be changed: remove them and register them again",
  "la consulta de antecedentes está apagada, así que no se revisó.": "the background check is turned off, so it was not run.",
+ "la consulta de antecedentes está en modo de pruebas, así que no se revisó.": "the background check is in test mode, so it was not run.",
  "La consulta falló del lado de tusdatos": "The check failed on tusdatos' side",
  "La consulta sigue en curso": "The check is still in progress",
  "La consulta terminó y no se entiende el nivel de hallazgo que devolvió": "The check finished and the finding level it returned is not understood",

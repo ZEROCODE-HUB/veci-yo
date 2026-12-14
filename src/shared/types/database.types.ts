@@ -3767,6 +3767,7 @@ export type Database = {
           nombre: string
           telefono: string | null
           tipo: Database["public"]["Enums"]["tipo_porteria"]
+          tipo_personalizado: string | null
           torre_id: string | null
           ubicacion: string | null
           updated_at: string
@@ -3781,6 +3782,7 @@ export type Database = {
           nombre: string
           telefono?: string | null
           tipo: Database["public"]["Enums"]["tipo_porteria"]
+          tipo_personalizado?: string | null
           torre_id?: string | null
           ubicacion?: string | null
           updated_at?: string
@@ -3794,6 +3796,7 @@ export type Database = {
           nombre?: string
           telefono?: string | null
           tipo?: Database["public"]["Enums"]["tipo_porteria"]
+          tipo_personalizado?: string | null
           torre_id?: string | null
           ubicacion?: string | null
           updated_at?: string
@@ -5528,6 +5531,9 @@ export type Database = {
           reporte_path: string | null
           respuesta: Json | null
           resultado: Database["public"]["Enums"]["resultado_verificacion"]
+          revision_avisada:
+            | Database["public"]["Enums"]["resultado_verificacion"]
+            | null
           unidad_id: string
           updated_at: string
         }
@@ -5545,6 +5551,9 @@ export type Database = {
           reporte_path?: string | null
           respuesta?: Json | null
           resultado?: Database["public"]["Enums"]["resultado_verificacion"]
+          revision_avisada?:
+            | Database["public"]["Enums"]["resultado_verificacion"]
+            | null
           unidad_id: string
           updated_at?: string
         }
@@ -5561,6 +5570,9 @@ export type Database = {
           reporte_path?: string | null
           respuesta?: Json | null
           resultado?: Database["public"]["Enums"]["resultado_verificacion"]
+          revision_avisada?:
+            | Database["public"]["Enums"]["resultado_verificacion"]
+            | null
           unidad_id?: string
           updated_at?: string
         }
@@ -7238,6 +7250,10 @@ export type Database = {
         Args: { p_condominio_id: string }
         Returns: boolean
       }
+      es_huesped_ingresado_del_condominio: {
+        Args: { p_condominio_id: string }
+        Returns: boolean
+      }
       es_miembro_condominio: {
         Args: { p_condominio_id: string }
         Returns: boolean
@@ -7717,6 +7733,10 @@ export type Database = {
       huesped_destinatario: {
         Args: { p_documento: string; p_nombre: string; p_unidad_id: string }
         Returns: string
+      }
+      huesped_espera_el_checkin: {
+        Args: { p_unidad_id: string }
+        Returns: boolean
       }
       huesped_puede_registrar_visitas: {
         Args: { p_unidad_id: string }
@@ -8520,6 +8540,16 @@ export type Database = {
           nota: string
           rol: Database["public"]["Enums"]["rol_plataforma"]
           usuario_id: string
+        }[]
+      }
+      paquetes_vigentes_de: {
+        Args: { p_unidad_id: string }
+        Returns: {
+          cantidad: number
+          comprado_en: string
+          id: string
+          usadas: number
+          vence_en: string
         }[]
       }
       parametro: {
@@ -9664,7 +9694,11 @@ export type Database = {
         | "booleano"
         | "lista"
       tipo_participante: "residente" | "visitante" | "huesped_temporal"
-      tipo_porteria: "entrada_principal" | "acceso_vehicular" | "garita_torre"
+      tipo_porteria:
+        | "entrada_principal"
+        | "acceso_vehicular"
+        | "garita_torre"
+        | "personalizado"
       tipo_publicacion: "anuncio" | "encuesta"
       tipo_reclamo:
         | "consulta"
@@ -10107,7 +10141,12 @@ export const Constants = {
         "lista",
       ],
       tipo_participante: ["residente", "visitante", "huesped_temporal"],
-      tipo_porteria: ["entrada_principal", "acceso_vehicular", "garita_torre"],
+      tipo_porteria: [
+        "entrada_principal",
+        "acceso_vehicular",
+        "garita_torre",
+        "personalizado",
+      ],
       tipo_publicacion: ["anuncio", "encuesta"],
       tipo_reclamo: [
         "consulta",

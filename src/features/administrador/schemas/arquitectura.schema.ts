@@ -88,10 +88,20 @@ export const estacionamientoSchema = z.object({
 export const porteriaSchema = z.object({
   nombre: z.string().min(1, tx("El nombre es requerido")),
   tipo: z.enum(Constants.public.Enums.tipo_porteria),
+  // El nombre del tipo cuando es «Personalizado» (14/12/2026); la base lo exige y lo limita a 40.
+  tipoPersonalizado: z.string().max(40, tx("Máximo 40 letras")),
   ubicacion: z.string(),
   telefono: z.string(),
   codigoPais: z.string(),
   // La casilla «¿Qué torres atiende?» (10/12/2026). Puede quedar vacía: la
   // garita se crea primero y las torres la enlazan después.
   torreIds: z.array(z.string()),
+}).superRefine((datos, ctx) => {
+  if (datos.tipo === "personalizado" && !datos.tipoPersonalizado.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["tipoPersonalizado"],
+      message: tx("Escribe qué tipo de acceso es"),
+    });
+  }
 });
