@@ -153,8 +153,8 @@ test("la administradora crea garita, sótano y torre con piso 0, y todo viene en
 
   // --- Sótano compartido por las torres 1 y 2 ---
   await visible(page, "Niveles").click();
-  await page.getByText("+ Nuevo sótano o nivel", { exact: true }).click();
-  await page.getByPlaceholder("Ej: Sótano 1").fill(`${MARCA} sótano`);
+  await page.getByText("+ Nuevo nivel de estacionamiento", { exact: true }).click();
+  await page.getByPlaceholder("Ej: Sótano 1 o Planta baja").fill(`${MARCA} sótano`);
   await page.getByPlaceholder("Ej: AS1").fill("ZC1");
   await dejarMarcadas(page, "¿Qué torres usan este nivel?", ["Torre 1", "Torre 2"]);
   await page.screenshot({ path: `${CAPTURA}-3-sotano-compartido.png` });
