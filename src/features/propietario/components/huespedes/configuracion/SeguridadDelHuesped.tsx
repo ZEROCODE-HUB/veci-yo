@@ -8,7 +8,9 @@ import { SeccionDeConfiguracion } from "./SeccionDeConfiguracion";
 import type { RentaCorta } from "./tipos";
 
 /**
- * Lo que el anfitrión declara que tiene el departamento.
+ * «Seguridad del huésped»: los equipos que el anfitrión declara que tiene el
+ * departamento. Hasta el 14/12/2026 se llamaba «Confianza del departamento»
+ * y tenía tres casillas; ahora siete.
  *
  * Aquí estaban «Ocultar número de departamento en la lista pública» y «Ocultar
  * mi teléfono». Se quitaron el 16/10/2026: la lista de renta corta pasó a ser
@@ -16,19 +18,19 @@ import type { RentaCorta } from "./tipos";
  * teléfono, así que las dos casillas ya no cambiaban nada. Las columnas se
  * quedan.
  */
-export function ConfianzaDelDepartamento({ renta: r }: { renta: RentaCorta }) {
+export function SeguridadDelHuesped({ renta: r }: { renta: RentaCorta }) {
   // Nombre, orden y si se muestra: la lista `equipamiento_obligatorio`. Una
   // casilla oculta conserva lo que tenía guardado.
   const equipamiento = useEquipamientoObligatorio();
   return (
-    <SeccionDeConfiguracion titulo={tx("Confianza del departamento")}>
+    <SeccionDeConfiguracion titulo={tx("Seguridad del huésped")}>
       {/*
         Dice qué significa marcarlas, porque hasta hoy no lo decía y lo que
         salía al otro lado era un icono verde indistinguible de una
         comprobación del edificio (REVISAR-A-OJO 174).
       */}
       <Text className="text-xs text-center mb-3" style={{ color: theme.colors.textSecondary }}>
-        {tx("Marca lo que tu departamento tiene. Se muestra en la lista de renta corta como declarado por ti, hasta que la administración suba a comprobarlo. Si cambias alguna después, la comprobación se borra y hay que repetirla.")}
+        {tx("Marca los equipos que tiene tu departamento. La administración puede subir a comprobarlos. Si cambias alguno después, hay que comprobarlo de nuevo.")}
       </Text>
       {equipamiento.map((op) => (
         <View

@@ -113,7 +113,11 @@ beforeAll(async () => {
   await salir();
   const { error } = await servicio
     .from("invitado")
-    .update({ usuario_id: tomas })
+    /*
+      Ya entró: desde el 14/12/2026 un huésped que espera el check-in no
+      reserva zonas (Mijael, punto 10; lo cubre `huesped-antes-del-checkin`).
+    */
+    .update({ usuario_id: tomas, llego: true })
     .eq("visita_id", estancia)
     .eq("es_titular", true);
   if (error) throw error;

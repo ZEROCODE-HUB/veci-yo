@@ -365,6 +365,8 @@ const VENTANAS = [
   "una-visita-que-entro-no-la-borra-el-vecino",
   "una-salida-registrada-no-se-deshace",
   "el-huesped-no-mete-gente-de-fuera",
+  "huesped-antes-del-checkin",
+  "un-aviso-por-huesped-y-extras-que-vencen",
 ] as const;
 
 const PRIMER_DIA = 400;

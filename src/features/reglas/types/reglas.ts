@@ -1,8 +1,6 @@
-export interface CumplimientoDepartamento {
-  antirruido: boolean;
-  noFumar: boolean;
-  sensor: boolean;
-}
+import type { EquipamientoDeclarado } from "@/shared/utils";
+
+export type CumplimientoDepartamento = EquipamientoDeclarado;
 
 export interface DepartamentoRentaCorta {
   id: string;

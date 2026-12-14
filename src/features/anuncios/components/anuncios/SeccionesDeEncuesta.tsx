@@ -3,13 +3,12 @@ import { theme } from "@/config";
 import { useEffect } from "react";
 import { Controller, useFieldArray, useFormState, useWatch, type Control, type UseFormSetValue } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
-import { CampoFecha, Input, Toggle } from "@/shared/components";
+import { CampoFecha, EleccionEnTarjetas, Input, Toggle } from "@/shared/components";
 import { formatDateInput, parseFechaIso } from "@/shared/utils";
 import type { AnuncioFormValues } from "../../types/anuncios";
 import { explicarUmbral } from "../../helpers/resultadoDeEncuesta";
 import { opcionPorIndice } from "../../helpers/indiceDelEdificio";
 import type { IndiceDelEdificio } from "../../services/anuncios.repo";
-import { EleccionEnTarjetas } from "./EleccionEnTarjetas";
 import { SeccionDelFormulario } from "./SeccionDelFormulario";
 
 /**

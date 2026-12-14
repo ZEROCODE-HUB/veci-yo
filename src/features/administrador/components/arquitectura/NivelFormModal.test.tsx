@@ -40,7 +40,7 @@ describe("el formulario de un nivel", () => {
     const onSave = montar();
     const estados = screen.getAllByRole("checkbox").map((c) => c.getAttribute("aria-checked"));
     expect(estados).toEqual(["true", "true"]);
-    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1"), "Sótano 1");
+    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1 o Planta baja"), "Sótano 1");
     await userEvent.type(screen.getByPlaceholderText("Ej: AS1"), "s1");
     await userEvent.click(screen.getByText("Guardar"));
     expect(onSave).toHaveBeenCalledWith({ nombre: "Sótano 1", nomenclatura: "S1", torreIds: ["t1", "t2"] });
@@ -48,7 +48,7 @@ describe("el formulario de un nivel", () => {
 
   it("se puede desmarcar una torre antes de guardar", async () => {
     const onSave = montar();
-    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1"), "Sótano 1");
+    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1 o Planta baja"), "Sótano 1");
     await userEvent.type(screen.getByPlaceholderText("Ej: AS1"), "s1");
     await userEvent.click(screen.getByLabelText("¿Qué torres usan este nivel? Torre B"));
     await userEvent.click(screen.getByText("Guardar"));
@@ -58,7 +58,7 @@ describe("el formulario de un nivel", () => {
   it("se puede crear sin ninguna torre: se enlaza después desde la torre", async () => {
     const onSave = montar({ torres: [] });
     expect(screen.getByText(/Todavía no hay torres/)).toBeDefined();
-    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1"), "Sótano 2");
+    await userEvent.type(screen.getByPlaceholderText("Ej: Sótano 1 o Planta baja"), "Sótano 2");
     await userEvent.type(screen.getByPlaceholderText("Ej: AS1"), "S2");
     await userEvent.click(screen.getByText("Guardar"));
     expect(onSave).toHaveBeenCalledWith({ nombre: "Sótano 2", nomenclatura: "S2", torreIds: [] });

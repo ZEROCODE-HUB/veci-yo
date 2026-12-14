@@ -4,7 +4,7 @@ import { mensajeDeError } from "@/shared/utils/error.util";
 import { Linking } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUIStore } from "@/stores";
-import { formatDateIso } from "@/shared/utils";
+import { formatDateIso, SIN_EQUIPAMIENTO, type EquipamientoDeclarado } from "@/shared/utils";
 import { estadoDe, type EstadoDeLaCarga } from "@/shared/components";
 import {
   useCondominioActivo,
@@ -290,11 +290,7 @@ export function useHuespedesTemporales() {
   const [legal, setLegal] = useState({ rnt: "", venceEn: "" });
   // Lo leído, para no escribir el vencimiento si nadie lo tocó.
   const [venceGuardado, setVenceGuardado] = useState("");
-  const [cumplimiento, setCumplimiento] = useState({
-    antirruido: false,
-    noFumar: false,
-    sensor: false,
-  });
+  const [cumplimiento, setCumplimiento] = useState<EquipamientoDeclarado>(SIN_EQUIPAMIENTO);
   const [ocultarNumero, setOcultarNumero] = useState(false);
   const [ocultarContacto, setOcultarContacto] = useState(false);
   const [guestbook, setGuestbook] = useState({
@@ -346,11 +342,7 @@ export function useHuespedesTemporales() {
     setPermiteVisitasHuespedes(guardado.visitasDeHuespedes);
     setLegal({ rnt: guardado.rnt, venceEn: guardado.rntVenceEn });
     setVenceGuardado(guardado.rntVenceEn);
-    setCumplimiento({
-      antirruido: guardado.tieneAntirruido,
-      noFumar: guardado.tieneNoFumar,
-      sensor: guardado.tieneSensor,
-    });
+    setCumplimiento(guardado.equipamiento);
     setOcultarNumero(guardado.ocultarNumero);
     setOcultarContacto(guardado.ocultarContacto);
     setGuestbook({
@@ -505,9 +497,7 @@ export function useHuespedesTemporales() {
         checkin24h: checkin.todoElDia,
         checkoutHasta: checkout.todoElDia ? "" : checkout.hasta,
         checkout24h: checkout.todoElDia,
-        tieneAntirruido: cumplimiento.antirruido,
-        tieneNoFumar: cumplimiento.noFumar,
-        tieneSensor: cumplimiento.sensor,
+        equipamiento: cumplimiento,
         ocultarNumero,
         ocultarContacto,
         wifiNombre: guestbook.wifiName,

@@ -14,19 +14,23 @@ const { equipamientoDeLaLista } = await import("./useEquipamientoObligatorio");
 const semilla = SEMILLA.equipamiento_obligatorio ?? [];
 
 describe("equipamientoDeLaLista", () => {
-  it("las tres de la semilla, con su clave, su nombre y su icono", () => {
+  it("las siete de la semilla, en el orden de Mijael (14/12/2026)", () => {
     expect(equipamientoDeLaLista(semilla)).toEqual([
-      { clave: "antirruido", etiqueta: "Dispositivo antirruido", icono: "🔇" },
+      { clave: "camaraExterior", etiqueta: "Cámara de seguridad exterior", icono: "📹" },
+      { clave: "antirruido", etiqueta: "Monitor de decibeles de ruido activo", icono: "🔇" },
+      { clave: "detectorCo", etiqueta: "Detector de monóxido de carbono", icono: "⚠️" },
+      { clave: "sensor", etiqueta: "Detector de humo", icono: "💨" },
       { clave: "noFumar", etiqueta: "Señalética de no fumar", icono: "🚭" },
-      { clave: "sensor", etiqueta: "Sensor de incendio/gas/CO2", icono: "🔥" },
+      { clave: "fugaAgua", etiqueta: "Dispositivos de detección de fugas de agua", icono: "💧" },
+      { clave: "fugaGas", etiqueta: "Dispositivos de detección de fugas de gas", icono: "🔥" },
     ]);
   });
 
   it("respeta el orden y el nombre que ponga el administrador", () => {
-    const reordenada = [{ ...semilla[2], etiqueta: "Detector de humo" }, semilla[0]];
+    const reordenada = [{ ...semilla[3], etiqueta: "Sensor de humo" }, semilla[1]];
     expect(equipamientoDeLaLista(reordenada).map((e) => [e.clave, e.etiqueta])).toEqual([
-      ["sensor", "Detector de humo"],
-      ["antirruido", "Dispositivo antirruido"],
+      ["sensor", "Sensor de humo"],
+      ["antirruido", "Monitor de decibeles de ruido activo"],
     ]);
   });
 
