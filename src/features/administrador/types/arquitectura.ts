@@ -92,6 +92,8 @@ export type PorteriaFormValues = {
    * y lo que habia hasta ahora: no cambia lo que ya existe.
    */
   tipo: Database["public"]["Enums"]["tipo_porteria"];
+  /** Lo que la administración escribe cuando el tipo es «Personalizado» (14/12/2026). */
+  tipoPersonalizado: string;
   ubicacion: string;
   telefono: string;
   /** El pais del telefono, en ISO 3166-1 alfa-2. */
@@ -201,9 +203,10 @@ export function porteriaToForm(item?: Porteria | null): PorteriaFormValues {
     ? {
         nombre: item.nombre,
         tipo:
-          item.tipo === "acceso_vehicular" || item.tipo === "garita_torre"
+          item.tipo === "acceso_vehicular" || item.tipo === "garita_torre" || item.tipo === "personalizado"
             ? item.tipo
             : "entrada_principal",
+        tipoPersonalizado: item.tipoPersonalizado ?? "",
         ubicacion: item.ubicacion || "",
         telefono: item.telefono || "",
         codigoPais: item.codigoPais || paisPorDefecto(),
@@ -212,6 +215,7 @@ export function porteriaToForm(item?: Porteria | null): PorteriaFormValues {
     : {
         nombre: "",
         tipo: "entrada_principal",
+        tipoPersonalizado: "",
         ubicacion: "",
         telefono: "",
         codigoPais: paisPorDefecto(),

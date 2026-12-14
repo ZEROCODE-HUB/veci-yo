@@ -26,6 +26,7 @@ import { ConfianzaDelDepartamento } from "../components/huespedes/configuracion/
 import { LibroDelAlojamiento } from "../components/huespedes/configuracion/LibroDelAlojamiento";
 import { BajaDeRentaCorta } from "../components/huespedes/configuracion/BajaDeRentaCorta";
 import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
+import { PasoDeConfiguracion } from "../components/huespedes/configuracion/PasoDeConfiguracion";
 
 /**
  * La configuración de la renta corta de una vivienda.
@@ -34,6 +35,10 @@ import { LoQueIncluyeElPlan } from "../components/huespedes/LoQueIncluyeElPlan";
  * (26/10/2026: la pantalla tenía 924 líneas). Todas leen y escriben el mismo
  * estado, el de `useHuespedesTemporales`, y se guardan juntas con el botón de
  * abajo.
+ *
+ * Desde el 14/12/2026 van en cinco pasos numerados, de lo que más se toca a
+ * lo que menos (Mijael: «más intuitivo»), con títulos cortos y un solo botón
+ * grande para guardar.
  */
 export function PropietarioHuespedesTemporalesScreen() {
   const navigation = useNavigation();
@@ -111,20 +116,52 @@ export function PropietarioHuespedesTemporalesScreen() {
           >
             {parametros.listo ? (
               <>
-                <EstanciaYAforo renta={renta} parametros={parametros} />
-                <ReglasDeConvivencia renta={renta} />
-                <EstacionamientosDelAlojamiento renta={renta} />
-                <CalendariosDePlataformas renta={renta} />
-                <HorarioDeEntrada renta={renta} />
-                <HorarioDeSalida renta={renta} />
-                <RecordatoriosDelRegistro renta={renta} parametros={parametros} />
-                <VisitasDeHuespedes renta={renta} />
-                <CumplimientoLegal renta={renta} esDueno={esDueno} />
-                <ConfianzaDelDepartamento renta={renta} />
-                <LibroDelAlojamiento renta={renta} />
+                <PasoDeConfiguracion
+                  numero={1}
+                  titulo={tx("Tu alojamiento")}
+                  explicacion={tx("Cuántos caben, cuántas noches y las reglas.")}
+                >
+                  <EstanciaYAforo renta={renta} parametros={parametros} />
+                  <ReglasDeConvivencia renta={renta} />
+                  <EstacionamientosDelAlojamiento renta={renta} />
+                </PasoDeConfiguracion>
+                <PasoDeConfiguracion
+                  numero={2}
+                  titulo={tx("Llegada y salida")}
+                  explicacion={tx("Horarios y quién puede visitar a tu huésped.")}
+                >
+                  <HorarioDeEntrada renta={renta} />
+                  <HorarioDeSalida renta={renta} />
+                  <VisitasDeHuespedes renta={renta} />
+                </PasoDeConfiguracion>
+                <PasoDeConfiguracion
+                  numero={3}
+                  titulo={tx("Lo que ve tu huésped")}
+                  explicacion={tx("El Wi-Fi y cómo entrar.")}
+                >
+                  <LibroDelAlojamiento renta={renta} />
+                </PasoDeConfiguracion>
+                <PasoDeConfiguracion
+                  numero={4}
+                  titulo={tx("Reservas y avisos")}
+                  explicacion={tx("Tus calendarios y los recordatorios.")}
+                >
+                  <CalendariosDePlataformas renta={renta} />
+                  <RecordatoriosDelRegistro renta={renta} parametros={parametros} />
+                </PasoDeConfiguracion>
+                <PasoDeConfiguracion
+                  numero={5}
+                  titulo={tx("Papeles y seguridad")}
+                  explicacion={tx("Registro legal y equipos del departamento.")}
+                >
+                  <CumplimientoLegal renta={renta} esDueno={esDueno} />
+                  <ConfianzaDelDepartamento renta={renta} />
+                </PasoDeConfiguracion>
 
                 <Button
                   variant="primary"
+                  size="lg"
+                  fullWidth
                   onPress={handleGuardar}
                   loading={renta.guardando}
                 >

@@ -79,6 +79,7 @@ export function AsignarPropietario({
       void queryClient.invalidateQueries({ queryKey: ["unidad"] });
       void queryClient.invalidateQueries({ queryKey: ["administrador"] });
       void queryClient.invalidateQueries({ queryKey: ["directorio"] });
+      void queryClient.invalidateQueries({ queryKey: ["condominio", "arquitectura"] });
       onAsignado?.();
     },
     onError: (e) =>

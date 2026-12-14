@@ -16,7 +16,7 @@ export function HorarioDeSalida({ renta: r }: { renta: RentaCorta }) {
   return (
     <SeccionDeConfiguracion
       titulo={tx("Horario de salida")}
-      subtitulo={tx("Hasta qué hora puede quedarse el huésped el último día. Pasada esa hora, la portería ya no registra su llegada.")}
+      subtitulo={tx("Hasta qué hora se queda el último día.")}
     >
       <Toggle
         value={checkout.todoElDia}

@@ -53,7 +53,7 @@ export const SEMILLA: Partial<Record<NombreDeLista, OpcionDeLista[]>> = {
     op("condominio", "Condominio", { tipos: ["pregunta", "queja", "reclamo", "sugerencia"] }),
     op("aplicacion", "Aplicación Veciyo", { tipos: ["idea", "soporte"] }),
     op("constructora", "Constructora", { tipos: [] }),
-    op("documentos_antiguos", "Documentos antiguos", { tipos: [] }),
+    op("documentos_antiguos", "Documentos antiguos", { tipos: [] }, false),
   ],
   tipos_de_pqrs: [
     op("pregunta", "Pregunta"),

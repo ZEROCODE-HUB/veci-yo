@@ -17,8 +17,8 @@ export function CalendariosDePlataformas({ renta: r }: { renta: RentaCorta }) {
   const { enlaces, setEnlaces, calendario } = r;
   return (
     <SeccionDeConfiguracion
-      titulo={tx("Calendarios de tus plataformas")}
-      subtitulo={tx("Pega el enlace de calendario (iCal) de cada plataforma donde publicas tu alojamiento y Veciyo trae tus reservas.")}
+      titulo={tx("Calendarios de Airbnb, Booking y otras")}
+      subtitulo={tx("Pega el enlace iCal de cada plataforma y traemos tus reservas.")}
     >
       {/*
         Un calendario por plataforma (21/10/2026). Antes había un solo enlace,

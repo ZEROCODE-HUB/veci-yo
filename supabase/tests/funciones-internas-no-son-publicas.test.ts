@@ -109,6 +109,8 @@ const INTERNAS: { nombre: string; argumentos: Record<string, unknown> }[] = [
   },
   { nombre: "crear_cuotas_del_mes", argumentos: {} },
   { nombre: "profesional_fuera_de_turno", argumentos: { p_usuario_id: NADIE, p_unidad_id: NADIE } },
+  // El saldo de los paquetes extra de cualquier vivienda (14/12/2026).
+  { nombre: "paquetes_vigentes_de", argumentos: { p_unidad_id: NADIE } },
 ];
 
 let vecina: Sesion;

@@ -84,18 +84,13 @@ async function claveDeMiReserva(unidadId: string): Promise<string | null> {
 
 /**
  * Solo la clave de la puerta, para la pantalla de inicio del huésped
- * (04/12/2026, el cliente: «la clave grande, arriba»). La de su reserva manda
- * sobre la de la vivienda, como en el libro. Las dos funciones de la base solo
- * la entregan con la estancia en curso: sin ella, nulo.
+ * (04/12/2026, el cliente: «la clave grande, arriba»). Es la de su reserva:
+ * desde el 14/12/2026 la vivienda ya no tiene una clave general que la
+ * sustituya. La base solo la entrega con la estancia en curso: sin ella, nulo.
  */
 export async function obtenerClaveDeMiPuerta(unidadId: string): Promise<string | null> {
   if (!unidadId) return null;
-  const deLaReserva = await claveDeMiReserva(unidadId);
-  if (deLaReserva) return deLaReserva;
-  const { data, error } = await supabase.rpc("credenciales_alojamiento", { p_unidad_id: unidadId });
-  if (error) throw error;
-  const credenciales = Array.isArray(data) ? data[0] : data;
-  return credenciales?.puerta_password || null;
+  return claveDeMiReserva(unidadId);
 }
 
 export async function obtenerLibroHuesped(
@@ -121,15 +116,16 @@ export async function obtenerLibroHuesped(
   });
   const credenciales = Array.isArray(claves) ? claves[0] : claves;
   /*
-    La clave de SU reserva, si el anfitrión puso una (16/10/2026). Manda sobre
-    la de la vivienda; sin ella, la de siempre.
+    La clave de la puerta es la de SU reserva (16/10/2026). La general de la
+    vivienda ya no se configura ni se enseña (14/12/2026): una que el
+    anfitrión no puede cambiar sería una clave vieja a la vista.
   */
   const claveDeLaReserva = await claveDeMiReserva(unidadId);
 
   return {
     wifiName: data.wifi_nombre ?? undefined,
     wifiPassword: credenciales?.wifi_password ?? undefined,
-    doorPassword: claveDeLaReserva || credenciales?.puerta_password || undefined,
+    doorPassword: claveDeLaReserva || undefined,
     instructions: data.instrucciones ?? undefined,
     notes: data.notas ?? undefined,
   };
@@ -162,4 +158,16 @@ export async function miCodigoDeAcceso(unidadId: string): Promise<CodigoDeAcceso
     condominio: fila.condominio,
     unidad: fila.unidad,
   };
+}
+
+/**
+ * Si quien llama es huésped de esta vivienda y todavía no hizo el check-in en
+ * la portería (14/12/2026). Hasta entonces la base no le da el wifi, sus
+ * paquetes, ni le deja registrar visitas, reservar zonas o leer anuncios.
+ */
+export async function esperoElCheckin(unidadId: string): Promise<boolean> {
+  if (!unidadId) return false;
+  const { data, error } = await supabase.rpc("huesped_espera_el_checkin", { p_unidad_id: unidadId });
+  if (error) throw error;
+  return data === true;
 }

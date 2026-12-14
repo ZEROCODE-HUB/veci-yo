@@ -500,6 +500,7 @@
  "La condicion de menor no se cambia: se da de baja y se vuelve a registrar",
  "la constructora",
  "la consulta de antecedentes está apagada, así que no se revisó.",
+ "la consulta de antecedentes está en modo de pruebas, así que no se revisó.",
  "La consulta falló del lado de tusdatos",
  "La consulta sigue en curso",
  "La consulta terminó y no se entiende el nivel de hallazgo que devolvió",

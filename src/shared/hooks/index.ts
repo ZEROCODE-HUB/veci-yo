@@ -12,3 +12,4 @@ export { usePermisosEnLaVivienda } from "./usePermisosEnLaVivienda";
 export { useNombreDelCitofono } from "./useNombreDelCitofono";
 export { usePagoSimulado } from "./usePagoSimulado";
 export * from "./useAmbitoDeGarita";
+export { useReleerAlVolver } from "./useReleerAlVolver";

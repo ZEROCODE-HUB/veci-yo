@@ -2,6 +2,7 @@ import { tx } from "@/shared/idioma";
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { useParametrosDeLaBase } from "@/shared/hooks";
+import { formatDateIso } from "@/shared/utils";
 import { Button, SegunLaCarga, type EstadoDeLaCarga } from "@/shared/components";
 import { ComprarExtraModal } from "./ComprarExtraModal";
 import type { ConsumoDeVerificaciones } from "../helpers/verificacionesQueQuedan";
@@ -116,7 +117,11 @@ export function VerificacionesConsumo({
       )}
       {adicional > 0 && (
         <BarraDeVerificaciones
-          label={tx("Verificaciones extra (no vencen)")}
+          label={
+            verificaciones.venceEn
+              ? tx`Verificaciones extra (vencen el ${formatDateIso(verificaciones.venceEn)})`
+              : tx("Verificaciones extra")
+          }
           disponibles={adicional}
           total={Math.max(adicional, 1)}
         />
@@ -124,8 +129,8 @@ export function VerificacionesConsumo({
 
       {/*
           Se ofrece siempre (01/12/2026): el cupo se renueva el día 1 y los
-          extra no vencen, así que comprar antes de quedarse sin ninguna no
-          pierde nada. De cuántas es el paquete lo dice
+          extra duran `verificaciones_paquete_dias` (90) desde que se compran
+          (14/12/2026). De cuántas es el paquete lo dice
           `verificaciones_paquete_tamano`.
       */}
       {onComprarPaquete && suscripcionActiva && tamano > 0 ? (
@@ -139,6 +144,7 @@ export function VerificacionesConsumo({
         titulo={tx("Comprar verificaciones extra")}
         descripcion={tx`${tamano} verificaciones de antecedentes`}
         precio={precioDelPaquete}
+        dias={parametros.listo ? parametros.numero("verificaciones_paquete_dias") : 0}
         procesando={comprando}
         onClose={() => setPorComprar(false)}
         onPagar={() => {

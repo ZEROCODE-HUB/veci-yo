@@ -27,12 +27,12 @@ export function SeccionDeConfiguracion({
   return (
     <View className="rounded-2xl p-5" style={ESTILO_DE_SECCION}>
       <Text
-        className={`text-base font-bold text-center text-gray-900 ${subtitulo ? "mb-1" : "mb-4"}`}
+        className={`text-base font-bold text-gray-900 ${subtitulo ? "mb-1" : "mb-4"}`}
       >
         {titulo}
       </Text>
       {subtitulo ? (
-        <Text className="mb-4 text-center text-xs leading-5 text-gray-500">{subtitulo}</Text>
+        <Text className="mb-4 text-sm leading-5 text-gray-500">{subtitulo}</Text>
       ) : null}
       {children}
     </View>

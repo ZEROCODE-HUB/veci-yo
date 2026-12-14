@@ -41,7 +41,7 @@ export function ClaveDePuertaDeLaReserva({ visitaId }: Props) {
     <View className="rounded-2xl bg-white p-4 gap-2 shadow-sm">
       <Text className="text-base font-bold text-gray-900">{tx("Clave de la puerta")}</Text>
       <Text className="text-xs text-gray-500">
-        {tx("La clave para abrir la puerta del alojamiento, solo para esta reserva. Tu huésped la encuentra en la app, en «Mi alojamiento», a partir del día de llegada; nadie más la ve. Si la dejas en blanco, verá la clave general que pusiste en la configuración del alojamiento.")}
+        {tx("La clave para abrir la puerta del alojamiento, solo para esta reserva. Tu huésped la encuentra en la app, en «Mi alojamiento», a partir del día de llegada; nadie más la ve.")}
       </Text>
       {/*
         Mientras llega la clave, la silueta; si no llega, se dice. Un campo

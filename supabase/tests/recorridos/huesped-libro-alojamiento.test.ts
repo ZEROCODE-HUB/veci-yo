@@ -9,6 +9,11 @@ import {
 /**
  * Recorrido: el libro del alojamiento --wifi, clave de la puerta, instrucciones--.
  *
+ * Desde el 14/12/2026 la clave de la puerta es la de cada reserva: la general
+ * de la vivienda ya no se configura ni la enseña la app. Sigue en la base (no
+ * se borra) y `credenciales_alojamiento` sigue sin entregarla a quien no debe,
+ * así que esa defensa se comprueba igual, sembrándola con la función directa.
+ *
  * Es el dato más sensible que toca un huésped: la clave de la puerta de una
  * vivienda ajena. Y `obtenerLibroHuesped` lo trae en **dos pasos**: la ficha
  * sale de `libro_huesped` y las contraseñas de `credenciales_alojamiento`, que
@@ -54,8 +59,10 @@ beforeAll(async () => {
     // queda a la vista del huesped en «Mi alojamiento».
     wifiNombre: previo?.wifiNombre || "Barranqueras-102",
     wifiPassword: CLAVE_WIFI,
-    puertaPassword: CLAVE_PUERTA,
   } as Parameters<typeof guardarAlojamiento>[1]);
+  // La general de la puerta ya no la escribe la app: va directa, con lo demás intacto.
+  const { error } = await supabase.rpc("guardar_alojamiento", { p_unidad_id: U102, p_puerta_password: CLAVE_PUERTA });
+  if (error) throw error;
   await salir();
 });
 
@@ -71,17 +78,20 @@ describe("el libro del alojamiento", () => {
     const libro = await obtenerLibroHuesped(U102);
     expect(libro).not.toBeNull();
     expect(libro!.wifiPassword).toBeTruthy();
-    expect(libro!.doorPassword).toBeTruthy();
+    const directo = await supabase.rpc("credenciales_alojamiento", { p_unidad_id: U102 });
+    const claves = Array.isArray(directo.data) ? directo.data[0] : directo.data;
+    expect(claves?.puerta_password).toBe(CLAVE_PUERTA);
     await salir();
   });
 
-  it("el huésped alojado lo ve, con la clave del wifi y la de la puerta", async () => {
+  it("el huésped alojado lo ve, con la clave del wifi; la general de la puerta ya no se enseña", async () => {
     await entrarComo(ALOJADO);
     const libro = await obtenerLibroHuesped(U102);
     expect(libro).not.toBeNull();
     expect(libro!.wifiName).toBeTruthy();
     expect(libro!.wifiPassword).toBe(CLAVE_WIFI);
-    expect(libro!.doorPassword).toBe(CLAVE_PUERTA);
+    // Sin clave en su reserva no hay clave: la general ya no la sustituye (14/12/2026).
+    expect(libro!.doorPassword).toBeUndefined();
 
     // Control del mismo RPC que el caso de abajo interroga: si no devolviera
     // nada nunca, aquel "null" no probaria nada.

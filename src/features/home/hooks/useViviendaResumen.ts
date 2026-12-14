@@ -1,4 +1,3 @@
-import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { obtenerSuscripcion } from "@/features/propietario/services/suscripcion.repo";
@@ -17,22 +16,15 @@ import {
   modulosVedadosConInquilinoLider,
 } from "../helpers/noResidente";
 import { modulosDelTrabajador } from "../helpers/modulosDelTrabajador";
+import { modulosDelHuesped } from "../helpers/modulosDelHuesped";
+import { useEsperoElCheckin } from "@/features/huesped/hooks/useEsperoElCheckin";
 import { membresiaDelRol } from "@/shared/hooks/condominioDelRol";
 
 // El huesped ve lo de su estancia, no lo de la comunidad: el cuadro de honor es
-// del residente, y RLS ya se lo niega, asi que dejarlo en el menu solo llevaria
-// a una pantalla vacia.
-//
-// La correspondencia si, desde el 15/10/2026 (hueco 17): ve **sus** paquetes
-// --los que la porteria anota con su nombre o su documento--, nunca los de la
-// vivienda. Lo decide la base (`correspondencia.huesped_id`).
-//
-// Los anuncios si los ve, pero solo los que la administracion marque
-// `para_huespedes` —el corte de agua de mañana le afecta igual que a todos— y
-// nunca las encuestas: esta de paso, no vota. Lo decide la base desde
-// 20260922203000; hasta entonces esa casilla no servia para nada y este modulo
-// tambien estaba vedado.
-const MODULOS_VEDADOS_AL_HUESPED = ["ranking"];
+// del residente. La correspondencia si, desde el 15/10/2026 (hueco 17): ve
+// **sus** paquetes. Los anuncios, solo los `para_huespedes` y sin encuestas.
+// Y antes del check-in, solo su alojamiento y los reglamentos (14/12/2026):
+// `modulosDelHuesped`.
 
 export function useViviendaResumen() {
   const navigation = useNavegacion();
@@ -129,22 +121,14 @@ export function useViviendaResumen() {
     suyo (20/11/2026, pedido del cliente): los anuncios —sin encuestas: no
     vota— y las visitas, si quien lo registró le dio ese permiso.
   */
+  const esperaElCheckin = useEsperoElCheckin(unidadActiva?.unidadId, esHuespedTemporal);
   const esTrabajador = rolActivo === "trabajador";
   const creaVisitas = esTrabajador && ubicacionActiva?.rol === "trabajador" && ubicacionActiva.puedeCrearVisitas === true;
 
   const visibleModules = esTrabajador
     ? modulosDelTrabajador(MODULOS_CONFIG, creaVisitas)
     : esHuespedTemporal
-    ? [
-        ...MODULOS_CONFIG.filter(
-          (modulo) => !MODULOS_VEDADOS_AL_HUESPED.includes(modulo.id),
-        ).map((modulo) =>
-          // El huesped no vota, asi que prometerle encuestas en la etiqueta es
-          // prometer algo que la pantalla no le va a dar.
-          modulo.id === "anuncios" ? { ...modulo, label: tx("Anuncios") } : modulo,
-        ),
-        GUESTBOOK_MODULE,
-      ]
+    ? modulosDelHuesped(MODULOS_CONFIG, GUESTBOOK_MODULE, esperaElCheckin)
     : noResidente
       ? MODULOS_CONFIG.filter(
           (modulo) =>
