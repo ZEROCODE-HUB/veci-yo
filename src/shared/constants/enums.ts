@@ -117,6 +117,8 @@ export const TIPO_PORTERIA: Record<Enums["tipo_porteria"], string> = {
   acceso_vehicular: "Acceso vehicular",
   // La garita de una torre, con su torre (16/11/2026).
   garita_torre: tx("Garita de torre"),
+  // La administración escribe el nombre (14/12/2026): `porteria.tipo_personalizado`.
+  personalizado: tx("Personalizado"),
 };
 
 /*

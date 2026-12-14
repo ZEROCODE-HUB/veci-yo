@@ -11,8 +11,9 @@ vi.mock("@/shared/hooks", async (original) => ({
   useParametrosDeLaBase: () => ({
     listo: true,
     numero: (clave: string) => {
-      if (clave !== "verificaciones_paquete_tamano") throw new Error(`Parámetro sin doblar: ${clave}`);
-      return 10;
+      if (clave === "verificaciones_paquete_tamano") return 10;
+      if (clave === "verificaciones_paquete_dias") return 90;
+      throw new Error(`Parámetro sin doblar: ${clave}`);
     },
   }),
 }));
@@ -21,15 +22,17 @@ const listo = { cargando: false, fallo: false, reintentar: () => {} };
 const comprar = vi.fn(() => Promise.resolve());
 let mi: ReturnType<typeof useMiPlanDeRentaCorta>;
 vi.mock("../hooks/useMiPlanDeRentaCorta", () => ({ useMiPlanDeRentaCorta: () => mi }));
+vi.mock("../hooks/usePeriodoDelPlan", () => ({ usePeriodoDelPlan: () => ({ dias: 20, sinCobro: true }) }));
 
 function conPlan(tieneSuscripcion: boolean, traYSireIlimitados = true) {
   mi = {
+    unidadId: "u",
     tieneSuscripcion,
     cargaDeLaSuscripcion: listo,
     plan: { antecedentes: { alMes: 20, paquete: 10, precio: 10, moneda: "USD" }, traYSireIlimitados },
     cargaDelPlan: listo,
     consumo: {
-      datos: { incluidas: 20, suscritasUsadas: 3, suplementarias: 0 },
+      datos: { incluidas: 20, suscritasUsadas: 3, suplementarias: 0, venceEn: "" },
       estado: listo,
       comprar,
       comprando: false,
@@ -52,6 +55,7 @@ describe("MiPlanDeRentaCortaScreen", () => {
     conPlan(true);
     render(<MiPlanDeRentaCortaScreen />);
     expect(screen.getByText("Lo que te queda este mes")).toBeTruthy();
+    expect(screen.getByText("Prueba gratis: te quedan 20 días")).toBeTruthy();
     expect(screen.getByText("Te quedan 17 de 20")).toBeTruthy();
     expect(screen.getByText("Usaste 3 este mes")).toBeTruthy();
     expect(screen.getByText("Comprar 10 verificaciones extra")).toBeTruthy();

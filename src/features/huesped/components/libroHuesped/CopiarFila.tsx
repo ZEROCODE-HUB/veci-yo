@@ -3,15 +3,19 @@ import { theme } from "@/config";
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import * as Clipboard from "expo-clipboard";
+import { BotonDelOjo } from "@/shared/components";
 
 interface CopiarFilaProps {
   label: string;
   value: string;
   mono?: boolean;
+  /** Sale oculto y se ve con el ojo (la clave de la puerta, 14/12/2026). Copiar copia igual. */
+  oculto?: boolean;
 }
 
-export function CopiarFila({ label, value, mono }: CopiarFilaProps) {
+export function CopiarFila({ label, value, mono, oculto = false }: CopiarFilaProps) {
   const [copiado, setCopiado] = useState(false);
+  const [visible, setVisible] = useState(!oculto);
 
   const copiar = async () => {
     await Clipboard.setStringAsync(value);
@@ -35,10 +39,14 @@ export function CopiarFila({ label, value, mono }: CopiarFilaProps) {
         <Text
           className="text-base text-gray-900 font-medium"
           style={{ fontFamily: mono ? "monospace" : undefined }}
+          accessibilityLabel={visible ? undefined : tx`${label}: oculta`}
         >
-          {value}
+          {visible ? value : "••••••"}
         </Text>
       </View>
+      {oculto ? (
+        <BotonDelOjo visible={visible} onCambiar={() => setVisible((v) => !v)} que={label.toLowerCase()} tamano={20} />
+      ) : null}
       <Pressable
         onPress={copiar}
         className="px-3.5 py-2 rounded-full flex-shrink-0"

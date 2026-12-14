@@ -52,6 +52,7 @@ const base = {
   config: ficha,
   guestbook: libro,
   hasGuestbook: true,
+  esperaElCheckin: false,
   llegadaPendiente: null,
 };
 
@@ -97,6 +98,9 @@ describe("mi alojamiento", () => {
     render(<MiAlojamientoScreen />);
     expect(screen.getByText(textoCompleto("ChicHomes_102"))).toBeDefined();
     expect(screen.getByText(textoCompleto("clave-de-prueba"))).toBeDefined();
+    // La de la puerta, oculta hasta pulsar el ojo (14/12/2026).
+    expect(screen.queryByText(textoCompleto("9876"))).toBeNull();
+    fireEvent.click(screen.getByLabelText("Mostrar código / contraseña de la puerta"));
     expect(screen.getByText(textoCompleto("9876"))).toBeDefined();
     expect(screen.getByText(/segunda a la derecha/)).toBeDefined();
     expect(screen.getByText(/basura se saca los martes/)).toBeDefined();

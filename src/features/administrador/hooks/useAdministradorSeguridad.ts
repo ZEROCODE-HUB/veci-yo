@@ -42,8 +42,11 @@ export function useAdministradorSeguridad() {
     refetchInterval: 10_000,
   });
 
-  const invalidar = () =>
+  // También la lista de guardias del condominio: la mira «Tu edificio, paso a paso».
+  const invalidar = () => {
     void client.invalidateQueries({ queryKey: administradorSeguridadQueryKey });
+    void client.invalidateQueries({ queryKey: ["condominio", "guardias"] });
+  };
 
   const alFallar = (error: unknown) =>
     addToast(

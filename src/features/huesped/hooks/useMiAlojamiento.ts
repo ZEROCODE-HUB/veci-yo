@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useEsperoElCheckin } from "./useEsperoElCheckin";
 import { ahora, formatDateInput } from "@/shared/utils";
 import { useAdminStore, useUbicacionStore } from "@/stores";
 import {
@@ -24,6 +25,7 @@ export function useMiAlojamiento() {
     (item) => item.codigo === ubicacionActiva?.codigo,
   );
   const unidadId = unidad?.uuid ?? "";
+  const esperaElCheckin = useEsperoElCheckin(unidadId);
 
   const query = useQuery({
     queryKey: ["huesped", "alojamiento", unidadId],
@@ -111,6 +113,7 @@ export function useMiAlojamiento() {
     config: query.data ?? null,
     guestbook,
     hasGuestbook: tieneInformacionLibroHuesped(guestbook),
+    esperaElCheckin,
   };
 }
 

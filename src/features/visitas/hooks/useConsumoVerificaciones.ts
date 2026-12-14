@@ -16,8 +16,8 @@ import { comprarPaqueteVerificaciones } from "../services/visitas.repo";
  * Sale de `consumo_verificaciones`, que cruza lo que trae la suscripcion, lo
  * comprado aparte y lo ya consumido (migracion 20260922160000).
  *
- * Desde el 01/12/2026 las incluidas son del mes (se renuevan el día 1) y las
- * extra no vencen.
+ * Desde el 01/12/2026 las incluidas son del mes (se renuevan el día 1). Las
+ * extra vencen a los 90 días de comprarlas desde el 14/12/2026.
  */
 export function useConsumoVerificaciones(unidadId: string | undefined) {
   const cliente = useQueryClient();
@@ -42,6 +42,7 @@ export function useConsumoVerificaciones(unidadId: string | undefined) {
           fila.suplementarias - fila.suplementarias_usadas,
           0,
         ),
+        venceEn: fila.vencimiento_suplementarias,
       };
     },
     enabled: Boolean(unidadId),

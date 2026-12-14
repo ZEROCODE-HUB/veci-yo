@@ -1,5 +1,20 @@
 [
   {
+    "fecha": "2026-12-14",
+    "puntos": [
+      "Huésped antes del check-in: solo ve «Mi alojamiento» y «Reglamentos»; correspondencia, visitas, zonas comunes y anuncios se ven apagados hasta que la portería registre su entrada. La contraseña del Wi-Fi le llega al hacer check-in.",
+      "La clave de la puerta del huésped sale oculta: se ve con el ojito.",
+      "Configurar la renta corta: ordenada en 5 pasos con títulos cortos y un botón grande para guardar. La clave de la puerta ya no va aquí: se pone en cada reserva.",
+      "Renta corta: se ve cuántos días te quedan de prueba gratis (o del plan).",
+      "Al registrar un huésped te decimos cuántas verificaciones te quedan de tu paquete mensual.",
+      "Verificaciones extra: duran 90 días desde la compra y se ve la fecha en que vencen.",
+      "Nueva garita: tipo de acceso «Personalizado», con el nombre que escribas.",
+      "«Tu edificio, paso a paso» se actualiza al volver al Inicio, sin recargar.",
+      "PQRS: se quitó «Documentos antiguos».",
+      "El aviso «Un huésped necesita tu aprobación» llega una sola vez por huésped, aunque se reintente la consulta."
+    ]
+  },
+  {
     "fecha": "2026-12-11",
     "puntos": [
       "Nueva torre: ahora puedes agregar una garita o un nivel de estacionamiento ahí mismo, sin cambiar de pantalla. Lo que agregas queda marcado para la torre.",

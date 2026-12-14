@@ -8,7 +8,7 @@ import type { RentaCorta } from "./tipos";
 /** Mascotas, niños, descripción y habitaciones del alojamiento. */
 export function ReglasDeConvivencia({ renta: r }: { renta: RentaCorta }) {
   return (
-    <SeccionDeConfiguracion titulo={tx("Reglas de convivencia y preferencias")}>
+    <SeccionDeConfiguracion titulo={tx("Reglas de la casa")}>
       <View className="flex-col gap-4">
         <View className="flex-row justify-between items-center">
           <Text className="text-sm text-gray-900 flex-1">{tx("Se admiten mascotas")}</Text>

@@ -22,6 +22,9 @@ vi.mock("../services/precheckin.repo", () => ({
 vi.mock("@/stores", () => ({
   useUIStore: () => ({ addToast: () => {} }),
 }));
+vi.mock("../hooks/useConsumoVerificaciones", () => ({
+  useConsumoVerificaciones: () => ({ datos: { incluidas: 20, suscritasUsadas: 6, suplementarias: 0 } }),
+}));
 
 const { VisitaSuccessView } = await import("./VisitaSuccessView");
 
@@ -33,9 +36,10 @@ beforeEach(() => {
   abrirPrecheckin.mockResolvedValue({ enlace: ENLACE, correoEnviado: false });
 });
 
-const pintar = (visitaUuid: string | null = "v-nueva") =>
+const pintar = (visitaUuid: string | null = "v-nueva", unidadDelPlan?: string) =>
   render(
     <VisitaSuccessView
+      unidadDelPlan={unidadDelPlan}
       tipoSeleccionado="huesped-temporal"
       nombre="Carla"
       fecha={new Date(2026, 8, 30)}
@@ -73,5 +77,17 @@ describe("el mensaje para el huésped al crear la reserva", () => {
   it("sin la estancia todavía no ofrece enviar nada", () => {
     pintar(null);
     expect(screen.queryByText(textoCompleto("Enviar preregistro"))).toBeNull();
+  });
+});
+
+describe("las verificaciones que quedan al registrar un huésped (14/12/2026)", () => {
+  it("quien responde por la vivienda ve cuántas le quedan del paquete mensual", () => {
+    pintar("v-nueva", "u-102");
+    expect(screen.getByText(/Te quedan 14 verificaciones de tu paquete mensual/)).toBeDefined();
+  });
+
+  it("sin la vivienda del plan (la portería, un residente) no se dice", () => {
+    pintar("v-nueva");
+    expect(screen.queryByText(/paquete mensual/)).toBeNull();
   });
 });

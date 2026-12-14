@@ -6,6 +6,8 @@ import { CopiarFila } from "./CopiarFila";
 
 interface LibroHuespedContenidoProps {
   libro: LibroHuesped;
+  /** Antes del check-in la base no entrega la clave del Wi-Fi (14/12/2026): se dice cuándo llega. */
+  esperaElCheckin?: boolean;
 }
 
 const cardStyle = {
@@ -14,7 +16,7 @@ const cardStyle = {
   boxShadow: theme.shadows.card,
 };
 
-export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
+export function LibroHuespedContenido({ libro, esperaElCheckin = false }: LibroHuespedContenidoProps) {
   return (
     <>
       {/* La clave de la puerta va primero (04/12/2026, el cliente). */}
@@ -36,6 +38,7 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
             label={tx("Código / contraseña de la puerta")}
             value={libro.doorPassword}
             mono
+            oculto
           />
         )}
         <View
@@ -84,7 +87,9 @@ export function LibroHuespedContenido({ libro }: LibroHuespedContenidoProps) {
                 style={{ backgroundColor: theme.colors.bgMuted }}
               >
                 <Text className="text-xs text-gray-400">
-                  {tx("La contraseña te la comparte el anfitrión")}
+                  {esperaElCheckin
+                    ? tx("La contraseña te llega al hacer check-in en la portería")
+                    : tx("La contraseña te la comparte el anfitrión")}
                 </Text>
               </View>
             )}

@@ -12,10 +12,9 @@ import {
   ReglaContenidoCard,
   ReglaDepartamentoInfo,
 } from "../components/detalle";
-import { useNavegacion, useParametros } from "@/shared/hooks";
+import { useParametros } from "@/shared/hooks";
 
 export function ReglaDetalleScreen() {
-  const navigation = useNavegacion();
   /*
     Los parametros se piden, no se reciben como prop: era la unica pantalla que
     los tomaba por `route`, y su tipo estaba escrito a mano --`{ tipo?: string }`--
@@ -123,18 +122,6 @@ export function ReglaDetalleScreen() {
           <ReglaContenidoCard content={regla.content} acciones={acciones} />
         )}
         <ReglaDepartamentoInfo />
-        {!regla.isTemporaryGuest && (
-          <Button
-            fullWidth
-            onPress={() =>
-              navigation.navigate("ReclamoNuevo", {
-                categoriaPreseleccionada: "Documentos antiguos",
-              })
-            }
-          >
-            {tx("Solicitar documentos antiguos")}
-          </Button>
-        )}
       </ScrollView>
       {cargaModal}
     </View>

@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/config";
 import { useConsumoVerificaciones } from "../hooks/useConsumoVerificaciones";
 import { verificacionesQueQuedan } from "../helpers/verificacionesQueQuedan";
+import { DiasDelPlan } from "@/features/propietario/components/plan/DiasDelPlan";
 
 interface Props {
   unidadId: string;
@@ -58,6 +59,7 @@ export function ResumenDeRentaCorta({ unidadId, onVerPlan, onConfigurar }: Props
             : tx`Este mes te quedan ${quedan} verificaciones de antecedentes`}
         </Text>
       </View>
+      <DiasDelPlan unidadId={unidadId} />
 
       {quedan === 0 ? (
         <View className="gap-1 rounded-xl p-3" style={{ backgroundColor: theme.colors.warningSoft }}>

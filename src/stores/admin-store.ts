@@ -41,6 +41,8 @@ export interface Porteria {
   id: number;
   nombre: string;
   tipo: string;
+  /** El nombre del tipo cuando es «Personalizado» (14/12/2026). */
+  tipoPersonalizado?: string;
   ubicacion?: string;
   telefono?: string;
   /** El pais del telefono, en ISO 3166-1 alfa-2. */

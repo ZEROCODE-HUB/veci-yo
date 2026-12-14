@@ -247,6 +247,7 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
       id: idNumerico(f.id),
       nombre: f.nombre,
       tipo: f.tipo,
+      tipoPersonalizado: f.tipo_personalizado ?? "",
       ubicacion: f.ubicacion ?? "",
       telefono: f.telefono ?? "",
       codigoPais: f.codigo_pais ?? paisPorDefecto(),
@@ -624,6 +625,8 @@ export async function eliminarDeposito(uuid: string) {
 export interface DatosPorteria {
   nombre?: string;
   tipo?: TipoPorteriaDB;
+  /** Solo cuenta con el tipo «personalizado»; con otro tipo se borra (14/12/2026). */
+  tipoPersonalizado?: string;
   ubicacion?: string;
   telefono?: string;
   /**
@@ -640,6 +643,11 @@ export interface DatosPorteria {
   torreIds?: string[];
 }
 
+/** La base exige el nombre con «personalizado» y lo prohíbe con los demás tipos. */
+function tipoPersonalizadoDe(tipo: TipoPorteriaDB, escrito: string | undefined): string | null {
+  return tipo === "personalizado" ? (escrito ?? "").trim() || null : null;
+}
+
 export async function crearPorteria(
   condominioId: string,
   datos: DatosPorteria & { nombre: string; tipo: TipoPorteriaDB },
@@ -650,6 +658,7 @@ export async function crearPorteria(
       condominio_id: condominioId,
       nombre: datos.nombre,
       tipo: datos.tipo,
+      tipo_personalizado: tipoPersonalizadoDe(datos.tipo, datos.tipoPersonalizado),
       ubicacion: datos.ubicacion || null,
       telefono: datos.telefono || null,
       codigo_pais: datos.codigoPais || null,
@@ -670,7 +679,10 @@ export async function actualizarPorteria(uuid: string, datos: DatosPorteria) {
   */
   const fila: Partial<Fila<"porteria">> = {};
   if (datos.nombre !== undefined) fila.nombre = datos.nombre;
-  if (datos.tipo !== undefined) fila.tipo = datos.tipo;
+  if (datos.tipo !== undefined) {
+    fila.tipo = datos.tipo;
+    fila.tipo_personalizado = tipoPersonalizadoDe(datos.tipo, datos.tipoPersonalizado);
+  }
   if (datos.ubicacion !== undefined) fila.ubicacion = datos.ubicacion || null;
   if (datos.telefono !== undefined) fila.telefono = datos.telefono || null;
   if (datos.codigoPais !== undefined) fila.codigo_pais = datos.codigoPais || null;

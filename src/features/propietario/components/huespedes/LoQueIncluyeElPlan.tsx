@@ -32,7 +32,7 @@ export function LoQueIncluyeElPlan({
             <Text className="text-sm text-gray-900">{tx("Reportes TRA y SIRE ilimitados")}</Text>
           ) : null}
           <Text className="text-xs text-gray-500" style={{ lineHeight: 18 }}>
-            {tx("Las verificaciones se renuevan el día 1. Si se te acaban, compras más cuando quieras: las extra no vencen.")}
+            {tx("Las verificaciones se renuevan el día 1. Si se te acaban, compras más cuando quieras: las extra duran 90 días.")}
           </Text>
         </View>
       ) : null}

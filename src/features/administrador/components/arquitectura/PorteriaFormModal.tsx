@@ -98,6 +98,23 @@ export function PorteriaFormModal({
             />
           )}
         />
+        {/* «Personalizado»: la administración escribe qué acceso es (14/12/2026). */}
+        {watch("tipo") === "personalizado" ? (
+          <Controller
+            control={control}
+            name="tipoPersonalizado"
+            render={({ field, fieldState }) => (
+              <Input
+                label={tx("¿Qué tipo de acceso es? *")}
+                value={field.value}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                placeholder={tx("Ej: Acceso de servicio")}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+        ) : null}
         {/*
           Muchos a muchos (10/12/2026): una garita atiende varias torres y una
           torre tiene varias garitas. Se puede dejar vacía: la garita se crea

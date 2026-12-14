@@ -17,6 +17,7 @@ export function MiAlojamientoScreen() {
     config,
     guestbook,
     hasGuestbook,
+    esperaElCheckin,
     llegadaPendiente,
     cargando,
     falloLaFicha,
@@ -97,7 +98,7 @@ export function MiAlojamientoScreen() {
       {cargando || falloElLibro ? null : !hasGuestbook || !guestbook ? (
         <LibroHuespedVacio disponibleDesde={llegadaPendiente} />
       ) : (
-        <LibroHuespedContenido libro={guestbook} />
+        <LibroHuespedContenido libro={guestbook} esperaElCheckin={esperaElCheckin} />
       )}
     </ScrollView>
   );

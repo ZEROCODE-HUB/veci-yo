@@ -16,6 +16,7 @@ export function ComprarExtraModal({
   titulo,
   descripcion,
   precio,
+  dias,
   procesando,
   onPagar,
   onClose,
@@ -25,6 +26,8 @@ export function ComprarExtraModal({
   /** Qué se compra, en una frase: «10 verificaciones de antecedentes». */
   descripcion: string;
   precio: { monto: number; moneda: string } | null;
+  /** Cuántos días duran desde la compra (`verificaciones_paquete_dias`); 0 si todavía no se sabe. */
+  dias: number;
   procesando: boolean;
   onPagar: () => void;
   onClose: () => void;
@@ -41,7 +44,9 @@ export function ComprarExtraModal({
           </Text>
         </View>
         <Text className="text-sm text-gray-500" style={{ lineHeight: 20 }}>
-          {tx("No vencen: se usan solo cuando se acaban las de tu mes, y las que sobren quedan para los siguientes.")}
+          {dias > 0
+            ? tx`Duran ${dias} días desde hoy. Se usan solo cuando se acaban las de tu mes.`
+            : tx("Se usan solo cuando se acaban las de tu mes.")}
         </Text>
         {pagoSimulado ? (
           <>

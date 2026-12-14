@@ -9,7 +9,7 @@ import type { RentaCorta } from "./tipos";
 /** Cuántos vehículos puede registrar el huésped en su preregistro. */
 export function EstacionamientosDelAlojamiento({ renta: r }: { renta: RentaCorta }) {
   return (
-    <SeccionDeConfiguracion titulo={tx("Configuración de estacionamientos")}>
+    <SeccionDeConfiguracion titulo={tx("Estacionamiento")}>
       <View className="flex-row items-center gap-3">
         <View className="w-[100px]">
           <Input
