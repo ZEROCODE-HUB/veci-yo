@@ -13,16 +13,16 @@ import {
 } from "../components/arquitectura";
 import { useAdministradorArquitectura } from "../hooks";
 import { leerIndiceDeVotacion } from "../helpers/indiceDeVotacion";
+import { PESTANA, PESTANAS_DE_ARQUITECTURA } from "../helpers/pestanasDeArquitectura";
 
-/*
-  El orden guiado del cliente (10/12/2026): Garitas, Niveles (sótanos) y Torres.
-  Se puede enlazar desde cualquier lado; lo que queda suelto lo dice una
-  etiqueta en cada lista.
-*/
-const TABS = ["Condominio", "Garitas", "Niveles", "Torres"];
+const TABS: string[] = [...PESTANAS_DE_ARQUITECTURA];
 
-// Los nombres de antes: «Estacionamientos» y «Porterías».
-const NOMBRE_ANTERIOR: Record<string, string> = { Estacionamientos: "Niveles", Porterías: "Garitas" };
+// Los nombres de antes: «Estacionamientos», «Niveles» y «Porterías».
+const NOMBRE_ANTERIOR: Record<string, string> = {
+  Estacionamientos: PESTANA.niveles,
+  Niveles: PESTANA.niveles,
+  Porterías: PESTANA.garitas,
+};
 const pestanaValida = (nombre?: string) => {
   const actual = nombre ? NOMBRE_ANTERIOR[nombre] ?? nombre : undefined;
   return actual && TABS.includes(actual) ? actual : undefined;
@@ -34,7 +34,7 @@ export function AdministradorArquitecturaScreen() {
     pestaña del paso (16/11/2026). Una que no exista se ignora.
   */
   const pestana = useParametros("AdministradorArquitectura")?.pestana;
-  const [tab, setTab] = useState(pestanaValida(pestana) ?? "Condominio");
+  const [tab, setTab] = useState(pestanaValida(pestana) ?? PESTANA.condominio);
   useEffect(() => {
     const valida = pestanaValida(pestana);
     if (valida) setTab(valida);
@@ -54,6 +54,7 @@ export function AdministradorArquitecturaScreen() {
     createUnit,
     updateUnit,
     deleteUnit,
+    deleteUnits,
     createDeposit,
     updateDeposit,
     deleteDeposit,
@@ -109,6 +110,8 @@ export function AdministradorArquitecturaScreen() {
           })
         }
         onDeleteUnit={(uuid) => deleteUnit(uuid)}
+        onDeleteUnits={deleteUnits}
+        onDeleteTower={() => deleteTower(selectedTower.uuid ?? "")}
         onCreateDeposit={(form) =>
           createDeposit({
             codigo: form.codigo,
@@ -162,19 +165,19 @@ export function AdministradorArquitecturaScreen() {
         <Tabs
           tabs={TABS}
           active={tab}
-          onChange={(value) => setTab(value || "Condominio")}
+          onChange={(value) => setTab(value || PESTANA.condominio)}
         />
-        {tab === "Condominio" && <CondominioTab />}
+        {tab === PESTANA.condominio && <CondominioTab />}
         {/*
           Torres y porterías esperan a la lista: antes salían en blanco
           mientras cargaba, y en blanco para siempre si fallaba (13/11/2026).
         */}
-        {tab === "Garitas" && (
+        {tab === PESTANA.garitas && (
           <SegunLaCarga estado={estado} texto={tx("las garitas")} forma="filas" enLinea>
           <PorteriasTab
             items={porterias}
             torres={torres}
-            onCrearTorres={() => setTab("Torres")}
+            onCrearTorres={() => setTab(PESTANA.torres)}
             // El tipo lo elige quien da de alta la porteria. Estaba escrito a
             // fuego aqui, asi que un edificio con garaje no podia registrar su
             // acceso vehicular.
@@ -184,20 +187,20 @@ export function AdministradorArquitecturaScreen() {
           />
           </SegunLaCarga>
         )}
-        {tab === "Niveles" && (
+        {tab === PESTANA.niveles && (
           <SegunLaCarga estado={estado} texto={tx("los niveles")} forma="filas" enLinea>
           <EstacionamientosTab
             niveles={niveles}
             estacionamientos={estacionamientos}
             torres={torres}
-            onCrearTorres={() => setTab("Torres")}
+            onCrearTorres={() => setTab(PESTANA.torres)}
             onCreate={(datos) => createNiveles(datos)}
             onUpdate={(uuid, datos) => updateNivel(uuid, datos)}
             onDelete={(uuid) => deleteNivel(uuid)}
           />
           </SegunLaCarga>
         )}
-        {tab === "Torres" && (
+        {tab === PESTANA.torres && (
           <SegunLaCarga estado={estado} texto={tx("las torres")} forma="tarjetas" enLinea>
           <TorresTab
             towers={torres}

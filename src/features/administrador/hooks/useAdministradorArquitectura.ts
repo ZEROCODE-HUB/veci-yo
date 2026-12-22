@@ -21,6 +21,7 @@ import {
   eliminarPorteria,
   eliminarTorre,
   eliminarUnidad,
+  eliminarViviendas,
   obtenerArquitectura,
   crearNiveles,
   actualizarNivel,
@@ -31,6 +32,7 @@ import {
 } from "../services/arquitectura.repo";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { estadoDe } from "@/shared/components";
+import { lineasDelBorrado } from "../helpers/borradoDeViviendas";
 
 /*
   Para que la ventana que guarda espere a que termine (13/11/2026): cerraba al
@@ -168,6 +170,16 @@ export function useAdministradorArquitectura() {
   });
   const borrarUnidad = useMutation({
     mutationFn: (uuid: string) => eliminarUnidad(uuid),
+    onSuccess: (resultado) => {
+      invalidar();
+      // Dice si se borró o solo se ocultó, y por qué (FigJam #15).
+      addToast(lineasDelBorrado(resultado).join(" "), resultado.ocultas > 0 ? "info" : "success");
+    },
+    onError: alFallar,
+  });
+  /* Varias de una vez (FigJam #9): el resultado lo enseña la pantalla, entero. */
+  const borrarUnidades = useMutation({
+    mutationFn: (ids: string[]) => eliminarViviendas(ids),
     ...opciones,
   });
 
@@ -268,6 +280,8 @@ export function useAdministradorArquitectura() {
     updateUnit: (uuid: string, datos: Parameters<typeof actualizarUnidad>[1]) =>
       esperar(editarUnidad.mutateAsync({ uuid, datos })),
     deleteUnit: (uuid: string) => esperar(borrarUnidad.mutateAsync(uuid)),
+    /** El resultado de la base, o null si falló (el aviso ya salió). */
+    deleteUnits: (ids: string[]) => borrarUnidades.mutateAsync(ids).then((r) => r, () => null),
 
     /*
       Estas cuatro devuelven una promesa (13/11/2026): el bloque de la

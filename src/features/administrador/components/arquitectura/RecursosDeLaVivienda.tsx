@@ -205,7 +205,7 @@ export function Bloque({
               label={tx("Nivel *")}
               value={nivelId}
               placeholder={tx("Elegir el nivel…")}
-              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
+              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Niveles de estacionamiento.")}
               options={niveles}
               onChange={(valor) => {
                 const id = String(valor);

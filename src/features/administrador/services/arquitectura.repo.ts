@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { z } from "zod";
 import { supabase } from "@/shared/services/supabase";
 import { ahora, haciaLaBase } from "@/shared/utils/reloj.util";
 import { paisPorDefecto } from "@/shared/constants";
@@ -545,31 +546,42 @@ export async function actualizarUnidad(
   if (error) throw error;
 }
 
-export async function eliminarUnidad(uuid: string) {
-  /*
-    Una vivienda con gente dentro no se da de baja. La torre ya tenía este
-    guarda; la vivienda no, y se borraba a un toque con sus residentes
-    colgando de una fila que deja de verse (13/10/2026).
-  */
-  const { count, error: errorConteo } = await supabase
-    .from("membresia_unidad")
-    .select("id", { count: "exact", head: true })
-    .eq("unidad_id", uuid)
-    .eq("activo", true);
-  if (errorConteo) throw errorConteo;
-  if ((count ?? 0) > 0) {
+const resultadoDelBorrado = z.object({
+  borradas: z.number().int().nonnegative(),
+  ocultas: z.number().int().nonnegative(),
+  con_residentes: z.array(z.string()),
+});
+
+export interface ResultadoDelBorrado {
+  /** Nunca tuvieron historia: se borraron y su número quedó libre. */
+  borradas: number;
+  /** Tuvieron historia: se ocultan y su historial se guarda. */
+  ocultas: number;
+  /** Los códigos de las que tienen residentes ahora: no se tocaron. */
+  conResidentes: string[];
+}
+
+/**
+ * Elimina varias viviendas de un edificio (22/12/2026, FigJam #9 y #15). La
+ * base decide cuál se borra, cuál se oculta y cuál no se toca
+ * (`eliminar_viviendas`): aquí solo se pide y se lee la respuesta.
+ */
+export async function eliminarViviendas(ids: string[]): Promise<ResultadoDelBorrado> {
+  const { data, error } = await supabase.rpc("eliminar_viviendas", { p_unidades: ids });
+  if (error) throw error;
+  const r = resultadoDelBorrado.parse(data);
+  return { borradas: r.borradas, ocultas: r.ocultas, conResidentes: r.con_residentes };
+}
+
+/** Una sola, por el mismo camino: con residentes, se dice y no se toca. */
+export async function eliminarUnidad(uuid: string): Promise<ResultadoDelBorrado> {
+  const resultado = await eliminarViviendas([uuid]);
+  if (resultado.conResidentes.length > 0) {
     throw new Error(
       tx("Esta vivienda tiene residentes. Dalos de baja antes de eliminarla."),
     );
   }
-
-  const { data, error } = await supabase
-    .from("unidad")
-    .update({ deleted_at: haciaLaBase(ahora()) })
-    .eq("id", uuid)
-    .select("id");
-  if (error) throw error;
-  if (!data?.length) throw new Error(tx("No tienes permiso para eliminar esa vivienda."));
+  return resultado;
 }
 
 // ---------------------------------------------------------------------------

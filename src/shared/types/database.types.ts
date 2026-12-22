@@ -7161,6 +7161,7 @@ export type Database = {
         Returns: undefined
       }
       eliminar_mi_cuenta: { Args: { p_motivo?: string }; Returns: undefined }
+      eliminar_viviendas: { Args: { p_unidades: string[] }; Returns: Json }
       encolar_verificacion: { Args: { p_invitado_id: string }; Returns: number }
       encolar_verificaciones_de_visita: {
         Args: { p_visita_id: string }
