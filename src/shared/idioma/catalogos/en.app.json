@@ -4377,5 +4377,14 @@
  "Visita dentro": "Visitor inside",
  "Residente": "Resident",
  "Placa {0}, {1}, Torre {2} · Depto {3}": "Plate {0}, {1}, Tower {2} · Apt {3}",
- "Ver el detalle en el Cuadro de Honor": "See the details in the Honor roll"
+ "Ver el detalle en el Cuadro de Honor": "See the details in the Honor roll",
+ "Nombres guardados: la app ya los usa": "Names saved: the app already uses them",
+ "los nombres": "the names",
+ "Cómo lo llama la app": "What the app calls it",
+ "Tipo de conjunto": "Type of complex",
+ "Sin elegir": "Not chosen",
+ "Cada vivienda se llama": "Each home is called",
+ "Si no lo cambias, se usa la palabra de tu país.": "If you don't change it, your country's word is used.",
+ "Guardar nombres": "Save names",
+ "No tienes permiso para cambiar estos datos.": "You don't have permission to change this information."
 }

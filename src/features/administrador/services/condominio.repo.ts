@@ -1,6 +1,10 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { paisPorDefecto, policiaDelPais } from "@/shared/constants";
 import type { UbicacionFormValues } from "../types/ubicacion";
+import { z } from "zod";
+import { esquemaPalabraDeVivienda, esquemaTipoDeConjunto } from "@/shared/services/vocabulario.repo";
+import type { PalabraDeVivienda, TipoDeConjunto } from "@/shared/idioma/vocabulario";
 
 /**
  * Datos del condominio.
@@ -258,4 +262,55 @@ export async function publicarTerminosDelEdificio(
   });
   if (error) throw error;
   return data;
+}
+
+/** Lo que eligió la administración y, al lado, lo que dice su país. */
+export interface VocabularioElegido {
+  conjunto: TipoDeConjunto | null;
+  vivienda: PalabraDeVivienda | null;
+  viviendaDelPais: PalabraDeVivienda;
+}
+
+const esquemaElegido = z.object({
+  conjunto: esquemaTipoDeConjunto.nullable(),
+  vivienda: esquemaPalabraDeVivienda.nullable(),
+});
+
+/**
+ * Cómo se llaman el conjunto y sus viviendas en este edificio (22/12/2026,
+ * FigJam #1). Lo de la vivienda, si no se eligió, es lo de su país.
+ */
+export async function obtenerVocabularioElegido(condominioId: string): Promise<VocabularioElegido> {
+  const { data, error } = await supabase
+    .from("condominio")
+    .select("pais, tipo_conjunto, palabra_vivienda")
+    .eq("id", condominioId)
+    .single();
+  if (error) throw error;
+  const { data: pais, error: errorPais } = await supabase
+    .from("pais")
+    .select("palabra_vivienda")
+    .eq("codigo", data.pais)
+    .maybeSingle();
+  if (errorPais) throw errorPais;
+  return {
+    conjunto: data.tipo_conjunto,
+    vivienda: data.palabra_vivienda,
+    viviendaDelPais: pais?.palabra_vivienda ?? "departamento",
+  };
+}
+
+/** Solo la administración; lo sujeta `condominio_escritura`. */
+export async function guardarVocabulario(
+  condominioId: string,
+  elegido: Pick<VocabularioElegido, "conjunto" | "vivienda">,
+): Promise<void> {
+  const { conjunto, vivienda } = esquemaElegido.parse(elegido);
+  const { data, error } = await supabase
+    .from("condominio")
+    .update({ tipo_conjunto: conjunto, palabra_vivienda: vivienda })
+    .eq("id", condominioId)
+    .select("id");
+  if (error) throw error;
+  if (!data?.length) throw new Error(tx("No tienes permiso para cambiar estos datos."));
 }

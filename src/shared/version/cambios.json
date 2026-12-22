@@ -2,6 +2,12 @@
   {
     "fecha": "2026-12-22",
     "puntos": [
+      "Arquitectura › Condominio: elige si la app dice «Edificio» o «Condominio», y «Departamento» o «Apartamento». Si no eliges, se usa la palabra de tu país."
+    ]
+  },
+  {
+    "fecha": "2026-12-22",
+    "puntos": [
       "Inicio de la administración: la recaudación de la cuota de administración mes a mes, como en el Cuadro de Honor.",
       "Directorio: nuevos filtros «Propietarios» y «Vehículos» (busca por placa), y el filtro de piso también en residentes, propietarios y vehículos."
     ]

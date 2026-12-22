@@ -16,6 +16,7 @@
  * de módulo. Cambiar de idioma reinicia la app.
  */
 import { compilarPatrones, traducirConPatrones, type Patron } from "./patrones";
+import { conVocabulario, mismoVocabulario, SIN_VOCABULARIO, VOCABULARIO_DE_SIEMPRE, type Vocabulario } from "./vocabulario";
 
 export interface Idioma {
   codigo: string;
@@ -51,6 +52,7 @@ export interface Catalogo {
 let codigoActual = IDIOMA_BASE;
 let catalogo: Catalogo | null = null;
 let patrones: Patron[] | null = null;
+let vocabulario: Vocabulario = VOCABULARIO_DE_SIEMPRE;
 
 export function idiomaActual(): string {
   return codigoActual;
@@ -62,6 +64,36 @@ export function ponerIdioma(codigo: string, textos: Catalogo | null): void {
   catalogo = textos;
   patrones = null;
 }
+
+/**
+ * Las palabras del edificio en que se trabaja (`vocabulario.ts`). Lo fija la
+ * navegación al saber el edificio, y vuelve a montar las pantallas si cambia.
+ */
+export function ponerVocabulario(v: Vocabulario): void {
+  vocabulario = v;
+}
+
+export function vocabularioActual(): Vocabulario {
+  return vocabulario;
+}
+
+/** El vocabulario solo cambia el español: otro idioma lo resuelve su catálogo. */
+const conPalabras = (texto: string): string =>
+  codigoActual === IDIOMA_BASE ? conVocabulario(texto, vocabulario) : texto;
+
+/** Si hay algo que cambiar al pintar en español: un vocabulario que no es el de siempre. */
+export function hayVocabularioPropio(): boolean {
+  return codigoActual === IDIOMA_BASE && !mismoVocabulario(vocabulario, VOCABULARIO_DE_SIEMPRE);
+}
+
+/*
+  Los valores que el código compara («Departamentos» como pestaña) se pintan
+  sin `tx`. Se les aplica el vocabulario solo si son uno de los conocidos: un
+  nombre que escribió alguien --«Edificio Los Pinos»-- no se toca.
+*/
+let valoresConocidos: Set<string> | null = null;
+const esValorConocido = (texto: string): boolean =>
+  (valoresConocidos ??= new Set<string>(require("./catalogos/claves.valores.json"))).has(texto);
 
 const buscar = (grupo: Record<string, string>, clave: string): string | undefined =>
   Object.prototype.hasOwnProperty.call(grupo, clave) ? grupo[clave] || undefined : undefined;
@@ -80,14 +112,25 @@ export function claveDe(partes: readonly string[]): string {
 /** Un texto de la app en el idioma elegido. */
 export function tx(textos: TemplateStringsArray | string, ...datos: unknown[]): string {
   if (typeof textos === "string") {
-    return (catalogo && buscar(catalogo.app, textos)) || textos;
+    return (catalogo && buscar(catalogo.app, textos)) || conPalabras(textos);
   }
   if (!catalogo) {
-    return textos.reduce((frase, parte, i) => (i === 0 ? parte : `${frase}${String(datos[i - 1])}${parte}`), "");
+    return textos.reduce(
+      (frase, parte, i) => (i === 0 ? conPalabras(parte) : `${frase}${String(datos[i - 1])}${conPalabras(parte)}`),
+      "",
+    );
   }
   const clave = claveDe(textos);
   const plantilla = buscar(catalogo.app, clave) ?? clave;
   return plantilla.replace(/\{(\d+)\}/g, (_, i: string) => valorPintado(datos[Number(i)]));
+}
+
+/**
+ * Un texto que nombra una palabra del vocabulario y tiene que salir tal cual:
+ * las opciones «Departamento» y «Apartamento» del selector donde se elige.
+ */
+export function txTal(texto: string): string {
+  return SIN_VOCABULARIO + ((catalogo && buscar(catalogo.app, texto)) || texto);
 }
 
 /**
@@ -106,5 +149,6 @@ export function tr<T extends string | null | undefined>(texto: T): T {
 
 /** Un valor del dominio al pintarlo. Solo los conocidos: lo demás no se toca. */
 export function trValor(texto: string): string {
-  return catalogo ? (buscar(catalogo.valores, texto) ?? texto) : texto;
+  if (catalogo) return buscar(catalogo.valores, texto) ?? texto;
+  return hayVocabularioPropio() && esValorConocido(texto) ? conPalabras(texto) : texto;
 }
