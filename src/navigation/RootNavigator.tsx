@@ -22,7 +22,7 @@ import { AceptarInvitacionScreen } from '@/features/onboarding/screens/AceptarIn
 import { CuentaSuspendidaScreen } from '@/features/onboarding/screens/CuentaSuspendidaScreen';
 import { CompletarDatosScreen } from '@/features/onboarding/screens/CompletarDatosScreen';
 import { AuthStack } from './stacks/AuthStack';
-import { AppTabs } from './AppTabs';
+import { AppConVocabulario } from './AppConVocabulario';
 import { PlataformaStack } from './stacks/PlataformaStack';
 import { useAlCambiarDeRol } from './useAlCambiarDeRol';
 import type { RootStackParamList } from '@/shared/types';
@@ -222,7 +222,7 @@ export function RootNavigator() {
           */
           <Stack.Screen name="Plataforma" component={PlataformaStack} />
         ) : (
-          <Stack.Screen name="App" component={AppTabs} />
+          <Stack.Screen name="App" component={AppConVocabulario} />
         )}
         <Stack.Screen
           name="AceptarInvitacion"

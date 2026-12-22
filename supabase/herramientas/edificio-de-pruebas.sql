@@ -1,6 +1,8 @@
 -- Edificio de las pruebas automáticas. Lo genera el respaldo del 20/10; ver sembrar-edificio-de-pruebas.mjs.
 begin;
 insert into public.condominio (id, nombre, direccion, pais, ciudad, moneda, created_at, updated_at, deleted_at, identificacion_fiscal, telefono, email, horario_atencion, zona_horaria, verificar_documento_visitas, codigo_pais, cuotas_visibilidad, cuota_monto, cuota_moneda, cuota_dia_vencimiento, cuota_automatica, telefono_policia, foto_path) values ('11111111-1111-1111-1111-111111111111', 'Las Barranqueras 246', 'Cra 15 #93-47', 'CO', 'Bogota', 'COP', '2026-09-22 00:02:06.753974+00', '2026-10-18 10:43:13.253552+00', null, null, '6017561234', null, 'Lunes a viernes, 8:00 a 18:00', 'America/Bogota', 't', 'CO', 'porcentaje', null, null, null, 'f', '123', null) on conflict do nothing;
+-- Es de Colombia, que dice «apartamento», y las pruebas leen «Depto»: se fija «departamento» (22/12/2026).
+update public.condominio set palabra_vivienda = 'departamento' where id = '11111111-1111-1111-1111-111111111111' and palabra_vivienda is null;
 -- condominio: 1 filas
 insert into public.tipologia (id, condominio_id, nombre, metros_cuadrados, habitaciones, banos, created_at, updated_at) values ('bcce5bff-9723-4589-8843-aad84a74474c', '11111111-1111-1111-1111-111111111111', '2 ambientes', '62.00', '2', '1', '2026-09-22 20:44:48.727124+00', '2026-09-22 20:44:48.727124+00') on conflict do nothing;
 -- tipologia: 1 filas
