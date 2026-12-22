@@ -9,3 +9,4 @@ export { DirectorioDetalleModal } from "./DirectorioDetalleModal";
 export { DirectorioDepartamentos } from "./DirectorioDepartamentos";
 export { DirectorioResidenteFila } from "./DirectorioResidenteFila";
 export { BarraDeMensaje } from "./BarraDeMensaje";
+export { DirectorioVehiculoFila } from "./DirectorioVehiculoFila";

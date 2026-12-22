@@ -3,15 +3,26 @@ import { theme } from "@/config";
 import { Pressable, Text, View } from "react-native";
 import { SearchBar, Select } from "@/shared/components";
 
-export type PestanaDelDirectorio = "departamentos" | "estacionamientos" | "depositos" | "residentes";
+export type PestanaDelDirectorio =
+  | "departamentos"
+  | "residentes"
+  | "propietarios"
+  | "vehiculos"
+  | "estacionamientos"
+  | "depositos";
 
 const PESTANAS: { key: PestanaDelDirectorio; label: string }[] = [
   { key: "departamentos", label: "Departamentos" },
   // Una persona por fila (16/11/2026, cliente: «poder filtrar por […] residentes»).
   { key: "residentes", label: tx("Residentes") },
+  // Propietarios y vehículos (22/12/2026, FigJam #12).
+  { key: "propietarios", label: tx("Propietarios") },
+  { key: "vehiculos", label: tx("Vehículos") },
   { key: "estacionamientos", label: "Estacionamientos" },
   { key: "depositos", label: "Depósitos" },
 ];
+
+const CON_PISO: PestanaDelDirectorio[] = ["departamentos", "residentes", "propietarios", "vehiculos"];
 
 export function DirectorioFiltros({
   search,
@@ -114,7 +125,8 @@ export function DirectorioFiltros({
           </Pressable>
         ))}
       </View>
-      {subTab === "departamentos" ? (
+      {/* Por piso en todo lo que va por vivienda (22/12/2026). */}
+      {CON_PISO.includes(subTab) ? (
         <>
           {pisos.length > 1 ? (
             <Select
@@ -127,18 +139,20 @@ export function DirectorioFiltros({
               placeholder={tx("Filtrar por piso")}
             />
           ) : null}
-          <View style={{ flexDirection: "row", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-            <Chip
-              texto={tx("Renta corta")}
-              activo={soloRentaCorta}
-              onPress={() => onSoloRentaCorta(!soloRentaCorta)}
-            />
-            <Chip
-              texto={tx("Sin propietario")}
-              activo={soloSinPropietario}
-              onPress={() => onSoloSinPropietario(!soloSinPropietario)}
-            />
-          </View>
+          {subTab === "departamentos" ? (
+            <View style={{ flexDirection: "row", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
+              <Chip
+                texto={tx("Renta corta")}
+                activo={soloRentaCorta}
+                onPress={() => onSoloRentaCorta(!soloRentaCorta)}
+              />
+              <Chip
+                texto={tx("Sin propietario")}
+                activo={soloSinPropietario}
+                onPress={() => onSoloSinPropietario(!soloSinPropietario)}
+              />
+            </View>
+          ) : null}
         </>
       ) : null}
       {subTab === "estacionamientos" && niveles.length > 0 ? (

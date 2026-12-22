@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Linking, ScrollView, Text, View } from "react-native";
 import { useAuthStore } from "@/stores";
 import { useCondominioActivo } from "@/shared/hooks";
+import { useLista } from "@/shared/hooks/useLista";
 import {
   BarraDeMensaje,
   DirectorioAdminPagos,
@@ -14,6 +15,7 @@ import {
   DirectorioEstacionamientoVisitaCard,
   DirectorioFiltros,
   DirectorioResidenteFila,
+  DirectorioVehiculoFila,
 } from "../components";
 import { useDirectorio } from "../hooks/useDirectorio";
 import { useSeleccionDeViviendas } from "../hooks/useSeleccionDeViviendas";
@@ -58,6 +60,8 @@ export function DirectorioPropiedadesScreen() {
     setNivelFiltro,
     filtered,
     filteredRes,
+    filteredProp,
+    filteredVeh,
     filteredEst,
     filteredEstVisita,
     filteredDep,
@@ -65,6 +69,7 @@ export function DirectorioPropiedadesScreen() {
     vehiculosDe,
     carga,
   } = useDirectorio();
+  const tiposDeVehiculo = useLista("tipos_de_vehiculo");
   const [tab, setTab] = useState<"directorio" | "pagos">("directorio");
   const [detalle, setDetalle] = useState<DirectorioDetalle | null>(null);
   const esAdmin = rolActivo === "administrador";
@@ -83,14 +88,15 @@ export function DirectorioPropiedadesScreen() {
     ternario dentro del `map`, asi que el tipo del elemento era la union de los
     tres y cada tarjeta lo recibia con `any`.
   */
-  const cuantos =
-    subTab === "departamentos"
-      ? filtered.length
-      : subTab === "residentes"
-        ? filteredRes.length
-        : subTab === "estacionamientos"
-          ? filteredEst.length + visitas.length
-          : filteredDep.length;
+  const cuantosPorPestana: Record<typeof subTab, number> = {
+    departamentos: filtered.length,
+    residentes: filteredRes.length,
+    propietarios: filteredProp.length,
+    vehiculos: filteredVeh.length,
+    estacionamientos: filteredEst.length + visitas.length,
+    depositos: filteredDep.length,
+  };
+  const cuantos = cuantosPorPestana[subTab];
   const abrirDepartamento = (item: Unidad) =>
     setDetalle({
       tipo: "departamento",
@@ -150,6 +156,23 @@ export function DirectorioPropiedadesScreen() {
                     <DirectorioResidenteFila
                       key={item.clave}
                       item={item}
+                      onPress={() => abrirDepartamento(item.unidad)}
+                    />
+                  ))}
+                {subTab === "propietarios" &&
+                  filteredProp.map((item) => (
+                    <DirectorioResidenteFila
+                      key={item.clave}
+                      item={item}
+                      onPress={() => abrirDepartamento(item.unidad)}
+                    />
+                  ))}
+                {subTab === "vehiculos" &&
+                  filteredVeh.map((item) => (
+                    <DirectorioVehiculoFila
+                      key={item.clave}
+                      item={item}
+                      etiquetaDeTipo={tiposDeVehiculo.etiquetaDe}
                       onPress={() => abrirDepartamento(item.unidad)}
                     />
                   ))}
