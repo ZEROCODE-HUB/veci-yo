@@ -26,13 +26,13 @@ export function clavesDelCodigo(raiz) {
       if (statSync(p).isDirectory()) { andar(p); continue; }
       if (!/\.tsx?$/.test(f) || /\.test\./.test(f)) continue;
       const src = readFileSync(p, "utf-8");
-      if (!/\b(tx|plural)\b/.test(src)) continue;
+      if (!/\b(tx|txTal|plural)\b/.test(src)) continue;
       const sf = ts.createSourceFile(p, src, 99, true);
       const poner = (k) => { if (k && !claves.has(k)) claves.set(k, p.slice(raiz.length + 1).replace(/\\/g, "/")); };
       (function ver(n) {
         if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.arguments[0]) {
           const a = n.arguments;
-          if (n.expression.text === "tx" && ts.isStringLiteralLike(a[0])) poner(a[0].text);
+          if (["tx", "txTal"].includes(n.expression.text) && ts.isStringLiteralLike(a[0])) poner(a[0].text);
           if (n.expression.text === "plural" && a[1] && ts.isStringLiteralLike(a[1])) {
             poner(a[1].text);
             poner(a[2] && ts.isStringLiteralLike(a[2]) ? a[2].text : `${a[1].text}s`);

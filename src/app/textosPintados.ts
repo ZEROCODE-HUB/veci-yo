@@ -1,4 +1,4 @@
-import { idiomaActual, IDIOMA_BASE, trValor } from "@/shared/idioma";
+import { hayVocabularioPropio, idiomaActual, IDIOMA_BASE, trValor } from "@/shared/idioma";
 
 /**
  * Los valores que el código compara en español («Pendiente», «Anfitrión») se
@@ -20,8 +20,8 @@ const traducirHijos = (hijos: unknown): unknown =>
 export function conTextosPintados<F>(jsx: F, esTexto: (type: unknown) => boolean): F {
   const crear = jsx as unknown as Jsx;
   const envuelta: Jsx = function (type, props, ...resto) {
-    // En español no hay nada que hacer.
-    if (!props || idiomaActual() === IDIOMA_BASE) return crear(type, props, ...resto);
+    // En español solo hay algo que hacer si el edificio tiene sus palabras.
+    if (!props || (idiomaActual() === IDIOMA_BASE && !hayVocabularioPropio())) return crear(type, props, ...resto);
     let nuevas = props;
     for (const p of PROPIEDADES) {
       const valor = props[p];

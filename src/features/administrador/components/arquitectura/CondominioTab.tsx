@@ -5,6 +5,7 @@ import { useAdministradorUbicacion } from "../../hooks";
 import { SegunLaCarga } from "@/shared/components";
 import { ContactosYFotoDelCondominio } from "./ContactosYFotoDelCondominio";
 import { InformacionDeConstructora } from "./InformacionDeConstructora";
+import { NombresDelEdificio } from "./NombresDelEdificio";
 
 /**
  * Los datos del condominio, dentro de Arquitectura.
@@ -62,6 +63,8 @@ export function CondominioTab() {
         guardando={guardando}
         ayuda={tx("Con el condominio configurado, sigue con la pestaña Garitas, después Torres y al final Niveles de estacionamiento.")}
       />
+      {/* Edificio o condominio, departamento o apartamento (22/12/2026, FigJam #1). */}
+      <NombresDelEdificio />
       {/* Debajo de la del condominio (Para Claude 193, 30/10/2026). */}
       <InformacionDeConstructora />
       <ContactosYFotoDelCondominio />

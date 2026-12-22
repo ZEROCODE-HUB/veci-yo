@@ -638,10 +638,12 @@ export type Database = {
           moneda: string
           nombre: string
           pais: string
+          palabra_vivienda: Database["public"]["Enums"]["palabra_de_vivienda"] | null
           reportes_mensuales_activo: boolean
           reportes_mensuales_dia: number
           telefono: string | null
           telefono_policia: string | null
+          tipo_conjunto: Database["public"]["Enums"]["tipo_de_conjunto"] | null
           updated_at: string
           verificar_documento_visitas: boolean
           zona_horaria: string
@@ -681,6 +683,7 @@ export type Database = {
           reportes_mensuales_dia?: number
           telefono?: string | null
           telefono_policia?: string | null
+          tipo_conjunto?: Database["public"]["Enums"]["tipo_de_conjunto"] | null
           updated_at?: string
           verificar_documento_visitas?: boolean
           zona_horaria: string
@@ -715,10 +718,12 @@ export type Database = {
           moneda?: string
           nombre?: string
           pais?: string
+          palabra_vivienda?: Database["public"]["Enums"]["palabra_de_vivienda"] | null
           reportes_mensuales_activo?: boolean
           reportes_mensuales_dia?: number
           telefono?: string | null
           telefono_policia?: string | null
+          tipo_conjunto?: Database["public"]["Enums"]["tipo_de_conjunto"] | null
           updated_at?: string
           verificar_documento_visitas?: boolean
           zona_horaria?: string
@@ -3126,6 +3131,7 @@ export type Database = {
           moneda: string | null
           nombre: string
           orden: number
+          palabra_vivienda: Database["public"]["Enums"]["palabra_de_vivienda"]
           policia: string | null
           prefijo: string | null
           reporta_sire: boolean
@@ -3143,6 +3149,7 @@ export type Database = {
           moneda?: string | null
           nombre: string
           orden?: number
+          palabra_vivienda?: Database["public"]["Enums"]["palabra_de_vivienda"]
           policia?: string | null
           prefijo?: string | null
           reporta_sire?: boolean
@@ -3159,6 +3166,7 @@ export type Database = {
           moneda?: string | null
           nombre?: string
           orden?: number
+          palabra_vivienda?: Database["public"]["Enums"]["palabra_de_vivienda"]
           policia?: string | null
           prefijo?: string | null
           reporta_sire?: boolean
@@ -9439,6 +9447,13 @@ export type Database = {
         Args: { p_condominio_id: string; p_usuario_id: string }
         Returns: string
       }
+      vocabulario_del_condominio: {
+        Args: { p_condominio_id: string }
+        Returns: {
+          conjunto: Database["public"]["Enums"]["tipo_de_conjunto"] | null
+          vivienda: Database["public"]["Enums"]["palabra_de_vivienda"]
+        }[]
+      }
       votos_que_cuentan: {
         Args: { p_publicacion_id: string }
         Returns: {
@@ -9691,6 +9706,8 @@ export type Database = {
         | "equipo"
         | "empresa_seguridad"
         | "empresa_limpieza"
+      palabra_de_vivienda: "departamento" | "apartamento"
+      tipo_de_conjunto: "edificio" | "condominio"
       tipo_conversacion: "directa" | "area" | "grupo"
       tipo_documento:
         | "cedula_ciudadania"
@@ -10135,6 +10152,8 @@ export const Constants = {
         "empresa_seguridad",
         "empresa_limpieza",
       ],
+      palabra_de_vivienda: ["departamento", "apartamento"],
+      tipo_de_conjunto: ["edificio", "condominio"],
       tipo_conversacion: ["directa", "area", "grupo"],
       tipo_documento: [
         "cedula_ciudadania",
