@@ -11,7 +11,15 @@ import { estadoDe, juntarCargas } from "@/shared/components";
 import { useEstacionamientosVisita } from "@/features/visitas/hooks/useEstacionamientosVisita";
 import { pisosDe } from "@/features/correspondencia/helpers/destinos";
 import { PAPEL_EN_LA_VIVIENDA } from "../helpers/contactos";
-import { comoDestino, nivelesDe, propietariosDe, residentesDe } from "../helpers/filtrosDelDirectorio";
+import {
+  comoDestino,
+  filasDeVehiculos,
+  nivelesDe,
+  propietariosDe,
+  residentesDe,
+  soloPropietarios,
+} from "../helpers/filtrosDelDirectorio";
+import type { PestanaDelDirectorio } from "../components/DirectorioFiltros";
 import { placaParaBuscar, vehiculosPorUnidad, type VehiculoDelDirectorio } from "../services/vehiculos.repo";
 import type { Unidad } from "@/stores/admin-store";
 import type {
@@ -101,9 +109,7 @@ export function useDirectorio() {
     setTorreFiltroSolo(torre);
     setPisoFiltro("");
   }, []);
-  const [subTab, setSubTab] = useState<
-    "departamentos" | "estacionamientos" | "depositos" | "residentes"
-  >("departamentos");
+  const [subTab, setSubTab] = useState<PestanaDelDirectorio>("departamentos");
   // El anfitrion y el admin primario son por unidad, no del condominio: los
   // trae `contactos`. Antes se buscaba "el primero que lo sea" en un store de
   // residentes y se aplicaba a todas las unidades por igual.
@@ -208,12 +214,39 @@ export function useDirectorio() {
   const niveles = useMemo(() => nivelesDe(unidades), [unidades]);
 
   // Una persona por fila, con el mismo buscador y el filtro de torre.
+  /*
+    El piso vale también para residentes, propietarios y vehículos
+    (22/12/2026, FigJam #12: «manteniendo los filtros por torre y piso»).
+  */
+  const enElPiso = useCallback(
+    (unidad: Pick<Unidad, "piso">) => !pisoFiltro || String(unidad.piso) === pisoFiltro,
+    [pisoFiltro],
+  );
+
   const filteredRes = useMemo(
     () =>
       residentesDe(unidades, contactosFor).filter((r) =>
+        enElPiso(r.unidad) &&
         matches(`${r.nombre} ${r.papel} ${r.codigo} Torre ${r.torreNumero}`, r.torreNumero),
       ),
-    [unidades, contactosFor, matches],
+    [unidades, contactosFor, matches, enElPiso],
+  );
+  const filteredProp = useMemo(() => soloPropietarios(filteredRes), [filteredRes]);
+
+  /* Por placa (sin espacios ni guiones), marca, color o vivienda. */
+  const filteredVeh = useMemo(
+    () =>
+      filasDeVehiculos(unidades, vehiculosDe).filter((v) =>
+        enElPiso(v.unidad) &&
+        ((placaBuscada.length >= 3 &&
+          matches(search, v.torreNumero) &&
+          placaParaBuscar(v.placa).includes(placaBuscada)) ||
+          matches(
+            [v.placa, v.marca ?? "", v.color ?? "", v.tipo ?? "", v.codigo, `Torre ${v.torreNumero}`].join(" "),
+            v.torreNumero,
+          )),
+      ),
+    [unidades, vehiculosDe, enElPiso, placaBuscada, matches, search],
   );
 
   const estacionamientosList = useMemo<DirectorioEstacionamiento[]>(
@@ -372,11 +405,17 @@ export function useDirectorio() {
     vehiculosDe,
     filtered,
     filteredRes,
+    filteredProp,
+    filteredVeh,
     filteredEst,
     filteredEstVisita,
     filteredDep,
     /** Viviendas y contactos: hasta tenerlos, ni «Sin resultados» ni «Sin asignar». */
-    carga: juntarCargas(estadoDe(arquitectura), estadoDe(contactos)),
+    carga: juntarCargas(
+      estadoDe(arquitectura),
+      estadoDe(contactos),
+      ...(subTab === "vehiculos" ? [estadoDe(vehiculos)] : []),
+    ),
   };
 }
 

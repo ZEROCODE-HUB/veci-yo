@@ -4373,5 +4373,9 @@
  "No se eliminaron {0} porque tienen residentes ({1}{2}). Dalos de baja primero.": "{0} were not deleted because they have residents ({1}{2}). Remove them first.",
  "No había nada que eliminar.": "There was nothing to delete.",
  "Condominio": "Building",
- "Completa los datos del condominio": "Fill in the building details"
+ "Completa los datos del condominio": "Fill in the building details",
+ "Visita dentro": "Visitor inside",
+ "Residente": "Resident",
+ "Placa {0}, {1}, Torre {2} · Depto {3}": "Plate {0}, {1}, Tower {2} · Apt {3}",
+ "Ver el detalle en el Cuadro de Honor": "See the details in the Honor roll"
 }

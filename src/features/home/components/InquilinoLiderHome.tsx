@@ -16,6 +16,7 @@ import { MisReservas } from "@/features/zonas/components";
 import { useInquilinoLiderHome } from "../hooks/useInquilinoLiderHome";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
 import { IngresosSalidasYReservas } from "./IngresosSalidasYReservas";
+import { RecaudacionDelEdificio } from "./RecaudacionDelEdificio";
 import { GratitudCard } from "./GratitudCard";
 import { TuResumen } from "./TuResumen";
 import { PrimeraPropiedad } from "./PrimeraPropiedad";
@@ -515,6 +516,9 @@ export function InquilinoLiderHome() {
               </View>
             ) : null}
           </View>
+
+          {/* La recaudación de la cuota, como en el Cuadro de Honor (22/12/2026, FigJam #12). */}
+          {esAdmin ? <RecaudacionDelEdificio /> : null}
 
           {/*
             Renta corta, para la portería. El nombre es el acordado con el
