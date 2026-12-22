@@ -9,13 +9,10 @@ import {
   obtenerCuadroHonor,
   obtenerDetalleCuotas,
   obtenerMiCuota,
-  obtenerResumenCuotas,
-  obtenerPuntualidadCuotas,
   obtenerVisibilidadCuotas,
-  puedeVerRecaudacion,
-  type PeriodoCuota,
   type UnidadCuadroHonor,
 } from "../services/cuadroHonor.repo";
+import { useRecaudacionDeCuotas } from "./useRecaudacionDeCuotas";
 
 /** A quién se le va a dar el reconocimiento. */
 export interface DestinatarioReconocimiento {
@@ -48,38 +45,12 @@ export function useCuadroHonor() {
     enabled: habilitado,
   });
 
-  /*
-    La recaudación, solo para propietarios, residentes y la administración
-    (17/11/2026). Lo decide la base; hasta saberlo no se pide.
-  */
-  const permisoRecaudacion = useQuery({
-    queryKey: ["cuadro-honor", "puede-ver-recaudacion", condominioId, usuarioId],
-    queryFn: () => puedeVerRecaudacion(condominioId),
-    enabled: habilitado,
-  });
-  const veRecaudacion = permisoRecaudacion.data === true;
-
-  const cuotas = useQuery({
-    queryKey: ["cuadro-honor", "cuotas", condominioId],
-    queryFn: () => obtenerResumenCuotas(condominioId),
-    enabled: habilitado && veRecaudacion,
-  });
-
-  const puntualidad = useQuery({
-    queryKey: ["cuadro-honor", "puntualidad", condominioId],
-    queryFn: () => obtenerPuntualidadCuotas(condominioId),
-    enabled: habilitado && veRecaudacion,
-  });
-
-  // Cada mes con su puntualidad, por el periodo: las dos vienen de la base.
-  const historial = useMemo<PeriodoCuota[]>(
-    () =>
-      (cuotas.data ?? []).map((mes) => ({
-        ...mes,
-        puntualidad: (puntualidad.data ?? []).find((p) => p.periodo === mes.periodo),
-      })),
-    [cuotas.data, puntualidad.data],
-  );
+  const {
+    veRecaudacion,
+    historial,
+    cargaPermiso: cargaPermisoRecaudacion,
+    cargaCarrusel,
+  } = useRecaudacionDeCuotas(condominioId, habilitado);
 
   /*
     Uno cada 30 días (16/10/2026). La misma clave que la portada, para que
@@ -165,8 +136,8 @@ export function useCuadroHonor() {
       de saberlo.
     */
     carga: estadoDe(query),
-    cargaPermisoRecaudacion: estadoDe(permisoRecaudacion),
-    cargaCarrusel: juntarCargas(estadoDe(cuotas), estadoDe(puntualidad)),
+    cargaPermisoRecaudacion,
+    cargaCarrusel,
     cargaEstadoCuotas: juntarCargas(estadoDe(miCuota), estadoDe(detalle), estadoDe(visibilidad)),
     /** Propietarios, residentes y administración; ni portería ni huéspedes. */
     puedeVerRecaudacion: veRecaudacion,

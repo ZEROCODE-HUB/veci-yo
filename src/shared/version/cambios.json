@@ -2,6 +2,13 @@
   {
     "fecha": "2026-12-22",
     "puntos": [
+      "Inicio de la administración: la recaudación de la cuota de administración mes a mes, como en el Cuadro de Honor.",
+      "Directorio: nuevos filtros «Propietarios» y «Vehículos» (busca por placa), y el filtro de piso también en residentes, propietarios y vehículos."
+    ]
+  },
+  {
+    "fecha": "2026-12-22",
+    "puntos": [
       "Eliminar varios departamentos de una vez: dentro de la torre toca «Seleccionar», elige uno, varios o todos, y «Eliminar». Los que nunca se usaron se borran y su número queda libre; los que tienen historial se ocultan.",
       "Si la torre queda sin departamentos, puedes eliminarla ahí mismo.",
       "Arquitectura va en el mismo orden en todas partes: Condominio, Garitas, Torres y Niveles de estacionamiento. La pestaña «Niveles» ahora se llama «Niveles de estacionamiento».",

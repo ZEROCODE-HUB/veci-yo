@@ -2,6 +2,7 @@ import type { UnidadDisponible } from "@/shared/hooks/useUnidadesDisponibles";
 import { soloVisibles } from "@/features/correspondencia/helpers/destinos";
 import { PAPEL_EN_LA_VIVIENDA } from "./contactos";
 import type { DirectorioContactos, Unidad } from "../types/directorio";
+import type { VehiculoDelDirectorio } from "../services/vehiculos.repo";
 
 /**
  * Las cuentas de los filtros y la selección del directorio (16/11/2026,
@@ -100,4 +101,46 @@ export function nivelesDe(unidades: Unidad[]): string[] {
   return [
     ...new Set(unidades.flatMap((u) => u.nivelesEstacionamiento ?? []).filter(Boolean)),
   ].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+}
+
+/**
+ * La pestaña «Propietarios» (22/12/2026, FigJam #12): las filas de
+ * «Residentes» que son propietarios. Quien tiene dos viviendas sale dos veces,
+ * una por cada una, como en «Residentes».
+ */
+export function soloPropietarios(residentes: ResidenteDelDirectorio[]): ResidenteDelDirectorio[] {
+  return residentes.filter((r) => r.papel === PAPEL_EN_LA_VIVIENDA.propietario);
+}
+
+export interface VehiculoEnElDirectorio extends VehiculoDelDirectorio {
+  clave: string;
+  torreNumero: number;
+  codigo: string;
+  unidad: Unidad;
+}
+
+/**
+ * La pestaña «Vehículos» (22/12/2026, FigJam #12): uno por fila, con la
+ * vivienda a la que va, ordenados por torre, depto y placa.
+ */
+export function filasDeVehiculos(
+  unidades: Unidad[],
+  deLaVivienda: (unidad: Unidad) => VehiculoDelDirectorio[],
+): VehiculoEnElDirectorio[] {
+  return unidades
+    .flatMap((unidad) =>
+      deLaVivienda(unidad).map((v, i) => ({
+        ...v,
+        clave: `${unidad.uuid ?? unidad.id}-${i}`,
+        torreNumero: unidad.torreNumero,
+        codigo: unidad.codigo,
+        unidad,
+      })),
+    )
+    .sort(
+      (a, b) =>
+        a.torreNumero - b.torreNumero ||
+        a.codigo.localeCompare(b.codigo, "es", { numeric: true }) ||
+        a.placa.localeCompare(b.placa, "es"),
+    );
 }
