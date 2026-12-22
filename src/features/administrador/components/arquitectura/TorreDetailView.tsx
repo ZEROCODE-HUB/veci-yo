@@ -27,6 +27,11 @@ import { propietariosDeLaTorre } from "../../services/arquitectura.repo";
 import { asignarPropietario } from "@/features/propietario/services/invitacionesUnidad.repo";
 import { useUIStore } from "@/stores/ui-store";
 import { depositToForm as depositoAForm } from "../../types";
+import { useCondominioActivo } from "@/shared/hooks";
+import { useSeleccionDeViviendas } from "@/features/directorio/hooks/useSeleccionDeViviendas";
+import { CabeceraDeSeleccion } from "@/features/directorio/components/CabeceraDeSeleccion";
+import type { ResultadoDelBorrado } from "../../services/arquitectura.repo";
+import { EliminarEnBloque } from "./EliminarEnBloque";
 
 type Props = {
   tower: Torre;
@@ -41,6 +46,10 @@ type Props = {
   */
   onUpdateUnit: (unit: Unidad, form: UnitFormValues) => Promise<boolean>;
   onDeleteUnit: (uuid: string) => Promise<boolean>;
+  /** Varios de una vez (22/12/2026): el resultado de la base, o null si falló. */
+  onDeleteUnits: (ids: string[]) => Promise<ResultadoDelBorrado | null>;
+  /** Eliminar la torre cuando quedó vacía; `true` si se eliminó. */
+  onDeleteTower: () => Promise<boolean>;
   onCreateDeposit: (form: DepositFormValues, units: Unidad[]) => Promise<boolean>;
   onUpdateDeposit: (
     deposit: Deposito,
@@ -69,6 +78,8 @@ export function TorreDetailView({
   onCreateUnit,
   onUpdateUnit,
   onDeleteUnit,
+  onDeleteUnits,
+  onDeleteTower,
   onCreateDeposit,
   onUpdateDeposit,
   onDeleteDeposit,
@@ -84,6 +95,8 @@ export function TorreDetailView({
   const [unitEditing, setUnitEditing] = useState<Unidad | null>(null);
   const [unitDetalle, setUnitDetalle] = useState<Unidad | null>(null);
   const addToast = useUIStore((s) => s.addToast);
+  const condominioId = useCondominioActivo() ?? "";
+  const seleccion = useSeleccionDeViviendas(units, condominioId);
   // El propietario de cada departamento, para la lista (29/10/2026).
   const consultaPropietarios = useQuery({
     queryKey: ["administrador", "propietarios-de-la-torre", tower.uuid],
@@ -148,14 +161,20 @@ export function TorreDetailView({
         <Tabs
           tabs={["Departamentos", "Estacionamientos", "Depósitos"]}
           active={tab}
-          onChange={(value) => setTab(value || "Departamentos")}
+          onChange={(value) => {
+            seleccion.terminar();
+            setTab(value || "Departamentos");
+          }}
         />
         {tab === "Departamentos" && (
           <>
-            <View className="items-end">
-              <Button size="sm" onPress={() => openUnit()}>
-                {tx("+ Agregar departamento")}
-              </Button>
+            <View className="flex-row items-center justify-between" style={{ gap: 8 }}>
+              <CabeceraDeSeleccion seleccion={seleccion} total={units.length} />
+              {seleccion.activa ? null : (
+                <Button size="sm" onPress={() => openUnit()}>
+                  {tx("+ Agregar departamento")}
+                </Button>
+              )}
             </View>
             <AdminSectionCard title="Departamentos">
               {units.map((unit) => (
@@ -167,6 +186,8 @@ export function TorreDetailView({
                   onEditar={() => openUnit(unit)}
                   onVerDetalle={() => setUnitDetalle(unit)}
                   onEliminar={() => onDeleteUnit(unit.uuid ?? "")}
+                  marcada={seleccion.activa ? seleccion.estaMarcada(unit) : undefined}
+                  onAlternar={() => seleccion.alternar(unit)}
                 />
               ))}
               {!units.length && (
@@ -356,6 +377,17 @@ export function TorreDetailView({
           }}
         />
       </ScrollView>
+      <EliminarEnBloque
+        seleccion={seleccion}
+        nombreDeLaTorre={tower.nombre || tx`Torre ${tower.numero}`}
+        totalEnLaTorre={units.length}
+        onEliminar={onDeleteUnits}
+        onEliminarTorre={async () => {
+          const ok = await onDeleteTower();
+          if (ok) onBack();
+          return ok;
+        }}
+      />
     </View>
   );
 }
