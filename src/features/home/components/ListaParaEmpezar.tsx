@@ -10,6 +10,8 @@ import { agruparPasos, cuentaDePasos, type PasoParaEmpezar } from "../helpers/pa
 
 interface Props {
   titulo: string;
+  /** Una línea debajo del título: que la tarjeta es temporal (22/12/2026, FigJam #1 y #12). */
+  aviso?: string;
   pasos: PasoParaEmpezar[];
   carga: EstadoDeLaCarga;
   /** «No aplica»: quita ese paso de la tarjeta (18/11/2026). */
@@ -28,7 +30,7 @@ interface Props {
  * Si algo no se pudo cargar tampoco sale: es una ayuda, y una lista con pasos
  * «pendientes» que quizá ya están hechos confunde más que no verla.
  */
-export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar }: Props) {
+export function ListaParaEmpezar({ titulo, aviso, pasos, carga, onQuitarPaso, onOcultar }: Props) {
   const navigation = useNavegacion();
   const { hechos, total, completa } = cuentaDePasos(pasos);
   const [abierta, setAbierta] = useState(false);
@@ -50,6 +52,7 @@ export function ListaParaEmpezar({ titulo, pasos, carga, onQuitarPaso, onOcultar
           </Pressable>
         ) : null}
       </View>
+      {aviso ? <Text className="text-sm text-gray-500">{aviso}</Text> : null}
       {carga.cargando ? (
         <View className="gap-3 mt-2" aria-busy accessibilityLabel={tx("Cargando tus pasos")}>
           <Bloque ancho="30%" alto={12} />

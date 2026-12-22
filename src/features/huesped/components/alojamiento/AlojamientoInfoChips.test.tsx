@@ -56,4 +56,10 @@ describe("el horario de check-in en la ficha", () => {
     expect(screen.getByText("Hasta 4")).toBeDefined();
     expect(screen.getByText("Permitidas")).toBeDefined();
   });
+
+  it("sin la tipología, que se dejó de usar (22/12/2026, FigJam #2)", () => {
+    render(<AlojamientoInfoChips config={BASE} />);
+
+    expect(screen.queryByText("Tipología:")).toBeNull();
+  });
 });

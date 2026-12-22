@@ -98,7 +98,6 @@ export function AdministradorArquitecturaScreen() {
             codigo: form.codigo,
             // El 0 es el mezanine: `|| 1` lo convertía en 1 sin avisar.
             piso: Number(form.piso),
-            tipologiaId: form.tipologiaId || undefined,
             indiceVotacion: leerIndiceDeVotacion(form.indiceVotacion),
           })
         }
@@ -106,8 +105,6 @@ export function AdministradorArquitecturaScreen() {
           updateUnit(unit.uuid ?? "", {
             codigo: form.codigo,
             piso: Number(form.piso),
-            estado: form.estado,
-            tipologiaId: form.tipologiaId || null,
             indiceVotacion: leerIndiceDeVotacion(form.indiceVotacion),
           })
         }

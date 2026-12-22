@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CONDOMINIO, CUENTA, UNIDAD, entrarComo, servicio, sinError } from "./apoyo";
+import { CONDOMINIO, CUENTA, UNIDAD, entrarComo, guardiaDeTurnoMientrasDure, servicio, sinError } from "./apoyo";
 
 /**
  * La portería registra a un amigo que llega sin documento (16/11/2026, pedido
@@ -17,66 +17,18 @@ import { CONDOMINIO, CUENTA, UNIDAD, entrarComo, servicio, sinError } from "./ap
 
 const MARCA = `E2E porteria amigo ${Date.now()}`;
 
-/*
-  El guardia de prueba trabaja unas horas sueltas: fuera de ellas la app solo
-  le deja su perfil. Se le pone de turno todo el día mientras dura la prueba,
-  como `deTurnoMientrasDure` en los recorridos, y se devuelve lo que hubiera.
-*/
-let turnoPuesto: string | null = null;
-let turnoQueHabia: Record<string, unknown> | null = null;
+let devolverElTurno: (() => Promise<void>) | null = null;
 
 test.beforeAll(async () => {
   sinError(
     "regla apagada",
     await servicio.from("condominio").update({ documento_amigos_obligatorio: false }).eq("id", CONDOMINIO),
   );
-  const { data: usuarios } = await servicio.auth.admin.listUsers({ perPage: 1000 });
-  const guardia = usuarios.users.find((u) => u.email === CUENTA.guardia);
-  const membresia = sinError(
-    "membresía del guardia",
-    await servicio
-      .from("membresia_condominio")
-      .select("id")
-      .eq("usuario_id", guardia?.id ?? "")
-      .eq("condominio_id", CONDOMINIO)
-      .eq("rol", "guardia")
-      .single(),
-  );
-  const hoy = sinError("hoy", await servicio.rpc("hoy_en_el_edificio", { p_condominio_id: CONDOMINIO }));
-  const { data: habia } = await servicio
-    .from("turno_override")
-    .select("*")
-    .eq("membresia_id", membresia.id)
-    .eq("fecha", hoy)
-    .maybeSingle();
-  if (habia) {
-    turnoQueHabia = habia;
-    sinError("apartar el turno de hoy", await servicio.from("turno_override").delete().eq("id", habia.id));
-  }
-  const puesto = sinError(
-    "poner de turno",
-    await servicio
-      .from("turno_override")
-      .insert({
-        membresia_id: membresia.id,
-        fecha: hoy,
-        hora_inicio: "00:00",
-        hora_fin: "23:59:59",
-        motivo: "[prueba] de turno mientras dura la prueba",
-      })
-      .select("id")
-      .single(),
-  );
-  turnoPuesto = puesto.id;
+  devolverElTurno = await guardiaDeTurnoMientrasDure();
 });
 
 test.afterAll(async () => {
-  if (turnoPuesto) {
-    sinError("quitar el turno", await servicio.from("turno_override").delete().eq("id", turnoPuesto));
-  }
-  if (turnoQueHabia) {
-    sinError("devolver el turno de antes", await servicio.from("turno_override").insert(turnoQueHabia));
-  }
+  await devolverElTurno?.();
   const { data } = await servicio.from("visita").select("id").eq("anotaciones_ingreso", MARCA);
   for (const v of data ?? []) {
     await servicio.from("notificacion").delete().eq("entidad_id", v.id);

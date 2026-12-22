@@ -1,5 +1,18 @@
 [
   {
+    "fecha": "2026-12-22",
+    "puntos": [
+      "Departamentos ordenados por piso y número (101, 102… 201), también en el Directorio.",
+      "El estado de cada departamento se ve en un globo de color con su nombre: «Invitado» ahora dice «Pendiente de aceptar». El estado ya no se edita a mano.",
+      "Se quitó «Tipología» de Editar departamento, de Arquitectura › Condominio y de Mi alojamiento.",
+      "Eliminar una torre con departamentos: ahora te dice que primero elimines sus departamentos y te lleva a verlos.",
+      "La tarjeta de cada torre avisa que al tocarla ves departamentos, estacionamientos y depósitos.",
+      "«Tu edificio, paso a paso» de la administración: sin «No aplica», con un aviso de que la sección desaparece al terminar. Lo que ocultes se guarda por edificio.",
+      "Gestión y Renta Corta: las tarjetas de reglamento van bajo el título «Reglamentos».",
+      "Inicio de la administración: «Gestión y Renta Corta» pasa al menú Viviendas, y «Ver detalle» y «Registrar» de ingresos y salidas van dentro de la tarjeta de tráfico."
+    ]
+  },
+  {
     "fecha": "2026-12-14",
     "puntos": [
       "Crear huésped temporal: elige «Sé cuántas personas vienen» o «No sé cuántas personas vienen». Si no sabes, el huésped lo dice en su preregistro, hasta el máximo de tu alojamiento.",

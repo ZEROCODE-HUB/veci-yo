@@ -48,7 +48,6 @@ const libro = {
 const base = {
   ubicacionActiva: { codigo: "102", nombre: "Torre 1 · 102" },
   unidad: { codigo: "102", piso: 1 },
-  tipologia: { id: "t1", nombre: "2 ambientes" },
   config: ficha,
   guestbook: libro,
   hasGuestbook: true,

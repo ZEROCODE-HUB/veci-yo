@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import { View, Text, ScrollView } from "react-native";
 
-interface IngresoSalidaItem {
+export interface IngresoSalidaItem {
   id: number | string;
   nombre: string;
   tipo: string;

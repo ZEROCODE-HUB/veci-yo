@@ -54,10 +54,13 @@ export const TIPO_DOCUMENTO: Record<Enums["tipo_documento"], string> = {
  * base los tiene con guion bajo. Al guardar iba con `as any`, asi que elegir
  * uno de esos dos estados hacia que Postgres rechazara la actualizacion --y el
  * administrador no tenia forma de saber por que--.
+ *
+ * «Invitado» se dice «Pendiente de aceptar» (22/12/2026, FigJam #7): es lo
+ * que de verdad pasa, el propietario todavía no aceptó.
  */
 export const ESTADO_UNIDAD: Record<Enums["estado_unidad"], string> = {
   disponible: "Disponible",
-  invitado: "Invitado",
+  invitado: "Pendiente de aceptar",
   aceptado: "Aceptado",
   config_pendiente: "Configuración pendiente",
   config_completado: "Configuración completada",

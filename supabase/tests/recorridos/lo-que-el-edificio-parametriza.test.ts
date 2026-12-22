@@ -8,10 +8,6 @@ import {
   publicarTerminosDelEdificio,
 } from "@/features/administrador/services/condominio.repo";
 import {
-  crearTipologia,
-  eliminarTipologia,
-} from "@/features/administrador/services/arquitectura.repo";
-import {
   eliminarPreguntaFrecuente,
   guardarPreguntaFrecuente,
 } from "@/features/perfil/services/pqrs.repo";
@@ -76,7 +72,6 @@ beforeAll(async () => {
   rntAntes = s?.rnt_vence_en ?? null;
 
   // Lo que dejara una corrida que murió a medias.
-  await servicio.from("tipologia").delete().like("nombre", `${MARCA}%`);
   await servicio.from("pregunta_frecuente").delete().like("pregunta", `${MARCA}%`);
 });
 
@@ -126,7 +121,6 @@ afterAll(async () => {
       .update({ rnt_vence_en: rntAntes })
       .eq("unidad_id", U102),
   );
-  mirar(await servicio.from("tipologia").delete().like("nombre", `${MARCA}%`));
   mirar(await servicio.from("pregunta_frecuente").delete().like("pregunta", `${MARCA}%`));
 
   if (errores.length) throw new Error(`La limpieza falló: ${errores.join(" | ")}`);
@@ -215,39 +209,7 @@ describe("los términos del edificio", () => {
   });
 });
 
-describe("las tipologías y las preguntas frecuentes", () => {
-  it("la administración crea una tipología, y una vecina no", async () => {
-    await entrarComo(MARCELA);
-    await crearTipologia(CONDOMINIO, {
-      nombre: `${MARCA} Dúplex`,
-      habitaciones: 3,
-      banos: 2,
-      metrosCuadrados: 110,
-    });
-    await salir();
-    const { data } = await servicio
-      .from("tipologia")
-      .select("id, habitaciones")
-      .eq("nombre", `${MARCA} Dúplex`)
-      .single();
-    expect(data?.habitaciones).toBe(3);
-
-    await entrarComo(SOFIA);
-    await expect(
-      crearTipologia(CONDOMINIO, { nombre: `${MARCA} ajena`, habitaciones: 1, banos: 1, metrosCuadrados: null }),
-    ).rejects.toThrow(/row-level security/);
-    await salir();
-
-    await entrarComo(MARCELA);
-    await eliminarTipologia(data!.id);
-    await salir();
-    const { count } = await servicio
-      .from("tipologia")
-      .select("id", { count: "exact", head: true })
-      .eq("id", data!.id);
-    expect(count).toBe(0);
-  });
-
+describe("las preguntas frecuentes", () => {
   it("la administración escribe una pregunta frecuente, y una vecina no", async () => {
     await entrarComo(MARCELA);
     await guardarPreguntaFrecuente(CONDOMINIO, {
