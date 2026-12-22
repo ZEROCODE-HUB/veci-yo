@@ -12,7 +12,6 @@ import { tieneInformacionLibroHuesped } from "../helpers/huesped.helpers";
 export function useMiAlojamiento() {
   const ubicaciones = useUbicacionStore((state) => state.ubicaciones);
   const unidades = useAdminStore((state) => state.unidades);
-  const tipologias = useAdminStore((state) => state.tipologias);
 
   const ubicacionActiva =
     ubicaciones.find((ubicacion) => ubicacion.favorito) || ubicaciones[0];
@@ -45,9 +44,6 @@ export function useMiAlojamiento() {
     enabled: Boolean(unidadId),
   });
   const guestbook = libro.data ?? null;
-  const tipologia = unidad
-    ? tipologias.find((item) => item.uuid === unidad.tipologiaId)
-    : null;
 
   // Si la estancia todavia no ha empezado, el libro llega vacio a proposito:
   // la base no entrega las credenciales de entrada hasta el dia de llegada.
@@ -107,7 +103,6 @@ export function useMiAlojamiento() {
     llegadaPendiente,
     ubicacionActiva,
     unidad,
-    tipologia,
     // Sin suscripcion de renta corta no hay ficha: antes se mostraba una
     // inventada.
     config: query.data ?? null,

@@ -1,4 +1,4 @@
-import { tx } from "@/shared/idioma";
+import { trValor, tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -22,6 +22,7 @@ export function FilaDeDepartamento({
 }: {
   titulo: string;
   subtitulo?: string;
+  /** La etiqueta del estado («Pendiente de aceptar»), no el valor de la base. */
   estado?: string;
   onEditar: () => void;
   onVerDetalle: () => void;
@@ -46,7 +47,7 @@ export function FilaDeDepartamento({
           <Text className="text-sm font-semibold text-gray-900">{titulo}</Text>
           {subtitulo ? <Text className="text-xs text-gray-500 mt-1">{subtitulo}</Text> : null}
         </View>
-        {estado ? <Badge status={estado}>{estado}</Badge> : null}
+        {estado ? <Badge status={estado}>{trValor(estado)}</Badge> : null}
         <Pressable
           hitSlop={10}
           accessibilityRole="button"

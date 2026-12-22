@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   codigoConNivel,
+  ordenDeViviendas,
   planDeTorre,
   prefijoDeTorre,
   resumenDeTorre,
@@ -136,5 +137,28 @@ describe("prefijoDeTorre (11/12/2026: la segunda torre no podía tener su 101)",
   it("el plan pone el prefijo delante de cada número", () => {
     const { viviendas } = planDeTorre({ desde: 1, hasta: 1, porPiso: 2, numeracion: "numero", prefijo: "B-" }, 50);
     expect(viviendas.map((v) => v.codigo)).toEqual(["B-101", "B-102"]);
+  });
+});
+
+/**
+ * La lista de una torre saltaba del piso 32 al 5 (22/12/2026, FigJam #8):
+ * se ordenaba por código como texto.
+ */
+describe("el orden de los departamentos", () => {
+  const v = (codigo: string, piso: number, torreNumero = 1) => ({ codigo, piso, torreNumero });
+
+  it("por piso como número, no por código como texto", () => {
+    const lista = [v("3201", 32), v("501", 5), v("1001", 10), v("502", 5), v("001", 0)];
+    expect(lista.sort(ordenDeViviendas).map((x) => x.codigo)).toEqual(["001", "501", "502", "1001", "3201"]);
+  });
+
+  it("dentro del piso, los números como números y las letras en orden", () => {
+    const lista = [v("5B", 5), v("510", 5), v("5A", 5), v("59", 5)];
+    expect(lista.sort(ordenDeViviendas).map((x) => x.codigo)).toEqual(["5A", "5B", "59", "510"]);
+  });
+
+  it("primero la torre: la B-101 va después de toda la torre 1", () => {
+    const lista = [v("B-101", 1, 2), v("3201", 32, 1), v("101", 1, 1)];
+    expect(lista.sort(ordenDeViviendas).map((x) => x.codigo)).toEqual(["101", "3201", "B-101"]);
   });
 });

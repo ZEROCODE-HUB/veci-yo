@@ -1,9 +1,8 @@
 import { tx } from "@/shared/idioma";
 import React from "react";
-import { ESTADO_UNIDAD } from "@/shared/constants";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Input, Modal, Select } from "@/shared/components";
+import { Button, Input, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
 import { unitSchema } from "../../schemas";
 import type {
@@ -24,20 +23,11 @@ import { AsignarPropietario } from "./AsignarPropietario";
 import { cuentaDelEdificio } from "../../helpers/indiceDeVotacion";
 
 /*
-  Los estados salen del enum de la base --con sus etiquetas-- y no de una lista
-  escrita aqui: esta tenia `config-pendiente` con guion medio donde la base
-  espera `config_pendiente`, asi que elegirlo rompia el guardado.
+  Sin «Estado» ni «Tipología» (22/12/2026, FigJam #6 y #2): el estado lo
+  cambia sola la base al invitar y al aceptar --a mano rompía la cuenta del
+  paso «Asigna los propietarios»-- y la tipología se dejó de usar. Las
+  columnas siguen en la base.
 */
-/*
-  Con su clave como valor y la etiqueta para leer. Eran solo las etiquetas:
-  el desplegable no reconocía el estado guardado --«aceptado» no es
-  «Aceptado»-- y salía «Elegir…», y al elegir uno viajaba la etiqueta, que el
-  esquema rechaza sin decir nada: el departamento no se guardaba (16/10/2026).
-*/
-const UNIT_STATES = Object.entries(ESTADO_UNIDAD).map(([value, label]) => ({
-  value,
-  label,
-}));
 
 type Props = {
   visible: boolean;
@@ -76,8 +66,6 @@ export function UnidadFormModal({
   onUpdateDeposit,
   nivelesParaCrear = { niveles: [], codigosDelEdificio: [] },
 }: Props) {
-  // Las del edificio: se crean en Arquitectura › Condominio.
-  const tipologias = useAdminStore((s) => s.tipologias);
   // Todos los departamentos del edificio, para decir cuánto suma el índice.
   const unidadesDelEdificio = useAdminStore((s) => s.unidades);
   // Al crear: lo que se asigna se guarda junto con el departamento (29/10/2026).
@@ -144,37 +132,6 @@ export function UnidadFormModal({
               onChangeText={field.onChange}
               soloCifras
             error={fieldState.error?.message}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="estado"
-          render={({ field }) => (
-            <Select
-              label={tx("Estado (opcional)")}
-              value={field.value}
-              options={UNIT_STATES}
-              onChange={field.onChange}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="tipologiaId"
-          render={({ field }) => (
-            <Select
-              label={tx("Tipología (opcional)")}
-              value={field.value}
-              placeholder={tx("Sin tipología")}
-              textoSinOpciones={tx("Créalas en Arquitectura › Condominio")}
-              options={[
-                { value: "", label: tx("Sin tipología") },
-                ...tipologias
-                  .filter((t) => Boolean(t.uuid))
-                  .map((t) => ({ value: t.uuid ?? "", label: t.nombre })),
-              ]}
-              onChange={(valor) => field.onChange(String(valor))}
             />
           )}
         />

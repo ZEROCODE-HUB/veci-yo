@@ -61,8 +61,6 @@ export const unitSchema = z.object({
     .string()
     .min(1, tx("El piso es requerido"))
     .regex(/^\d{1,3}$/, tx("El piso va desde 0, solo con números")),
-  estado: z.enum(Constants.public.Enums.estado_unidad),
-  tipologiaId: z.string(),
   // Índice de votación en % del edificio (18/11/2026): vacío, o de más de 0 a 100.
   indiceVotacion: z.string().superRefine((v, ctx) => {
     const problema = problemaDelIndice(v);

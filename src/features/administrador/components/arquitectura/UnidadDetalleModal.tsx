@@ -1,4 +1,4 @@
-import { tx } from "@/shared/idioma";
+import { trValor, tx } from "@/shared/idioma";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,7 +7,7 @@ import { useUIStore } from "@/stores/ui-store";
 import { mensajeDeError } from "@/shared/utils/error.util";
 import { ESTADO_UNIDAD } from "@/shared/constants";
 import { desdeLaBase, etiquetaDePiso, formatDate } from "@/shared/utils";
-import { useAdminStore, type Deposito, type Torre, type Unidad } from "@/stores/admin-store";
+import type { Deposito, Torre, Unidad } from "@/stores/admin-store";
 import { obtenerContactosDeLaVivienda } from "@/features/directorio/services/contactos.repo";
 import { PAPEL_EN_LA_VIVIENDA } from "@/features/directorio/helpers/contactos";
 import { PersonalPermanenteDeLaVivienda } from "@/features/directorio/components/PersonalPermanenteDeLaVivienda";
@@ -22,7 +22,7 @@ import { codigoConNivel } from "../../helpers/arquitectura.helpers";
 /**
  * «Ver detalle» de un departamento (29/10/2026), según el prototipo
  * (`UnidadDetalleModal` de la maqueta), con lo que de verdad hay en la base:
- * estado, torre, piso y tipología; el propietario (o el que está asignado y
+ * estado, torre y piso; el propietario (o el que está asignado y
  * todavía no creó su cuenta); quiénes viven o figuran; sus estacionamientos y
  * depósitos. Lo que la maqueta inventaba y la base no tiene, no se pinta.
  */
@@ -39,7 +39,6 @@ export function UnidadDetalleModal({
   deposits: Deposito[];
   onClose: () => void;
 }) {
-  const tipologias = useAdminStore((s) => s.tipologias);
   const unidadId = unit?.uuid ?? "";
   const queryClient = useQueryClient();
   const addToast = useUIStore((s) => s.addToast);
@@ -80,7 +79,6 @@ export function UnidadDetalleModal({
   });
 
   if (!unit) return null;
-  const tipologia = tipologias.find((t) => t.uuid === unit.tipologiaId);
   const suyos = parkings.filter((p) => p.unidadId === unidadId);
   const susDepositos = deposits.filter((d) => String(d.unidadId ?? "") === unidadId);
   const cargaDelPropietario = juntarCargas(estadoDe(personas), estadoDe(pendiente));
@@ -92,20 +90,12 @@ export function UnidadDetalleModal({
       <View className="gap-4">
         <View className="flex-row items-center gap-2">
           <Text className="text-sm text-gray-500">{tx("Estado:")}</Text>
-          <Badge status={ESTADO_UNIDAD[unit.estado]}>{ESTADO_UNIDAD[unit.estado]}</Badge>
+          <Badge status={ESTADO_UNIDAD[unit.estado]}>{trValor(ESTADO_UNIDAD[unit.estado])}</Badge>
         </View>
 
         <Seccion titulo={tx("Información general")}>
           <Dato etiqueta={tx("Torre")} valor={tower.nombre || `Torre ${tower.numero}`} />
           <Dato etiqueta={tx("Piso")} valor={etiquetaDePiso(unit.piso, true)} />
-          <Dato
-            etiqueta={tx("Tipología")}
-            valor={
-              tipologia
-                ? tx`${tipologia.nombre} · ${tipologia.habitaciones} hab. · ${tipologia.banos} baños · ${tipologia.metrosCuadrados} m²`
-                : "Sin tipología"
-            }
-          />
         </Seccion>
 
         <Seccion titulo="Propietario">

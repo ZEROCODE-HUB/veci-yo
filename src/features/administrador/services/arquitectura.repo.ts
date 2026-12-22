@@ -10,10 +10,9 @@ import type {
   Unidad,
 } from "@/stores/admin-store";
 import type { Database } from "@/shared/types/database.types";
-import { planDeTorre, type PedidoDeTorre } from "../helpers/arquitectura.helpers";
+import { ordenDeViviendas, planDeTorre, type PedidoDeTorre } from "../helpers/arquitectura.helpers";
 
 type TipoPorteriaDB = Database["public"]["Enums"]["tipo_porteria"];
-type EstadoUnidadDB = Database["public"]["Enums"]["estado_unidad"];
 type TipoEstacionamientoDB = Database["public"]["Enums"]["tipo_estacionamiento"];
 
 /**
@@ -132,7 +131,7 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
   let torreQ = supabase.from("torre").select("*").is("deleted_at", null);
   let unidadQ = supabase
     .from("unidad")
-    .select("id, codigo, piso, estado, tipologia_id, indice_votacion, torre:torre_id ( id, numero )")
+    .select("id, codigo, piso, estado, indice_votacion, torre:torre_id ( id, numero )")
     .is("deleted_at", null);
   let depositoQ = supabase
     .from("deposito")
@@ -166,7 +165,7 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
   const [torres, unidades, depositos, porterias, estacionamientos, niveles, garitaTorre, nivelTorre] =
     await Promise.all([
       torreQ.order("numero"),
-      unidadQ.order("codigo"),
+      unidadQ,
       depositoQ.order("codigo"),
       porteriaQ.order("nombre"),
       estacionamientoQ.order("codigo"),
@@ -223,7 +222,6 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
         torreNumero: f.torre?.numero ?? 0,
         torreId: f.torre?.id,
         piso: f.piso,
-        tipologiaId: f.tipologia_id ?? undefined,
         indiceVotacion: f.indice_votacion == null ? null : Number(f.indice_votacion),
         estado: f.estado,
         estacionamientos: privados.length,
@@ -232,7 +230,7 @@ export async function obtenerArquitectura(condominioId?: string): Promise<Arquit
         nivelesEstacionamiento: privados.map((p) => p.nivel),
         ubicacionParking: privados.map((p) => p.ubicacion).filter(Boolean).join(", "),
       };
-    }) as Unidad[],
+    }).sort(ordenDeViviendas) as Unidad[],
     depositos: (depositos.data ?? []).map((f) => ({
       uuid: f.id,
       id: idNumerico(f.id),
@@ -483,7 +481,7 @@ export async function eliminarTorre(uuid: string) {
  */
 export async function crearUnidad(
   condominioId: string,
-  datos: { torreId: string; codigo: string; piso: number; tipologiaId?: string; indiceVotacion?: number | null },
+  datos: { torreId: string; codigo: string; piso: number; indiceVotacion?: number | null },
 ): Promise<string> {
   const codigo = datos.codigo.trim();
   const { data: existente, error: errorExistente } = await supabase
@@ -503,7 +501,6 @@ export async function crearUnidad(
       .update({
         torre_id: datos.torreId,
         piso: datos.piso,
-        tipologia_id: datos.tipologiaId ?? null,
         indice_votacion: datos.indiceVotacion ?? null,
         estado: "disponible",
         deleted_at: null,
@@ -520,7 +517,6 @@ export async function crearUnidad(
       torre_id: datos.torreId,
       codigo,
       piso: datos.piso,
-      tipologia_id: datos.tipologiaId ?? null,
       indice_votacion: datos.indiceVotacion ?? null,
     })
     .select("id")
@@ -534,8 +530,6 @@ export async function actualizarUnidad(
   datos: {
     codigo?: string;
     piso?: number;
-    estado?: EstadoUnidadDB;
-    tipologiaId?: string | null;
     /** Índice de votación, en % (18/11/2026). `undefined` no lo toca; `null` lo vacía. */
     indiceVotacion?: number | null;
   },
@@ -545,8 +539,6 @@ export async function actualizarUnidad(
     .update({
       codigo: datos.codigo,
       piso: datos.piso,
-      estado: datos.estado,
-      tipologia_id: datos.tipologiaId,
       indice_votacion: datos.indiceVotacion,
     })
     .eq("id", uuid);
@@ -908,72 +900,11 @@ export async function liberarEstacionamiento(estacionamientoUuid: string) {
 }
 
 // ---------------------------------------------------------------------------
-// Tipologias y personal de porteria
+// Personal de porteria
 // ---------------------------------------------------------------------------
-// No estaban aqui porque la pantalla de Arquitectura no las edita, pero el
-// store las servia desde `adminMockData` y las leen el directorio, el
-// alojamiento del huesped y el perfil del guardia.
-
-export async function obtenerTipologias(condominioId: string) {
-  const { data, error } = await supabase
-    .from("tipologia")
-    .select("id, nombre, metros_cuadrados, habitaciones, banos")
-    .eq("condominio_id", condominioId)
-    .order("nombre");
-
-  if (error) throw error;
-
-  return (data ?? []).map((f) => ({
-    uuid: f.id,
-    id: idNumerico(f.id),
-    nombre: f.nombre,
-    metrosCuadrados: Number(f.metros_cuadrados ?? 0),
-    habitaciones: f.habitaciones ?? 0,
-    banos: f.banos ?? 0,
-  }));
-}
-
-/** Lo que se escribe de una tipología. Vacío = no se dice. */
-export interface DatosTipologia {
-  nombre: string;
-  habitaciones: number | null;
-  banos: number | null;
-  metrosCuadrados: number | null;
-}
-
-/*
-  Las tipologías se leían y nadie las podía crear (16/10/2026): el edificio
-  sembrado tenía una, «2 ambientes», y cualquier otro ninguna.
-*/
-export async function crearTipologia(condominioId: string, datos: DatosTipologia) {
-  const { error } = await supabase.from("tipologia").insert({
-    condominio_id: condominioId,
-    nombre: datos.nombre.trim(),
-    habitaciones: datos.habitaciones,
-    banos: datos.banos,
-    metros_cuadrados: datos.metrosCuadrados,
-  });
-  if (error) throw error;
-}
-
-export async function actualizarTipologia(uuid: string, datos: DatosTipologia) {
-  const { error } = await supabase
-    .from("tipologia")
-    .update({
-      nombre: datos.nombre.trim(),
-      habitaciones: datos.habitaciones,
-      banos: datos.banos,
-      metros_cuadrados: datos.metrosCuadrados,
-    })
-    .eq("id", uuid);
-  if (error) throw error;
-}
-
-/** Las viviendas que la tenían se quedan sin tipología (`on delete set null`). */
-export async function eliminarTipologia(uuid: string) {
-  const { error } = await supabase.from("tipologia").delete().eq("id", uuid);
-  if (error) throw error;
-}
+// No estaba aqui porque la pantalla de Arquitectura no lo edita, pero el
+// store lo servia desde `adminMockData` y lo leen el directorio y el perfil
+// del guardia.
 
 const DIAS_SEMANA = [
   "Domingo",

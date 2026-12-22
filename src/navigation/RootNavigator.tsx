@@ -77,8 +77,8 @@ export function RootNavigator() {
     usuario?.proveedor === 'google' &&
     (!usuario.telefono?.trim() || !usuario.identificacion?.trim());
 
-  // Trae del condominio real las torres, unidades, depositos, porterias,
-  // tipologias y guardias que media docena de pantallas leen del store de
+  // Trae del condominio real las torres, unidades, depositos, porterias
+  // y guardias que media docena de pantallas leen del store de
   // administracion. Se monta aqui y no en cada una de ellas.
   useDatosCondominio();
   // Un edificio o una vivienda que le asignan aparece sin cerrar la app.

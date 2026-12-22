@@ -1,17 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { UnidadFormModal } from "./UnidadFormModal";
 import { unitToForm } from "../../types";
-import { useAdminStore } from "@/stores/admin-store";
 import type { Unidad } from "@/stores/admin-store";
 
 /**
- * La ficha de un departamento (16/10/2026).
+ * La ficha de un departamento (22/12/2026, FigJam #6 y #2).
  *
- * El estado se ofrecía con las etiquetas como valor: el guardado
- * --«aceptado»-- no coincidía con ninguna --«Aceptado»-- y salía «Elegir…»; y
- * elegir uno mandaba la etiqueta, que el esquema rechaza sin decir nada.
- * La tipología no se podía elegir en ningún sitio.
+ * El estado lo cambia sola la base --al invitar al propietario y cuando
+ * acepta--: elegirlo a mano rompía la cuenta del paso «Asigna los
+ * propietarios». Y la tipología se dejó de usar. Ninguno de los dos se ofrece
+ * ni viaja al guardar.
  */
 const unidad = {
   id: 1,
@@ -20,17 +19,10 @@ const unidad = {
   torreNumero: 1,
   piso: 1,
   estado: "aceptado",
-  tipologiaId: "t-duplex",
 } as unknown as Unidad;
 
 describe("la ficha de un departamento", () => {
-  it("enseña el estado y la tipología que tiene guardados", () => {
-    useAdminStore.setState({
-      tipologias: [
-        { id: 1, uuid: "t-2amb", nombre: "2 ambientes", metrosCuadrados: 62, habitaciones: 2, banos: 1 },
-        { id: 2, uuid: "t-duplex", nombre: "Dúplex", metrosCuadrados: 110, habitaciones: 3, banos: 2 },
-      ],
-    });
+  it("no deja elegir el estado ni la tipología", () => {
     render(
       <UnidadFormModal
         visible
@@ -41,21 +33,26 @@ describe("la ficha de un departamento", () => {
       />,
     );
 
-    expect(screen.getByText("Aceptado")).toBeDefined();
-    expect(screen.getByText("Dúplex")).toBeDefined();
+    expect(screen.getAllByText(/Código/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Estado/)).toBeNull();
+    expect(screen.queryByText(/Tipología/)).toBeNull();
   });
 
-  it("y sin tipología lo dice", () => {
-    const sin = { ...unidad, tipologiaId: undefined } as unknown as Unidad;
+  it("al guardar manda el código y el piso, sin estado", async () => {
+    const guardar = vi.fn();
     render(
       <UnidadFormModal
         visible
-        editing={sin}
-        initial={unitToForm(sin)}
+        editing={unidad}
+        initial={unitToForm(unidad)}
         onClose={() => {}}
-        onSave={vi.fn()}
+        onSave={guardar}
       />,
     );
-    expect(screen.getByText("Sin tipología")).toBeDefined();
+
+    fireEvent.click(screen.getByText("Guardar cambios"));
+    await waitFor(() => expect(guardar).toHaveBeenCalled());
+    const [form] = guardar.mock.calls[0];
+    expect(form).toEqual({ codigo: "101", piso: "1", indiceVotacion: "" });
   });
 });

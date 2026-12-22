@@ -209,3 +209,23 @@ export function siguientesCodigos(
 export function codigoConNivel(codigo: string, nivel?: string | null): string {
   return nivel ? `${codigo} · ${nivel}` : codigo;
 }
+
+// ---------------------------------------------------------------------------
+// Orden de los departamentos
+// ---------------------------------------------------------------------------
+
+/**
+ * Por torre, por piso y después por código, con los números como números
+ * (22/12/2026, FigJam #8): la base los ordenaba por código como texto y
+ * «3201» iba antes que «501», así que la lista saltaba del piso 32 al 5.
+ */
+export function ordenDeViviendas(
+  a: { torreNumero: number; piso: number; codigo: string },
+  b: { torreNumero: number; piso: number; codigo: string },
+): number {
+  return (
+    a.torreNumero - b.torreNumero ||
+    a.piso - b.piso ||
+    a.codigo.localeCompare(b.codigo, "es", { numeric: true })
+  );
+}
