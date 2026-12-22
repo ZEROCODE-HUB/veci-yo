@@ -69,7 +69,7 @@ export function fichaDeTorre({ torre, unidades, estacionamientos, garitas, nivel
       ? { clave: "estacionamientos", etiqueta: tx("Estacionamientos"), valor: estacionamientosTexto }
       : null,
     nombresDeNiveles.length > 0
-      ? { clave: "niveles", etiqueta: tx("Niveles"), valor: nombresDeNiveles.join(", ") }
+      ? { clave: "niveles", etiqueta: tx("Niveles de estacionamiento"), valor: nombresDeNiveles.join(", ") }
       : null,
   ];
   return lineas.filter((l): l is LineaDeFicha => l !== null);

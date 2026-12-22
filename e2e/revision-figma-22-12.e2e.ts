@@ -83,7 +83,7 @@ test("administración: inicio, torres, condominio y gestión y renta corta", asy
   // La ventana de eliminar de una torre con departamentos.
   await page.getByRole("button", { name: /^Opciones de / }).locator("visible=true").first().click();
   await visible(page, "Eliminar").click();
-  await expect(visible(page, "Para eliminar la torre, primero elimina sus departamentos.")).toBeVisible();
+  await expect(visible(page, "Para eliminar la torre, primero elimina sus departamentos. Dentro de la torre, toca «Seleccionar» para elegirlos todos y eliminarlos de una vez.")).toBeVisible();
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${CAPTURAS}/04-admin-eliminar-torre.png` });
   await visible(page, "Ver sus departamentos").click();

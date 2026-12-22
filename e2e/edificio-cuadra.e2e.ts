@@ -8,8 +8,7 @@ import {
   retirarViviendaSinPropietario,
   sembrarViviendaSinPropietario,
   servicio,
-  sinError,
-} from "./apoyo";
+  sinError, irAPestana } from "./apoyo";
 
 /**
  * El edificio cuadra (10/12/2026): garitas, niveles y torres enlazados.
@@ -116,6 +115,8 @@ async function abrirArquitectura(page: Page) {
   // La tarjeta del inicio va plegada (actualización 169): se despliega para ver todos los pasos.
   await page.getByRole("button", { name: /^Ver los \d+ pasos$/ }).click();
   await visible(page, "Registra las garitas").click();
+  // Desde el 22/12/2026 entra a Arquitectura entera, en el primer paso que falta.
+  await irAPestana(page, "Garitas");
 }
 
 test("la administradora crea garita, sótano y torre con piso 0, y todo viene enlazado por defecto", async ({ page }) => {
@@ -138,7 +139,7 @@ test("la administradora crea garita, sótano y torre con piso 0, y todo viene en
   ids.garita = sinError("la garita", await servicio.from("porteria").select("id").eq("nombre", `${MARCA} garita`).single()).id;
 
   // --- Sótano compartido por las torres 1 y 2 ---
-  await visible(page, "Niveles").click();
+  await irAPestana(page, "Niveles de estacionamiento");
   await page.getByText("+ Nuevo nivel de estacionamiento", { exact: true }).click();
   await page.getByPlaceholder("Ej: Sótano 1 o Planta baja").fill(`${MARCA} sótano`);
   await page.getByPlaceholder("Ej: AS1").fill("ZC1");
@@ -151,7 +152,7 @@ test("la administradora crea garita, sótano y torre con piso 0, y todo viene en
   expect(enlacesNivel.map((e) => e.torre_id).sort()).toEqual([TORRE_1, TORRE_2]);
 
   // --- Torre que empieza en el piso 0, con las casillas de garita y nivel ---
-  await visible(page, "Torres").click();
+  await irAPestana(page, "Torres");
   await page.getByText("+ Nueva torre", { exact: true }).click();
   await page.getByPlaceholder("Ej: Torre A").fill(`${MARCA} torre`);
   await page.getByLabel("Desde el piso", { exact: true }).fill("0");

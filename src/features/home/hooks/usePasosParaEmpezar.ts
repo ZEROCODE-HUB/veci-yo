@@ -17,7 +17,10 @@ import {
   viviendaEnAlquiler,
 } from "@/features/propietario/services/residentes.repo";
 import { contarReglamentosVigentes } from "../services/home.repo";
+import { obtenerCondominio } from "@/features/administrador/services/condominio.repo";
+import { condominioQueryKey } from "@/features/administrador/hooks/useAdministradorUbicacion";
 import {
+  datosDelCondominioCompletos,
   pasosDelAdministrador,
   pasosDelGuardia,
   pasosDelPropietario,
@@ -55,6 +58,12 @@ export function usePasosDelAdministrador(): PasosConCarga {
     queryFn: () => obtenerArquitectura(condominioId),
     enabled: habilitado,
   });
+  // La misma clave que Arquitectura › Condominio.
+  const condominio = useQuery({
+    queryKey: [...condominioQueryKey, condominioId],
+    queryFn: () => obtenerCondominio(condominioId),
+    enabled: habilitado,
+  });
   const guardias = useQuery({
     queryKey: ["condominio", "guardias", condominioId],
     queryFn: () => obtenerGuardias(condominioId),
@@ -74,6 +83,7 @@ export function usePasosDelAdministrador(): PasosConCarga {
   useReleerAlVolver(() => {
     if (!habilitado) return;
     void arquitectura.refetch();
+    void condominio.refetch();
     void guardias.refetch();
     void zonas.refetch();
     void reglamentos.refetch();
@@ -81,6 +91,7 @@ export function usePasosDelAdministrador(): PasosConCarga {
 
   const a = arquitectura.data;
   const pasos = pasosDelAdministrador({
+    condominioCompleto: datosDelCondominioCompletos(condominio.data?.valores),
     torres: a?.torres.length ?? 0,
     viviendas: a?.unidades.length ?? 0,
     viviendasConPropietario: (a?.unidades ?? []).filter((u) => u.estado !== "disponible").length,
@@ -96,6 +107,7 @@ export function usePasosDelAdministrador(): PasosConCarga {
     carga: juntarCargas(
       // Sin edificio todavía, la consulta está apagada y no «carga»: se espera igual.
       { ...estadoDe(arquitectura), cargando: estadoDe(arquitectura).cargando || !habilitado },
+      estadoDe(condominio),
       estadoDe(guardias),
       estadoDe(zonas),
       estadoDe(reglamentos),

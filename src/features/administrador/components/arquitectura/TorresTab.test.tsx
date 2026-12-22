@@ -74,7 +74,7 @@ describe("la ficha de una torre", () => {
     expect(texto).toContain("Departamentos: 3");
     expect(texto).toContain("Garitas: Garita principal, Vehicular");
     expect(texto).toContain("Estacionamientos: 1 privado · 2 de visita");
-    expect(texto).toContain("Niveles: Sótano 1");
+    expect(texto).toContain("Niveles de estacionamiento: Sótano 1");
   });
 
   it("no enseña los textos tecleados viejos ni penthouse ni almacén", () => {
@@ -92,7 +92,7 @@ describe("la ficha de una torre", () => {
     expect(texto).toContain("Torre vacía");
     expect(texto).toContain("Sin garita");
     expect(texto).not.toMatch(/: ?-/);
-    for (const etiqueta of ["Pisos", "Departamentos", "Garitas", "Estacionamientos", "Niveles"]) {
+    for (const etiqueta of ["Pisos", "Departamentos", "Garitas", "Estacionamientos", "Niveles de estacionamiento"]) {
       expect(texto).not.toContain(`${etiqueta}:`);
     }
   });
@@ -186,7 +186,7 @@ describe("eliminar una torre", () => {
   it("con departamentos dice que hay que eliminarlos primero y no ofrece «Eliminar»", async () => {
     const { onSelect, onDelete } = await abrirEliminar([{ torreNumero: 1, piso: 1 }, { torreNumero: 1, piso: 2 }]);
     expect(screen.getByText("Torre A tiene 2 departamentos.")).toBeDefined();
-    expect(screen.getByText("Para eliminar la torre, primero elimina sus departamentos.")).toBeDefined();
+    expect(screen.getByText("Para eliminar la torre, primero elimina sus departamentos. Dentro de la torre, toca «Seleccionar» para elegirlos todos y eliminarlos de una vez.")).toBeDefined();
     expect(screen.queryByText(/no se borran/)).toBeNull();
     expect(screen.queryByText("Eliminar")).toBeNull();
     await userEvent.click(screen.getByText("Ver sus departamentos"));
