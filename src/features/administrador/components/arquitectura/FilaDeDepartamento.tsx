@@ -19,6 +19,8 @@ export function FilaDeDepartamento({
   onEditar,
   onVerDetalle,
   onEliminar,
+  marcada,
+  onAlternar,
 }: {
   titulo: string;
   subtitulo?: string;
@@ -28,7 +30,14 @@ export function FilaDeDepartamento({
   onVerDetalle: () => void;
   /** Si devuelve `false`, falló: la confirmación se queda abierta. */
   onEliminar: () => unknown;
+  /**
+   * Solo mientras se eligen varios para eliminar (22/12/2026): la casilla y si
+   * está puesta. Sin esto, no hay casilla y la fila abre el detalle.
+   */
+  marcada?: boolean;
+  onAlternar?: () => void;
 }) {
+  const seleccionando = marcada !== undefined;
   const [menu, setMenu] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
   // Se espera al borrado: cerraba al pulsar y un fallo no se veía (13/11/2026).
@@ -42,24 +51,40 @@ export function FilaDeDepartamento({
 
   return (
     <>
-      <Pressable onPress={onVerDetalle} className="flex-row items-center gap-3 border-b border-gray-100 py-3">
+      <Pressable
+        onPress={seleccionando ? onAlternar : onVerDetalle}
+        accessibilityRole={seleccionando ? "checkbox" : "button"}
+        accessibilityLabel={titulo}
+        accessibilityState={seleccionando ? { checked: marcada } : undefined}
+        aria-checked={seleccionando ? marcada : undefined}
+        className="flex-row items-center gap-3 border-b border-gray-100 py-3"
+      >
+        {seleccionando ? (
+          <Ionicons
+            name={marcada ? "checkbox" : "square-outline"}
+            size={24}
+            color={marcada ? theme.colors.primary : theme.colors.textMuted}
+          />
+        ) : null}
         <View className="flex-1">
           <Text className="text-sm font-semibold text-gray-900">{titulo}</Text>
           {subtitulo ? <Text className="text-xs text-gray-500 mt-1">{subtitulo}</Text> : null}
         </View>
         {estado ? <Badge status={estado}>{trValor(estado)}</Badge> : null}
-        <Pressable
-          hitSlop={10}
-          accessibilityRole="button"
-          accessibilityLabel={tx`Opciones de ${titulo}`}
-          onPress={(event) => {
-            event.stopPropagation();
-            setMenu(true);
-          }}
-          className="p-2"
-        >
-          <Ionicons name="ellipsis-vertical" size={18} color={theme.colors.textSecondary} />
-        </Pressable>
+        {seleccionando ? null : (
+          <Pressable
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel={tx`Opciones de ${titulo}`}
+            onPress={(event) => {
+              event.stopPropagation();
+              setMenu(true);
+            }}
+            className="p-2"
+          >
+            <Ionicons name="ellipsis-vertical" size={18} color={theme.colors.textSecondary} />
+          </Pressable>
+        )}
       </Pressable>
 
       {/* Pegado al «⋮», como un menú (25/11/2026). */}

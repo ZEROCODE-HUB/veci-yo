@@ -3,6 +3,7 @@ import { CONFIG_ADMIN_OPCIONES } from "./seccionesDeConfiguracion";
 import {
   agruparPasos,
   cuentaDePasos,
+  datosDelCondominioCompletos,
   sinLosDescartados,
   pasosDelAdministrador,
   pasosDelGuardia,
@@ -14,6 +15,7 @@ import {
 /** «Tu edificio, paso a paso» (16/11/2026): qué pasos hay y cuáles están hechos. */
 
 const EDIFICIO_VACIO: DatosDelAdministrador = {
+  condominioCompleto: false,
   torres: 0,
   viviendas: 0,
   viviendasConPropietario: 0,
@@ -25,6 +27,7 @@ const EDIFICIO_VACIO: DatosDelAdministrador = {
 };
 
 const EDIFICIO_LISTO: DatosDelAdministrador = {
+  condominioCompleto: true,
   torres: 2,
   viviendas: 20,
   viviendasConPropietario: 20,
@@ -39,26 +42,27 @@ const hechos = (pasos: { id: string; hecho: boolean }[]) =>
   pasos.filter((p) => p.hecho).map((p) => p.id);
 
 describe("la administración", () => {
-  it("un edificio recién creado tiene los siete pasos pendientes", () => {
+  it("un edificio recién creado tiene los ocho pasos pendientes", () => {
     const pasos = pasosDelAdministrador(EDIFICIO_VACIO);
     expect(pasos.map((p) => p.id)).toEqual([
-      // En el orden de Configuración (10/12/2026): Arquitectura, Permisos, Seguridad y Zonas comunes al final.
+      // Arquitectura en el orden de sus pestañas (22/12/2026), y luego Permisos, Seguridad y Zonas comunes.
+      "condominio",
       "garitas",
-      "niveles",
       "torres",
+      "niveles",
       "propietarios",
       "reglamento",
       "guardias",
       "zonas",
     ]);
     expect(hechos(pasos)).toEqual([]);
-    expect(cuentaDePasos(pasos)).toEqual({ hechos: 0, total: 7, completa: false });
+    expect(cuentaDePasos(pasos)).toEqual({ hechos: 0, total: 8, completa: false });
   });
 
   it("se agrupan por las secciones de Configuración, con su mismo título y en su mismo orden", () => {
     const tramos = agruparPasos(pasosDelAdministrador(EDIFICIO_VACIO));
     expect(tramos.map((t) => [t.grupo?.id, t.pasos.map((p) => p.id)])).toEqual([
-      ["arquitectura", ["garitas", "niveles", "torres", "propietarios"]],
+      ["arquitectura", ["condominio", "garitas", "torres", "niveles", "propietarios"]],
       ["permisos", ["reglamento"]],
       ["seguridad", ["guardias"]],
       ["zonas", ["zonas"]],
@@ -101,13 +105,35 @@ describe("la administración", () => {
     expect(paso?.nota).toBeUndefined();
   });
 
-  it("cada paso lleva a la pantalla y pestaña donde se hace", () => {
+  it("los de Arquitectura entran todos a Arquitectura entera, en el primero que falta", () => {
+    const destinos = (d: DatosDelAdministrador) =>
+      new Set(pasosDelAdministrador(d).filter((p) => p.grupo?.id === "arquitectura").map((p) => JSON.stringify(p.destino)));
+    const a = (pestana: string) => new Set([JSON.stringify({ ruta: "AdministradorArquitectura", params: { pestana } })]);
+    expect(destinos(EDIFICIO_VACIO)).toEqual(a("Condominio"));
+    expect(destinos({ ...EDIFICIO_VACIO, condominioCompleto: true })).toEqual(a("Garitas"));
+    expect(destinos({ ...EDIFICIO_VACIO, condominioCompleto: true, garitas: 1 })).toEqual(a("Torres"));
+    expect(destinos({ ...EDIFICIO_LISTO, estacionamientos: 0 })).toEqual(a("Niveles de estacionamiento"));
+    expect(destinos(EDIFICIO_LISTO)).toEqual(a("Condominio"));
+  });
+
+  it("el condominio se marca hecho con sus datos puestos", () => {
+    const paso = (d: DatosDelAdministrador) => pasosDelAdministrador(d).find((p) => p.id === "condominio");
+    expect(paso(EDIFICIO_VACIO)?.hecho).toBe(false);
+    expect(paso({ ...EDIFICIO_VACIO, condominioCompleto: true })?.hecho).toBe(true);
+  });
+
+  it("los datos del condominio están completos con dirección, ciudad y teléfono", () => {
+    const todo = { direccion: "Calle 1", ciudad: "Bogotá", telefono: "3001234567" };
+    expect(datosDelCondominioCompletos(todo)).toBe(true);
+    expect(datosDelCondominioCompletos({ ...todo, telefono: " " })).toBe(false);
+    expect(datosDelCondominioCompletos({ ...todo, ciudad: null })).toBe(false);
+    expect(datosDelCondominioCompletos(undefined)).toBe(false);
+  });
+
+  it("los demás llevan a su pantalla", () => {
     const destinos = Object.fromEntries(
       pasosDelAdministrador(EDIFICIO_VACIO).map((p) => [p.id, p.destino]),
     );
-    expect(destinos.torres).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Torres" } });
-    expect(destinos.niveles).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Niveles" } });
-    expect(destinos.garitas).toEqual({ ruta: "AdministradorArquitectura", params: { pestana: "Garitas" } });
     expect(destinos.guardias).toEqual({ ruta: "AdministradorSeguridad" });
     expect(destinos.zonas).toEqual({ ruta: "GestionZonas" });
     expect(destinos.reglamento).toEqual({ ruta: "AdministradorPermisos" });

@@ -60,7 +60,7 @@ export function CondominioTab() {
         initialValues={valores}
         onSubmit={guardar}
         guardando={guardando}
-        ayuda={tx("Con el condominio configurado, pasa a la pestaña Torres para registrar torres, pisos y unidades.")}
+        ayuda={tx("Con el condominio configurado, sigue con la pestaña Garitas, después Torres y al final Niveles de estacionamiento.")}
       />
       {/* Debajo de la del condominio (Para Claude 193, 30/10/2026). */}
       <InformacionDeConstructora />

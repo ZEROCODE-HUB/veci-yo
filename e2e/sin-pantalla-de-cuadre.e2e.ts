@@ -6,8 +6,7 @@ import {
   retirarViviendaSinPropietario,
   sembrarViviendaSinPropietario,
   servicio,
-  sinError,
-} from "./apoyo";
+  sinError, irAPestana } from "./apoyo";
 
 /**
  * Sin pantalla «¿Cuadra todo?» (10/12/2026): la tarjeta «Tu edificio, paso a
@@ -77,6 +76,8 @@ test("la tarjeta va plegada, sin el paso de cuadrar, y las listas avisan lo que 
   // --- Arquitectura: ya no hay pestaña «¿Cuadra todo?» ---
   await visible(page, "Registra las garitas").click();
   await expect(page.getByText("¿Cuadra todo?")).toHaveCount(0);
+  // Desde el 22/12/2026 entra a Arquitectura en el primer paso que falta.
+  await irAPestana(page, "Garitas");
 
   // --- Una garita nueva trae todas las torres marcadas; la dejo sin ninguna ---
   await page.getByText("+ Nueva garita", { exact: true }).click();
@@ -91,7 +92,7 @@ test("la tarjeta va plegada, sin el paso de cuadrar, y las listas avisan lo que 
   await page.screenshot({ path: `${CAPTURA}-4-garita-sin-torres.png`, fullPage: true });
 
   // --- Un nivel nuevo, igual ---
-  await visible(page, "Niveles").click();
+  await irAPestana(page, "Niveles de estacionamiento");
   await page.getByText("+ Nuevo nivel de estacionamiento", { exact: true }).click();
   await page.getByPlaceholder("Ej: Sótano 1 o Planta baja").fill(`${MARCA} nivel`);
   await page.getByPlaceholder("Ej: AS1").fill("ZS1");
@@ -103,7 +104,7 @@ test("la tarjeta va plegada, sin el paso de cuadrar, y las listas avisan lo que 
   await page.screenshot({ path: `${CAPTURA}-5-nivel-sin-torres.png`, fullPage: true });
 
   // --- Torres: una torre nueva trae la garita principal marcada; si la quita, queda «Sin garita» en la lista ---
-  await visible(page, "Torres").click();
+  await irAPestana(page, "Torres");
   await expect(page.getByText(`${MARCA} torre`).first()).toBeVisible();
   await expect(page.getByText("Sin garita", { exact: true })).toHaveCount(1);
   await page.getByText("Sin garita", { exact: true }).scrollIntoViewIfNeeded();

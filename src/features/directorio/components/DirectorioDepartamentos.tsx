@@ -1,6 +1,5 @@
-import { tx } from "@/shared/idioma";
-import { Text, View } from "react-native";
-import { Button } from "@/shared/components";
+import { View } from "react-native";
+import { CabeceraDeSeleccion } from "./CabeceraDeSeleccion";
 import type { SeleccionDeViviendas } from "../hooks/useSeleccionDeViviendas";
 import { DirectorioDepartamentoCard } from "./DirectorioDepartamentoCard";
 import type { VehiculoDelDirectorio } from "../services/vehiculos.repo";
@@ -37,26 +36,7 @@ export function DirectorioDepartamentos({
 
   return (
     <View style={{ gap: 12 }}>
-      {seleccion && unidades.length > 0 ? (
-        <View className="flex-row items-center justify-between" style={{ gap: 8 }}>
-          {seleccion.activa ? (
-            <>
-              <Button key={seleccion.todas ? "quitar" : "todos"} size="sm" variant="ghost" onPress={seleccion.alternarTodas}>
-                <Text>
-                  {seleccion.todas ? tx("Quitar todos") : tx`Seleccionar todos (${unidades.length})`}
-                </Text>
-              </Button>
-              <Button key="cancelar" size="sm" variant="ghost" onPress={seleccion.terminar}>
-                <Text>{tx("Cancelar")}</Text>
-              </Button>
-            </>
-          ) : (
-            <Button key="seleccionar" size="sm" variant="ghost" onPress={seleccion.empezar}>
-              <Text>{tx("Seleccionar")}</Text>
-            </Button>
-          )}
-        </View>
-      ) : null}
+      {seleccion ? <CabeceraDeSeleccion seleccion={seleccion} total={unidades.length} /> : null}
       {unidades.map((item) => (
         <DirectorioDepartamentoCard
           key={String(item.id)}

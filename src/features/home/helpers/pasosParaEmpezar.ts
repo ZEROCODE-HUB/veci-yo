@@ -1,6 +1,7 @@
 import { tx } from "@/shared/idioma";
 import { grupoDeConfiguracion, type GrupoDePasos } from "./seccionesDeConfiguracion";
 import type { NavegacionApp } from "@/shared/types/navigation";
+import { PESTANA } from "@/features/administrador/helpers/pestanasDeArquitectura";
 
 /**
  * «Tu edificio, paso a paso» (pedido del cliente, 16/11/2026): «que en su
@@ -38,6 +39,8 @@ export interface PasoParaEmpezar {
 // ---------------------------------------------------------------------------
 
 export interface DatosDelAdministrador {
+  /** Dirección, ciudad y teléfono del edificio puestos (22/12/2026). */
+  condominioCompleto: boolean;
   torres: number;
   viviendas: number;
   /** Las viviendas que ya tienen propietario (o invitado): estado distinto de `disponible`. */
@@ -49,6 +52,13 @@ export interface DatosDelAdministrador {
   zonas: number;
   /** Reglamentos vigentes del edificio. */
   reglamentos: number;
+}
+
+/** Lo que la administración tiene que poner del edificio: dirección, ciudad y teléfono. */
+export function datosDelCondominioCompletos(
+  valores: { direccion?: string | null; ciudad?: string | null; telefono?: string | null } | undefined,
+): boolean {
+  return Boolean(valores?.direccion?.trim() && valores.ciudad?.trim() && valores.telefono?.trim());
 }
 
 const arquitectura = (pestana: string): DestinoDelPaso => ({
@@ -67,32 +77,32 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
   const zonas = grupoDeConfiguracion("zonas");
   const permisos = grupoDeConfiguracion("permisos");
   const seguridad = grupoDeConfiguracion("seguridad");
-  return [
-    /*
-      Garitas, niveles y torres, en ese orden (cliente, 10/12/2026): primero lo
-      que las torres van a enlazar. Se puede hacer al revés, porque el enlace se
-      marca desde los dos lados.
-    */
+  /*
+    Arquitectura en el orden de sus pestañas (22/12/2026, FigJam #1):
+    Condominio, Garitas, Torres y Niveles de estacionamiento, con las mismas
+    palabras. Cada paso se marca en verde cuando está hecho, pero todos entran
+    a Arquitectura entera --«entro en bloque, no subsegmentado»--, abierta en
+    el primero que falta.
+  */
+  const deArquitectura: Array<Omit<PasoParaEmpezar, "grupo" | "destino"> & { pestana: string }> = [
     {
-      id: "garitas",
-      grupo: arq,
-      texto: tx("Registra las garitas"),
-      hecho: d.garitas > 0,
-      destino: arquitectura("Garitas"),
+      id: "condominio",
+      texto: tx("Completa los datos del condominio"),
+      hecho: d.condominioCompleto,
+      pestana: PESTANA.condominio,
+    },
+    { id: "garitas", texto: tx("Registra las garitas"), hecho: d.garitas > 0, pestana: PESTANA.garitas },
+    {
+      id: "torres",
+      texto: tx("Crea las torres y sus departamentos"),
+      hecho: d.torres > 0 && d.viviendas > 0,
+      pestana: PESTANA.torres,
     },
     {
       id: "niveles",
-      grupo: arq,
       texto: tx("Crea los niveles de estacionamiento"),
       hecho: d.estacionamientos > 0,
-      destino: arquitectura("Niveles"),
-    },
-    {
-      id: "torres",
-      grupo: arq,
-      texto: tx("Crea las torres y sus departamentos"),
-      hecho: d.torres > 0 && d.viviendas > 0,
-      destino: arquitectura("Torres"),
+      pestana: PESTANA.niveles,
     },
     {
       /*
@@ -100,12 +110,15 @@ export function pasosDelAdministrador(d: DatosDelAdministrador): PasoParaEmpezar
         que hay» (cero) tengan propietario.
       */
       id: "propietarios",
-      grupo: arq,
       texto: tx("Asigna los propietarios"),
       hecho: d.viviendas > 0 && d.viviendasConPropietario >= d.viviendas,
       nota: d.viviendas > 0 ? tx`${d.viviendasConPropietario} de ${d.viviendas} departamentos` : undefined,
-      destino: arquitectura("Torres"),
+      pestana: PESTANA.torres,
     },
+  ];
+  const entrada = arquitectura(deArquitectura.find((p) => !p.hecho)?.pestana ?? PESTANA.condominio);
+  return [
+    ...deArquitectura.map((p) => ({ id: p.id, texto: p.texto, hecho: p.hecho, nota: p.nota, grupo: arq, destino: entrada })),
     {
       id: "reglamento",
       grupo: permisos,

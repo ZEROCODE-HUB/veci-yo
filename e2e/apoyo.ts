@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 /**
  * Apoyo de los recorridos en el navegador (`npm run test:e2e`).
@@ -236,4 +236,18 @@ export async function guardiaDeTurnoMientrasDure(): Promise<() => Promise<void>>
     sinError("quitar el turno", await servicio.from("turno_override").delete().eq("id", puesto.id));
     if (habia) sinError("devolver el turno de antes", await servicio.from("turno_override").insert(habia));
   };
+}
+
+/**
+ * Cambia de pestaña (Arquitectura y otras con `Tabs`) y espera a que quede
+ * elegida. Un clic justo al llegar a la pantalla a veces cae mientras la de
+ * abajo sigue pintada y no cambia nada: se repite hasta que la pestaña dice
+ * `aria-selected`.
+ */
+export async function irAPestana(page: Page, nombre: string) {
+  const pestana = page.getByRole("tab", { name: nombre, exact: true }).locator("visible=true").first();
+  await expect(async () => {
+    await pestana.click();
+    await expect(pestana).toHaveAttribute("aria-selected", "true", { timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
 }

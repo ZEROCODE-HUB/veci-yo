@@ -223,7 +223,7 @@ export function TorresTab({
                 {tx`${deleting?.nombre ?? tx("Esta torre")} tiene ${viviendasDeLaTorre} ${viviendasDeLaTorre === 1 ? tx("departamento") : tx("departamentos")}.`}
               </Text>
               <Text className="text-sm text-center text-gray-700">
-                {tx("Para eliminar la torre, primero elimina sus departamentos.")}
+                {tx("Para eliminar la torre, primero elimina sus departamentos. Dentro de la torre, toca «Seleccionar» para elegirlos todos y eliminarlos de una vez.")}
               </Text>
               <Button
                 fullWidth

@@ -103,7 +103,7 @@ export function EstacionamientoFormModal({
               label={tx("Nivel *")}
               value={field.value}
               placeholder={tx("Elegir el nivel…")}
-              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
+              textoSinOpciones={tx("Todavía no hay niveles. Créalos en Arquitectura › Niveles de estacionamiento.")}
               options={niveles.map((n) => ({ value: n.uuid, label: `${n.nombre} (${n.nomenclatura})` }))}
               onChange={(valor) => {
                 field.onChange(String(valor));
@@ -115,7 +115,7 @@ export function EstacionamientoFormModal({
         />
         {niveles.length ? null : (
           <Text className="text-xs text-gray-500">
-            {tx("Todavía no hay niveles. Créalos en Arquitectura › Estacionamientos.")}
+            {tx("Todavía no hay niveles. Créalos en Arquitectura › Niveles de estacionamiento.")}
           </Text>
         )}
         <Controller

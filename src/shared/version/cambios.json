@@ -2,6 +2,15 @@
   {
     "fecha": "2026-12-22",
     "puntos": [
+      "Eliminar varios departamentos de una vez: dentro de la torre toca «Seleccionar», elige uno, varios o todos, y «Eliminar». Los que nunca se usaron se borran y su número queda libre; los que tienen historial se ocultan.",
+      "Si la torre queda sin departamentos, puedes eliminarla ahí mismo.",
+      "Arquitectura va en el mismo orden en todas partes: Condominio, Garitas, Torres y Niveles de estacionamiento. La pestaña «Niveles» ahora se llama «Niveles de estacionamiento».",
+      "«Tu edificio, paso a paso» sigue ese orden, marca en verde lo terminado y te lleva a Arquitectura en el primer paso que falta."
+    ]
+  },
+  {
+    "fecha": "2026-12-22",
+    "puntos": [
       "Departamentos ordenados por piso y número (101, 102… 201), también en el Directorio.",
       "El estado de cada departamento se ve en un globo de color con su nombre: «Invitado» ahora dice «Pendiente de aceptar». El estado ya no se edita a mano.",
       "Se quitó «Tipología» de Editar departamento, de Arquitectura › Condominio y de Mi alojamiento.",

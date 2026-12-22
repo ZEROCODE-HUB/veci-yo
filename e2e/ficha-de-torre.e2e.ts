@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { CONDOMINIO, CUENTA, entrarComo, sinError, servicio } from "./apoyo";
+import { CONDOMINIO, CUENTA, entrarComo, sinError, servicio, irAPestana } from "./apoyo";
 
 /**
  * Ficha de cada torre (10/12/2026): solo lo importante, en lenguaje simple y
@@ -76,7 +76,7 @@ test("la ficha de la torre dice solo lo importante y ninguna línea sale vacía"
   await entrarComo(page, CUENTA.admin, "administrador");
   await page.getByRole("button", { name: /^Ver los \d+ pasos$/ }).click();
   await visible(page, "Registra las garitas").click();
-  await visible(page, "Torres").click();
+  await irAPestana(page, "Torres");
 
   const llena = page.getByText(`${MARCA} llena`, { exact: true }).locator("visible=true").first();
   await expect(llena).toBeVisible();
@@ -86,7 +86,7 @@ test("la ficha de la torre dice solo lo importante y ninguna línea sale vacía"
   expect(texto).toContain("Departamentos: 3");
   expect(texto).toContain(`Garitas: ${MARCA} Garita principal, ${MARCA} Vehicular`);
   expect(texto).toContain("Estacionamientos: 1 privado · 2 de visita");
-  expect(texto).toContain(`Niveles: ${MARCA} Sótano 1`);
+  expect(texto).toContain(`Niveles de estacionamiento: ${MARCA} Sótano 1`);
   for (const viejo of ["Penthouse", "Almac", "Dptos", "Estac. visita", "Cocheras", "Coch.", "Viviendas"]) {
     expect(texto).not.toContain(viejo);
   }
