@@ -29,7 +29,15 @@ const statusMap: Record<string, { bg: string; color: string }> = {
     bg: theme.colors.border,
     color: theme.colors.textSecondary,
   },
-  Disponible: { bg: theme.colors.secondary, color: theme.colors.textInverse },
+  /*
+    Los estados de una vivienda, cada uno con su color (22/12/2026, FigJam
+    #7): «Disponible» y «Aceptado» eran el mismo azul y la lista de la torre
+    pintaba todos grises porque le llegaba el valor de la base en minúscula.
+  */
+  Disponible: { bg: theme.colors.borderLight, color: theme.colors.textStrong },
+  "Pendiente de aceptar": { bg: theme.colors.warning, color: theme.colors.text },
+  "Configuración pendiente": { bg: theme.colors.primaryLight, color: theme.colors.text },
+  "Configuración completada": { bg: theme.colors.success, color: theme.colors.textInverse },
   Activa: { bg: theme.colors.primary, color: theme.colors.text },
   Finalizado: { bg: theme.colors.secondary, color: theme.colors.textInverse },
   Anuncio: { bg: theme.colors.warningLight, color: theme.colors.text },

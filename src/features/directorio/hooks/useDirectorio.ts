@@ -29,7 +29,7 @@ import type {
 const SIN_ASIGNAR: DirectorioContacto = { nombre: "Sin asignar", telefono: "" };
 
 export function useDirectorio() {
-  const { unidades, tipologias, depositos } = useAdminStore();
+  const { unidades, depositos } = useAdminStore();
   const condominioId = useCondominioActivo() ?? "";
   const contactos = useQuery({
     queryKey: ["directorio", "contactos", condominioId],
@@ -51,7 +51,7 @@ export function useDirectorio() {
     Aqui habia una segunda consulta --`fetchDirectorioRequest`-- que esperaba
     150 ms y devolvia el mismo store que esta justo arriba. Era lo que quedaba
     del prototipo: ni la pantalla miraba su `isLoading` ni su `error`, asi que
-    solo anadia una espera inventada. Las unidades, tipologias y depositos los
+    solo anadia una espera inventada. Las unidades y depositos los
     trae `useDatosCondominio` desde la base, en `RootNavigator`.
   */
 
@@ -350,7 +350,6 @@ export function useDirectorio() {
 
   return {
     unidades,
-    tipologias,
     torres,
     depositosPorUnidad,
     search,

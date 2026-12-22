@@ -54,14 +54,6 @@ export type TowerFormValues = {
 export type UnitFormValues = {
   codigo: string;
   piso: string;
-  /*
-    El enum de la base y no una cadena libre: el formulario ofrece cuatro
-    estados concretos, y al guardar se mandaba con `as any` --asi que una
-    etiqueta mal escrita habria llegado a una columna que la rechaza--.
-  */
-  estado: Database["public"]["Enums"]["estado_unidad"];
-  /** El uuid de la tipología, o vacío si no tiene. */
-  tipologiaId: string;
   /** Índice de votación en %, como texto del campo. Vacío = sin poner (18/11/2026). */
   indiceVotacion: string;
 };
@@ -151,11 +143,9 @@ export function unitToForm(unit?: Unidad | null): UnitFormValues {
     ? {
         codigo: unit.codigo,
         piso: String(unit.piso),
-        estado: unit.estado,
-        tipologiaId: unit.tipologiaId ?? "",
         indiceVotacion: unit.indiceVotacion == null ? "" : String(unit.indiceVotacion).replace(".", ","),
       }
-    : { codigo: "", piso: "1", estado: "disponible", tipologiaId: "", indiceVotacion: "" };
+    : { codigo: "", piso: "1", indiceVotacion: "" };
 }
 
 export function depositToForm(deposit?: Deposito | null): DepositFormValues {

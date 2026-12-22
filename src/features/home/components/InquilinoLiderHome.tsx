@@ -15,7 +15,7 @@ import {
 import { MisReservas } from "@/features/zonas/components";
 import { useInquilinoLiderHome } from "../hooks/useInquilinoLiderHome";
 import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
-import { IngresosSalidasTable } from "./IngresosSalidasTable";
+import { IngresosSalidasYReservas } from "./IngresosSalidasYReservas";
 import { GratitudCard } from "./GratitudCard";
 import { TuResumen } from "./TuResumen";
 import { PrimeraPropiedad } from "./PrimeraPropiedad";
@@ -111,6 +111,16 @@ export function InquilinoLiderHome() {
         estado: r.estado,
       };
     });
+  const ingresosSalidasYReservas = (
+    <IngresosSalidasYReservas
+      filas={[...sourceData, ...reservasDeHoy].sort((a, b) =>
+        (a.horaIngreso ?? "").localeCompare(b.horaIngreso ?? ""),
+      )}
+      carga={juntarCargas(cargaIngresos, estadoDe(consultaReservas))}
+      conReservas={esGuardia}
+      puedeAprobarReservas={puedeAprobarReservas}
+    />
+  );
 
   return (
     <ScrollView
@@ -491,14 +501,29 @@ export function InquilinoLiderHome() {
                 </Text>
               </View>
             </View>
+
+            {/*
+              La administración tiene en la misma tarjeta el detalle del día
+              con «Ver detalle» y «Registrar» (22/12/2026, FigJam #12).
+            */}
+            {esAdmin ? (
+              <View
+                className="pt-4 mt-1"
+                style={{ borderTopWidth: 1, borderTopColor: theme.colors.borderLight }}
+              >
+                {ingresosSalidasYReservas}
+              </View>
+            ) : null}
           </View>
 
           {/*
-            Renta corta, para Guardia y Admin. El nombre es el acordado con el
+            Renta corta, para la portería. El nombre es el acordado con el
             cliente y se respeta tal cual (KT 8.5), aunque la maqueta diga
             «Departamentos habilitados para renta corta» (corregido el 16/10/2026).
+            La administración ya no lo tiene en el Inicio (22/12/2026, FigJam
+            #12, #13 y #14): llega desde el menú Viviendas.
           */}
-          {(esAdmin || esGuardia) && (
+          {esGuardia && (
             <Pressable
               onPress={() => navigateToRoute(navigation, "Reglas")}
               className="w-full py-3 rounded-full bg-primary"
@@ -650,75 +675,15 @@ export function InquilinoLiderHome() {
             </View>
           )}
 
-          {/* Tabla resumen de ingresos y salidas */}
-          <View
-            className="bg-white rounded-xl p-5 gap-3"
-            style={{ boxShadow: theme.shadows.card }}
-          >
-            {/*
-              Con `flex-wrap`: en un celular de 320, o con la letra grande,
-              «Ver detalle» y «Registrar» no caben junto al título y se salían
-              de la tarjeta; ahora bajan a la línea de abajo (auditoría de
-              responsividad, 25/10/2026).
-            */}
-            <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="text-lg font-bold text-gray-900">
-                {tx("Ingresos, salidas y reservas")}
-              </Text>
-              <View className="flex-row gap-2">
-                <Pressable
-                  hitSlop={8}
-                  onPress={() => navigateToRoute(navigation, "Visitas")}
-                  className="px-3.5 py-1.5 rounded-full bg-primary"
-                >
-                  <Text className="text-xs font-semibold text-white">
-                    {tx("Ver detalle")}
-                  </Text>
-                </Pressable>
-                {/*
-                  La portería vuelve a registrar amigos o familia y profesionales
-                  temporales (16/11/2026; se le había quitado el 01/11).
-                */}
-                <Pressable
-                  hitSlop={8}
-                  onPress={() => navigateToRoute(navigation, "VisitasNuevo")}
-                  className="px-3.5 py-1.5 rounded-full bg-secondary"
-                >
-                  <Text className="text-xs font-semibold text-white">
-                    {tx("Registrar")}
-                  </Text>
-                </Pressable>
-                {/* Las reservas de zonas, a mano de la portería (29/10/2026). */}
-                {esGuardia ? (
-                  <Pressable
-                    hitSlop={8}
-                    onPress={() => navigateToRoute(navigation, "ReservasPorteria")}
-                    className="px-3.5 py-1.5 rounded-full border border-primary"
-                  >
-                    <Text className="text-xs font-semibold text-primary">
-                      {puedeAprobarReservas ? tx("Aprobaciones") : tx("Reservas")}
-                    </Text>
-                  </Pressable>
-                ) : null}
-              </View>
-            </View>
-
-            {/* Sin esto, mientras cargaba se leía «Hoy no hay ingresos…» (13/11/2026). */}
-            <SegunLaCarga
-              estado={juntarCargas(cargaIngresos, estadoDe(consultaReservas))}
-              texto={tx("los ingresos y salidas")}
-              forma="filas"
-              cuantos={3}
-              enLinea
+          {/* La portería, en su propia tarjeta. */}
+          {!esAdmin ? (
+            <View
+              className="bg-white rounded-xl p-5"
+              style={{ boxShadow: theme.shadows.card }}
             >
-              <IngresosSalidasTable
-                data={[...sourceData, ...reservasDeHoy].sort((a, b) =>
-                  (a.horaIngreso ?? "").localeCompare(b.horaIngreso ?? ""),
-                )}
-                vacio={tx("Hoy no hay ingresos, salidas ni reservas")}
-              />
-            </SegunLaCarga>
-          </View>
+              {ingresosSalidasYReservas}
+            </View>
+          ) : null}
         </>
       )}
 

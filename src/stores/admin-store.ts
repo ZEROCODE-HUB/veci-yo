@@ -24,16 +24,6 @@ export interface Torre {
   nivelIds?: string[];
 }
 
-export interface Tipologia {
-  id: number;
-  /** El de la base: es el que guarda `unidad.tipologia_id`. */
-  uuid?: string;
-  nombre: string;
-  metrosCuadrados: number;
-  habitaciones: number;
-  banos: number;
-}
-
 export interface Porteria {
   /** Identificador real en la base. Es el que usan las mutaciones. */
   uuid?: string;
@@ -66,8 +56,6 @@ export interface Unidad {
   codigo: string;
   torreNumero: number;
   piso: number;
-  /** El uuid de su tipología (`unidad.tipologia_id`). */
-  tipologiaId?: string;
   /** Índice de votación en % del edificio (`unidad.indice_votacion`); null = sin poner. */
   indiceVotacion?: number | null;
   estacionamientos?: number;
@@ -108,7 +96,6 @@ export interface PropietarioInvited {
 
 interface AdminState {
   torres: Torre[];
-  tipologias: Tipologia[];
   porterias: Porteria[];
   estacionamientosVisitantes: { total: number; ocupados: number };
   bloques: Bloque[];
@@ -122,9 +109,6 @@ interface AdminState {
   agregarTorre: (datos: Omit<Torre, 'id' | 'numero'>) => void;
   actualizarTorre: (torre: Torre) => void;
   eliminarTorre: (torre: Torre) => void;
-  agregarTipologia: (datos: Omit<Tipologia, 'id'>) => void;
-  actualizarTipologia: (item: Tipologia) => void;
-  eliminarTipologia: (id: number) => void;
   agregarPorteria: (datos: Omit<Porteria, 'id'>) => void;
   actualizarPorteria: (item: Porteria) => void;
   eliminarPorteria: (id: number) => void;
@@ -153,7 +137,6 @@ interface AdminState {
   actualizarCoadministrador: (item: Coadministrador) => void;
   eliminarCoadministrador: (id: number) => void;
   setTorres: (torres: Torre[]) => void;
-  setTipologias: (tipologias: Tipologia[]) => void;
   setPorterias: (porterias: Porteria[]) => void;
   setBloques: (bloques: Bloque[]) => void;
   setUnidades: (unidades: Unidad[]) => void;
@@ -171,7 +154,6 @@ interface AdminState {
 // Ahora arranca vacio y lo llena `useArquitectura` desde la base.
 export const useAdminStore = create<AdminState>((set) => ({
   torres: [],
-  tipologias: [],
   porterias: [],
   estacionamientosVisitantes: { total: 0, ocupados: 0 },
   bloques: [],
@@ -222,21 +204,6 @@ export const useAdminStore = create<AdminState>((set) => ({
   eliminarTorre: (torre) =>
     set((state) => ({
       torres: state.torres.filter((t) => t.id !== torre.id),
-    })),
-
-  agregarTipologia: (datos) =>
-    set((state) => ({
-      tipologias: [...state.tipologias, { id: Date.now(), ...datos }],
-    })),
-
-  actualizarTipologia: (item) =>
-    set((state) => ({
-      tipologias: state.tipologias.map((t) => (t.id === item.id ? { ...t, ...item } : t)),
-    })),
-
-  eliminarTipologia: (id) =>
-    set((state) => ({
-      tipologias: state.tipologias.filter((t) => t.id !== id),
     })),
 
   agregarPorteria: (datos) =>
@@ -393,7 +360,6 @@ export const useAdminStore = create<AdminState>((set) => ({
     })),
 
   setTorres: (torres) => set({ torres }),
-  setTipologias: (tipologias) => set({ tipologias }),
   setPorterias: (porterias) => set({ porterias }),
   setBloques: (bloques) => set({ bloques }),
   setUnidades: (unidades) => set({ unidades }),

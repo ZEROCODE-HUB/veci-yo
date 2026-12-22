@@ -13,7 +13,6 @@ export function MiAlojamientoScreen() {
   const {
     ubicacionActiva,
     unidad,
-    tipologia,
     config,
     guestbook,
     hasGuestbook,
@@ -84,7 +83,7 @@ export function MiAlojamientoScreen() {
       {cargando ? (
         <Cargando variante="enLinea" texto={tx("tu alojamiento")} />
       ) : falloLaFicha ? null : config ? (
-        <AlojamientoInfoChips config={config} tipologia={tipologia} />
+        <AlojamientoInfoChips config={config} />
       ) : (
         <Text className="text-sm text-gray-500">
           {tx("Esta vivienda todavía no tiene ficha de alojamiento.")}

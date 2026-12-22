@@ -140,6 +140,13 @@ export function TorresTab({
                   {linea.etiqueta}: <Text className="text-gray-900">{linea.valor}</Text>
                 </Text>
               ))}
+              {/* Que se puede tocar no se adivinaba (22/12/2026, FigJam #5). */}
+              <View className="flex-row items-center gap-1 pt-2">
+                <Text className="shrink text-xs font-semibold" style={{ color: theme.colors.secondary }}>
+                  {tx("Toca para ver departamentos, estacionamientos y depósitos")}
+                </Text>
+                <Ionicons name="chevron-forward" size={14} color={theme.colors.secondary} />
+              </View>
             </View>
             {/*
               Solo lleva un icono: sin nombre, un lector de pantalla anuncia
@@ -203,29 +210,50 @@ export function TorresTab({
       >
         <View className="gap-4">
           {/*
-            Dice QUE torre y CUANTAS viviendas se lleva por delante. Antes
-            decia "esta torre" --sin nombre-- y no mencionaba las viviendas:
-            el borrado es logico y no arrastra nada, asi que las de dentro se
-            quedan vivas colgando de una torre que ya no aparece en ninguna
-            pantalla. No estan borradas: estan escondidas.
+            Una torre con departamentos no se puede eliminar: lo impide la base
+            (`no_borrar_torre_con_viviendas`, 02/10/2026). La ventana decía
+            «dejan de aparecer en Arquitectura, pero no se borran», que ya no
+            era verdad (22/12/2026, FigJam #9). Ahora dice lo que pasa y lleva
+            a los departamentos en vez de ofrecer un «Eliminar» que falla.
             Comprobado en `administracion-borrar-torre.test.ts`.
           */}
-          <Text className="text-base text-gray-900 text-center">
-            {tx`¿Seguro que deseas eliminar ${deleting?.nombre ?? tx("esta torre")}?`}
-          </Text>
-          {viviendasDeLaTorre > 0 && (
-            <Text className="text-sm text-center text-red-700">
-              {tx`Tiene ${viviendasDeLaTorre} ${viviendasDeLaTorre === 1 ? tx("vivienda") : tx("viviendas")}. Al eliminarla dejan de aparecer en Arquitectura, pero no se borran.`}
-            </Text>
+          {viviendasDeLaTorre > 0 ? (
+            <>
+              <Text className="text-base text-gray-900 text-center">
+                {tx`${deleting?.nombre ?? tx("Esta torre")} tiene ${viviendasDeLaTorre} ${viviendasDeLaTorre === 1 ? tx("departamento") : tx("departamentos")}.`}
+              </Text>
+              <Text className="text-sm text-center text-gray-700">
+                {tx("Para eliminar la torre, primero elimina sus departamentos.")}
+              </Text>
+              <Button
+                fullWidth
+                onPress={() => {
+                  const torre = deleting;
+                  setDeleting(null);
+                  if (torre) onSelect(torre);
+                }}
+              >
+                {tx("Ver sus departamentos")}
+              </Button>
+              <Button variant="ghost" fullWidth onPress={() => setDeleting(null)}>
+                {tx("Cancelar")}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Text className="text-base text-gray-900 text-center">
+                {tx`¿Seguro que deseas eliminar ${deleting?.nombre ?? tx("esta torre")}?`}
+              </Text>
+              <Button
+                variant="danger"
+                fullWidth
+                loading={borrando}
+                onPress={() => void borrar()}
+              >
+                {tx("Eliminar")}
+              </Button>
+            </>
           )}
-          <Button
-            variant="danger"
-            fullWidth
-            loading={borrando}
-            onPress={() => void borrar()}
-          >
-            {tx("Eliminar")}
-          </Button>
         </View>
       </Modal>
     </View>

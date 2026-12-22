@@ -5,7 +5,6 @@ import { useCondominioActivo } from "@/shared/hooks";
 import {
   obtenerArquitectura,
   obtenerGuardias,
-  obtenerTipologias,
 } from "../services/arquitectura.repo";
 
 /**
@@ -28,7 +27,6 @@ export function useDatosCondominio() {
   const setUnidades = useAdminStore((s) => s.setUnidades);
   const setDepositos = useAdminStore((s) => s.setDepositos);
   const setPorterias = useAdminStore((s) => s.setPorterias);
-  const setTipologias = useAdminStore((s) => s.setTipologias);
   const setGuardias = useAdminStore((s) => s.setGuardias);
   const setEstacionamientos = useAdminStore(
     (s) => s.setEstacionamientosVisitantes,
@@ -37,12 +35,6 @@ export function useDatosCondominio() {
   const arquitectura = useQuery({
     queryKey: ["condominio", "arquitectura", condominioId],
     queryFn: () => obtenerArquitectura(condominioId),
-    enabled: habilitado,
-  });
-
-  const tipologias = useQuery({
-    queryKey: ["condominio", "tipologias", condominioId],
-    queryFn: () => obtenerTipologias(condominioId),
     enabled: habilitado,
   });
 
@@ -77,10 +69,6 @@ export function useDatosCondominio() {
     setPorterias,
     setEstacionamientos,
   ]);
-
-  useEffect(() => {
-    if (tipologias.data) setTipologias(tipologias.data as never);
-  }, [tipologias.data, setTipologias]);
 
   useEffect(() => {
     if (guardias.data) setGuardias(guardias.data as never);

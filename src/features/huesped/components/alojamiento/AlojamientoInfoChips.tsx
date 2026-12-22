@@ -1,19 +1,14 @@
 import { tx } from "@/shared/idioma";
 import { View } from "react-native";
-import type { Tipologia } from "@/stores/admin-store";
 import type { AlojamientoConfig } from "../../types";
 import { franjaDeCheckin } from "../../helpers/franjaDeCheckin";
 import { AlojamientoInfoChip } from "./AlojamientoInfoChip";
 
 interface AlojamientoInfoChipsProps {
   config: AlojamientoConfig;
-  tipologia?: Tipologia | null;
 }
 
-export function AlojamientoInfoChips({
-  config,
-  tipologia,
-}: AlojamientoInfoChipsProps) {
+export function AlojamientoInfoChips({ config }: AlojamientoInfoChipsProps) {
   /*
     El horario de check-in: la administracion lo elegia por vivienda y no
     llegaba a ninguna pantalla. Solo sale si alguien lo puso --sin decidir es
@@ -34,7 +29,6 @@ export function AlojamientoInfoChips({
         // Sin capacidad puesta se dice, igual que en el formulario del anfitrión.
         value={config.maxHuespedes ? `Hasta ${config.maxHuespedes}` : tx("Sin fijar")}
       />
-      <AlojamientoInfoChip icon="🏷️" label={tx("Tipología")} value={tipologia?.nombre} />
       <AlojamientoInfoChip
         icon={config.permiteMascotas ? "🐾" : "🚫🐾"}
         label={tx("Mascotas")}

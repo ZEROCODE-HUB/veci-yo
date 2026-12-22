@@ -54,6 +54,10 @@ export function ReglasScreen() {
             </Button>
           </View>
         ) : null}
+        {/* Las tres tarjetas bajo un mismo título (22/12/2026, FigJam #11). */}
+        <Text accessibilityRole="header" className="pt-1 text-lg font-bold text-gray-900">
+          {tx("Reglamentos")}
+        </Text>
         <View className={`gap-3 ${reglas.isTemporaryGuest ? "" : "flex-row"}`}>
           {!reglas.isTemporaryGuest && (
             <View className="flex-1">

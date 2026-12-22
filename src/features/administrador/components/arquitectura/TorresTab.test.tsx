@@ -157,3 +157,66 @@ describe("las torres y sus enlaces", () => {
     expect(marcada("¿Qué niveles de estacionamiento usa?", "Sótano común (S2)")).toBe("true");
   });
 });
+
+/**
+ * Eliminar una torre (22/12/2026, FigJam #9): la base no deja borrar una
+ * torre con departamentos, y la ventana decía que «dejan de aparecer… pero no
+ * se borran». Ahora dice la verdad y lleva a los departamentos.
+ */
+describe("eliminar una torre", () => {
+  const abrirEliminar = async (unidades: Array<{ torreNumero: number; piso: number }>, onSelect = vi.fn(), onDelete = vi.fn()) => {
+    render(
+      <TorresTab
+        towers={[TORRE]}
+        unidades={unidades as never}
+        estacionamientos={[]}
+        garitas={GARITAS_DE_LA_TORRE as never}
+        niveles={NIVELES_DE_LA_TORRE as never}
+        onSelect={onSelect}
+        onCreate={vi.fn()}
+        onUpdate={vi.fn()}
+        onDelete={onDelete}
+      />,
+    );
+    await userEvent.click(screen.getByLabelText("Opciones de Torre A"));
+    await userEvent.click(screen.getByText("Eliminar"));
+    return { onSelect, onDelete };
+  };
+
+  it("con departamentos dice que hay que eliminarlos primero y no ofrece «Eliminar»", async () => {
+    const { onSelect, onDelete } = await abrirEliminar([{ torreNumero: 1, piso: 1 }, { torreNumero: 1, piso: 2 }]);
+    expect(screen.getByText("Torre A tiene 2 departamentos.")).toBeDefined();
+    expect(screen.getByText("Para eliminar la torre, primero elimina sus departamentos.")).toBeDefined();
+    expect(screen.queryByText(/no se borran/)).toBeNull();
+    expect(screen.queryByText("Eliminar")).toBeNull();
+    await userEvent.click(screen.getByText("Ver sus departamentos"));
+    expect(onSelect).toHaveBeenCalledWith(TORRE);
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("vacía pregunta y deja eliminarla", async () => {
+    const { onDelete } = await abrirEliminar([{ torreNumero: 2, piso: 1 }]);
+    expect(screen.getByText("¿Seguro que deseas eliminar Torre A?")).toBeDefined();
+    await userEvent.click(screen.getByText("Eliminar"));
+    expect(onDelete).toHaveBeenCalledWith(TORRE);
+  });
+});
+
+it("la tarjeta de la torre dice que se puede tocar (22/12/2026, FigJam #5)", async () => {
+  const onSelect = vi.fn();
+  render(
+    <TorresTab
+      towers={[TORRE]}
+      unidades={[]}
+      estacionamientos={[]}
+      garitas={GARITAS_DE_LA_TORRE as never}
+      niveles={NIVELES_DE_LA_TORRE as never}
+      onSelect={onSelect}
+      onCreate={vi.fn()}
+      onUpdate={vi.fn()}
+      onDelete={vi.fn()}
+    />,
+  );
+  await userEvent.click(screen.getByText("Toca para ver departamentos, estacionamientos y depósitos"));
+  expect(onSelect).toHaveBeenCalledWith(TORRE);
+});

@@ -191,3 +191,49 @@ export async function sembrarViviendaSinPropietario(marca: string) {
 export async function retirarViviendaSinPropietario(marca: string) {
   sinError("retirar la vivienda", await servicio.from("unidad").delete().eq("condominio_id", CONDOMINIO).like("codigo", `${marca}%`));
 }
+
+/**
+ * El guardia de prueba trabaja unas horas sueltas: fuera de ellas la app solo
+ * le deja su perfil. Lo pone de turno todo el día, como `deTurnoMientrasDure`
+ * en los recorridos, y devuelve con qué dejar el turno que hubiera.
+ */
+export async function guardiaDeTurnoMientrasDure(): Promise<() => Promise<void>> {
+  const { data: usuarios } = await servicio.auth.admin.listUsers({ perPage: 1000 });
+  const guardia = usuarios.users.find((u) => u.email === CUENTA.guardia);
+  const membresia = sinError(
+    "membresía del guardia",
+    await servicio
+      .from("membresia_condominio")
+      .select("id")
+      .eq("usuario_id", guardia?.id ?? "")
+      .eq("condominio_id", CONDOMINIO)
+      .eq("rol", "guardia")
+      .single(),
+  );
+  const hoy = sinError("hoy", await servicio.rpc("hoy_en_el_edificio", { p_condominio_id: CONDOMINIO }));
+  const { data: habia } = await servicio
+    .from("turno_override")
+    .select("*")
+    .eq("membresia_id", membresia.id)
+    .eq("fecha", hoy)
+    .maybeSingle();
+  if (habia) sinError("apartar el turno de hoy", await servicio.from("turno_override").delete().eq("id", habia.id));
+  const puesto = sinError(
+    "poner de turno",
+    await servicio
+      .from("turno_override")
+      .insert({
+        membresia_id: membresia.id,
+        fecha: hoy,
+        hora_inicio: "00:00",
+        hora_fin: "23:59:59",
+        motivo: "[prueba] de turno mientras dura la prueba",
+      })
+      .select("id")
+      .single(),
+  );
+  return async () => {
+    sinError("quitar el turno", await servicio.from("turno_override").delete().eq("id", puesto.id));
+    if (habia) sinError("devolver el turno de antes", await servicio.from("turno_override").insert(habia));
+  };
+}

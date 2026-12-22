@@ -1,4 +1,4 @@
-import type { Deposito, Tipologia, Unidad } from "@/stores/admin-store";
+import type { Deposito, Unidad } from "@/stores/admin-store";
 import type { VehiculoDelDirectorio } from "../services/vehiculos.repo";
 
 export interface DirectorioContacto { nombre: string; telefono: string; }
@@ -39,4 +39,4 @@ export type DirectorioDetalle =
       contactos: DirectorioContactos;
     };
 export interface DirectorioFiltros { search: string; torre: string; subTab: "departamentos" | "estacionamientos" | "depositos" | "residentes"; }
-export type { Deposito, Tipologia, Unidad };
+export type { Deposito, Unidad };

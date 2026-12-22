@@ -3,7 +3,6 @@ import {Text, View } from "react-native";
 import { UbicacionForm } from "../ubicacion";
 import { useAdministradorUbicacion } from "../../hooks";
 import { SegunLaCarga } from "@/shared/components";
-import { TipologiasSection } from "./TipologiasSection";
 import { ContactosYFotoDelCondominio } from "./ContactosYFotoDelCondominio";
 import { InformacionDeConstructora } from "./InformacionDeConstructora";
 
@@ -66,7 +65,6 @@ export function CondominioTab() {
       {/* Debajo de la del condominio (Para Claude 193, 30/10/2026). */}
       <InformacionDeConstructora />
       <ContactosYFotoDelCondominio />
-      <TipologiasSection />
     </View>
   );
 }

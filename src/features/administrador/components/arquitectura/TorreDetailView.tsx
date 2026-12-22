@@ -1,5 +1,6 @@
 import { tx } from "@/shared/idioma";
 import { etiquetaDePiso } from "@/shared/utils";
+import { ESTADO_UNIDAD } from "@/shared/constants";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Tabs } from "@/shared/components";
@@ -162,7 +163,7 @@ export function TorreDetailView({
                   key={unit.id}
                   titulo={tx`Departamento ${unit.codigo}`}
                   subtitulo={`${etiquetaDePiso(unit.piso)} · ${propietarioDe(unit.uuid)}`}
-                  estado={unit.estado}
+                  estado={ESTADO_UNIDAD[unit.estado]}
                   onEditar={() => openUnit(unit)}
                   onVerDetalle={() => setUnitDetalle(unit)}
                   onEliminar={() => onDeleteUnit(unit.uuid ?? "")}

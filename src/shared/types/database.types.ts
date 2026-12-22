@@ -3409,6 +3409,7 @@ export type Database = {
       }
       paso_descartado: {
         Row: {
+          condominio_id: string | null
           created_at: string
           id: string
           paso: string
@@ -3417,6 +3418,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          condominio_id?: string | null
           created_at?: string
           id?: string
           paso: string
@@ -3424,13 +3426,22 @@ export type Database = {
           usuario_id?: string
         }
         Update: {
+          condominio_id?: string | null
           created_at?: string
           id?: string
           paso?: string
           updated_at?: string
           usuario_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "paso_descartado_condominio_id_fkey"
+            columns: ["condominio_id"]
+            isOneToOne: false
+            referencedRelation: "condominio"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       perfil: {
         Row: {

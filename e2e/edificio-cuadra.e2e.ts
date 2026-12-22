@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   CONDOMINIO,
+  guardiaDeTurnoMientrasDure,
   CUENTA,
   UNIDAD,
   entrarComo,
@@ -32,8 +33,7 @@ const TORRE_1 = "22222222-2222-2222-2222-222222222221";
 const TORRE_2 = "22222222-2222-2222-2222-222222222222";
 
 let membresiaGuardia: { id: string; porteria_id: string | null } | null = null;
-let turnoPuesto: string | null = null;
-let turnoQueHabia: Record<string, unknown> | null = null;
+let devolverElTurno: (() => Promise<void>) | null = null;
 let hoy = "";
 
 const ids = { garita: "", nivel: "", torre: "", visita1: "", visita2: "" };
@@ -81,26 +81,12 @@ test.beforeAll(async () => {
       .eq("rol", "guardia")
       .single(),
   );
-  const { data: habia } = await servicio.from("turno_override").select("*").eq("membresia_id", membresiaGuardia!.id).eq("fecha", hoy).maybeSingle();
-  if (habia) {
-    turnoQueHabia = habia;
-    sinError("apartar el turno de hoy", await servicio.from("turno_override").delete().eq("id", habia.id));
-  }
-  const puesto = sinError(
-    "poner de turno",
-    await servicio
-      .from("turno_override")
-      .insert({ membresia_id: membresiaGuardia!.id, fecha: hoy, hora_inicio: "00:00", hora_fin: "23:59:59", motivo: "[prueba] de turno mientras dura la prueba" })
-      .select("id")
-      .single(),
-  );
-  turnoPuesto = puesto.id;
+  devolverElTurno = await guardiaDeTurnoMientrasDure();
 });
 
 test.afterAll(async () => {
   if (membresiaGuardia) await ponerGarita(membresiaGuardia.porteria_id);
-  if (turnoPuesto) sinError("quitar el turno", await servicio.from("turno_override").delete().eq("id", turnoPuesto));
-  if (turnoQueHabia) sinError("devolver el turno de antes", await servicio.from("turno_override").insert(turnoQueHabia));
+  await devolverElTurno?.();
   await limpiar();
   const { data } = await servicio.from("torre").select("id").like("nombre", `${MARCA}%`);
   expect(data ?? []).toHaveLength(0);
