@@ -3,6 +3,7 @@ import {
   CUENTA,
   entrarComo,
   guardiaDeTurnoMientrasDure,
+  irAPestana,
   retirarViviendaSinPropietario,
   sembrarViviendaSinPropietario,
 } from "./apoyo";
@@ -69,6 +70,8 @@ test("administración: inicio, torres, condominio y gestión y renta corta", asy
   // --- Arquitectura › Torres ---
   await visible(page, "Asigna los propietarios").scrollIntoViewIfNeeded();
   await visible(page, "Asigna los propietarios").click();
+  // Arquitectura abre en el primer paso que falte, y el edificio de prueba no tiene NIT.
+  await irAPestana(page, "Torres");
   const aviso = visible(page, "Toca para ver departamentos, estacionamientos y depósitos");
   await expect(aviso).toBeVisible();
   await page.screenshot({ path: `${CAPTURAS}/03-admin-torres-aviso.png` });
