@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useLayoutEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, InfoButton, SegunLaCarga } from "@/shared/components";
@@ -20,6 +21,7 @@ const iconResidenteTemporal = require("@/assets/icons/reglas/residente-temporal-
 const iconGuardia = require("@/assets/icons/reglas/guardia-seguridad-1.png");
 
 export function ReglasScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavegacion();
   const reglas = useReglas();
   const [equipo, setEquipo] = useState<QueEquipo | null>(null);
@@ -39,7 +41,7 @@ export function ReglasScreen() {
 
   return (
     <View className="flex-1 bg-bg-app">
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-3">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-3">
         {/*
           Encima de los tres botones, solo para la administración (Para
           Claude 190 y 191, 30/10/2026).

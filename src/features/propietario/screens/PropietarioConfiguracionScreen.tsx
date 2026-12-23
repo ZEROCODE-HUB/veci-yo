@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useState } from "react";
 import { View, ScrollView, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -44,6 +45,7 @@ type Nav = NativeStackNavigationProp<
  * pantalla tenía 909 líneas).
  */
 export function PropietarioConfiguracionScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavigation<Nav>();
   const { rolActivo, usuario } = useAuthStore();
   const unidadActiva = useUnidadActiva();
@@ -130,7 +132,7 @@ export function PropietarioConfiguracionScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-3">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-3">
 
         {/*
           Aquí había una tarjeta «Tienes una propiedad asignada» con su botón

@@ -2,12 +2,13 @@ import { tx } from "@/shared/idioma";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, Modal } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { GestionZonasList } from "../components/gestionZonas";
 import { useAdministradorGestionZonas } from "../hooks/useAdministradorGestionZonas";
 import { useNavegacion } from "@/shared/hooks";
 
 export function AdministradorGestionZonasScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavegacion();
   const { data = {}, deleteZona, isLoading } = useAdministradorGestionZonas();
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -23,7 +24,7 @@ export function AdministradorGestionZonasScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Gestión de Zonas Comunes")} />
-      <ScrollView
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
         className="flex-1"
         contentContainerClassName="p-4 gap-3.5"
       >

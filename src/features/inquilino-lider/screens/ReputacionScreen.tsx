@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import { View, Text, ScrollView } from "react-native";
 import { InsigniaRow } from "../components/reputacion";
@@ -6,11 +7,12 @@ import { useReputacion } from "../hooks/useReputacion";
 import { SegunLaCarga } from "@/shared/components";
 
 export function ReputacionScreen() {
+  const relleno = useRellenoParaElFlotante();
   const { insignias, carga } = useReputacion();
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-3.5">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-3.5">
         <Text
           className="text-base font-semibold text-gray-900"
           style={{ lineHeight: 22 }}

@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, ScrollView, View } from "react-native";
 import type { Guardia, Turno, TurnoOverride } from "@/shared/types";
 import { EnlaceDeInvitacion, SegunLaCarga } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import {
   GuardiaForm,
   GuardiasList,
@@ -26,6 +26,7 @@ import { turnoSolapaFranja } from "../helpers/seguridad.helpers";
 import { useFranjasDeTurno } from "../hooks/useFranjasDeTurno";
 
 export function AdministradorSeguridadScreen() {
+  const relleno = useRellenoParaElFlotante();
   const {
     guardias,
     porterias,
@@ -268,7 +269,7 @@ export function AdministradorSeguridadScreen() {
           </Pressable>
         }
       />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <SeguridadFilters
           filterSchedule={filterSchedule}
           filterShift={filterShift}

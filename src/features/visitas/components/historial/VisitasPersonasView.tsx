@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import React from "react";
 import { View, Text, Pressable, FlatList, Image } from "react-native";
@@ -19,6 +20,7 @@ export function VisitasPersonasView({
   onBack,
   onSelectPerson,
 }: VisitasPersonasViewProps) {
+  const relleno = useRellenoParaElFlotante(20);
   const personas = obtenerPersonasDeVisita(item);
   const tipoIcon = TIPO_VISITA_ASSETS[item.tipo] || TIPO_VISITA_ASSETS.amigos;
   const nombreVisita = item.esEvento ? item.nombreEvento : item.nombre;
@@ -29,7 +31,7 @@ export function VisitasPersonasView({
         data={personas}
         keyExtractor={(person, index) => `${item.id}-${person.idx}-${index}`}
         contentContainerClassName="px-4 pb-5"
-        contentContainerStyle={{ paddingTop: 12, gap: 12 }}
+        contentContainerStyle={{ paddingTop: 12, gap: 12, paddingBottom: relleno }}
         ListHeaderComponent={
           <View className="gap-2.5">
             <Pressable

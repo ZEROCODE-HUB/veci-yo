@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -31,6 +32,7 @@ const OPCIONES: {
 ];
 
 export function PlataformaMasScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navegacion = useNavegacionPlataforma();
   // Cuántos errores hubo esta semana, a la vista sin entrar (05/11/2026).
   const errores = useErroresDeLaApp("error");
@@ -43,7 +45,7 @@ export function PlataformaMasScreen() {
       : o.detalle;
 
   return (
-    <ScrollView className="flex-1 bg-gray-50" contentContainerClassName="p-4">
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1 bg-gray-50" contentContainerClassName="p-4">
       <Card className="p-0">
         {OPCIONES.map((o, i) => (
           <Pressable

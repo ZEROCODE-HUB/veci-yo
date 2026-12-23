@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { Text, FlatList, Pressable, View } from "react-native";
-import { ScreenLayout } from "@/shared/layouts";
+import { ScreenLayout, useRellenoParaElFlotante } from "@/shared/layouts";
 import { cambiarDeRol } from "@/shared/layouts/SelectorDeRol";
 import { Button, Cargando, Modal, SegunLaCarga } from "@/shared/components";
 import { useAuthStore, useUbicacionStore } from "@/stores";
@@ -19,6 +19,7 @@ import { navigateToRoute } from "@/navigation/helpers/navigation.helpers";
 import type { Notificacion } from "../types/home";
 
 export function NotificacionesScreen() {
+  const relleno = useRellenoParaElFlotante(0);
   const navigation = useNavegacion();
   const { notificaciones, marcarLeida, marcarTodasLeidas, carga, marcandoTodas } =
     useNotificaciones();
@@ -92,7 +93,7 @@ export function NotificacionesScreen() {
         <FlatList
           data={notificaciones}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ gap: 10 }}
+          contentContainerStyle={{ gap: 10, paddingBottom: relleno }}
           renderItem={({ item }) => {
             const pertenece = aQuienPerteneceElAviso(item, ubicaciones, roles);
             return (

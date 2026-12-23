@@ -8,14 +8,8 @@ import { EvitarTeclado } from "./EvitarTeclado";
 import { QueryClientContext } from "@tanstack/react-query";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
+import { ESPACIO_PARA_EL_FLOTANTE } from "./espacioParaElFlotante";
 
-/**
- * Lo que ocupa el botón flotante desde abajo: `CommsFab` está a 80 y mide 56,
- * más un margen. Sin este espacio al final del scroll, el botón tapaba lo
- * último de la lista --«Ver», el texto de Gratitud-- y no había forma de
- * subirlo (auditoría de responsividad, 25/10/2026).
- */
-const ESPACIO_PARA_EL_FLOTANTE = 80 + 56 + 16;
 
 interface ScreenLayoutProps {
   children: React.ReactNode;

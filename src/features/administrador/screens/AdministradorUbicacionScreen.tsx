@@ -1,11 +1,12 @@
 import { tx } from "@/shared/idioma";
 import {ScrollView, Text, View } from "react-native";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { UbicacionForm } from "../components/ubicacion";
 import { useAdministradorUbicacion } from "../hooks";
 import { SegunLaCarga } from "@/shared/components";
 
 export function AdministradorUbicacionScreen() {
+  const relleno = useRellenoParaElFlotante();
   const { valores, estado, guardar, guardando } = useAdministradorUbicacion();
 
   /*
@@ -30,7 +31,7 @@ export function AdministradorUbicacionScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Administracion ubicacion")} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <UbicacionForm
           initialValues={valores}
           onSubmit={guardar}

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { ScrollView, Text, View } from "react-native";
 import { AlojamientoHero, AlojamientoInfoChips } from "../components/alojamiento";
 import {
@@ -10,6 +11,7 @@ import { Button, Cargando, ErrorAlCargar } from "@/shared/components";
 import { QrDeMiEstancia } from "../components/qr/QrDeMiEstancia";
 
 export function MiAlojamientoScreen() {
+  const relleno = useRellenoParaElFlotante(32);
   const {
     ubicacionActiva,
     unidad,
@@ -32,7 +34,7 @@ export function MiAlojamientoScreen() {
   return (
     <ScrollView
       className="flex-1 bg-gray-50"
-      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: relleno }}
     >
       <AlojamientoHero
         ubicacion={ubicacionActiva}

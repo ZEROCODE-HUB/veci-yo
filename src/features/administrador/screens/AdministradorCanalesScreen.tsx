@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -30,6 +31,7 @@ import {
  * cascade, así que borrarlo se llevaría por delante todo lo que se dijo en él.
  */
 export function AdministradorCanalesScreen() {
+  const relleno = useRellenoParaElFlotante();
   const { canales, cargando, estado, guardando, guardar, archivar, archivando } =
     useCanales();
   const chatEntreVecinos = useChatEntreVecinos();
@@ -43,7 +45,7 @@ export function AdministradorCanalesScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScrollView contentContainerClassName="p-4 gap-3">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} contentContainerClassName="p-4 gap-3">
         <View>
           <Text className="text-lg font-bold text-gray-900">
             {tx("Canales del chat")}

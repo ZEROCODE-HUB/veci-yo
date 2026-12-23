@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import { useLayoutEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -24,6 +25,7 @@ import { useCondominioActivo } from "@/shared/hooks";
 type Nav = NativeStackNavigationProp<ViviendaStackParamList>;
 
 export function AnunciosScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavigation<Nav>();
   const rolActivo = useAuthStore((state) => state.rolActivo);
   const condominioId = useCondominioActivo() ?? "";
@@ -109,7 +111,7 @@ export function AnunciosScreen() {
 
   
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3.5"
     >

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, SegunLaCarga } from "@/shared/components";
@@ -21,11 +22,12 @@ import { DiasDelPlan } from "../components/plan/DiasDelPlan";
  * llevan todos los atajos del plan.
  */
 export function MiPlanDeRentaCortaScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavegacion();
   const mi = useMiPlanDeRentaCorta();
 
   return (
-    <ScrollView className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-4">
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1 bg-gray-50" contentContainerClassName="p-4 gap-4">
       <SegunLaCarga estado={mi.cargaDeLaSuscripcion} texto={tx("tu plan")} forma="tarjetas" cuantos={2} enLinea>
         {mi.tieneSuscripcion ? (
           <>

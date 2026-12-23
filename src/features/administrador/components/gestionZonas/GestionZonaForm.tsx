@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useMemo, useState } from "react";
 import { Controller, useForm, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -167,6 +168,7 @@ export function GestionZonaForm({
   onSuccess: () => void;
   isNew: boolean;
 }) {
+  const relleno = useRellenoParaElFlotante();
   // El tope de la plataforma (`archivo_tamano_maximo_mb`), para decirlo antes.
   const parametros = useParametrosDeLaBase();
   const IMAGEN_ZONA = useFormatoDeArchivo("foto_zona");
@@ -256,7 +258,7 @@ export function GestionZonaForm({
 
   return (
     <>
-      <ScrollView className="flex-1" contentContainerClassName="gap-3.5 p-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="gap-3.5 p-4">
         {/* Lo primero (18/11/2026, pedido del cliente): si está activa o no. */}
         <AdminSectionCard title={tx("Estado")}>
           <Controller

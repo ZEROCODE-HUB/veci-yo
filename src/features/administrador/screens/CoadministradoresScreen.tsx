@@ -10,7 +10,7 @@ import {
   EnlaceDeInvitacion,
   Modal,
 } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { Coadministrador } from "@/shared/types";
 import { useUIStore } from "@/stores";
 import { CoadministradorForm } from "../components/coadministradores";
@@ -89,6 +89,7 @@ function permissionSummary(item: Coadministrador) {
 }
 
 export function CoadministradoresScreen() {
+  const relleno = useRellenoParaElFlotante();
   const {
     data: items = [],
     cargando,
@@ -174,7 +175,7 @@ export function CoadministradoresScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Coadministradores")} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-3">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-3">
         <View className="rounded-2xl bg-white p-4">
           <Text className="text-sm leading-5 text-gray-500">
             {tx("Define qué puede hacer cada coadministrador. Activa solo los permisos necesarios para su rol; los permisos de solo lectura no permiten editar.")}

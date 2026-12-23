@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -12,6 +13,7 @@ import { useUnidadActiva } from "@/shared/hooks";
 type RouteType = RouteProp<PropietarioStackParamList, "CrearRol">;
 
 export function PropietarioCrearRolScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavigation();
   const route = useRoute<RouteType>();
   const editData = route.params?.editar;
@@ -44,7 +46,7 @@ export function PropietarioCrearRolScreen() {
   if (!form.listo) return <Cargando texto={tx("el formulario")} />;
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
     >

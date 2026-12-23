@@ -4,7 +4,7 @@ import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button, Cargando, ErrorAlCargar } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { useReglaDetalle } from "../hooks/useReglaDetalle";
 import {
   ReglaArchivoCard,
@@ -15,6 +15,7 @@ import {
 import { useParametros } from "@/shared/hooks";
 
 export function ReglaDetalleScreen() {
+  const relleno = useRellenoParaElFlotante();
   /*
     Los parametros se piden, no se reciben como prop: era la unica pantalla que
     los tomaba por `route`, y su tipo estaba escrito a mano --`{ tipo?: string }`--
@@ -99,7 +100,7 @@ export function ReglaDetalleScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={regla.content.title} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         {/*
           Con un archivo subido, el reglamento es el archivo: el texto por
           secciones que hubiera (el de ejemplo de cuando se creó el edificio)

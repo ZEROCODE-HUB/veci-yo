@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -113,11 +114,12 @@ function DetalleHuesped({
 }
 
 export function ReservaAdministradorDetail({ item, onBack, reportaTraYSire }: Props) {
+  const relleno = useRellenoParaElFlotante(32);
   const guests = item.invitados || [];
   const pasos = pasosSegunLosReportes(PASOS, reportaTraYSire);
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-white"
       contentContainerClassName="px-4 pt-3 pb-8"
       showsVerticalScrollIndicator

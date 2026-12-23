@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { useLayoutEffect, useState } from "react";
 import { theme } from "@/config";
 import { Ionicons } from "@expo/vector-icons";
@@ -20,6 +21,7 @@ import { useNavegacion } from "@/shared/hooks";
 import type { AccionDeCorrespondencia } from "../helpers/lista";
 
 export function CorrespondenciaScreen() {
+  const relleno = useRellenoParaElFlotante(12);
   const navigation = useNavegacion();
   const rolActivo = useAuthStore((state) => state.rolActivo);
   const ubicaciones = useUbicacionStore((state) => state.ubicaciones);
@@ -225,7 +227,7 @@ export function CorrespondenciaScreen() {
             </View>
           </SegunLaCarga>
         }
-        contentContainerStyle={{ padding: 12, gap: 10 }}
+        contentContainerStyle={{ padding: 12, gap: 10, paddingBottom: relleno }}
         ListHeaderComponent={
           <CorrespondenciaFiltros
             search={filtros.search}
