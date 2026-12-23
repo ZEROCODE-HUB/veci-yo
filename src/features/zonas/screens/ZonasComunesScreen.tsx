@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, Text } from "react-native";
 import { Button, Modal, SegunLaCarga } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { useAuthStore, useUbicacionStore } from "@/stores";
 import { MisReservas, ZonaCard } from "@/features/zonas/components";
 import { useZonas } from "@/features/zonas/hooks";
@@ -10,6 +10,7 @@ import { useNavegacion } from "@/shared/hooks";
 import { usePuedeAprobarReservas } from "../hooks/usePuedeAprobarReservas";
 
 export function ZonasComunesScreen() {
+  const relleno = useRellenoParaElFlotante(20);
   const navigation = useNavegacion();
   useZonas();
   const rol = useAuthStore((state) => state.rolActivo);
@@ -55,7 +56,7 @@ export function ZonasComunesScreen() {
 
   return (
     <View className="flex-1 bg-white">
-      <ScrollView className="flex-1" contentContainerClassName="pb-5">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="pb-5">
       <View className="px-4 pt-3 gap-3">
         {/* La portería ve aquí también las reservas del edificio (29/10/2026). */}
         {rol === "guardia" ? (

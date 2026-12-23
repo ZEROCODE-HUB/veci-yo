@@ -1,6 +1,6 @@
 import { tx } from "@/shared/idioma";
 import { Button } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { ScrollView, Text, View } from "react-native";
 import type { GuardiaFormValues } from "../../types";
 import { formatRangoHoras } from "@/shared/utils";
@@ -17,10 +17,11 @@ export function GuardiaConfirmation({
   /** Mientras se guarda: el botón gira y no deja confirmar dos veces. */
   guardando?: boolean;
 }) {
+  const relleno = useRellenoParaElFlotante();
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Confirmar edición")} onBack={onBack} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <Text className="text-sm text-gray-500">
           {tx("Revisa los datos del guardia antes de confirmar")}
         </Text>

@@ -99,6 +99,15 @@ export function planDeTorre(
 }
 
 /**
+ * Cómo se nombra una torre: por su nombre («Torre A»); el número solo si no
+ * tiene. La pantalla de la torre se titulaba «Torre 1» aunque se llamara
+ * «Torre A» (23/12/2026, hoja de Aidee).
+ */
+export function nombreDeTorre(torre: { nombre?: string | null; numero: number }): string {
+  return torre.nombre?.trim() || tx`Torre ${torre.numero}`;
+}
+
+/**
  * Lo que va delante de los números de una torre que no es la primera.
  *
  * El número de una vivienda es único en todo el edificio, así que la segunda
@@ -136,7 +145,7 @@ export function resumenDeTorre(viviendas: ViviendaPlaneada[]): string {
     pisos.length === 1
       ? etiquetaDePiso(pisos[0]).toLowerCase()
       : tx`pisos ${etiquetaDePiso(pisos[0], true)} a ${pisos[pisos.length - 1]}`;
-  const palabra = viviendas.length === 1 ? "departamento" : "departamentos";
+  const palabra = viviendas.length === 1 ? tx("departamento") : tx("departamentos");
   return tx`Se crearán ${viviendas.length} ${palabra}: ${deLosPisos}, ${cuantos} por piso (${tramos.join(", ")})`;
 }
 

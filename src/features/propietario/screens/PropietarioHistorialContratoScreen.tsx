@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
@@ -26,6 +27,7 @@ import {
  * una descarga que no ocurre es peor que no ofrecerla.
  */
 export function PropietarioHistorialContratoScreen() {
+  const relleno = useRellenoParaElFlotante();
   const {
     contratos,
     carga,
@@ -86,7 +88,7 @@ export function PropietarioHistorialContratoScreen() {
   }
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
     >

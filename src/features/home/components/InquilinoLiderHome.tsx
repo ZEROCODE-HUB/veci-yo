@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { HoyDeMisViviendas } from "./HoyDeMisViviendas";
 import { theme } from "@/config";
 import React, { useState } from "react";
@@ -37,6 +38,7 @@ const iconRegalos = require("@/assets/icons/inquilino-lider/regalos.png");
 const imagenGratitud = require("@/assets/imagenes/gratitud.jpg");
 
 export function InquilinoLiderHome() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavegacion();
   // «Aprobaciones» con el permiso de aprobar reservas; si no, «Reservas» (13/11/2026).
   const puedeAprobarReservas = usePuedeAprobarReservas();
@@ -126,7 +128,7 @@ export function InquilinoLiderHome() {
   return (
     <ScrollView
       className="flex-1 bg-bg-app"
-      contentContainerStyle={{ padding: 16, gap: 16 }}
+      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: relleno }}
     >
       {/*
         La tarjeta «Mis viviendas» (todas las viviendas con lo de hoy) se quitó

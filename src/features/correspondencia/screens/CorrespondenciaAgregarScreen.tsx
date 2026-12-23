@@ -36,9 +36,9 @@ import { SinAccesoAlAlta } from "../components/agregar/SinAccesoAlAlta";
 /** Cómo se llama en pantalla cada campo que el formulario exige. */
 const NOMBRE_DEL_CAMPO: Partial<Record<keyof CorrespondenciaFormData, string>> =
   {
-    categoria: "la categoría",
+    categoria: tx("la categoría"),
     estadoEncomienda: tx("el estado de encomienda"),
-    unidades: "el departamento",
+    unidades: tx("el departamento"),
   };
 
 export function CorrespondenciaAgregarScreen() {

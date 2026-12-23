@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -29,12 +30,13 @@ const PESTANAS: { tipo: TipoDeAnotacion; titulo: string }[] = [
  * saber dónde se quedó un celular. Van aparte para que no tapen los errores.
  */
 export function PlataformaErroresScreen() {
+  const relleno = useRellenoParaElFlotante();
   const [tipo, setTipo] = useState<TipoDeAnotacion>("error");
   const [abierto, setAbierto] = useState<string | null>(null);
   const { grupos, cargando, error, refrescar, refrescando } = useErroresDeLaApp(tipo);
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={() => void refrescar()} />}

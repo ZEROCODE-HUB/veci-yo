@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { useParametros } from "@/shared/hooks";
 import { ScrollView, View } from "react-native";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { SegunLaCarga, Tabs } from "@/shared/components";
 import {
   CondominioTab,
@@ -29,6 +29,7 @@ const pestanaValida = (nombre?: string) => {
 };
 
 export function AdministradorArquitecturaScreen() {
+  const relleno = useRellenoParaElFlotante();
   /*
     La lista «Tu edificio, paso a paso» del inicio abre directamente en la
     pestaña del paso (16/11/2026). Una que no exista se ignora.
@@ -161,7 +162,7 @@ export function AdministradorArquitecturaScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Arquitectura")} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <Tabs
           tabs={TABS}
           active={tab}

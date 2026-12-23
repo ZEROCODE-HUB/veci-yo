@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { subirArchivo, urlTemporal, type ArchivoElegido } from "@/shared/services/archivos";
 import {
@@ -139,7 +140,7 @@ export async function obtenerConversaciones(params: {
         nombre:
           // La portería habla con viviendas, no con nombres sueltos.
           fila.tipo === "area" && fila.unidad?.codigo
-            ? `${nombre} · Dpto ${fila.unidad.codigo}`
+            ? tx`${nombre} · Depto ${fila.unidad.codigo}`
             : nombre,
         ultimoMensaje: ultimo?.texto ?? "",
         ultimaHora: ultimo ? formatTime(desdeLaBase(ultimo.enviado_en)) : "",

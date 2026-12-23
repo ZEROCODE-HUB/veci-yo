@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Linking, RefreshControl, ScrollView, Text, View } from "react-native";
@@ -37,6 +38,7 @@ const CLAVE = ["zonas", "reservas-de-porteria"] as const;
  * vivienda y de la administración.
  */
 export function ReservasDePorteriaScreen() {
+  const relleno = useRellenoParaElFlotante();
   const queryClient = useQueryClient();
   const addToast = useUIStore((s) => s.addToast);
   const condominioActivo = useCondominioActivo();
@@ -145,7 +147,7 @@ export function ReservasDePorteriaScreen() {
   if (reservas.isLoading) return <Cargando texto={tx("las reservas")} />;
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
       refreshControl={<RefreshControl refreshing={reservas.isRefetching} onRefresh={() => void reservas.refetch()} />}
@@ -171,7 +173,7 @@ export function ReservasDePorteriaScreen() {
               <Text className="text-xs text-gray-600">
                 {[
                   r.horario,
-                  r.depto ? `Depto ${r.depto}` : null,
+                  r.depto ? tx`Depto ${r.depto}` : null,
                   `${(r.acompanantes ?? 0) + 1} ${(r.acompanantes ?? 0) === 0 ? "persona" : "personas"}`,
                 ]
                   .filter(Boolean)
@@ -211,7 +213,7 @@ export function ReservasDePorteriaScreen() {
           <Text className="text-sm text-gray-700">
             {[
               r.horario,
-              r.depto ? `Depto ${r.depto}` : null,
+              r.depto ? tx`Depto ${r.depto}` : null,
               r.numeroRecurso ? `N°${r.numeroRecurso}` : null,
               `${(r.acompanantes ?? 0) + 1} ${(r.acompanantes ?? 0) === 0 ? "persona" : "personas"}`,
             ]

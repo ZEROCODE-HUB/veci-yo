@@ -28,6 +28,8 @@ export interface PersonaDeLaUnidad {
   rol: RolUnidad;
   /** Sin cuenta: vive en la vivienda y no usa la app (17/11/2026). */
   sinApp: boolean;
+  /** Su cuenta; `null` si no usa la app. */
+  usuarioId: string | null;
   /** Solo el huésped temporal las tiene. */
   vigenteDesde: string | null;
   vigenteHasta: string | null;
@@ -61,6 +63,7 @@ export async function obtenerPersonasDeUnidad(
     nombre: fila.nombre ?? "",
     rol: fila.rol,
     sinApp: !fila.usuario_id,
+    usuarioId: fila.usuario_id,
     vigenteDesde: fila.vigente_desde,
     vigenteHasta: fila.vigente_hasta,
     esMenor: fila.es_menor,

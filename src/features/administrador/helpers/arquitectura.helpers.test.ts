@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   codigoConNivel,
+  nombreDeTorre,
   ordenDeViviendas,
   planDeTorre,
   prefijoDeTorre,
@@ -160,5 +161,16 @@ describe("el orden de los departamentos", () => {
   it("primero la torre: la B-101 va después de toda la torre 1", () => {
     const lista = [v("B-101", 1, 2), v("3201", 32, 1), v("101", 1, 1)];
     expect(lista.sort(ordenDeViviendas).map((x) => x.codigo)).toEqual(["101", "3201", "B-101"]);
+  });
+});
+
+describe("nombreDeTorre", () => {
+  it("la torre se llama por su nombre, no por su número (hoja de Aidee, 23/12/2026)", () => {
+    expect(nombreDeTorre({ nombre: "Torre A", numero: 1 })).toBe("Torre A");
+  });
+
+  it("sin nombre, por su número", () => {
+    expect(nombreDeTorre({ nombre: "  ", numero: 2 })).toBe("Torre 2");
+    expect(nombreDeTorre({ nombre: null, numero: 3 })).toBe("Torre 3");
   });
 });

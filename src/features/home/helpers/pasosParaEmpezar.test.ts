@@ -122,12 +122,17 @@ describe("la administración", () => {
     expect(paso({ ...EDIFICIO_VACIO, condominioCompleto: true })?.hecho).toBe(true);
   });
 
-  it("los datos del condominio están completos con dirección, ciudad y teléfono", () => {
-    const todo = { direccion: "Calle 1", ciudad: "Bogotá", telefono: "3001234567" };
+  it("los datos del condominio están completos con lo que su formulario deja escribir: dirección y NIT", () => {
+    const todo = { direccion: "Calle 1", ruc: "900123456" };
     expect(datosDelCondominioCompletos(todo)).toBe(true);
-    expect(datosDelCondominioCompletos({ ...todo, telefono: " " })).toBe(false);
-    expect(datosDelCondominioCompletos({ ...todo, ciudad: null })).toBe(false);
+    expect(datosDelCondominioCompletos({ ...todo, ruc: " " })).toBe(false);
+    expect(datosDelCondominioCompletos({ ...todo, direccion: "" })).toBe(false);
     expect(datosDelCondominioCompletos(undefined)).toBe(false);
+  });
+
+  it("no pide ciudad ni teléfono, que el formulario del condominio no tiene (hoja de Aidee, 23/12/2026)", () => {
+    const comoLosGuardaElFormulario = { direccion: "Calle 1", ruc: "900123456", ciudad: "", telefono: "" };
+    expect(datosDelCondominioCompletos(comoLosGuardaElFormulario)).toBe(true);
   });
 
   it("los demás llevan a su pantalla", () => {

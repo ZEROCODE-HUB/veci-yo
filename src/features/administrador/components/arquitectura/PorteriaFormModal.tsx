@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -129,7 +130,7 @@ export function PorteriaFormModal({
               ayuda={tx("El guardia de esta garita ve solo lo de estas torres. Sin ninguna torre marcada, ve todo el edificio.")}
               opciones={torres
                 .filter((t) => t.uuid)
-                .map((t) => ({ id: t.uuid ?? "", etiqueta: t.nombre || tx`Torre ${t.numero}` }))}
+                .map((t) => ({ id: t.uuid ?? "", etiqueta: nombreDeTorre(t) }))}
               valor={field.value}
               onChange={field.onChange}
               vacio={tx("Todavía no hay torres. Crea la garita ahora y marca las torres cuando las crees.")}

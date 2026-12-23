@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Badge, Card, StatusTabs, Cargando } from "@/shared/components/ui";
@@ -21,6 +22,7 @@ import { useSoportePlataforma } from "../hooks/usePlataforma";
 const ESTADOS = ["Sin atender", "En curso", "Resueltas"] as const;
 
 export function PlataformaSoporteScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navegacion = useNavegacionPlataforma();
   const { reclamos, cargando, error } = useSoportePlataforma();
   const [pestana, setPestana] = useState<string>(ESTADOS[0]);
@@ -47,7 +49,7 @@ export function PlataformaSoporteScreen() {
         />
       </View>
 
-      <ScrollView contentContainerClassName="p-4 gap-3">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} contentContainerClassName="p-4 gap-3">
         {error ? (
           <Card className="p-4">
             <Text className="text-sm text-danger">

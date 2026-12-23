@@ -1,10 +1,11 @@
 import { tx } from "@/shared/idioma";
+import { nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import { etiquetaDePiso } from "@/shared/utils";
 import { ESTADO_UNIDAD } from "@/shared/constants";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Tabs } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { ScrollView, Text, View } from "react-native";
 import type { Deposito, Torre, Unidad } from "@/stores/admin-store";
 import {
@@ -90,6 +91,7 @@ export function TorreDetailView({
   niveles,
   codigosDelEdificio,
 }: Props) {
+  const relleno = useRellenoParaElFlotante();
   const [tab, setTab] = useState("Departamentos");
   const [unitModal, setUnitModal] = useState(false);
   const [unitEditing, setUnitEditing] = useState<Unidad | null>(null);
@@ -156,8 +158,8 @@ export function TorreDetailView({
 
   return (
     <View className="flex-1 bg-bg-app">
-      <PageHeader title={tx`Torre ${tower.numero}`} onBack={onBack} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <PageHeader title={nombreDeTorre(tower)} onBack={onBack} />
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <Tabs
           tabs={["Departamentos", "Estacionamientos", "Depósitos"]}
           active={tab}
@@ -254,7 +256,7 @@ export function TorreDetailView({
                 <AdminRow
                   key={deposit.id}
                   title={deposit.codigo}
-                  subtitle={`${deposit.ubicacion} · ${deposit.departamentoCodigo || "Sin departamento"}`}
+                  subtitle={`${deposit.ubicacion} · ${deposit.departamentoCodigo || tx("Sin departamento")}`}
                   onPress={() => openDeposit(deposit)}
                   onDelete={() => onDeleteDeposit(deposit.uuid ?? "")}
                 />
@@ -379,7 +381,7 @@ export function TorreDetailView({
       </ScrollView>
       <EliminarEnBloque
         seleccion={seleccion}
-        nombreDeLaTorre={tower.nombre || tx`Torre ${tower.numero}`}
+        nombreDeLaTorre={nombreDeTorre(tower)}
         totalEnLaTorre={units.length}
         onEliminar={onDeleteUnits}
         onEliminarTorre={async () => {
@@ -398,5 +400,5 @@ function unidadDe(parking: EstacionamientoDeTorre, units: Unidad[]): string {
   const unidad = units.find(
     (item) => String(item.uuid ?? item.id) === String(parking.unidadId),
   );
-  return unidad ? `Depto ${unidad.codigo}` : "";
+  return unidad ? tx`Depto ${unidad.codigo}` : "";
 }

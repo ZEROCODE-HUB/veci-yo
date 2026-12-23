@@ -38,7 +38,7 @@ export function EnvioRegistrado({ visible, onClose, informado, registradas, resu
               ? [informado.empresa, informado.unidad].filter(Boolean).join(": ")
               : registradas.length === 1
                 ? tx`Departamento ${registradas[0]}`
-                : `${registradas.length} departamentos: ${registradas.join(", ")}`}
+                : tx`${registradas.length} departamentos: ${registradas.join(", ")}`}
           </Text>
           {Boolean(resumen.empresa) && <Text className="text-sm text-gray-500">{resumen.empresa}</Text>}
           {Boolean(resumen.nombre) && <Text className="text-base font-bold">{resumen.nombre}</Text>}

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -180,6 +181,7 @@ export function GestionZonaReservasView({
   id: string;
   onCreate: (depto: string) => void;
 }) {
+  const relleno = useRellenoParaElFlotante(24);
   const { gestionZonas } = useZonas();
   const { codigosDe } = useUnidadesDisponibles();
   const zona = gestionZonas[id];
@@ -328,7 +330,7 @@ export function GestionZonaReservasView({
 
   return (
     <>
-      <ScrollView className="flex-1" contentContainerClassName="pb-6">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="pb-6">
         <View
           className="h-[150px] overflow-hidden"
           style={{ backgroundColor: theme.colors.zonaSinFotoClara }}

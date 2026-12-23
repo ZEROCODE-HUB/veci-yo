@@ -1,3 +1,4 @@
+import { tx } from "@/shared/idioma";
 import { supabase } from "@/shared/services/supabase";
 import { equipamientoDeLaFila } from "@/shared/utils";
 import type { DepartamentoRentaCorta } from "../types/reglas";
@@ -33,7 +34,7 @@ export async function obtenerUnidadesRentaCorta(params: {
     // La base devuelve el código en null cuando la unidad pidió ocultarlo a
     // los demás residentes; la tarjeta ya sabía mostrar "(oculto)".
     ocultarNumero: fila.codigo === null,
-    departamento: fila.codigo ? `Dpto ${fila.codigo}` : "Departamento (oculto)",
+    departamento: fila.codigo ? tx`Depto ${fila.codigo}` : tx("Departamento (oculto)"),
     torre: `Torre ${fila.torre_numero}`,
     piso: String(fila.piso ?? ""),
     // El "responsable" de la tarjeta es el anfitrión: quien recibe huéspedes.

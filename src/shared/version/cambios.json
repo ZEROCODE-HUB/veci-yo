@@ -1,5 +1,16 @@
 [
   {
+    "fecha": "2026-12-23",
+    "puntos": [
+      "«Tu edificio, paso a paso»: «Completa los datos del condominio» ya se puede terminar: pide la dirección y el NIT, que son los datos de Arquitectura › Condominio.",
+      "La pantalla de cada torre se titula con su nombre («Torre A»), no con su número.",
+      "Al reservar una zona común ya no te sales tú en «Suma a quien vive contigo».",
+      "La reserva confirmada y otras pantallas dicen «Apto» o «Depto» según las palabras de tu edificio.",
+      "El botón de chat y llamadas ya no tapa los tres puntitos ni los botones del final de las listas: ahora se puede subir lo último por encima del botón.",
+      "Reglamentos: «Huésped Temporal» con tilde."
+    ]
+  },
+  {
     "fecha": "2026-12-22",
     "puntos": [
       "Arquitectura › Condominio: elige si la app dice «Edificio» o «Condominio», y «Departamento» o «Apartamento». Si no eliges, se usa la palabra de tu país."

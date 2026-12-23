@@ -3,7 +3,7 @@ import { theme } from "@/config";
 import React, { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Button, Modal, Cargando, ErrorAlCargar } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { useAuthStore } from "@/stores";
 import { useZonas } from "../hooks";
 import { ZonaReservaForm } from "@/features/zonas/components";
@@ -28,6 +28,7 @@ function Dato({ icono, etiqueta, valor }: { icono: keyof typeof Ionicons.glyphMa
 }
 
 export function ZonaReservarScreen() {
+  const relleno = useRellenoParaElFlotante(0);
   const navigation = useNavegacion();
   const parametros = useParametros("ZonaReservar");
   const rol = useAuthStore((state) => state.rolActivo);
@@ -98,7 +99,7 @@ export function ZonaReservarScreen() {
   return (
     <View className="flex-1 bg-white">
       <PageHeader title={tx`Reserva ${zona.nombre}`} />
-      <ScrollView className="flex-1" contentContainerClassName="gap-3.5">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="gap-3.5">
         <ZonaReservaForm
           zona={zona}
           rol={rol}
@@ -143,7 +144,7 @@ export function ZonaReservarScreen() {
             />
             <Dato icono="calendar-outline" etiqueta={tx("Fecha")} valor={successReservation?.fecha ?? ""} />
             <Dato icono="time-outline" etiqueta={tx("Hora")} valor={successReservation?.hora ?? ""} />
-            <Dato icono="home-outline" etiqueta={tx("Vivienda")} valor={`Dpto ${successReservation?.depto ?? ""}`} />
+            <Dato icono="home-outline" etiqueta={tx("Vivienda")} valor={tx`Depto ${successReservation?.depto ?? ""}`} />
             <Dato
               icono="people-outline"
               etiqueta={tx("Personas")}

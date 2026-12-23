@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useState } from "react";
 import { RefreshControl, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -40,6 +41,7 @@ function Numero({
 }
 
 export function PlataformaResumenScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navegacion = useNavegacionPlataforma();
   const { resumen, edificios, cargando, error, refrescar, esDueno, invitar } =
     usePlataforma();
@@ -97,7 +99,7 @@ export function PlataformaResumenScreen() {
   }
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-4"
       refreshControl={

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { useState } from "react";
 import { Linking, ScrollView, Text, View } from "react-native";
 import { useAuthStore } from "@/stores";
@@ -36,6 +37,7 @@ const SIN_CONTACTOS = {
 };
 
 export function DirectorioPropiedadesScreen() {
+  const relleno = useRellenoParaElFlotante(32);
   const rolActivo = useAuthStore((state) => state.rolActivo);
   const condominioId = useCondominioActivo() ?? "";
   const {
@@ -109,7 +111,7 @@ export function DirectorioPropiedadesScreen() {
     <View className="flex-1 bg-gray-50">
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: relleno }}
         keyboardShouldPersistTaps="handled"
       >
         {esAdmin && <DirectorioAdminTabs tab={tab} onChange={setTab} />}

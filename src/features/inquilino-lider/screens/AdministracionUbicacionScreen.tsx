@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { View, ScrollView, Text } from "react-native";
 import { useAuthStore } from "@/stores";
 import { useUbicacionStore } from "@/stores/ubicacion-store";
@@ -25,6 +26,7 @@ import { Cargando } from "@/shared/components";
   de una a otra.
 */
 export function AdministracionUbicacionScreen() {
+  const relleno = useRellenoParaElFlotante();
   const rolActivo = useAuthStore((estado) => estado.rolActivo);
   const ubicaciones = useUbicacionStore((estado) => estado.ubicaciones);
   // Hasta que la sesión las trae, «no tienes ninguna» no es verdad (13/11/2026).
@@ -35,7 +37,7 @@ export function AdministracionUbicacionScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         <UbicacionIntroduccion />
 
         {ubicaciones.map((ubicacion) => (

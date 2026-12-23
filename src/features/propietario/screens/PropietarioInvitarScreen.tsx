@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { theme } from "@/config";
@@ -27,6 +28,7 @@ import { rolQueSeCreaDe } from "@/shared/services/capacidadesDelRol";
  * comprueba; si alguien llegara sin permiso, la llamada falla y se dice.
  */
 export function PropietarioInvitarScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavigation<NativeStackNavigationProp<SharedStackParamList>>();
   const {
     ubicacionActiva,
@@ -64,7 +66,7 @@ export function PropietarioInvitarScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-5">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-5">
         <Text className="text-sm text-gray-500">
           {ubicacionActiva?.alias}
         </Text>

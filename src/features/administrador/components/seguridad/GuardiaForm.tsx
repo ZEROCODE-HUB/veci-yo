@@ -8,7 +8,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Button, Input, Select, Toggle } from "@/shared/components";
 import type { Guardia } from "@/shared/types";
 import { formatRangoHoras } from "@/shared/utils";
-import { PageHeader as LayoutPageHeader } from "@/shared/layouts";
+import { PageHeader as LayoutPageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { guardiaSchemaPara } from "../../schemas";
 import { weekDays, type GuardiaFormValues } from "../../types";
 import { useFranjasDeTurno } from "../../hooks/useFranjasDeTurno";
@@ -32,6 +32,7 @@ export function GuardiaForm({
   onBack,
   onSubmit,
 }: Props) {
+  const relleno = useRellenoParaElFlotante();
   const esAlta = !editing;
   const { etiquetas: hourRanges, franjaDeEtiqueta } = useFranjasDeTurno();
   const cargos = useLista("cargos_de_porteria");
@@ -60,7 +61,7 @@ export function GuardiaForm({
         title={editing ? tx("Editar seguridad") : tx("Agregar seguridad")}
         onBack={onBack}
       />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         {esAlta && (
           <View className="rounded-2xl bg-white p-4">
             <Text className="text-sm leading-5 text-gray-500">

@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import { theme } from "@/config";
 import { useMemo, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -130,7 +131,7 @@ export function TorresTab({
             <View className="flex-1 gap-1">
               <View className="flex-row flex-wrap items-center gap-2">
                 <Text className="text-base font-semibold text-gray-900">
-                  {tower.nombre || `Torre N${tower.numero}`}
+                  {nombreDeTorre(tower)}
                 </Text>
                 {torreSinGarita(tower) ? <Badge status={tx("Sin garita")} /> : null}
               </View>

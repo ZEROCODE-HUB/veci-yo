@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React, { useLayoutEffect, useState } from "react";
 import { View, Text, FlatList } from "react-native";
 import { useAuthStore, useUbicacionStore, useAdminStore, useUIStore } from "@/stores";
@@ -48,6 +49,7 @@ import { precioDelPaquete } from "../helpers/precioDelPaquete";
 import { LoQueIncluyeElPlan } from "@/features/propietario/components/huespedes/LoQueIncluyeElPlan";
 
 export function VisitasHistorialScreen() {
+  const relleno = useRellenoParaElFlotante(20);
   const navigation = useNavegacion();
   const parametros = useParametrosDeLaBase();
   const visitas = useVisitas();
@@ -273,7 +275,7 @@ export function VisitasHistorialScreen() {
             : String(fila.item.id)
         }
         contentContainerClassName="px-4 pb-5"
-        contentContainerStyle={{ paddingTop: 12, gap: 10 }}
+        contentContainerStyle={{ paddingTop: 12, gap: 10, paddingBottom: relleno }}
         ListHeaderComponent={
           <CabeceraDelHistorial
             permisos={permisos}

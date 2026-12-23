@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -31,6 +32,7 @@ import {
 type RouteProps = RouteProp<ViviendaStackParamList, "AnuncioDetalle">;
 
 export function AnuncioDetalleScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavigation();
   const route = useRoute<RouteProps>();
   const { id } = route.params;
@@ -147,7 +149,7 @@ export function AnuncioDetalleScreen() {
 
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-4"
     >

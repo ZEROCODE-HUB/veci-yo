@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import React from "react";
 import { ScrollView, Text } from "react-native";
 import { Card } from "@/shared/components/ui";
@@ -19,6 +20,7 @@ import { Cargando } from "@/shared/components";
  * su propio actor puede cambiar no sirve de registro.
  */
 export function PlataformaBitacoraScreen() {
+  const relleno = useRellenoParaElFlotante();
   const { lineas, cargando, error } = useBitacoraPlataforma();
 
   if (cargando) {
@@ -28,7 +30,7 @@ export function PlataformaBitacoraScreen() {
   }
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
     >

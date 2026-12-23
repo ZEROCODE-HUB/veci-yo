@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button, Calendar, Modal, Toggle } from "@/shared/components";
-import { PageHeader } from "@/shared/layouts";
+import { PageHeader, useRellenoParaElFlotante } from "@/shared/layouts";
 import { formatDateInput } from "@/shared/utils";
 import { useUIStore } from "@/stores";
 import { EnvioMensualDeReportes, ReporteSelector } from "../components/reportes";
@@ -23,6 +23,7 @@ function resetDates() {
 }
 
 export function AdministradorReportesScreen() {
+  const relleno = useRellenoParaElFlotante();
   const addToast = useUIStore((state) => state.addToast);
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
   const [allHistory, setAllHistory] = useState(false);
@@ -72,7 +73,7 @@ export function AdministradorReportesScreen() {
   return (
     <View className="flex-1 bg-bg-app">
       <PageHeader title={tx("Reportes")} />
-      <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+      <ScrollView contentContainerStyle={{ paddingBottom: relleno }} className="flex-1" contentContainerClassName="p-4 gap-4">
         {!selectedReport ? (
           <>
             <Text className="text-base text-center text-gray-500">

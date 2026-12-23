@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { theme } from "@/config";
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -25,6 +26,7 @@ const ESTADO: Record<NonNullable<AlarmaDelHistorial["cierre"]> | "abierta", { te
  * la incidencia que dejó la portería.
  */
 export function HistorialSosScreen() {
+  const relleno = useRellenoParaElFlotante();
   const navigation = useNavegacion();
   const condominioId = useCondominioActivo() ?? "";
   const consulta = useQuery({
@@ -45,7 +47,7 @@ export function HistorialSosScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-gray-50" contentContainerStyle={{ padding: 16, gap: 12 }}>
+    <ScrollView className="flex-1 bg-gray-50" contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: relleno }}>
       {alarmas.length === 0 ? (
         <Text className="text-sm text-gray-500 text-center mt-8">
           {tx("Todavía no hay ningún S.O.S. en tu historial.")}

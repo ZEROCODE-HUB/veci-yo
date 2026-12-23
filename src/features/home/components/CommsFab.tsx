@@ -74,7 +74,7 @@ export function CommsFab({ abajo = 80, abrir }: Props = {}) {
       <View
         style={{
           position: "absolute",
-          // Si cambia, cambia también `ESPACIO_PARA_EL_FLOTANTE` en ScreenLayout.
+          // Si cambia, cambia también `ESPACIO_PARA_EL_FLOTANTE` (`shared/layouts`).
           bottom: abajo,
           right: 16,
           zIndex: 99,

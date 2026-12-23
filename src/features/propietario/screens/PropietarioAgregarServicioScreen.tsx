@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { useRellenoParaElFlotante } from "@/shared/layouts";
 import { ScrollView, Text, View } from "react-native";
 import { Button, Card, SegunLaCarga } from "@/shared/components";
 import { useUIStore } from "@/stores";
@@ -25,6 +26,7 @@ import { PropietarioServicioForm } from "../components/servicios";
  * bien y no aparecía en las cuatro pantallas que lo tenían que enseñar—.
  */
 export function PropietarioAgregarServicioScreen() {
+  const relleno = useRellenoParaElFlotante();
   const { addToast } = useUIStore();
   const form = usePropietarioServicio();
 
@@ -35,7 +37,7 @@ export function PropietarioAgregarServicioScreen() {
   });
 
   return (
-    <ScrollView
+    <ScrollView contentContainerStyle={{ paddingBottom: relleno }}
       className="flex-1 bg-gray-50"
       contentContainerClassName="p-4 gap-3"
     >
