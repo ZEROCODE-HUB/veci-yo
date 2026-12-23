@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { horasMaximas } from "./zonas.helpers";
+import { horasMaximas, nombresParaSumar } from "./zonas.helpers";
 
 /**
  * Minutos que se leían como horas.
@@ -32,5 +32,22 @@ describe("horasMaximas", () => {
     // Ofrecer "1 hora" y media hora suelta complicaría el formulario sin
     // necesidad; la reserva de 90 minutos no está contemplada hoy.
     expect(horasMaximas(90)).toBe(1);
+  });
+});
+
+describe("nombresParaSumar", () => {
+  const vivienda = [
+    { nombre: "Regina Ruiz", usuarioId: "yo" },
+    { nombre: " Tomás Ruiz ", usuarioId: "otro" },
+    { nombre: "Abuela Ruiz", usuarioId: null },
+    { nombre: "  ", usuarioId: null },
+  ];
+
+  it("quien reserva no se ve a sí misma entre los que puede sumar (hoja de Aidee, 23/12/2026)", () => {
+    expect(nombresParaSumar(vivienda, "yo")).toEqual(["Tomás Ruiz", "Abuela Ruiz"]);
+  });
+
+  it("sin sesión conocida no esconde a nadie con cuenta", () => {
+    expect(nombresParaSumar(vivienda, null)).toEqual(["Regina Ruiz", "Tomás Ruiz", "Abuela Ruiz"]);
   });
 });

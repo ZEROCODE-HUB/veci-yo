@@ -1,7 +1,8 @@
 export function formatZonaDateParam(value: Date | null) {
   return value ? value.toISOString() : "";
 }
-
+
+
 /**
  * Las horas que dura como mucho una reserva.
  *
@@ -22,4 +23,18 @@ export function formatZonaDateParam(value: Date | null) {
 */
 export function horasMaximas(minutos: number): number {
   return Math.max(1, Math.floor(minutos / 60));
+}
+
+/**
+ * Los nombres de «Suma a quien vive contigo»: los de la vivienda menos quien
+ * reserva, que ya va (23/12/2026, hoja de Aidee: Regina se veía a sí misma).
+ */
+export function nombresParaSumar(
+  personas: ReadonlyArray<{ nombre: string; usuarioId: string | null }>,
+  yo: string | null,
+): string[] {
+  return personas
+    .filter((p) => !yo || p.usuarioId !== yo)
+    .map((p) => p.nombre.trim())
+    .filter(Boolean);
 }

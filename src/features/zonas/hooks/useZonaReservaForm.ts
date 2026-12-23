@@ -13,7 +13,7 @@ import { useZonas } from "./useZonas";
 import { useComprobantesEnZonas } from "./useComprobantesEnZonas";
 import { useParametrosDeLaBase, useUnidadesDisponibles } from "@/shared/hooks";
 import { useUIStore } from "@/stores/ui-store";
-import { horasMaximas } from "../helpers";
+import { horasMaximas, nombresParaSumar } from "../helpers";
 import { cuentaDeAcompanantes } from "../services/acompanantes";
 import {
   cuantosAsistentes,
@@ -197,6 +197,7 @@ export function useZonaReservaForm({
     portería reserva por otra vivienda.
   */
   const miVivienda = useUnidadActiva()?.unidadId ?? "";
+  const usuarioId = useAuthStore((s) => s.usuarioId);
   const ofreceMiVivienda = !esHuesped && rol !== "guardia" && rol !== "administrador";
   const { data: personasDeMiVivienda = [] } = useQuery({
     queryKey: ["unidad", "personas", miVivienda],
@@ -561,9 +562,7 @@ export function useZonaReservaForm({
     /** Horas para adjuntar el comprobante (18/11/2026). 0 = sin plazo. */
     plazoAdjuntoMinutos: zona.plazoAdjuntoMinutos ?? 0,
     /** Los nombres de quienes viven conmigo, para sumarlos (18/11/2026). */
-    nombresDeMiVivienda: ofreceMiVivienda
-      ? personasDeMiVivienda.map((p) => p.nombre.trim()).filter(Boolean)
-      : [],
+    nombresDeMiVivienda: ofreceMiVivienda ? nombresParaSumar(personasDeMiVivienda, usuarioId) : [],
     /** Suma a esa persona: sube la cuenta si hace falta y la pone en el primer hueco. */
     sumarAsistente: (nombre: string) => {
       const actuales = form.getValues("asistentes");
