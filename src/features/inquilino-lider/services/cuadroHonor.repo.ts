@@ -81,7 +81,7 @@ export async function obtenerCuadroHonor(
 
   return (data ?? []).map((fila) => ({
     id: fila.unidad_id,
-    departamento: `Departamento ${fila.codigo} · Torre ${fila.torre_numero}`,
+    departamento: tx`Departamento ${fila.codigo} · Torre ${fila.torre_numero}`,
     responsable: fila.responsable,
     responsableUsuarioId: fila.responsable_usuario_id,
     // Null si el edificio no publica las cuotas: entonces no se dice nada (hueco 13).

@@ -255,7 +255,7 @@ export function AdministradorPermisosScreen() {
         />
         <View className="gap-3">
           <Text className="text-base font-bold text-gray-900">
-            {tx("Huespedes Temporales")}
+            {tx("Huéspedes Temporales")}
           </Text>
           <AdminSectionCard>
             <View className="flex-row items-center justify-between gap-3">
@@ -389,12 +389,12 @@ export function AdministradorPermisosScreen() {
           <View className="flex-row gap-3">
             <RegulationCardView
               image={require("@/assets/icons/reglas/residente-permanente-1.png")}
-              label="Residente Permanente"
+              label={tx("Residente Permanente")}
               onPress={() => openRegulations("residente-permanente")}
             />
             <RegulationCardView
               image={require("@/assets/icons/reglas/residente-temporal-1.png")}
-              label="Huesped Temporal"
+              label={tx("Huésped Temporal")}
               onPress={() => openRegulations("huesped-temporal")}
             />
             <RegulationCardView

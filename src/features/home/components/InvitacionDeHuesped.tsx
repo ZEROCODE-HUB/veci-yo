@@ -132,8 +132,8 @@ export function InvitacionDeHuesped() {
 /** Las filas de la reserva; lo que la base no trae, no se pinta. */
 function datosDeLaReserva(inv: MiInvitacionDeHuesped): [string, string][] {
   const filas: [string, string][] = [
-    ["Edificio", inv.edificio],
-    ["Vivienda", `Torre ${inv.torre} · Depto ${inv.unidad}`],
+    [tx("Edificio"), inv.edificio],
+    [tx("Vivienda"), tx`Torre ${inv.torre} · Depto ${inv.unidad}`],
   ];
   if (inv.anfitrion) filas.push(["Anfitrión", inv.anfitrion]);
   if (inv.entrada) filas.push(["Entrada", formatDateIso(inv.entrada)]);

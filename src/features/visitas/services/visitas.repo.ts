@@ -714,7 +714,7 @@ export async function crearVisita(datos: NuevaVisita): Promise<string> {
   */
   if (datos.tipo === "huesped_temporal" && !datos.invitados?.length) {
     throw new Error(
-      tx("Una estancia de huesped necesita al menos a la persona que reserva."),
+      tx("Una estancia de huésped necesita al menos a la persona que reserva."),
     );
   }
   /*
@@ -727,7 +727,7 @@ export async function crearVisita(datos: NuevaVisita): Promise<string> {
     datos.tipo === "huesped_temporal" &&
     (!fechaParaBase(datos.fechaDesde) || !fechaParaBase(datos.fechaHasta))
   ) {
-    throw new Error(tx("Una estancia de huesped necesita su llegada y su salida (dd/MM/yyyy)."));
+    throw new Error(tx("Una estancia de huésped necesita su llegada y su salida (dd/MM/yyyy)."));
   }
 
   const { data: visita, error } = await supabase

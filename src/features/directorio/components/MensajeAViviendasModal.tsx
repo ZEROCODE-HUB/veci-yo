@@ -55,9 +55,9 @@ export function MensajeAViviendasModal({
   const fallidos = (resultado ?? []).filter((r) => !r.enviado);
   const nombreDe = (r: ResultadoDelMensaje) => {
     const unidad = unidades.find((u) => u.uuid === r.unidadId);
-    return unidad ? tx`Torre ${unidad.torreNumero} · Depto ${unidad.codigo}` : `Depto ${r.codigo ?? "?"}`;
+    return unidad ? tx`Torre ${unidad.torreNumero} · Depto ${unidad.codigo}` : tx`Depto ${r.codigo ?? "?"}`;
   };
-  const cuantas = unidades.length === 1 ? "1 departamento" : `${unidades.length} departamentos`;
+  const cuantas = unidades.length === 1 ? tx("1 departamento") : tx`${unidades.length} departamentos`;
 
   return (
     <Modal visible={unidades.length > 0} onClose={cerrar} title={tx("Enviar mensaje")}>

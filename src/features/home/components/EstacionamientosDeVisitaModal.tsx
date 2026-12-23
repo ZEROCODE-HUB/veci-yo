@@ -54,7 +54,7 @@ export function EstacionamientosDeVisitaModal({
     if (!visita) return [];
     const vivienda = [
       visita.torre ? `Torre ${visita.torre}` : null,
-      visita.depto ? `Depto ${visita.depto}` : null,
+      visita.depto ? tx`Depto ${visita.depto}` : null,
     ]
       .filter(Boolean)
       .join(" · ");
