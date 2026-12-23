@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/shared/components";
@@ -45,7 +46,7 @@ export function EstacionamientosTab({
     const nombres = nivel.torreIds
       .map((id) => torres.find((t) => t.uuid === id))
       .filter((t): t is TorreCorta => Boolean(t))
-      .map((t) => t.nombre || tx`Torre ${t.numero}`);
+      .map(nombreDeTorre);
     return nombres.join(", ");
   };
   const cuantos = (uuid: string) => estacionamientos.filter((e) => e.nivelId === uuid).length;

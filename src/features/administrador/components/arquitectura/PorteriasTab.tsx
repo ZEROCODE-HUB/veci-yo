@@ -1,4 +1,5 @@
 import { tx } from "@/shared/idioma";
+import { nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import { useMemo, useState } from "react";
 import { Button, Modal } from "@/shared/components";
 import { Text, View } from "react-native";
@@ -53,7 +54,7 @@ export function PorteriasTab({
     const nombres = (item.torreIds ?? [])
       .map((id) => torres.find((t) => t.uuid === id))
       .filter((t): t is { uuid?: string; numero: number; nombre: string } => Boolean(t))
-      .map((t) => t.nombre || tx`Torre ${t.numero}`);
+      .map(nombreDeTorre);
     return nombres.length ? tx`Atiende: ${nombres.join(", ")}` : "";
   };
 

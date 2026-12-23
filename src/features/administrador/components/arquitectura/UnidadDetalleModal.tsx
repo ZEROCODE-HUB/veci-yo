@@ -17,7 +17,7 @@ import {
   revocarInvitacion,
 } from "@/features/propietario/services/invitacionesUnidad.repo";
 import type { EstacionamientoDeTorre } from "../../types";
-import { codigoConNivel } from "../../helpers/arquitectura.helpers";
+import { codigoConNivel, nombreDeTorre } from "../../helpers/arquitectura.helpers";
 
 /**
  * «Ver detalle» de un departamento (29/10/2026), según el prototipo
@@ -94,7 +94,7 @@ export function UnidadDetalleModal({
         </View>
 
         <Seccion titulo={tx("Información general")}>
-          <Dato etiqueta={tx("Torre")} valor={tower.nombre || `Torre ${tower.numero}`} />
+          <Dato etiqueta={tx("Torre")} valor={nombreDeTorre(tower)} />
           <Dato etiqueta={tx("Piso")} valor={etiquetaDePiso(unit.piso, true)} />
         </Seccion>
 

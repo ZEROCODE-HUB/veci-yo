@@ -2,7 +2,7 @@ import { tx } from "@/shared/idioma";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Input, Modal } from "@/shared/components";
-import { limpiarNomenclatura } from "../../helpers/arquitectura.helpers";
+import { limpiarNomenclatura, nombreDeTorre } from "../../helpers/arquitectura.helpers";
 import { torresMarcadasAlCrearNivel } from "../../helpers/enlacesDeArquitectura";
 import { CasillasDeEnlace } from "./CasillasDeEnlace";
 
@@ -65,7 +65,7 @@ export function NivelFormModal({
           ayuda={tx("Un nivel de estacionamiento puede ser compartido: marca todas las torres que lo usan. Si aún no hay torres, las enlazas después desde la torre.")}
           opciones={torres
             .filter((t) => t.uuid)
-            .map((t) => ({ id: t.uuid ?? "", etiqueta: t.nombre || tx`Torre ${t.numero}` }))}
+            .map((t) => ({ id: t.uuid ?? "", etiqueta: nombreDeTorre(t) }))}
           valor={torreIds}
           onChange={setTorreIds}
           vacio={tx("Todavía no hay torres. Crea el nivel ahora y enlázalo cuando crees las torres.")}

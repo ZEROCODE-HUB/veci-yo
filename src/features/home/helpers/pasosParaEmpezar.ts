@@ -39,7 +39,7 @@ export interface PasoParaEmpezar {
 // ---------------------------------------------------------------------------
 
 export interface DatosDelAdministrador {
-  /** Dirección, ciudad y teléfono del edificio puestos (22/12/2026). */
+  /** Dirección e identificación fiscal del edificio puestas (ver `datosDelCondominioCompletos`). */
   condominioCompleto: boolean;
   torres: number;
   viviendas: number;
@@ -54,11 +54,17 @@ export interface DatosDelAdministrador {
   reglamentos: number;
 }
 
-/** Lo que la administración tiene que poner del edificio: dirección, ciudad y teléfono. */
+/**
+ * Lo que la administración tiene que poner del edificio: lo que Arquitectura ›
+ * Condominio le deja escribir, la dirección y el NIT/RUC. Pedía también ciudad
+ * y teléfono, que ese formulario no tiene desde el 13/11/2026 (la ciudad la
+ * pone la plataforma; el contacto es el de la cuenta del administrador), y el
+ * paso no se podía terminar nunca (23/12/2026, hoja de Aidee).
+ */
 export function datosDelCondominioCompletos(
-  valores: { direccion?: string | null; ciudad?: string | null; telefono?: string | null } | undefined,
+  valores: { direccion?: string | null; ruc?: string | null } | undefined,
 ): boolean {
-  return Boolean(valores?.direccion?.trim() && valores.ciudad?.trim() && valores.telefono?.trim());
+  return Boolean(valores?.direccion?.trim() && valores.ruc?.trim());
 }
 
 const arquitectura = (pestana: string): DestinoDelPaso => ({
