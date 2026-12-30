@@ -33,7 +33,16 @@ export interface AjustesApple {
 
 export const TIPO_PKPASS = "application/vnd.apple.pkpass";
 
-export async function jsonDelPase(e: EstanciaDelPase, a: AjustesApple) {
+/**
+ * Para que el pase se actualice solo: la dirección del servicio web y el
+ * token con que el iPhone se presenta (`servicioApple.ts`).
+ */
+export interface Actualizable {
+  url: string;
+  token: string;
+}
+
+export async function jsonDelPase(e: EstanciaDelPase, a: AjustesApple, actualizable?: Actualizable) {
   const r = rotulos(e.idioma);
   const fecha = (iso: string) => ({
     value: comienzoDelDia(iso, e.zonaHoraria),
@@ -44,7 +53,7 @@ export async function jsonDelPase(e: EstanciaDelPase, a: AjustesApple) {
     formatVersion: 1,
     passTypeIdentifier: a.passTypeId,
     teamIdentifier: a.teamId,
-    serialNumber: await idDelPase(e),
+    serialNumber: e.serial ?? (await idDelPase(e)),
     organizationName: "Veciyo",
     description: r.descripcion(e.condominio),
     logoText: e.condominio,
@@ -52,6 +61,8 @@ export async function jsonDelPase(e: EstanciaDelPase, a: AjustesApple) {
     foregroundColor: "rgb(17,24,39)",
     labelColor: "rgb(55,65,81)",
     expirationDate: comienzoDelDia(diaSiguiente(e.fechaHasta), e.zonaHoraria),
+    ...(e.vigente ? {} : { voided: true }),
+    ...(actualizable ? { webServiceURL: actualizable.url, authenticationToken: actualizable.token } : {}),
     barcodes: [
       {
         format: "PKBarcodeFormatQR",
@@ -80,9 +91,14 @@ async function sha1(bytes: Bytes): Promise<string> {
   return [...h].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function armarPkpass(e: EstanciaDelPase, a: AjustesApple, momento: Date): Promise<Bytes> {
+export async function armarPkpass(
+  e: EstanciaDelPase,
+  a: AjustesApple,
+  momento: Date,
+  actualizable?: Actualizable,
+): Promise<Bytes> {
   const archivos: Record<string, Bytes> = {
-    "pass.json": new TextEncoder().encode(JSON.stringify(await jsonDelPase(e, a))),
+    "pass.json": new TextEncoder().encode(JSON.stringify(await jsonDelPase(e, a, actualizable))),
   };
   for (const [nombre, b64] of Object.entries(IMAGENES_DEL_PASE)) archivos[nombre] = desdeBase64(b64);
 

@@ -41,7 +41,22 @@ import {
   enlaceConPaseDeWallet,
 } from "../../../../supabase/functions/_compartido/wallet/llaveDelPase";
 import { armarPkpass, jsonDelPase } from "../../../../supabase/functions/_compartido/wallet/paseApple";
-import { enlaceGoogle, LARGO_SEGURO_DEL_JWT } from "../../../../supabase/functions/_compartido/wallet/paseGoogle";
+import {
+  actualizarEnGoogle,
+  enlaceGoogle,
+  LARGO_SEGURO_DEL_JWT,
+  tokenDeAccesoGoogle,
+} from "../../../../supabase/functions/_compartido/wallet/paseGoogle";
+import type { Pedir } from "../../../../supabase/functions/_compartido/wallet/pedir";
+import {
+  avisarAlIphone,
+  desdeLaMarca,
+  marcaDeCambio,
+  mismoTexto,
+  rutaDeApple,
+  tokenDelPase,
+  tokenValido,
+} from "../../../../supabase/functions/_compartido/wallet/servicioApple";
 import { crc32 } from "../../../../supabase/functions/_compartido/wallet/zip";
 import { pareceCodigo } from "../../visitas/helpers/estanciaDelCodigo";
 
@@ -54,6 +69,7 @@ const ESTANCIA: EstanciaDelPase = {
   fechaHasta: "2027-02-02",
   zonaHoraria: "America/La_Paz",
   idioma: "es",
+  vigente: true,
 };
 
 const RSA = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" } as const;
@@ -365,5 +381,176 @@ describe("los ajustes", () => {
   it("una cuenta de servicio que no es JSON o un emisor que no es número no encienden Google", () => {
     expect(leerAjustesDeWallet((n) => (n === "WALLET_GOOGLE_CUENTA_SERVICIO" ? "{no" : COMPLETOS[n])).google).toBeNull();
     expect(leerAjustesDeWallet((n) => (n === "WALLET_GOOGLE_EMISOR_ID" ? "abc" : COMPLETOS[n])).google).toBeNull();
+  });
+});
+
+/** Un `fetch` de mentira que apunta lo que se le pide y responde lo que se le diga. */
+function pedirDePrueba(responder: (url: string, init: RequestInit) => Response) {
+  const pedidos: { url: string; init: RequestInit }[] = [];
+  const pedir: Pedir = async (url, init) => {
+    pedidos.push({ url, init });
+    return responder(url, init);
+  };
+  return { pedir, pedidos };
+}
+
+const APPLE = { passTypeId: "pass.com.veciyo.prueba", teamId: "ABCDE12345", certificado: "", clave: "", intermedio: "" };
+
+describe("el pase se actualiza: Google", () => {
+  it("pide el token con un JWT de la cuenta de servicio y el alcance de emisor", async () => {
+    const { par, pem: clave } = await clavesDePrueba();
+    const { pedir, pedidos } = pedirDePrueba(() => Response.json({ access_token: "tok-1" }));
+    const token = await tokenDeAccesoGoogle(
+      { emisorId: "1", correoCuenta: "wallet@prueba.iam.gserviceaccount.com", clavePrivada: clave },
+      Date.UTC(2027, 0, 20),
+      pedir,
+    );
+    expect(token).toBe("tok-1");
+    expect(pedidos[0].url).toBe("https://oauth2.googleapis.com/token");
+    const cuerpo = new URLSearchParams(String(pedidos[0].init.body));
+    expect(cuerpo.get("grant_type")).toBe("urn:ietf:params:oauth:grant-type:jwt-bearer");
+    const [cabecera, carga, firma] = cuerpo.get("assertion")!.split(".");
+    expect(
+      await crypto.subtle.verify(RSA, par.publicKey, desdeBase64Url(firma), new TextEncoder().encode(`${cabecera}.${carga}`)),
+    ).toBe(true);
+    expect(JSON.parse(new TextDecoder().decode(desdeBase64Url(carga)))).toMatchObject({
+      iss: "wallet@prueba.iam.gserviceaccount.com",
+      scope: "https://www.googleapis.com/auth/wallet_object.issuer",
+      aud: "https://oauth2.googleapis.com/token",
+    });
+  });
+
+  it("si Google no da el token, lo dice", async () => {
+    const { pem: clave } = await clavesDePrueba();
+    const { pedir } = pedirDePrueba(() => Response.json({ error_description: "Invalid JWT" }, { status: 400 }));
+    await expect(
+      tokenDeAccesoGoogle({ emisorId: "1", correoCuenta: "a@b.c", clavePrivada: clave }, 0, pedir),
+    ).rejects.toThrow(/Google no dio el token: 400 Invalid JWT/);
+  });
+
+  it("cambia el MISMO objeto con las fechas nuevas, y lo da por vencido si se cancela", async () => {
+    const { pem: clave } = await clavesDePrueba();
+    const ajustes = { emisorId: "3388", correoCuenta: "a@b.c", clavePrivada: clave };
+    const { pedir, pedidos } = pedirDePrueba(() => Response.json({}));
+    const serial = "7A0C1B2C3D4E-0123456789abcdef";
+    const cambiada = { ...ESTANCIA, serial, nombre: "María F. Quispe", fechaHasta: "2027-02-05" };
+
+    expect(await actualizarEnGoogle(cambiada, ajustes, "tok", pedir)).toBe("actualizado");
+    expect(await actualizarEnGoogle({ ...cambiada, vigente: false }, ajustes, "tok", pedir)).toBe("actualizado");
+
+    const [activo, vencido] = pedidos.map((p) => ({ ...p, cuerpo: JSON.parse(String(p.init.body)) }));
+    expect(activo.url).toBe(`https://walletobjects.googleapis.com/walletobjects/v1/genericObject/3388.${serial}`);
+    expect(activo.init.method).toBe("PATCH");
+    expect(new Headers(activo.init.headers).get("Authorization")).toBe("Bearer tok");
+    // El nombre cambió y el id no: el pase guardado es el mismo.
+    expect(activo.cuerpo.id).toBe(`3388.${serial}`);
+    expect(activo.cuerpo.header.defaultValue.value).toBe("María F. Quispe");
+    expect(activo.cuerpo.validTimeInterval.end).toEqual({ date: "2027-02-06T00:00:00-04:00" });
+    expect(activo.cuerpo.state).toBe("ACTIVE");
+    expect(vencido.cuerpo.state).toBe("EXPIRED");
+  });
+
+  it("un pase que nadie guardó no es un error", async () => {
+    const { pem: clave } = await clavesDePrueba();
+    const { pedir } = pedirDePrueba(() => new Response("{}", { status: 404 }));
+    expect(
+      await actualizarEnGoogle(ESTANCIA, { emisorId: "1", correoCuenta: "a@b.c", clavePrivada: clave }, "t", pedir),
+    ).toBe("sin_guardar");
+  });
+
+  it("el enlace de una estancia anulada lleva el estado; la vigente no lo lleva (el JWT no crece)", async () => {
+    const { pem: clave } = await clavesDePrueba();
+    const ajustes = { emisorId: "1", correoCuenta: "a@b.c", clavePrivada: clave };
+    const objeto = async (e: EstanciaDelPase) =>
+      JSON.parse(new TextDecoder().decode(desdeBase64Url((await enlaceGoogle(e, ajustes, 0)).split("/").pop()!.split(".")[1])))
+        .payload.genericObjects[0];
+    expect((await objeto(ESTANCIA)).state).toBeUndefined();
+    expect((await objeto({ ...ESTANCIA, vigente: false })).state).toBe("EXPIRED");
+  });
+});
+
+describe("el pase se actualiza: Apple", () => {
+  it("lleva el servicio web y su token; anulado, `voided`", async () => {
+    const vigente = await jsonDelPase(ESTANCIA, APPLE, { url: "https://x.supabase.co/functions/v1/pase-wallet", token: "t".repeat(43) });
+    expect(vigente).toMatchObject({
+      webServiceURL: "https://x.supabase.co/functions/v1/pase-wallet",
+      authenticationToken: "t".repeat(43),
+    });
+    expect(vigente).not.toHaveProperty("voided");
+    expect(await jsonDelPase({ ...ESTANCIA, vigente: false }, APPLE)).toMatchObject({ voided: true });
+  });
+
+  it("la serie guardada manda sobre la que saldría del nombre nuevo", async () => {
+    const pase = await jsonDelPase({ ...ESTANCIA, nombre: "Otro nombre", serial: "7A0C1B2C3D4E-fijo" }, APPLE);
+    expect(pase.serialNumber).toBe("7A0C1B2C3D4E-fijo");
+  });
+
+  it("reconoce las cinco rutas del iPhone, con o sin el nombre de la función delante", () => {
+    const base = "/functions/v1/pase-wallet";
+    expect(rutaDeApple("POST", `${base}/v1/devices/abc123/registrations/pass.com.veciyo.prueba/7A0C-1`)).toEqual({
+      tipo: "registrar",
+      dispositivo: "abc123",
+      passTypeId: "pass.com.veciyo.prueba",
+      serie: "7A0C-1",
+    });
+    expect(rutaDeApple("DELETE", "/pase-wallet/v1/devices/abc123/registrations/pass.x/7A0C-1")?.tipo).toBe("baja");
+    expect(rutaDeApple("GET", "/pase-wallet/v1/devices/abc123/registrations/pass.x")).toEqual({
+      tipo: "cambiados",
+      dispositivo: "abc123",
+      passTypeId: "pass.x",
+    });
+    expect(rutaDeApple("GET", "/pase-wallet/v1/passes/pass.x/7A0C-1")).toEqual({ tipo: "pase", passTypeId: "pass.x", serie: "7A0C-1" });
+    expect(rutaDeApple("POST", "/pase-wallet/v1/log")).toEqual({ tipo: "log" });
+  });
+
+  it("lo que no es del iPhone sigue siendo de la app", () => {
+    expect(rutaDeApple("POST", "/pase-wallet")).toBeNull();
+    expect(rutaDeApple("GET", "/pase-wallet")).toBeNull();
+    expect(rutaDeApple("GET", "/pase-wallet/v1/devices/abc/registrations/pass.x/serie")).toBeNull();
+    expect(rutaDeApple("POST", "/pase-wallet/v1/passes/pass.x/serie")).toBeNull();
+    expect(rutaDeApple("GET", "/pase-wallet/v1/passes/pass.x/..%2F..")).toBeNull();
+  });
+
+  it("el token sale del secreto y la serie: otro secreto u otra serie no valen", async () => {
+    const token = await tokenDelPase("secreto-a", "SERIE-1");
+    expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(await tokenDelPase("secreto-a", "SERIE-1")).toBe(token);
+    expect(await tokenValido("secreto-a", "SERIE-1", `ApplePass ${token}`)).toBe(true);
+    expect(await tokenValido("secreto-b", "SERIE-1", `ApplePass ${token}`)).toBe(false);
+    expect(await tokenValido("secreto-a", "SERIE-2", `ApplePass ${token}`)).toBe(false);
+    expect(await tokenValido("secreto-a", "SERIE-1", `Bearer ${token}`)).toBe(false);
+    expect(await tokenValido("secreto-a", "SERIE-1", null)).toBe(false);
+    expect(mismoTexto("abc", "abc")).toBe(true);
+    expect(mismoTexto("abc", "abd")).toBe(false);
+    expect(mismoTexto("abc", "abcd")).toBe(false);
+  });
+
+  it("la marca de cambio va y vuelve, y lo cambiado en el mismo milisegundo no se repite", () => {
+    const cambio = Date.parse("2027-01-20T15:30:00.123Z");
+    const marca = marcaDeCambio(cambio);
+    expect(marca).toBe(String(cambio));
+    expect(Date.parse(desdeLaMarca(marca)!)).toBeGreaterThan(cambio);
+    expect(desdeLaMarca(null)).toBeNull();
+    expect(desdeLaMarca("ayer")).toBeNull();
+  });
+
+  it("el aviso a APNs va vacío, con el Pass Type ID de tema; un token muerto se reconoce", async () => {
+    const token = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90";
+    const bien = pedirDePrueba(() => new Response(null, { status: 200 }));
+    expect(await avisarAlIphone(token, "pass.com.veciyo.prueba", bien.pedir)).toBe("enviado");
+    expect(bien.pedidos[0].url).toBe(`https://api.push.apple.com/3/device/${token}`);
+    expect(bien.pedidos[0].init.body).toBe("{}");
+    expect(new Headers(bien.pedidos[0].init.headers).get("apns-topic")).toBe("pass.com.veciyo.prueba");
+
+    const muerto = pedirDePrueba(() => Response.json({ reason: "Unregistered" }, { status: 410 }));
+    expect(await avisarAlIphone(token, "pass.x", muerto.pedir)).toBe("token_invalido");
+    const malo = pedirDePrueba(() => Response.json({ reason: "BadDeviceToken" }, { status: 400 }));
+    expect(await avisarAlIphone(token, "pass.x", malo.pedir)).toBe("token_invalido");
+    const caido = pedirDePrueba(() => Response.json({ reason: "InternalServerError" }, { status: 500 }));
+    await expect(avisarAlIphone(token, "pass.x", caido.pedir)).rejects.toThrow(/APNs respondió 500 InternalServerError/);
+
+    const nadie = pedirDePrueba(() => new Response(null));
+    expect(await avisarAlIphone("no-es-hex", "pass.x", nadie.pedir)).toBe("token_invalido");
+    expect(nadie.pedidos).toHaveLength(0);
   });
 });

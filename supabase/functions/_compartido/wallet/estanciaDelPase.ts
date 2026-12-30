@@ -19,6 +19,17 @@ export interface EstanciaDelPase {
   /** La zona del edificio (`zona_horaria_del_condominio`). */
   zonaHoraria: string;
   idioma: string;
+  /**
+   * Falso si la estancia se canceló, terminó o se rechazó a esta persona: el
+   * pase guardado se anula (Apple `voided`, Google `EXPIRED`).
+   */
+  vigente: boolean;
+  /**
+   * El número de serie que ya tiene el pase guardado. Se fija al emitirlo y
+   * no cambia aunque cambie el nombre: Apple y Google identifican el pase por
+   * él. Sin él (el primero), sale de `idDelPase`.
+   */
+  serial?: string;
 }
 
 /**

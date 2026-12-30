@@ -18,8 +18,19 @@ sin ellas, los botones no aparecen.
     ni con la salida pasada en el reloj del edificio).
 - Android ve «Agregar a Google Wallet», iPhone «Agregar a Apple Wallet»; en una
   computadora, los dos.
-- El pase **no se actualiza solo** si la reserva cambia o se cancela (sería otra tarea,
-  estimada en 4–6 h). Vence solo al día siguiente de la salida.
+- **El pase guardado se actualiza solo.** La base anota cada pase emitido
+  (`pase_wallet`) y en qué iPhones está (`dispositivo_wallet`). Cuando cambian las
+  fechas, la vivienda o el código de la estancia, el nombre del huésped, o la estancia se
+  cancela, termina o el anfitrión rechaza a la persona, un disparador llama a
+  `pase-wallet` (`accion: "actualizar"`):
+  - **Google:** cambia el objeto con la API REST (`genericObject.patch`); si la estancia
+    ya no vale, lo marca `EXPIRED`.
+  - **Apple:** avisa por APNs a cada iPhone apuntado; el iPhone pide el pase nuevo al
+    servicio web de la misma función (`/v1/...`). Si la estancia ya no vale, el pase
+    nuevo llega anulado (`voided`).
+  - Además, el pase vence solo al día siguiente de la salida.
+- Las dos tablas tienen RLS sin políticas y sin permisos para nadie con sesión: solo las
+  toca la función con la clave de servicio.
 
 ## Secretos de las funciones (Supabase › Edge Functions › Secrets)
 
@@ -37,6 +48,14 @@ sin ellas, los botones no aparecen.
 
 Si falta una pieza de Google, solo se apaga Google (y lo mismo con Apple).
 
+Para que se actualice **no hace falta ningún secreto más**: Google usa la misma cuenta de
+servicio y Apple el mismo certificado del Pass Type ID (con ese certificado se firman los
+avisos de APNs; Apple no pide una clave de APNs aparte para los pases). Lo que sí hace falta:
+
+- En la base, los dos secretos del Vault que ya usan los correos (`veciyo_url_funciones` y
+  `veciyo_clave_servicio`). Ya están puestos en producción.
+- Aplicar la migración `20261230100000_pases_de_wallet_actualizables.sql`.
+
 ## Google Wallet (cuenta del cliente)
 
 1. Con la cuenta de Google de la empresa, entrar a https://pay.google.com/business/console,
@@ -47,7 +66,8 @@ Si falta una pieza de Google, solo se apaga Google (y lo mismo con Apple).
    activar **Google Wallet API**, crear una **cuenta de servicio** y una **clave JSON**
    → el JSON entero va en `WALLET_GOOGLE_CUENTA_SERVICIO`.
 4. En la consola de Pay & Wallet › **Users** › «Invite a user»: el correo de la cuenta de
-   servicio con acceso **Developer**.
+   servicio con acceso **Developer**. Ese mismo acceso es el que deja **cambiar** los
+   pases ya guardados (API REST con el alcance `wallet_object.issuer`): no hay otro paso.
 5. En modo demo el pase sale con «[TEST ONLY]» y solo lo pueden guardar los usuarios
    de la cuenta y los **test accounts** que se agreguen en la consola.
 6. Cuando el pase se vea bien: Business Profile completo y «Request publishing access».
@@ -77,6 +97,10 @@ Si falta una pieza de Google, solo se apaga Google (y lo mismo con Apple).
    y pasarlo a PEM (`openssl x509 -inform DER -in AppleWWDRCAG4.cer -out wwdr.pem`)
    → `WALLET_APPLE_WWDR`.
 6. El certificado vence (Apple lo dice al crearlo): renovarlo antes y cambiar los dos secretos.
+   Si vence, dejan de salir pases **y** de llegar los avisos de actualización.
+7. Los avisos de actualización solo funcionan contra el APNs de **producción**
+   (`api.push.apple.com`) y con un iPhone de verdad: el simulador no los recibe.
+   El iPhone llama al servicio web por HTTPS, que es lo que da Supabase.
 
 ## Encenderlo
 
@@ -86,8 +110,11 @@ supabase functions deploy pase-wallet --no-verify-jwt
 supabase functions deploy enviar-correo
 ```
 
-`pase-wallet` va **sin** comprobar el JWT: la web y Safari la llaman sin sesión; la sesión,
-cuando la hay, se comprueba dentro. Los correos de ingreso aprobado que ya salieron no
+Antes, aplicar la migración del registro de pases (`supabase db push`).
+
+`pase-wallet` va **sin** comprobar el JWT: la web, Safari y el iPhone (servicio web de
+Apple) la llaman sin sesión; la sesión, el token del pase o la clave de servicio, según
+quién llame, se comprueban dentro. Los correos de ingreso aprobado que ya salieron no
 llevan la llave: esos huéspedes lo guardan desde la app.
 
 ## Pruebas
@@ -95,5 +122,15 @@ llevan la llave: esos huéspedes lo guardan desde la app.
 `src/features/huesped/services/paseWallet.test.ts` genera en cada corrida su propia clave
 RSA y un certificado autofirmado (nada queda en git), firma un `.pkpass` y un JWT de
 Google y los comprueba; si hay `openssl` en la máquina, también verifica la firma con él.
-Lo que no prueba: que Google y Apple acepten el pase. Eso se ve con las credenciales reales,
-guardándolo en un Android y en un iPhone.
+También prueba la actualización con dobles de `fetch`: el token OAuth de Google, el
+`PATCH` del mismo objeto (y `EXPIRED` al cancelar), las rutas del servicio web de Apple,
+su token, la marca `lastUpdated` y el aviso a APNs (y qué hacer con un token muerto).
+`supabase/tests/pases-de-wallet.test.ts` (suite RLS) comprueba que nadie con sesión lee
+ni escribe las dos tablas.
+
+Lo que no prueba: que Google y Apple acepten el pase, ni que el entorno de Supabase deje
+abrir la conexión a APNs con el certificado (`Deno.createHttpClient`). Eso se ve con las
+credenciales reales: guardar el pase en un Android y en un iPhone, cambiar las fechas de
+la estancia y mirar que el pase cambie; después cancelarla y mirar que quede anulado. Si
+APNs no conecta, el resultado de `actualizar` lo dice en `errores` (registros de la
+función) y el pase de Apple se pone al día cuando el iPhone lo refresca a mano.
