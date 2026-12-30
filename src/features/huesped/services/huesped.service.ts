@@ -134,6 +134,8 @@ export async function obtenerLibroHuesped(
 /** El código de la estancia para el QR, o `null` si no hay ninguna vigente. */
 export interface CodigoDeAcceso {
   codigo: string;
+  /** La vivienda por la que se preguntó: la pide el pase de Wallet. */
+  unidadId: string;
   fechaDesde: string;
   fechaHasta: string;
   condominio: string;
@@ -153,6 +155,7 @@ export async function miCodigoDeAcceso(unidadId: string): Promise<CodigoDeAcceso
   if (!fila?.codigo) return null;
   return {
     codigo: fila.codigo,
+    unidadId,
     fechaDesde: fila.fecha_desde,
     fechaHasta: fila.fecha_hasta,
     condominio: fila.condominio,
