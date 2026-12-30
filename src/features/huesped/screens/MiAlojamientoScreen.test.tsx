@@ -26,6 +26,11 @@ vi.mock("react-native-qrcode-svg", () => ({
   default: ({ value }: { value: string }) => `QR:${value}`,
 }));
 
+/* Los botones de Wallet piden a la función y tienen su propia prueba. */
+vi.mock("../components/qr/BotonesDeWallet", () => ({
+  BotonesDeWallet: () => null,
+}));
+
 const { MiAlojamientoScreen } = await import("./MiAlojamientoScreen");
 
 const ficha = {

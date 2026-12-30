@@ -205,7 +205,7 @@
  "El propietario de esa vivienda todavía no tiene cuenta en Veciyo": "The owner of that home doesn't have a Veciyo account yet",
  "El proveedor no entregó hallazgos en el informe.": "The provider returned no findings in the report.",
  "el proveedor no lo indica": "the provider doesn't indicate it",
- "El QR solo sirve para encontrar tu reserva en recepción; no abre ninguna puerta.": "The QR only works to find your reservation at the front desk; it doesn't open any door.",
+ "El QR solo sirve para encontrar tu reserva en recepción; no abre ninguna puerta.": "The QR code only helps the front desk find your booking; it doesn't open any door.",
  "El reglamento aceptado queda como constancia: no se cambia.": "The accepted rules are kept as a record: they can't be changed.",
  "El reporte de entrada necesita que la porteria haya confirmado el ingreso": "The entry report needs the front desk to have confirmed the entry",
  "El reporte de entrada se emite cuando se confirma el ingreso": "The entry report is issued when the entry is confirmed",
@@ -1042,5 +1042,12 @@
  "Revisa el número: tiene que tener entre {0} y {1} cifras.": "Check the number: it must have between {0} and {1} digits.",
  "Sin propietario": "No owner",
  "Visita sin invitados": "Visit with no visitors",
- "Los reportes a la TRA y al SIRE ya no tienen límite: no hace falta comprar más": "TRA and SIRE reports no longer have a limit: there's no need to buy more"
+ "Los reportes a la TRA y al SIRE ya no tienen límite: no hace falta comprar más": "TRA and SIRE reports no longer have a limit: there's no need to buy more",
+ "Huésped": "Guest",
+ "Día de llegada": "Arrival day",
+ "Día de salida": "Departure day",
+ "Tu vivienda": "Your home",
+ "Código de entrada": "Entry code",
+ "Muéstralo en la portería al llegar. Lleva tus documentos.": "Show it at the front desk when you arrive. Bring your documents.",
+ "QR de entrada a {0}": "Entry QR code for {0}"
 }

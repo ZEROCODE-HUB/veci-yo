@@ -4395,5 +4395,8 @@
  "{0} departamentos": "{0} apartments",
  "{0} · Depto {1}": "{0} · Apt. {1}",
  "Departamento {0} · Torre {1}": "Apartment {0} · Tower {1}",
- "{0} departamentos: {1}": "{0} apartments: {1}"
+ "{0} departamentos: {1}": "{0} apartments: {1}",
+ "Agregar a Google Wallet": "Add to Google Wallet",
+ "Agregar a Apple Wallet": "Add to Apple Wallet",
+ "No se pudo preparar el pase": "We couldn't prepare the pass"
 }

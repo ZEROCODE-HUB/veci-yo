@@ -59,6 +59,7 @@ import { componer } from "../_compartido/maqueta-correo.mjs";
 import QRCode from "npm:qrcode@1.5.4";
 import type { Correo } from "../_compartido/maqueta-correo.d.mts";
 import { clienteRpcPorFetch, parametro, parametroEntero } from "../_compartido/parametros.ts";
+import { enlaceConPaseDeWallet } from "../_compartido/wallet/llaveDelPase.ts";
 
 type Tipo =
   | "invitacion"
@@ -486,7 +487,8 @@ function plantilla(
             "seguridad los compara con lo que registraste.",
         ],
         imagen: { cid: "qr-ingreso", alt: "Tu QR de ingreso", ancho: 220 },
-        codigo: p.enlace.split("/").pop(),
+        // El enlace puede llevar `?pase=…` (Wallet): el código es lo de antes.
+        codigo: new URL(p.enlace).pathname.split("/").pop(),
         boton: { texto: "Abrir mi QR", url: p.enlace },
         nota: "El QR solo sirve para encontrar tu reserva en recepción; no abre ninguna puerta.",
       };
@@ -792,6 +794,15 @@ Deno.serve(async (req: Request) => {
       de su celular.
     */
     if (!cuerpo.enlace) cuerpo.enlace = `${web}/abrir`;
+  }
+
+  /*
+    El enlace del QR lleva la llave para guardar el pase en Wallet
+    (30/12/2026, `pase-wallet`). Solo cuando lo pide la base: con una sesión
+    cualquiera se podría pedir una llave para un código ajeno.
+  */
+  if (cuerpo.tipo === "ingreso-aprobado" && rol === "service_role") {
+    cuerpo.enlace = await enlaceConPaseDeWallet(cuerpo.enlace, cuerpo.nombre ?? "", Deno.env.get("WALLET_FIRMA_SECRETO"));
   }
 
   const { asunto, ...descripcion } = plantilla(cuerpo, diasValidezInvitacion, tiendas);
